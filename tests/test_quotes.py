@@ -104,3 +104,13 @@ def test_row_like_line_outside_a_table_is_rejected():
 def test_header_context_reaches_the_answer_report():
     ans = {"claims": [{"text": "t", "quote": "| `copy()` | `model_copy()` |", "source": TBL}]}
     assert check_answer(ans, PAGES)["claims"][0]["context"] == "| Old name | New name |"
+
+
+def test_warnings_flag_unsupported_name_and_truncation_but_do_not_fail_the_answer():
+    ans = {"claims": [
+        {"text": "If defer_build is set, it is deferred.", "quote": "Use `model_dump()` instead of the old name.", "source": MIG},
+        {"text": "x", "quote": "The `dict()` method was renamed.  Use `model_dump()` instead of", "source": MIG}]}
+    rep = check_answer(ans, PAGES)
+    assert rep["ok"]
+    assert any("defer_build" in w for w in rep["claims"][0]["warnings"])
+    assert "quote ends mid-sentence" in rep["claims"][1]["warnings"]

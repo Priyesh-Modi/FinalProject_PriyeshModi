@@ -61,6 +61,9 @@ A plain model was about as accurate as the agent here. This does **not** show th
 
 Again the plain model was at least as accurate. **"VERIFIED" means every quote exists on the cited page. It does not mean each claim is supported by its quote.** Dev-set numbers above used the earlier quote rule/prompt.
 
+### Claim-vs-quote warnings
+`src/pinned_docs/anchors.py` warns when a claim names something its quote does not contain, or when a quote ends mid-sentence. On the 85 claims in my saved answers, I read each flagged claim: 19 of 85 (22%) had a real evidence problem by my reading, 10 more were substantively fine but weakly quoted. It cannot show that a quote *supports* a claim, it missed at least one bad claim I knew of (H15 c2), and the labels are mine alone. Details: `FRICTIONAL.md`, `data/eval/anchor_labels.json`, `reports/anchor_eval.json`.
+
 ### Quote checker across 25 libraries
 `reports/all_libraries.md`: for 25 Python-ecosystem libraries x 2 seeds, 0 of the genuine quotes were rejected and 0 broken quotes were missed. Near-tautological for text not on the page; see the caveat above.
 

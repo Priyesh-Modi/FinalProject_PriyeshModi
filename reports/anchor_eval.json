@@ -1,0 +1,922 @@
+[
+ {
+  "id": "A01",
+  "n": 1,
+  "text": "In Pydantic V2, `model_dump()` replaced the V1 `dict()` method.",
+  "quote": "| `dict()` | `model_dump()` |",
+  "anchors": [
+   "model_dump()",
+   "dict()",
+   "model_dump",
+   "dict"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A09",
+  "n": 1,
+  "text": "In Pydantic V2, a TypeError raised in a validator is no longer converted into a ValidationError.",
+  "quote": "when a `TypeError` is raised in a validator, it is no longer converted into a",
+  "anchors": [
+   "ValidationError"
+  ],
+  "missing": [
+   "ValidationError"
+  ]
+ },
+ {
+  "id": "A09",
+  "n": 2,
+  "text": "In V1, a TypeError raised within a validator was wrapped into a ValidationError.",
+  "quote": "that error would be wrapped into a `ValidationError`",
+  "anchors": [
+   "ValidationError"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A09",
+  "n": 3,
+  "text": "This behavior applies to all validation decorators.",
+  "quote": "This applies to all validation decorators.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A14",
+  "n": 1,
+  "text": "Pydantic V2 uses the Rust regex crate for regular expressions, instead of Python's regex library used in V1.",
+  "quote": "Pydantic V2 uses the Rust [regex crate].",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A14",
+  "n": 2,
+  "text": "In exchange for linear time searching of strings, the Rust regex crate drops look arounds and backreferences.",
+  "quote": "it promises linear time searching of strings in exchange for dropping a couple of features (namely look arounds and backreferences)",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A14",
+  "n": 3,
+  "text": "For the pattern constraint, Pydantic uses the Rust regex crate by default, and the engine can be changed with the regex_engine config value.",
+  "quote": "By default, Pydantic will use the [`regex`](https://docs.rs/regex) Rust crate to enforce the `pattern` constraint.",
+  "anchors": [
+   "regex_engine"
+  ],
+  "missing": [
+   "regex_engine"
+  ]
+ },
+ {
+  "id": "A02",
+  "n": 1,
+  "text": "In Pydantic V2, the replacement for copy() is model_copy().",
+  "quote": "| `copy()` | `model_copy()` |",
+  "anchors": [
+   "model_copy",
+   "copy"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A02",
+  "n": 2,
+  "text": "model_copy() returns a copy of the model, which is a shallow copy by default.",
+  "quote": "Returns a copy (by default, shallow copy) of the model.",
+  "anchors": [
+   "model_copy"
+  ],
+  "missing": [
+   "model_copy"
+  ]
+ },
+ {
+  "id": "A02",
+  "n": 3,
+  "text": "model_copy() accepts optional updates that are not validated.",
+  "quote": "allows models to be duplicated (with optional updates that *aren't* validated)",
+  "anchors": [
+   "model_copy"
+  ],
+  "missing": [
+   "model_copy"
+  ]
+ },
+ {
+  "id": "A03",
+  "n": 1,
+  "text": "In Pydantic V2, parse_obj() was replaced by model_validate().",
+  "quote": "| `parse_obj()` | `model_validate()` |",
+  "anchors": [
+   "parse_obj",
+   "model_validate"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A03",
+  "n": 2,
+  "text": "model_validate is described as equivalent to V1's parse_obj.",
+  "quote": "`model_validate` (equivalent to `parse_obj` from",
+  "anchors": [
+   "model_validate",
+   "parse_obj"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A04",
+  "n": 1,
+  "text": "The `.json()` method is deprecated in Pydantic V2, and its equivalent is `model_dump_json()`.",
+  "quote": "For best results, switch to V2's equivalent, `model_dump_json()`.",
+  "anchors": [
+   ".json()",
+   "model_dump_json()",
+   "model_dump_json",
+   "json"
+  ],
+  "missing": [
+   ".json()",
+   "json"
+  ]
+ },
+ {
+  "id": "A05",
+  "n": 1,
+  "text": "In Pydantic V2, `model_rebuild()` replaced `update_forward_refs()` from V1.",
+  "quote": "In V2, [`model_rebuild()`][pydantic.main.BaseModel.model_rebuild] replaced `update_forward_refs()` from V1.",
+  "anchors": [
+   "model_rebuild()",
+   "update_forward_refs()",
+   "model_rebuild",
+   "update_forward_refs"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A05",
+  "n": 2,
+  "text": "The migration table maps the V1 method `update_forward_refs()` to `model_rebuild()` in V2.",
+  "quote": "| `update_forward_refs()` | `model_rebuild()` |",
+  "anchors": [
+   "update_forward_refs()",
+   "model_rebuild()",
+   "update_forward_refs",
+   "model_rebuild"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A06",
+  "n": 1,
+  "text": "In Pydantic V2, the V1 method construct() was renamed to model_construct().",
+  "quote": "| `construct()` | `model_construct()` |",
+  "anchors": [
+   "model_construct",
+   "construct"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A07",
+  "n": 1,
+  "text": "In Pydantic v2, the deprecated `@validator` decorator should be replaced with `@field_validator`.",
+  "quote": "`@validator` has been deprecated, and should be replaced with [`@field_validator`](concepts/validators.md), which provides various new features",
+  "anchors": [
+   "@validator",
+   "@field_validator",
+   "field_validator"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A07",
+  "n": 2,
+  "text": "Unlike `@validator`, `@field_validator` has no `each_item` argument; to validate items inside a container, annotate the type argument instead.",
+  "quote": "The new `@field_validator` decorator does not have the `each_item` keyword argument",
+  "anchors": [
+   "@validator",
+   "@field_validator",
+   "each_item",
+   "field_validator"
+  ],
+  "missing": [
+   "@validator"
+  ]
+ },
+ {
+  "id": "A07",
+  "n": 3,
+  "text": "`@field_validator` functions can receive a `ValidationInfo` argument to access config and field name, replacing the removed `config` and `field` arguments.",
+  "quote": "If you need access to these, you'll need",
+  "anchors": [
+   "@field_validator",
+   "ValidationInfo",
+   "config",
+   "field",
+   "field_validator"
+  ],
+  "missing": [
+   "@field_validator",
+   "ValidationInfo",
+   "config",
+   "field",
+   "field_validator"
+  ]
+ },
+ {
+  "id": "A08",
+  "n": 1,
+  "text": "No, @field_validator does not support the each_item keyword argument.",
+  "quote": "The new `@field_validator` decorator does not have the `each_item` keyword argument",
+  "anchors": [
+   "field_validator",
+   "each_item"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A08",
+  "n": 2,
+  "text": "To validate items within a generic container, annotate the type argument instead, e.g. list[Annotated[int, Field(ge=0)]].",
+  "quote": "validators you want to apply to items within a generic container should be added by annotating the type argument",
+  "anchors": [
+   "e.g"
+  ],
+  "missing": [
+   "e.g"
+  ]
+ },
+ {
+  "id": "A10",
+  "n": 1,
+  "text": "In Pydantic V2, the `@validate_arguments` decorator was renamed to `@validate_call`.",
+  "quote": "In Pydantic V2, the `@validate_arguments` decorator has been renamed to `@validate_call`.",
+  "anchors": [
+   "@validate_arguments",
+   "@validate_call",
+   "validate_arguments",
+   "validate_call"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A11",
+  "n": 1,
+  "text": "In Pydantic V2, BaseSettings moved from pydantic to the separate pydantic-settings package, as pydantic_settings.BaseSettings.",
+  "quote": "has been moved to a separate package,",
+  "anchors": [
+   "pydantic_settings.BaseSettings",
+   "pydantic_settings",
+   "BaseSettings"
+  ],
+  "missing": [
+   "pydantic_settings.BaseSettings",
+   "pydantic_settings",
+   "BaseSettings"
+  ]
+ },
+ {
+  "id": "A11",
+  "n": 2,
+  "text": "The migration table lists pydantic.BaseSettings as now being pydantic_settings.BaseSettings.",
+  "quote": "| `pydantic.BaseSettings` | [`pydantic_settings.BaseSettings`](#basesettings-has-moved-to-pydantic-settings) |",
+  "anchors": [
+   "pydantic.BaseSettings",
+   "pydantic_settings.BaseSettings",
+   "pydantic_settings",
+   "BaseSettings"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A12",
+  "n": 1,
+  "text": "The Color and Payment Card Number types have moved to the separate pydantic-extra-types package.",
+  "quote": "Color and Payment Card Numbers moved to `pydantic-extra-types`",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A12",
+  "n": 2,
+  "text": "The pydantic-extra-types package may be installed separately if needed.",
+  "quote": "which may be installed separately if needed.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A13",
+  "n": 1,
+  "text": "TypeAdapter replaces parse_obj_as (and schema_of), which are now deprecated.",
+  "quote": "This serves as a complete replacement for `parse_obj_as` and `schema_of` (which are now deprecated)",
+  "anchors": [
+   "parse_obj_as",
+   "schema_of",
+   "TypeAdapter"
+  ],
+  "missing": [
+   "TypeAdapter"
+  ]
+ },
+ {
+  "id": "A13",
+  "n": 2,
+  "text": "TypeAdapter creates an object with methods for validating, serializing, and producing JSON schemas for arbitrary types.",
+  "quote": "lets you create an object with methods for validating, serializing, and producing JSON schemas for arbitrary types",
+  "anchors": [
+   "TypeAdapter"
+  ],
+  "missing": [
+   "TypeAdapter"
+  ]
+ },
+ {
+  "id": "A15",
+  "n": 1,
+  "text": "In Pydantic v2, a float is accepted for an int field only if its decimal part is zero.",
+  "quote": "type conversion from floats to integers is only allowed if the decimal part is zero",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A15",
+  "n": 2,
+  "text": "A float with a fractional part, such as 10.2, is rejected with an int_from_float validation error.",
+  "quote": "Input should be a valid integer, got a number with a fractional part",
+  "anchors": [
+   "int_from_float",
+   "10.2"
+  ],
+  "missing": [
+   "int_from_float",
+   "10.2"
+  ]
+ },
+ {
+  "id": "A15",
+  "n": 3,
+  "text": "The int_from_float error type is raised when a float value is provided for an int field.",
+  "quote": "This error is raised when you provide a `float` value for an `int` field",
+  "anchors": [
+   "int_from_float"
+  ],
+  "missing": [
+   "int_from_float"
+  ]
+ },
+ {
+  "id": "A16",
+  "n": 1,
+  "text": "In Pydantic V1, AnyUrl inherited from str, and the other Url and Dsn types inherited from it.",
+  "quote": "In Pydantic V1 the [`AnyUrl`][pydantic.networks.AnyUrl] type inherited from `str`, and all the other",
+  "anchors": [
+   "AnyUrl"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A16",
+  "n": 2,
+  "text": "In Pydantic V2 these types are no longer subclasses of str; they are built on new Url and MultiHostUrl classes using Annotated.",
+  "quote": "In Pydantic V2 these types are built on two new `Url` and `MultiHostUrl`",
+  "anchors": [
+   "MultiHostUrl"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A16",
+  "n": 3,
+  "text": "The docs say the str inheritance was removed in V2, so to use these types in APIs that expect str you must convert them with str(url).",
+  "quote": "To use these types in APIs which expect `str` you'll now need to convert them (with `str(url)`).",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A17",
+  "n": 1,
+  "text": "No. In Pydantic V2, iterables of pairs no longer pass validation for fields of type dict.",
+  "quote": "Iterables of pairs (which include empty iterables) no longer pass validation for fields of type `dict`.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A17",
+  "n": 2,
+  "text": "The migration notes also list this as a type coercion change in V2.",
+  "quote": "iterable of pairs is no longer coerced to a dict.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A18",
+  "n": 1,
+  "text": "In Pydantic V2, pydantic.utils.to_camel was replaced by pydantic.alias_generators.to_pascal.",
+  "quote": "| `pydantic.utils.to_camel` | [`pydantic.alias_generators.to_pascal`][pydantic.alias_generators.to_pascal] |",
+  "anchors": [
+   "pydantic.utils.to_camel",
+   "pydantic.alias_generators.to_pascal",
+   "to_camel",
+   "alias_generators",
+   "to_pascal"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A20",
+  "n": 1,
+  "text": "The allow_reuse keyword argument is no longer necessary in Pydantic v2.",
+  "quote": "The `allow_reuse` keyword argument is no longer necessary",
+  "anchors": [
+   "allow_reuse"
+  ],
+  "missing": []
+ },
+ {
+  "id": "A20",
+  "n": 2,
+  "text": "Pydantic now only errors when a function is redefined within a single class, which reduces false positives.",
+  "quote": "overhauled to only error for redefinition within a",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "A20",
+  "n": 3,
+  "text": "In nearly all cases, if you used allow_reuse=True you can simply delete that keyword argument.",
+  "quote": "you should be able to simply delete that keyword argument and",
+  "anchors": [
+   "allow_reuse"
+  ],
+  "missing": [
+   "allow_reuse"
+  ]
+ },
+ {
+  "id": "H01",
+  "n": 1,
+  "text": "In general, prefer model_validate_json() over model_validate(json.loads(...)), because model_validate_json() performs the parsing and validation internally in one step rather than parsing JSON in Python, converting to a dict, then validating.",
+  "quote": "On `model_validate(json.loads(...))`, the JSON is parsed in Python, then converted to a dict, then it's validated internally.",
+  "anchors": [
+   "json.loads",
+   "model_validate_json",
+   "model_validate"
+  ],
+  "missing": [
+   "model_validate_json"
+  ]
+ },
+ {
+  "id": "H01",
+  "n": 2,
+  "text": "There are special cases, specifically when a 'before' or 'wrap' validator is used on a model, where the two-step model_validate(json.loads(...)) method may be faster.",
+  "quote": "There are a few cases where `model_validate(json.loads(...))` may be faster. Specifically, when using a `'before'` or `'wrap'` validator",
+  "anchors": [
+   "json.loads",
+   "model_validate"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H01",
+  "n": 3,
+  "text": "The models documentation also describes model_validate_json() as generally considered faster for incoming JSON payloads than manually parsing the data into a dictionary.",
+  "quote": "If your incoming data is a JSON payload, this is generally considered faster (instead of manually parsing the data as a dictionary).",
+  "anchors": [
+   "model_validate_json"
+  ],
+  "missing": [
+   "model_validate_json"
+  ]
+ },
+ {
+  "id": "H02",
+  "n": 1,
+  "text": "FailFast can be applied to a collection type (list, tuple, set or dict) so that validation stops as soon as an item fails, instead of reporting all errors.",
+  "quote": "can be applied to a collection type\n(such as a [`list`][], a [`tuple`][], a [`set`][] or a [`dict`][]) to stop as soon as an item fails validation.",
+  "anchors": [
+   "FailFast"
+  ],
+  "missing": [
+   "FailFast"
+  ]
+ },
+ {
+  "id": "H02",
+  "n": 2,
+  "text": "Using FailFast makes validation faster, at the cost of getting less information about the errors.",
+  "quote": "This makes validation faster, with the caveat that you get less information about the errors.",
+  "anchors": [
+   "FailFast"
+  ],
+  "missing": [
+   "FailFast"
+  ]
+ },
+ {
+  "id": "H02",
+  "n": 3,
+  "text": "FailFast is available starting in Pydantic v2.8.",
+  "quote": "Starting in v2.8+, you can apply the `FailFast` annotation to sequence types",
+  "anchors": [
+   "FailFast",
+   "2.8"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H03",
+  "n": 1,
+  "text": "If you know the value is a list or tuple, use list or tuple rather than Sequence, because Sequence makes Pydantic do an isinstance check and try validating against several sequence types.",
+  "quote": "If you know the value is a `list` or `tuple`, use `list` or `tuple` instead of `Sequence`.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H03",
+  "n": 2,
+  "text": "Using abstract container types like Sequence can lead to poor validation performance, and concrete container types avoid unnecessary checks.",
+  "quote": "using these abstract types can also lead to [poor validation performance]",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H03",
+  "n": 3,
+  "text": "Built-in types such as list are recommended over abstract ones, since list accepts most other iterables as input with better performance.",
+  "quote": "using [`list`][] or [`tuple`][] will allow most other iterables as input, with better performance.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H04",
+  "n": 1,
+  "text": "In Pydantic v2, the default union validation mode is 'smart', not 'left_to_right'.",
+  "quote": "in Pydantic >=2 the default mode for union validation is `union_mode='smart'`.",
+  "anchors": [
+   "left_to_right"
+  ],
+  "missing": [
+   "left_to_right"
+  ]
+ },
+ {
+  "id": "H04",
+  "n": 2,
+  "text": "Smart mode tries members in order but continues past the first match to look for a better match.",
+  "quote": "validation will proceed past the first match to attempt to find a better match, this is the default mode for most union validation",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H04",
+  "n": 3,
+  "text": "The old left-to-right behavior can be restored by setting union_mode='left_to_right' on a Field.",
+  "quote": "`union_mode='left_to_right'` must be set as a [`Field`](../concepts/fields.md) parameter on union fields where you want to use it.",
+  "anchors": [
+   "union_mode",
+   "left_to_right"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H05",
+  "n": 1,
+  "text": "In left_to_right mode, each union member is tried in the order defined, and the first member that validates successfully is the one whose result is accepted.",
+  "quote": "validation is attempted against each member of the union in their order they're defined, and the first successful validation is accepted as input.",
+  "anchors": [
+   "left_to_right"
+  ],
+  "missing": [
+   "left_to_right"
+  ]
+ },
+ {
+  "id": "H05",
+  "n": 2,
+  "text": "For example, with `id: str | int` and left_to_right mode, the first member `str` is tried first, and if all members fail, the errors from all members are reported.",
+  "quote": "If validation fails on all members, the validation error includes the errors from all members of the union.",
+  "anchors": [
+   "id: str | int",
+   "str",
+   "left_to_right"
+  ],
+  "missing": [
+   "id: str | int",
+   "str",
+   "left_to_right"
+  ]
+ },
+ {
+  "id": "H06",
+  "n": 1,
+  "text": "When validation fails against every member of a union, the resulting validation error includes the errors from all members of the union.",
+  "quote": "If validation fails on all members, the validation error includes the errors from all members of the union.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H06",
+  "n": 2,
+  "text": "This can make the error messages quite verbose, since an error is produced for each case in the union.",
+  "quote": "When union validation fails, error messages can be quite verbose, as they will produce validation errors for",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H06",
+  "n": 3,
+  "text": "Discriminated unions simplify this, because errors are only produced for the case with a matching discriminator value.",
+  "quote": "Discriminated unions help to simplify error messages in this case, as validation errors are only produced for",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H07",
+  "n": 1,
+  "text": "Using a discriminator lets pydantic validate a union more efficiently, because it picks which union member to validate against.",
+  "quote": "Unions can be validated more efficiently using a discriminator, by specifically choosing which member of the union to validate against.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H07",
+  "n": 2,
+  "text": "A discriminator also avoids a proliferation of errors when validation fails.",
+  "quote": "This makes validation more efficient and also avoids a proliferation of errors when validation fails.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H07",
+  "n": 3,
+  "text": "A discriminator makes the generated JSON schema implement the OpenAPI `discriminator` attribute.",
+  "quote": "Adding discriminator to unions also means the generated JSON schema implements the `discriminator` attribute from the",
+  "anchors": [
+   "discriminator",
+   "OpenAPI"
+  ],
+  "missing": [
+   "OpenAPI"
+  ]
+ },
+ {
+  "id": "H08",
+  "n": 1,
+  "text": "By default, Pydantic coerces the string '123' to the int 123 when the field type is int.",
+  "quote": "and it will be converted to the value `123`.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H08",
+  "n": 2,
+  "text": "Strict mode makes Pydantic raise an error instead of coercing when the data is not of the correct type. The excerpts do not show how to enable it, so no code is given.",
+  "quote": "less lenient when coercing data, and will instead error if the data is not of the correct type.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H09",
+  "n": 1,
+  "text": "Yes. Strict mode can be enabled on a per-validation-call basis, using the validation methods on Pydantic models and type adapters.",
+  "quote": "Strict mode can be enabled on a per-validation-call basis, when using the [validation methods](./models.md#validating-data)",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H09",
+  "n": 2,
+  "text": "On a model, this is done by passing strict=True to model_validate().",
+  "quote": "MyModel.model_validate({'x': '123'}, strict=True)  # strict mode",
+  "anchors": [
+   "model_validate"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H09",
+  "n": 3,
+  "text": "The same strict=True parameter works with TypeAdapter validation methods.",
+  "quote": "TypeAdapter(date).validate_python('2000-01-01', strict=True)",
+  "anchors": [
+   "TypeAdapter"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H10",
+  "n": 1,
+  "text": "Strict mode can be enabled on specific fields by setting the `strict` parameter of `Field()` to `True`.",
+  "quote": "Strict mode can be enabled on specific fields, by setting the `strict` parameter of the",
+  "anchors": [
+   "strict",
+   "Field()",
+   "Field"
+  ],
+  "missing": [
+   "Field()",
+   "Field"
+  ]
+ },
+ {
+  "id": "H10",
+  "n": 2,
+  "text": "Strict mode applies to such fields even when the validation methods are called in lax mode.",
+  "quote": "even when the [validation methods](./models.md#validating-data) are called in lax mode.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H10",
+  "n": 3,
+  "text": "The strict constraint can also be applied using the annotated pattern, as `Annotated[int, Field(strict=True)]`.",
+  "quote": "`Annotated[int, Field(strict=True)]`",
+  "anchors": [
+   "Annotated[int, Field(strict=True)]"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H11",
+  "n": 1,
+  "text": "By default, a TypeAdapter analyzes the type and creates its core schema when it is initialized.",
+  "quote": "When you initialize a [`TypeAdapter`][pydantic.type_adapter.TypeAdapter] with a type, Pydantic analyzes the type and creates a core schema for it.",
+  "anchors": [
+   "TypeAdapter"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H11",
+  "n": 2,
+  "text": "If defer_build is set to True, the core schema build is deferred until it is first needed for validation or serialization.",
+  "quote": "Pydantic will defer building the core schema until the first time it is needed (for validation or serialization).",
+  "anchors": [
+   "defer_build"
+  ],
+  "missing": [
+   "defer_build"
+  ]
+ },
+ {
+  "id": "H11",
+  "n": 3,
+  "text": "With deferred building, you can manually trigger the build by calling the rebuild method on the TypeAdapter instance.",
+  "quote": "In order to manually trigger the building of the core schema, you can call the",
+  "anchors": [
+   "TypeAdapter"
+  ],
+  "missing": [
+   "TypeAdapter"
+  ]
+ },
+ {
+  "id": "H12",
+  "n": 1,
+  "text": "TypeAdapter lets you create an object with methods for validating, serializing, and producing JSON schemas for arbitrary types.",
+  "quote": "The [`TypeAdapter`][pydantic.type_adapter.TypeAdapter] class lets you create an object with methods for validating, serializing,\nand producing JSON schemas for arbitrary types.",
+  "anchors": [
+   "TypeAdapter"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H12",
+  "n": 2,
+  "text": "TypeAdapter can be used to parse data into a specified type, applying parsing logic to populate Pydantic models in an ad-hoc way, similar to BaseModel.model_validate but for arbitrary Pydantic-compatible types.",
+  "quote": "but works with arbitrary Pydantic-compatible types.",
+  "anchors": [
+   "BaseModel.model_validate",
+   "model_validate",
+   "TypeAdapter",
+   "BaseModel"
+  ],
+  "missing": [
+   "BaseModel.model_validate",
+   "model_validate",
+   "TypeAdapter",
+   "BaseModel"
+  ]
+ },
+ {
+  "id": "H12",
+  "n": 3,
+  "text": "TypeAdapter is not meant to be used as a type annotation for fields of a BaseModel.",
+  "quote": "should not be used as a type annotation for",
+  "anchors": [
+   "TypeAdapter",
+   "BaseModel"
+  ],
+  "missing": [
+   "TypeAdapter",
+   "BaseModel"
+  ]
+ },
+ {
+  "id": "H13",
+  "n": 1,
+  "text": "Pydantic allows models (and other types via type adapters) to be serialized in two modes: Python and JSON.",
+  "quote": "Pydantic allows models (and any other type using [type adapters](./type_adapter.md)) to be serialized in *two* modes:",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H13",
+  "n": 2,
+  "text": "The Python mode output may contain non-JSON serializable data.",
+  "quote": "The Python output may contain non-JSON serializable data (although this",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H14",
+  "n": 1,
+  "text": "By default, a subclass of a Pydantic model is serialized according to the annotated type, so fields defined only on the subclass (like `password`) are left out of the output.",
+  "quote": "print(outer_model.model_dump())  # (2)!\n#> {'user': {'name': 'pydantic'}}",
+  "anchors": [
+   "password"
+  ],
+  "missing": [
+   "password"
+  ]
+ },
+ {
+  "id": "H14",
+  "n": 2,
+  "text": "With polymorphic serialization enabled (e.g. `polymorphic_serialization=True` at runtime), the subclass's extra fields are included.",
+  "quote": "print(outer_model.model_dump(polymorphic_serialization=True))  # (3)!\n#> {'user': {'name': 'pydantic', 'password': 'password'}}",
+  "anchors": [
+   "polymorphic_serialization=True",
+   "e.g",
+   "polymorphic_serialization"
+  ],
+  "missing": [
+   "e.g"
+  ]
+ },
+ {
+  "id": "H14",
+  "n": 3,
+  "text": "Polymorphic serialization is only supported for Pydantic models and Pydantic dataclasses, not standard library dataclasses.",
+  "quote": "Polymorphic serialization is only supported for Pydantic models and [Pydantic dataclasses](./dataclasses.md).",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H15",
+  "n": 1,
+  "text": "A subclass's model config is merged with the parent's configuration, not replaced.",
+  "quote": "If you provide configuration to the subclasses, it will be *merged* with the parent configuration:",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H15",
+  "n": 2,
+  "text": "Keys set in the subclass override the parent's values, while keys the subclass does not set are inherited from the parent (here extra='allow' is kept and str_to_lower becomes True).",
+  "quote": "#> {'extra': 'allow', 'str_to_lower': True}",
+  "anchors": [
+   "str_to_lower"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H16",
+  "n": 1,
+  "text": "If you don't need to validate a value, annotate the field with `Any` and Pydantic will keep the value unchanged.",
+  "quote": "If you don't need to validate a value, use `Any` to keep the value unchanged.",
+  "anchors": [
+   "Any"
+  ],
+  "missing": []
+ },
+ {
+  "id": "H17",
+  "n": 1,
+  "text": "Wrap validators are generally slower than other validators.",
+  "quote": "Wrap validators are generally slower than other validators.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H17",
+  "n": 2,
+  "text": "They are slower because they require data to be materialized in Python during validation.",
+  "quote": "they require\nthat data is materialized in Python during validation",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "id": "H17",
+  "n": 3,
+  "text": "If you want the best performance, you should avoid wrap validators.",
+  "quote": "if you're looking for the best performance, you should avoid them.",
+  "anchors": [],
+  "missing": []
+ }
+]
