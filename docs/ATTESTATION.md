@@ -35,7 +35,7 @@ Labels: **record** (a file in the repo or lock file), **script-output** (compute
 | My reading of the 6 recovered answers | **your-input** | Claude's reading on the author's behalf, not blind, not re-read by the author |
 | Autodoc exposure per library | script-output | `snapshot.autodoc_share`: pages with Sphinx autodoc or mkdocstrings directives; says nothing about whether a question hits one |
 | "Is the claim true in the world", "does the quote support the claim" | **missing** | the project has no way to know either |
-| The user's installed library version | **missing** | no version detection exists |
+| The user's installed library version | script-output when `--project` is given, otherwise **missing** | `versions.py` reads the project's dependency files (a lockfile or exact pin gives a version; a range only says what is allowed). Without `--project` the CLI prints "version not checked" |
 | Model identity and version behind `claude -p default` | **missing** | recorded as the string "claude -p default"; the actual model was not pinned or captured |
 
 ## 2. Every figure traces

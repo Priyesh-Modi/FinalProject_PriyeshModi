@@ -7,10 +7,9 @@
   [PASS] .gitignore covers private/generated paths  -> missing: 
   [PASS] code never reads an API key
   [PASS] no transcript-like file names
-  [WARN] working tree: nothing staged or untracked outside .gitignore beyond this commit
-         untracked=['reports/link_support_live.txt', 'src/pinned_docs/links.py', 'src/pinned_docs/net.py', 'tests/test_links.py'] staged=[]
+  [PASS] working tree: nothing staged or untracked outside .gitignore beyond this commit  -> untracked=[] staged=[]
   [WARN] commit author identities (HUMAN DECISION: public repos show these)
-         Priyesh-Modi <modi.priyes@northeastern.edu> x31
+         Priyesh-Modi <modi.priyes@northeastern.edu> x32
 == HONESTY gate
   [PASS] ledger N01 [script-output] Pydantic v2.14.1 snapshot: pages  -> 91  (source: reports/mutation/pydantic-seed7.json)
   [PASS] ledger N02 [script-output] Pydantic v2.14.1 snapshot: words  -> 82272  (source: reports/mutation/pydantic-seed7.json)
@@ -95,6 +94,7 @@
   [PASS] ledger L21 [script-output] Live check of six links through `add`: registered and refused  -> 6 links: 4 registered, 2 refused  (source: reports/link_support_live.txt)
   [PASS]   doc states ledger L21  -> docs/LIBRARY_AGNOSTIC.md must contain '4 registered and 2 refused'
   [PASS] current docs never call an answer VERIFIED without the QUOTES_FOUND caveat
+  [PASS] no current doc says version detection does not exist (it was built; the break-attempt record keeps its dated wording)
   [PASS] pair: recipe section 'Executive summary'
   [PASS] pair: recipe section 'Required reads'
   [PASS] pair: recipe section 'Phase gates'
@@ -121,9 +121,9 @@
   [PASS] pair: every script path named in the pair exists
   [PASS] pair: card has >= 4 named failure modes  -> 8: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'The API reference is not in the text', 'Onboarding registers the wrong docs', 'Code runs outside the sandbox']
   [PASS] pair: card names 'drift' and 'contract-violation'
-  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: ['recipes/pinned-docs-ask.card.md', 'recipes/pinned-docs-ask.md']
+  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: []
   [PASS] attestation exists and is not signed by this tool
   [WARN] attestation signed by a human
          UNSIGNED: the human author must sign docs/ATTESTATION.md
 
-122 checks: 119 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)
+123 checks: 121 PASS, 2 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)

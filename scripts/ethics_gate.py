@@ -282,6 +282,14 @@ def honesty():
                 if "VERIFIED" in line and not re.search(r"QUOTES_FOUND|earlier|formerly|called|renamed|old", line, re.I):
                     bad.append(f"{f}:{i}")
     rec("honesty", "current docs never call an answer VERIFIED without the QUOTES_FOUND caveat", not bad, ", ".join(bad))
+    stale = []
+    for f in ["README.md", "docs/ATTESTATION.md", "docs/HONEST_RUN.md", "docs/LIBRARY_AGNOSTIC.md", "recipes/pinned-docs-ask.md", "recipes/pinned-docs-ask.card.md"]:
+        p = ROOT / f
+        if p.exists():
+            for i, line in enumerate(p.read_text().splitlines(), 1):
+                if re.search(r"no version detection|version detection (does not exist|is not implemented)|there is no version detection", line, re.I) and not re.search(r"at the time|written before|before version detection existed|update:", line, re.I):
+                    stale.append(f"{f}:{i}")
+    rec("honesty", "no current doc says version detection does not exist (it was built; the break-attempt record keeps its dated wording)", not stale, ", ".join(stale))
     import check_pair
     for name, ok, detail in check_pair.run():
         rec("honesty", "pair: " + name, ok, detail)

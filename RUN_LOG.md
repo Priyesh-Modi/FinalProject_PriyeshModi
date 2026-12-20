@@ -83,3 +83,4 @@
 | 2026-12-20 (afternoon) | `pinned-docs add <link> --force` x6 (retrospective: run with logging switched off so test registrations would not be logged as real ones; the registrations were then reverted, attrs and black restored and hash-checked) | 4 registered, 2 refused; `reports/link_support_live.txt` |
 | 2026-12-20T16:09:04 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 122 checks |
 | 2026-12-20T16:09:04 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |
+| 2026-12-20T16:13:30 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 123 checks |

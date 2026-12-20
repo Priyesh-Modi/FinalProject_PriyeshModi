@@ -99,7 +99,7 @@ Every figure is in the attestation ledger with its record (`docs/ATTESTATION.md`
 - **Whether an answer is true.** It compares against the docs, never against the library's behaviour. A docs page can be wrong or out of date; the project cannot tell. (The code check is the one place it touches reality, and only for "did this snippet run".)
 - **Whether a quote supports its claim.** Text matching cannot read negation or scope. A human must read the quote.
 - **Whether a refusal is right.** `REFUSED` can mean "the docs are silent" or "retrieval missed it"; of the 77 questions asked, 2 refusals were the second kind (Pydantic A19, Flask F02).
-- **Which version you are running.** There is no version detection; the tool answers from the pinned docs without noticing a mismatch.
+- **Which version you are running, unless you tell it.** Written before version detection existed and corrected afterwards: with `--project DIR` it reads your dependency files and stops on a mismatch. Without it the tool answers from the pinned docs and prints "version not checked". A version range in your files cannot reveal what is installed.
 - **Which model answered.** The default model behind `claude -p` is not captured or pinned, so a rerun on another day may differ.
 - **Whether my labels are right.** I wrote the questions, the answer keys and the judgments, alone and not blind. A blind check by someone else is the missing test of the warnings.
 - **Whether I am honest.** No script can certify that; the attestation is for the author to sign.
