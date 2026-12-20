@@ -146,7 +146,7 @@ def _ask(a) -> int:
     pages = load_snapshot(root / "data/snapshots" / a.lib, lib["docs"], tuple(lib.get("suffixes", [".md", ".mdx", ".rst"])))
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
     from .snapshot import include_context, load_changelogs, load_examples
-    history = load_changelogs(root / "data/snapshots" / a.lib) if a.history else {}
+    history = load_changelogs(root / "data/snapshots" / a.lib) if not a.no_history else {}
     examples = load_examples(root / "data/snapshots" / a.lib, lib["examples"]) if a.examples and lib.get("examples") else {}
     if a.examples and not lib.get("examples"): print(f"note: --examples given but {a.lib} has no example folder registered; run `pinned-docs examples --lib {a.lib}` first", file=sys.stderr)
     res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history, coverage=a.coverage, per_part=a.per_part, example_pages=examples, example_context=include_context(pages, examples) if examples else None).ask(a.question)
@@ -239,7 +239,8 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--allow-unsandboxed", action="store_true",
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
     q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
-    q.add_argument("--history", action="store_true", help="for history-type questions (removed? deprecated? since which version?) also search the library's root-level changelog. OFF by default: in the pre-registered test it answered more but 2 of 9 answers were wrong")
+    q.add_argument("--history", action="store_true", help="(now the default, accepted for old scripts) for history-type questions also search the library's root-level changelog")
+    q.add_argument("--no-history", action="store_true", help="do not search the changelog for history-type questions (it is searched by default since the second pre-registered test; see docs/LIBRARY_AGNOSTIC.md section 22)")
     q.add_argument("--coverage", action="store_true", help="ask the model to list the parts of a multi-part question the excerpts do not answer, and print them. OFF by default: in the pre-registered test (data/coverage_adoption_rule.json) it often listed gaps on questions the docs fully answer")
     q.add_argument("--examples", action="store_true", help="for questions that ask for code, also search the example files the docs include from outside the docs folder (FastAPI's docs_src/). Needs `pinned-docs examples --lib NAME` once. OFF by default until its pre-registered test (data/examples_adoption_rule.json) is run")
     q.add_argument("--per-part", action="store_true", help="for a question with several parts (sentences, 'also ...'), retrieve passages for each part separately so one part cannot crowd out the other. OFF by default until its pre-registered test (data/per_part_adoption_rule.json) is run")

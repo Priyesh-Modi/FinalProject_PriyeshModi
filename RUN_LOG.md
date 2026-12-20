@@ -158,3 +158,4 @@
 | 2026-12-20T17:38:05 | `ask --lib fastapi` 'How do I build JWT authentication in FastAPI with a login en' (claude -p default) | REFUSED; record `output/runs/2026-12-20T173805-fastapi.json` |
 | 2026-12-20T17:40:50 | `scripts/examples_eval.py run` | 32 agent runs on fastapi (variant 'context' ON for the 12 test questions and 6 traps, OFF for the 12 test questions); raw `reports/examples_eval_results.json` |
 | 2026-12-20T17:51:10 | `scripts/per_part_eval.py run` | 44 agent runs (coverage ON): 16 two-part questions with per_part OFF and ON, 12 mixed with per_part ON; raw `reports/per_part_results.json` |
+| 2026-12-20T17:51:55 | `scripts/history_eval2.py run` | 18 questions; (kind, OFF, ON) {('answerable', 'REFUSED', 'QUOTES_FOUND'): 11, ('trap', '-', 'REFUSED'): 6, ('answerable', 'QUOTES_FOUND', 'QUOTES_FOUND'): 1}; `reports/history_eval_fresh.md` |

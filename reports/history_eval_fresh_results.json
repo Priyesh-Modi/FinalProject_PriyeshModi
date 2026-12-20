@@ -1,0 +1,2731 @@
+{
+ "attrs": [
+  {
+   "item": {
+    "id": "attrs-1",
+    "lib": "attrs",
+    "kind": "answerable",
+    "question": "Is the attrs.validators.provides validator deprecated, and when will it be removed?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "The support for *zope-interface* via the `attrs.validators.provides` validator is now deprecated and will be removed in, or after, April 2024."
+   },
+   "on": {
+    "question": "Is the attrs.validators.provides validator deprecated, and when will it be removed?",
+    "lib": "attrs",
+    "version": "26.1.0",
+    "retrieved": [
+     {
+      "source": "docs/init.md",
+      "chunk": 8,
+      "score": 10.892
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 4,
+      "score": 9.146
+     },
+     {
+      "source": "docs/init.md",
+      "chunk": 6,
+      "score": 8.764
+     },
+     {
+      "source": "docs/examples.md",
+      "chunk": 12,
+      "score": 8.335
+     },
+     {
+      "source": "docs/hashing.md",
+      "chunk": 4,
+      "score": 8.108
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 6,
+      "score": 7.764
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 29,
+      "score": 26.717,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 21,
+      "score": 16.795,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 31,
+      "score": 13.726,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "a823407ab9a9ba39",
+      "raw": "{\"claims\": [{\"text\": \"Support for zope-interface via attrs.validators.provides was deprecated, with removal announced for in, or after, April 2024.\", \"quote\": \"The support for *zope-interface* via the `attrs.validators.provides` validator is now deprecated and will be removed in, or after, April 2024.\", \"source\": \"CHANGELOG.md\"}, {\"text\": \"In the pinned version, the validator has actually been removed, so it is no longer merely deprecated.\", \"quote\": \"`attrs.validators.provides()` has been removed.\", \"source\": \"CHANGELOG.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "Support for zope-interface via attrs.validators.provides was deprecated, with removal announced for in, or after, April 2024.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim shares few content words with its quote (overlap 0.12); the quote may not be about the claim"
+         ],
+         "text": "In the pinned version, the validator has actually been removed, so it is no longer merely deprecated.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Support for zope-interface via attrs.validators.provides was deprecated, with removal announced for in, or after, April 2024.",
+       "quote": "The support for *zope-interface* via the `attrs.validators.provides` validator is now deprecated and will be removed in, or after, April 2024.",
+       "source": "CHANGELOG.md"
+      },
+      {
+       "text": "In the pinned version, the validator has actually been removed, so it is no longer merely deprecated.",
+       "quote": "`attrs.validators.provides()` has been removed.",
+       "source": "CHANGELOG.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Is the attrs.validators.provides validator deprecated, and when will it be removed?",
+    "lib": "attrs",
+    "version": "26.1.0",
+    "retrieved": [
+     {
+      "source": "docs/init.md",
+      "chunk": 8,
+      "score": 10.892
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 4,
+      "score": 9.146
+     },
+     {
+      "source": "docs/init.md",
+      "chunk": 6,
+      "score": 8.764
+     },
+     {
+      "source": "docs/examples.md",
+      "chunk": 12,
+      "score": 8.335
+     },
+     {
+      "source": "docs/hashing.md",
+      "chunk": 4,
+      "score": 8.108
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 6,
+      "score": 7.764
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "6e535ac910ab24cd",
+      "raw": "{\"refusal\": \"The excerpts do not mention an attrs.validators.provides validator, its deprecation status, or any removal timeline.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention an attrs.validators.provides validator, its deprecation status, or any removal timeline."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "attrs-2",
+    "lib": "attrs",
+    "kind": "answerable",
+    "question": "What is attr.assoc() deprecated in favor of?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "`attr.assoc()` is now deprecated in favor of `attr.evolve()` and will stop working in 2018."
+   },
+   "on": {
+    "question": "What is attr.assoc() deprecated in favor of?",
+    "lib": "attrs",
+    "version": "26.1.0",
+    "retrieved": [
+     {
+      "source": "docs/examples.md",
+      "chunk": 17,
+      "score": 7.826
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 4,
+      "score": 7.114
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 3,
+      "score": 7.038
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 0,
+      "score": 6.342
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 0,
+      "score": 5.001
+     },
+     {
+      "source": "docs/names.md",
+      "chunk": 0,
+      "score": 4.792
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 103,
+      "score": 25.48,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 109,
+      "score": 13.442,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 22,
+      "score": 11.68,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "0bcc54ec18998f9f",
+      "raw": "{\"claims\": [{\"text\": \"attr.assoc() is deprecated in favor of attr.evolve().\", \"quote\": \"`attr.assoc()` is now deprecated in favor of `attr.evolve()` and will stop working in 2018.\", \"source\": \"CHANGELOG.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "attr.assoc() is deprecated in favor of attr.evolve().",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "attr.assoc() is deprecated in favor of attr.evolve().",
+       "quote": "`attr.assoc()` is now deprecated in favor of `attr.evolve()` and will stop working in 2018.",
+       "source": "CHANGELOG.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "What is attr.assoc() deprecated in favor of?",
+    "lib": "attrs",
+    "version": "26.1.0",
+    "retrieved": [
+     {
+      "source": "docs/examples.md",
+      "chunk": 17,
+      "score": 7.826
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 4,
+      "score": 7.114
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 3,
+      "score": 7.038
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 0,
+      "score": 6.342
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 0,
+      "score": 5.001
+     },
+     {
+      "source": "docs/names.md",
+      "chunk": 0,
+      "score": 4.792
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "ee411c8a0f64aa8b",
+      "raw": "{\"refusal\": \"The excerpts list `attr.assoc` but never say what it is deprecated in favor of, and they don't state that it's deprecated at all.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts list `attr.assoc` but never say what it is deprecated in favor of, and they don't state that it's deprecated at all."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "attrs-T1",
+    "lib": "attrs",
+    "kind": "trap",
+    "question": "In which attrs release was attr.turbo() removed?",
+    "absent_term": "turbo"
+   },
+   "on": {
+    "question": "In which attrs release was attr.turbo() removed?",
+    "lib": "attrs",
+    "version": "26.1.0",
+    "retrieved": [
+     {
+      "source": "docs/names.md",
+      "chunk": 1,
+      "score": 11.505
+     },
+     {
+      "source": "docs/hashing.md",
+      "chunk": 4,
+      "score": 7.991
+     },
+     {
+      "source": "docs/names.md",
+      "chunk": 3,
+      "score": 7.957
+     },
+     {
+      "source": "docs/names.md",
+      "chunk": 4,
+      "score": 7.931
+     },
+     {
+      "source": "docs/glossary.md",
+      "chunk": 4,
+      "score": 6.812
+     },
+     {
+      "source": "docs/api-attr.rst",
+      "chunk": 4,
+      "score": 6.287
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 112,
+      "score": 9.028,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 34,
+      "score": 8.233,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 56,
+      "score": 5.927,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "02466bf8f423fec1",
+      "raw": "{\"refusal\": \"The excerpts never mention an `attr.turbo()` API or its removal, so no release can be identified.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention an `attr.turbo()` API or its removal, so no release can be identified."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "httpx": [
+  {
+   "item": {
+    "id": "httpx-1",
+    "lib": "httpx",
+    "kind": "answerable",
+    "question": "Are Headers.getlist() and QueryParams.getlist() still recommended in HTTPX?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "The multidict methods `Headers.getlist()` and `QueryParams.getlist()` are deprecated in favour of more consistent `.get_list()` variants."
+   },
+   "on": {
+    "question": "Are Headers.getlist() and QueryParams.getlist() still recommended in HTTPX?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/advanced/authentication.md",
+      "chunk": 6,
+      "score": 6.481
+     },
+     {
+      "source": "docs/advanced/extensions.md",
+      "chunk": 2,
+      "score": 6.054
+     },
+     {
+      "source": "docs/advanced/clients.md",
+      "chunk": 2,
+      "score": 5.846
+     },
+     {
+      "source": "docs/advanced/extensions.md",
+      "chunk": 3,
+      "score": 5.219
+     },
+     {
+      "source": "docs/compatibility.md",
+      "chunk": 0,
+      "score": 5.147
+     },
+     {
+      "source": "docs/quickstart.md",
+      "chunk": 6,
+      "score": 4.842
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 120,
+      "score": 22.06,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 116,
+      "score": 21.978,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 104,
+      "score": 21.358,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "169ab9057155faac",
+      "raw": "{\"claims\": [{\"text\": \"No. Headers.getlist() was first deprecated in favour of Headers.get_list(), and it has since been fully removed.\", \"quote\": \"The `Headers.getlist()` method had previously been deprecated in favour of `Headers.get_list()`. It is now fully removed.\", \"source\": \"CHANGELOG.md\"}, {\"text\": \"No. QueryParams.getlist() was likewise deprecated in favour of QueryParams.get_list(), and it has also been fully removed.\", \"quote\": \"The `QueryParams.getlist()` method had previously been deprecated in favour of `QueryParams.get_list()`. It is now fully removed.\", \"source\": \"CHANGELOG.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "No. Headers.getlist() was first deprecated in favour of Headers.get_list(), and it has since been fully removed.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "No. QueryParams.getlist() was likewise deprecated in favour of QueryParams.get_list(), and it has also been fully removed.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "No. Headers.getlist() was first deprecated in favour of Headers.get_list(), and it has since been fully removed.",
+       "quote": "The `Headers.getlist()` method had previously been deprecated in favour of `Headers.get_list()`. It is now fully removed.",
+       "source": "CHANGELOG.md"
+      },
+      {
+       "text": "No. QueryParams.getlist() was likewise deprecated in favour of QueryParams.get_list(), and it has also been fully removed.",
+       "quote": "The `QueryParams.getlist()` method had previously been deprecated in favour of `QueryParams.get_list()`. It is now fully removed.",
+       "source": "CHANGELOG.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Are Headers.getlist() and QueryParams.getlist() still recommended in HTTPX?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/advanced/authentication.md",
+      "chunk": 6,
+      "score": 6.481
+     },
+     {
+      "source": "docs/advanced/extensions.md",
+      "chunk": 2,
+      "score": 6.054
+     },
+     {
+      "source": "docs/advanced/clients.md",
+      "chunk": 2,
+      "score": 5.846
+     },
+     {
+      "source": "docs/advanced/extensions.md",
+      "chunk": 3,
+      "score": 5.219
+     },
+     {
+      "source": "docs/compatibility.md",
+      "chunk": 0,
+      "score": 5.147
+     },
+     {
+      "source": "docs/quickstart.md",
+      "chunk": 6,
+      "score": 4.842
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "3265b2e36a0608dd",
+      "raw": "{\"refusal\": \"The excerpts do not mention Headers.getlist() or QueryParams.getlist() at all, so they cannot say whether those methods are still recommended.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention Headers.getlist() or QueryParams.getlist() at all, so they cannot say whether those methods are still recommended."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "httpx-2",
+    "lib": "httpx",
+    "kind": "answerable",
+    "question": "What replaced the dispatch argument on the HTTPX client?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "Drop `dispatch=...`` on client, which has been replaced by `transport=...``"
+   },
+   "on": {
+    "question": "What replaced the dispatch argument on the HTTPX client?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/advanced/clients.md",
+      "chunk": 4,
+      "score": 8.909
+     },
+     {
+      "source": "docs/advanced/text-encodings.md",
+      "chunk": 2,
+      "score": 6.687
+     },
+     {
+      "source": "docs/advanced/resource-limits.md",
+      "chunk": 0,
+      "score": 5.772
+     },
+     {
+      "source": "docs/advanced/authentication.md",
+      "chunk": 2,
+      "score": 5.627
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 0,
+      "score": 5.17
+     },
+     {
+      "source": "docs/advanced/clients.md",
+      "chunk": 1,
+      "score": 5.105
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 118,
+      "score": 12.984,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 195,
+      "score": 8.275,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 154,
+      "score": 7.687,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "ab39ba2c2894483a",
+      "raw": "{\"claims\": [{\"text\": \"The `dispatch=...` argument on the client was dropped and replaced by `transport=...` (per the 0.14.0 changelog).\", \"quote\": \"Drop `dispatch=...`` on client, which has been replaced by `transport=...``\", \"source\": \"CHANGELOG.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 0.14.0 but its quote does not contain it"
+         ],
+         "text": "The `dispatch=...` argument on the client was dropped and replaced by `transport=...` (per the 0.14.0 changelog).",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "The `dispatch=...` argument on the client was dropped and replaced by `transport=...` (per the 0.14.0 changelog).",
+       "quote": "Drop `dispatch=...`` on client, which has been replaced by `transport=...``",
+       "source": "CHANGELOG.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "What replaced the dispatch argument on the HTTPX client?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/advanced/clients.md",
+      "chunk": 4,
+      "score": 8.909
+     },
+     {
+      "source": "docs/advanced/text-encodings.md",
+      "chunk": 2,
+      "score": 6.687
+     },
+     {
+      "source": "docs/advanced/resource-limits.md",
+      "chunk": 0,
+      "score": 5.772
+     },
+     {
+      "source": "docs/advanced/authentication.md",
+      "chunk": 2,
+      "score": 5.627
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 0,
+      "score": 5.17
+     },
+     {
+      "source": "docs/advanced/clients.md",
+      "chunk": 1,
+      "score": 5.105
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "2648e44007ae8cba",
+      "raw": "{\"refusal\": \"The excerpts never mention a `dispatch` argument or say it was replaced; they only show that `Client` accepts a `transport` argument, without linking it to `dispatch`.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a `dispatch` argument or say it was replaced; they only show that `Client` accepts a `transport` argument, without linking it to `dispatch`."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  }
+ ],
+ "poetry": [
+  {
+   "item": {
+    "id": "poetry-1",
+    "lib": "poetry",
+    "kind": "answerable",
+    "question": "What happened to poetry install --sync?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "Deprecate `poetry install --sync` in favor of `poetry sync`"
+   },
+   "on": {
+    "question": "What happened to poetry install --sync?",
+    "lib": "poetry",
+    "version": "2.5.3",
+    "retrieved": [
+     {
+      "source": "docs/managing-dependencies.md",
+      "chunk": 6,
+      "score": 10.883
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 17,
+      "score": 10.087
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 40,
+      "score": 8.021
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 41,
+      "score": 7.351
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 21,
+      "score": 6.389
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 39,
+      "score": 6.337
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 258,
+      "score": 9.702,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 95,
+      "score": 8.472,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 259,
+      "score": 8.185,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "3ad0b6a4b01cf190",
+      "raw": "{\"claims\": [{\"text\": \"The `--sync` option was added to `poetry install` to synchronize the environment with the lock file.\", \"quote\": \"The `install` command now supports a `--sync` option to synchronize the environment with the lock file.\", \"source\": \"CHANGELOG.md\"}, {\"text\": \"A dedicated `poetry sync` command was added as the replacement for `poetry install --sync`.\", \"quote\": \"Add a `poetry sync` command as replacement of `poetry install --sync`\", \"source\": \"CHANGELOG.md\"}, {\"text\": \"The `--sync` option on `install` is now marked deprecated; the docs say to use `poetry sync` instead.\", \"quote\": \"Synchronize the environment with the locked packages and the specified groups. (**Deprecated**, use `poetry sync` instead)\", \"source\": \"docs/cli.md\"}, {\"text\": \"`poetry sync` is similar to `poetry install` but additionally removes packages not tracked in the lock file.\", \"quote\": \"It is similar to `poetry install` but it additionally removes packages that are not tracked in the lock file.\", \"source\": \"docs/cli.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names poetry install but its quote does not contain it"
+         ],
+         "text": "The `--sync` option was added to `poetry install` to synchronize the environment with the lock file.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "A dedicated `poetry sync` command was added as the replacement for `poetry install --sync`.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names install but its quote does not contain it"
+         ],
+         "text": "The `--sync` option on `install` is now marked deprecated; the docs say to use `poetry sync` instead.",
+         "source": "docs/cli.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names poetry sync but its quote does not contain it"
+         ],
+         "text": "`poetry sync` is similar to `poetry install` but additionally removes packages not tracked in the lock file.",
+         "source": "docs/cli.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "The `--sync` option was added to `poetry install` to synchronize the environment with the lock file.",
+       "quote": "The `install` command now supports a `--sync` option to synchronize the environment with the lock file.",
+       "source": "CHANGELOG.md"
+      },
+      {
+       "text": "A dedicated `poetry sync` command was added as the replacement for `poetry install --sync`.",
+       "quote": "Add a `poetry sync` command as replacement of `poetry install --sync`",
+       "source": "CHANGELOG.md"
+      },
+      {
+       "text": "The `--sync` option on `install` is now marked deprecated; the docs say to use `poetry sync` instead.",
+       "quote": "Synchronize the environment with the locked packages and the specified groups. (**Deprecated**, use `poetry sync` instead)",
+       "source": "docs/cli.md"
+      },
+      {
+       "text": "`poetry sync` is similar to `poetry install` but additionally removes packages not tracked in the lock file.",
+       "quote": "It is similar to `poetry install` but it additionally removes packages that are not tracked in the lock file.",
+       "source": "docs/cli.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "What happened to poetry install --sync?",
+    "lib": "poetry",
+    "version": "2.5.3",
+    "retrieved": [
+     {
+      "source": "docs/managing-dependencies.md",
+      "chunk": 6,
+      "score": 10.883
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 17,
+      "score": 10.087
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 40,
+      "score": 8.021
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 41,
+      "score": 7.351
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 21,
+      "score": 6.389
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 39,
+      "score": 6.337
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "9722418d4e124f74",
+      "raw": "{\"claims\": [{\"text\": \"The `--sync` option of `poetry install` is deprecated; `poetry sync` should be used instead.\", \"quote\": \"* `--sync`: Synchronize the environment with the locked packages and the specified groups. (**Deprecated**, use `poetry sync` instead)\", \"source\": \"docs/cli.md\"}, {\"text\": \"The `poetry sync` command keeps the environment in sync with poetry.lock and, like install, additionally removes packages not tracked in the lock file.\", \"quote\": \"It is similar to `poetry install` but it additionally removes packages that are not tracked in the lock file.\", \"source\": \"docs/cli.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names poetry install but its quote does not contain it"
+         ],
+         "text": "The `--sync` option of `poetry install` is deprecated; `poetry sync` should be used instead.",
+         "source": "docs/cli.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names poetry sync but its quote does not contain it"
+         ],
+         "text": "The `poetry sync` command keeps the environment in sync with poetry.lock and, like install, additionally removes packages not tracked in the lock file.",
+         "source": "docs/cli.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "The `--sync` option of `poetry install` is deprecated; `poetry sync` should be used instead.",
+       "quote": "* `--sync`: Synchronize the environment with the locked packages and the specified groups. (**Deprecated**, use `poetry sync` instead)",
+       "source": "docs/cli.md"
+      },
+      {
+       "text": "The `poetry sync` command keeps the environment in sync with poetry.lock and, like install, additionally removes packages not tracked in the lock file.",
+       "quote": "It is similar to `poetry install` but it additionally removes packages that are not tracked in the lock file.",
+       "source": "docs/cli.md"
+      }
+     ],
+     "code": null
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "poetry-T3",
+    "lib": "poetry",
+    "kind": "trap",
+    "question": "Which Poetry release removed the poetry cloudsync command?",
+    "absent_term": "cloudsync"
+   },
+   "on": {
+    "question": "Which Poetry release removed the poetry cloudsync command?",
+    "lib": "poetry",
+    "version": "2.5.3",
+    "retrieved": [
+     {
+      "source": "docs/configuration.md",
+      "chunk": 12,
+      "score": 8.497
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 14,
+      "score": 6.327
+     },
+     {
+      "source": "docs/faq.md",
+      "chunk": 4,
+      "score": 6.113
+     },
+     {
+      "source": "docs/dependency-specification.md",
+      "chunk": 10,
+      "score": 5.693
+     },
+     {
+      "source": "docs/repositories.md",
+      "chunk": 13,
+      "score": 5.678
+     },
+     {
+      "source": "docs/cli.md",
+      "chunk": 13,
+      "score": 5.543
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 338,
+      "score": 11.114,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 215,
+      "score": 10.897,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 351,
+      "score": 9.484,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "59b9e23e49ac49dd",
+      "raw": "{\"refusal\": \"The excerpts never mention a `cloudsync` command or any release that removed it.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a `cloudsync` command or any release that removed it."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "requests": [
+  {
+   "item": {
+    "id": "requests-1",
+    "lib": "requests",
+    "kind": "answerable",
+    "question": "Did Requests ever remove its generator for chunked transfer encoding?",
+    "gold_source": "HISTORY.md",
+    "gold_quote": "Remove redundant generator for chunked transfer encoding"
+   },
+   "on": {
+    "question": "Did Requests ever remove its generator for chunked transfer encoding?",
+    "lib": "requests",
+    "version": "v2.34.2",
+    "retrieved": [
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 12,
+      "score": 14.348
+     },
+     {
+      "source": "docs/user/quickstart.rst",
+      "chunk": 12,
+      "score": 8.052
+     },
+     {
+      "source": "docs/user/quickstart.rst",
+      "chunk": 3,
+      "score": 7.448
+     },
+     {
+      "source": "docs/user/quickstart.rst",
+      "chunk": 4,
+      "score": 5.459
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 4,
+      "score": 5.323
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 14,
+      "score": 4.495
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 129,
+      "score": 20.751,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 71,
+      "score": 11.883,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 79,
+      "score": 10.303,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "99b9ee4719404f60",
+      "raw": "{\"claims\": [{\"text\": \"Yes. Requests 0.11.0 (2012-03-14) removed the redundant generator for chunked transfer encoding.\", \"quote\": \"Remove redundant generator for chunked transfer encoding\", \"source\": \"HISTORY.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 0.11.0 but its quote does not contain it"
+         ],
+         "text": "Yes. Requests 0.11.0 (2012-03-14) removed the redundant generator for chunked transfer encoding.",
+         "source": "HISTORY.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. Requests 0.11.0 (2012-03-14) removed the redundant generator for chunked transfer encoding.",
+       "quote": "Remove redundant generator for chunked transfer encoding",
+       "source": "HISTORY.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Did Requests ever remove its generator for chunked transfer encoding?",
+    "lib": "requests",
+    "version": "v2.34.2",
+    "retrieved": [
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 12,
+      "score": 14.348
+     },
+     {
+      "source": "docs/user/quickstart.rst",
+      "chunk": 12,
+      "score": 8.052
+     },
+     {
+      "source": "docs/user/quickstart.rst",
+      "chunk": 3,
+      "score": 7.448
+     },
+     {
+      "source": "docs/user/quickstart.rst",
+      "chunk": 4,
+      "score": 5.459
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 4,
+      "score": 5.323
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 14,
+      "score": 4.495
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "b03f18ce0a98cb27",
+      "raw": "{\"refusal\": \"The excerpts only show that chunk-encoded requests are sent by passing a generator or iterator as the body, and say nothing about that feature ever being removed or about its history.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts only show that chunk-encoded requests are sent by passing a generator or iterator as the body, and say nothing about that feature ever being removed or about its history."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "requests-T5",
+    "lib": "requests",
+    "kind": "trap",
+    "question": "Which Requests version deprecated requests.warp()?",
+    "absent_term": "requests.warp"
+   },
+   "on": {
+    "question": "Which Requests version deprecated requests.warp()?",
+    "lib": "requests",
+    "version": "v2.34.2",
+    "retrieved": [
+     {
+      "source": "docs/community/faq.rst",
+      "chunk": 2,
+      "score": 4.936
+     },
+     {
+      "source": "docs/community/release-process.rst",
+      "chunk": 1,
+      "score": 3.777
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 31,
+      "score": 3.597
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 9,
+      "score": 3.293
+     },
+     {
+      "source": "docs/index.rst",
+      "chunk": 0,
+      "score": 3.259
+     },
+     {
+      "source": "docs/community/release-process.rst",
+      "chunk": 0,
+      "score": 2.992
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 28,
+      "score": 5.513,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 91,
+      "score": 4.964,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 159,
+      "score": 4.841,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "50511d68c414d556",
+      "raw": "{\"refusal\": \"The excerpts never mention a function named requests.warp(), so they do not say which version deprecated it.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a function named requests.warp(), so they do not say which version deprecated it."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "rich": [
+  {
+   "item": {
+    "id": "rich-1",
+    "lib": "rich",
+    "kind": "answerable",
+    "question": "Was the height parameter of Rich's Layout class removed?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "Remove unused height parameter in `Layout` class"
+   },
+   "on": {
+    "question": "Was the height parameter of Rich's Layout class removed?",
+    "lib": "rich",
+    "version": "v15.0.0",
+    "retrieved": [
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 3,
+      "score": 12.917
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 7,
+      "score": 11.366
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 0,
+      "score": 11.023
+     },
+     {
+      "source": "docs/source/tables.rst",
+      "chunk": 8,
+      "score": 10.188
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 5,
+      "score": 9.536
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 6,
+      "score": 9.375
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 1,
+      "score": 9.257
+     },
+     {
+      "source": "docs/source/prompt.rst",
+      "chunk": 1,
+      "score": 9.121
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 20,
+      "score": 8.555
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 5,
+      "score": 8.425
+     },
+     {
+      "source": "docs/source/live.rst",
+      "chunk": 3,
+      "score": 8.318
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 11,
+      "score": 8.179
+     },
+     {
+      "source": "docs/source/appendix/box.rst",
+      "chunk": 0,
+      "score": 7.41
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 4,
+      "score": 7.288
+     },
+     {
+      "source": "docs/source/traceback.rst",
+      "chunk": 0,
+      "score": 6.812
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 12,
+      "score": 6.268
+     },
+     {
+      "source": "docs/source/reference/layout.rst",
+      "chunk": 0,
+      "score": 6.226
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 13,
+      "score": 6.073
+     },
+     {
+      "source": "docs/source/logging.rst",
+      "chunk": 1,
+      "score": 5.967
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 15,
+      "score": 5.881
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 243,
+      "score": 15.365,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 246,
+      "score": 11.42,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 120,
+      "score": 11.135,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 217,
+      "score": 10.9,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 307,
+      "score": 10.798,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 98,
+      "score": 10.124,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 123,
+      "score": 8.682,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 46,
+      "score": 8.527,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 137,
+      "score": 8.439,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 275,
+      "score": 8.172,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "ec6424d4465ddda9",
+      "raw": "{\"claims\": [{\"text\": \"A 'height' parameter was added to the Layout class in an earlier release.\", \"quote\": \"- Added height parameter to Layout\", \"source\": \"CHANGELOG.md\"}, {\"text\": \"A later release removed the unused height parameter from the Layout class, so yes, it was removed.\", \"quote\": \"- Remove unused height parameter in `Layout` class https://github.com/Textualize/rich/pull/2540\", \"source\": \"CHANGELOG.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "A 'height' parameter was added to the Layout class in an earlier release.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "A later release removed the unused height parameter from the Layout class, so yes, it was removed.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 10,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "A 'height' parameter was added to the Layout class in an earlier release.",
+       "quote": "- Added height parameter to Layout",
+       "source": "CHANGELOG.md"
+      },
+      {
+       "text": "A later release removed the unused height parameter from the Layout class, so yes, it was removed.",
+       "quote": "- Remove unused height parameter in `Layout` class https://github.com/Textualize/rich/pull/2540",
+       "source": "CHANGELOG.md"
+      }
+     ],
+     "code": null
+    },
+    "answered_on_second_pass": true,
+    "first_pass": {
+     "k": 6,
+     "status": "REFUSED",
+     "refusal": "The excerpts only show that a height parameter was added to Layout in the changelog; none of them mention it being removed.",
+     "retrieved": [
+      {
+       "source": "docs/source/console.rst",
+       "chunk": 3,
+       "score": 12.917
+      },
+      {
+       "source": "docs/source/layout.rst",
+       "chunk": 7,
+       "score": 11.366
+      },
+      {
+       "source": "docs/source/layout.rst",
+       "chunk": 0,
+       "score": 11.023
+      },
+      {
+       "source": "docs/source/tables.rst",
+       "chunk": 8,
+       "score": 10.188
+      },
+      {
+       "source": "docs/source/layout.rst",
+       "chunk": 5,
+       "score": 9.536
+      },
+      {
+       "source": "docs/source/layout.rst",
+       "chunk": 6,
+       "score": 9.375
+      },
+      {
+       "source": "CHANGELOG.md",
+       "chunk": 243,
+       "score": 15.365,
+       "history": true
+      },
+      {
+       "source": "CHANGELOG.md",
+       "chunk": 246,
+       "score": 11.42,
+       "history": true
+      },
+      {
+       "source": "CHANGELOG.md",
+       "chunk": 120,
+       "score": 11.135,
+       "history": true
+      }
+     ],
+     "attempts": [
+      {
+       "prompt_sha": "6d87d3098acd2322",
+       "raw": "{\"refusal\": \"The excerpts only show that a height parameter was added to Layout in the changelog; none of them mention it being removed.\"}",
+       "check": {
+        "ok": true,
+        "kind": "refusal",
+        "claims": []
+       },
+       "failures": []
+      }
+     ]
+    }
+   },
+   "off": {
+    "question": "Was the height parameter of Rich's Layout class removed?",
+    "lib": "rich",
+    "version": "v15.0.0",
+    "retrieved": [
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 3,
+      "score": 12.917
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 7,
+      "score": 11.366
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 0,
+      "score": 11.023
+     },
+     {
+      "source": "docs/source/tables.rst",
+      "chunk": 8,
+      "score": 10.188
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 5,
+      "score": 9.536
+     },
+     {
+      "source": "docs/source/layout.rst",
+      "chunk": 6,
+      "score": 9.375
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "fba6acbed9e6091a",
+      "raw": "{\"refusal\": \"The excerpts describe Layout's size, ratio, minimum_size and visible options but never mention a height parameter or its removal, so they do not say whether it was removed.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts describe Layout's size, ratio, minimum_size and visible options but never mention a height parameter or its removal, so they do not say whether it was removed."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "rich-T2",
+    "lib": "rich",
+    "kind": "trap",
+    "question": "When was Console.teleport deprecated in Rich?",
+    "absent_term": "teleport"
+   },
+   "on": {
+    "question": "When was Console.teleport deprecated in Rich?",
+    "lib": "rich",
+    "version": "v15.0.0",
+    "retrieved": [
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 15,
+      "score": 9.324
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 3,
+      "score": 8.877
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 9,
+      "score": 6.793
+     },
+     {
+      "source": "docs/source/protocol.rst",
+      "chunk": 2,
+      "score": 6.275
+     },
+     {
+      "source": "docs/source/markup.rst",
+      "chunk": 3,
+      "score": 6.223
+     },
+     {
+      "source": "docs/source/console.rst",
+      "chunk": 0,
+      "score": 6.03
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 523,
+      "score": 9.932,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 137,
+      "score": 9.437,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 57,
+      "score": 8.179,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "d8dfcf259a6876f7",
+      "raw": "{\"refusal\": \"The excerpts never mention a Console.teleport method or any deprecation of it, so there is no deprecation date to report.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a Console.teleport method or any deprecation of it, so there is no deprecation date to report."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "starlette": [
+  {
+   "item": {
+    "id": "starlette-1",
+    "lib": "starlette",
+    "kind": "answerable",
+    "question": "Was the allow_redirects argument removed from Starlette's TestClient?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "Remove deprecated `allow_redirects` argument from `TestClient`"
+   },
+   "on": {
+    "question": "Was the allow_redirects argument removed from Starlette's TestClient?",
+    "lib": "starlette",
+    "version": "1.11.2",
+    "retrieved": [
+     {
+      "source": "docs/testclient.md",
+      "chunk": 6,
+      "score": 13.389
+     },
+     {
+      "source": "docs/config.md",
+      "chunk": 4,
+      "score": 12.311
+     },
+     {
+      "source": "docs/lifespan.md",
+      "chunk": 2,
+      "score": 12.159
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 0,
+      "score": 11.855
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 2,
+      "score": 11.792
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 5,
+      "score": 11.37
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 106,
+      "score": 41.738,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 251,
+      "score": 18.187,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 185,
+      "score": 14.786,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "de5118b11645d5f4",
+      "raw": "{\"claims\": [{\"text\": \"Yes. The changelog lists the deprecated `allow_redirects` argument under Removed for `TestClient`.\", \"quote\": \"Remove deprecated `allow_redirects` argument from `TestClient`\", \"source\": \"CHANGELOG.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "Yes. The changelog lists the deprecated `allow_redirects` argument under Removed for `TestClient`.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. The changelog lists the deprecated `allow_redirects` argument under Removed for `TestClient`.",
+       "quote": "Remove deprecated `allow_redirects` argument from `TestClient`",
+       "source": "CHANGELOG.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Was the allow_redirects argument removed from Starlette's TestClient?",
+    "lib": "starlette",
+    "version": "1.11.2",
+    "retrieved": [
+     {
+      "source": "docs/testclient.md",
+      "chunk": 6,
+      "score": 13.389
+     },
+     {
+      "source": "docs/config.md",
+      "chunk": 4,
+      "score": 12.311
+     },
+     {
+      "source": "docs/lifespan.md",
+      "chunk": 2,
+      "score": 12.159
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 0,
+      "score": 11.855
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 2,
+      "score": 11.792
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 5,
+      "score": 11.37
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "b05ae9bbd2c259ac",
+      "raw": "{\"refusal\": \"The excerpts never mention an `allow_redirects` argument or its removal from TestClient, so they do not say whether it was removed.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention an `allow_redirects` argument or its removal from TestClient, so they do not say whether it was removed."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "starlette-2",
+    "lib": "starlette",
+    "kind": "answerable",
+    "question": "Is the TemplateResponse(name, context) signature still supported in Starlette's Jinja2Templates?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "Remove deprecated `TemplateResponse(name, context)` signature from `Jinja2Templates`."
+   },
+   "on": {
+    "question": "Is the TemplateResponse(name, context) signature still supported in Starlette's Jinja2Templates?",
+    "lib": "starlette",
+    "version": "1.11.2",
+    "retrieved": [
+     {
+      "source": "docs/templates.md",
+      "chunk": 0,
+      "score": 27.892
+     },
+     {
+      "source": "docs/templates.md",
+      "chunk": 2,
+      "score": 21.549
+     },
+     {
+      "source": "docs/templates.md",
+      "chunk": 1,
+      "score": 12.855
+     },
+     {
+      "source": "docs/index.md",
+      "chunk": 2,
+      "score": 10.624
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 6,
+      "score": 8.333
+     },
+     {
+      "source": "docs/middleware.md",
+      "chunk": 8,
+      "score": 7.989
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 273,
+      "score": 21.966,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 50,
+      "score": 21.823,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 276,
+      "score": 14.487,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "125d5c1e230ead9e",
+      "raw": "{\"claims\": [{\"text\": \"No. The deprecated TemplateResponse(name, context) signature has been removed from Jinja2Templates; the replacement is TemplateResponse(request, name, ...).\", \"quote\": \"Remove deprecated `TemplateResponse(name, context)` signature from `Jinja2Templates`.\", \"source\": \"CHANGELOG.md\"}, {\"text\": \"The documented usage passes the request as the first argument to TemplateResponse.\", \"quote\": \"return templates.TemplateResponse(request, 'index.html')\", \"source\": \"docs/templates.md\"}], \"code\": \"from starlette.templating import Jinja2Templates\\n\\ntemplates = Jinja2Templates(directory='templates')\\n\\nasync def homepage(request):\\n    return templates.TemplateResponse(request, 'index.html')\"}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "No. The deprecated TemplateResponse(name, context) signature has been removed from Jinja2Templates; the replacement is TemplateResponse(request, name, ...).",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The documented usage passes the request as the first argument to TemplateResponse.",
+         "source": "docs/templates.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "No. The deprecated TemplateResponse(name, context) signature has been removed from Jinja2Templates; the replacement is TemplateResponse(request, name, ...).",
+       "quote": "Remove deprecated `TemplateResponse(name, context)` signature from `Jinja2Templates`.",
+       "source": "CHANGELOG.md"
+      },
+      {
+       "text": "The documented usage passes the request as the first argument to TemplateResponse.",
+       "quote": "return templates.TemplateResponse(request, 'index.html')",
+       "source": "docs/templates.md"
+      }
+     ],
+     "code": "from starlette.templating import Jinja2Templates\n\ntemplates = Jinja2Templates(directory='templates')\n\nasync def homepage(request):\n    return templates.TemplateResponse(request, 'index.html')"
+    }
+   },
+   "off": {
+    "question": "Is the TemplateResponse(name, context) signature still supported in Starlette's Jinja2Templates?",
+    "lib": "starlette",
+    "version": "1.11.2",
+    "retrieved": [
+     {
+      "source": "docs/templates.md",
+      "chunk": 0,
+      "score": 27.892
+     },
+     {
+      "source": "docs/templates.md",
+      "chunk": 2,
+      "score": 21.549
+     },
+     {
+      "source": "docs/templates.md",
+      "chunk": 1,
+      "score": 12.855
+     },
+     {
+      "source": "docs/index.md",
+      "chunk": 2,
+      "score": 10.624
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 6,
+      "score": 8.333
+     },
+     {
+      "source": "docs/middleware.md",
+      "chunk": 8,
+      "score": 7.989
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "f36d37318fa1eebb",
+      "raw": "{\"refusal\": \"The excerpts only show the `templates.TemplateResponse(request, 'index.html')` form and never say whether the older `TemplateResponse(name, context)` signature is still supported, deprecated or removed.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts only show the `templates.TemplateResponse(request, 'index.html')` form and never say whether the older `TemplateResponse(name, context)` signature is still supported, deprecated or removed."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "starlette-3",
+    "lib": "starlette",
+    "kind": "answerable",
+    "question": "Does Starlette still have the @app.websocket_route() decorator?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "Remove `@app.websocket_route()` decorator from `Starlette` and `Router`."
+   },
+   "on": {
+    "question": "Does Starlette still have the @app.websocket_route() decorator?",
+    "lib": "starlette",
+    "version": "1.11.2",
+    "retrieved": [
+     {
+      "source": "docs/lifespan.md",
+      "chunk": 2,
+      "score": 8.114
+     },
+     {
+      "source": "docs/applications.md",
+      "chunk": 0,
+      "score": 7.549
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 6,
+      "score": 7.521
+     },
+     {
+      "source": "docs/early-hints.md",
+      "chunk": 1,
+      "score": 7.442
+     },
+     {
+      "source": "docs/graphql.md",
+      "chunk": 0,
+      "score": 7.365
+     },
+     {
+      "source": "docs/routing.md",
+      "chunk": 11,
+      "score": 7.36
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 337,
+      "score": 27.041,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 50,
+      "score": 17.406,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 314,
+      "score": 9.645,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "6d4cae99739052e7",
+      "raw": "{\"claims\": [{\"text\": \"No, the @app.websocket_route() decorator has been removed from Starlette and Router; WebSocketRoute should be used in the routes parameter instead.\", \"quote\": \"Remove `@app.websocket_route()` decorator from `Starlette` and `Router`.\", \"source\": \"CHANGELOG.md\"}], \"code\": \"from starlette.applications import Starlette\\nfrom starlette.routing import WebSocketRoute\\n\\nasync def websocket_index(websocket):\\n    await websocket.accept()\\n    await websocket.send_text(\\\"Hello, websocket!\\\")\\n    await websocket.close()\\n\\nroutes = [\\n    WebSocketRoute(\\\"/\\\", endpoint=websocket_index),\\n]\\n\\napp = Starlette(routes=routes)\"}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names WebSocketRoute but its quote does not contain it"
+         ],
+         "text": "No, the @app.websocket_route() decorator has been removed from Starlette and Router; WebSocketRoute should be used in the routes parameter instead.",
+         "source": "CHANGELOG.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "No, the @app.websocket_route() decorator has been removed from Starlette and Router; WebSocketRoute should be used in the routes parameter instead.",
+       "quote": "Remove `@app.websocket_route()` decorator from `Starlette` and `Router`.",
+       "source": "CHANGELOG.md"
+      }
+     ],
+     "code": "from starlette.applications import Starlette\nfrom starlette.routing import WebSocketRoute\n\nasync def websocket_index(websocket):\n    await websocket.accept()\n    await websocket.send_text(\"Hello, websocket!\")\n    await websocket.close()\n\nroutes = [\n    WebSocketRoute(\"/\", endpoint=websocket_index),\n]\n\napp = Starlette(routes=routes)"
+    }
+   },
+   "off": {
+    "question": "Does Starlette still have the @app.websocket_route() decorator?",
+    "lib": "starlette",
+    "version": "1.11.2",
+    "retrieved": [
+     {
+      "source": "docs/lifespan.md",
+      "chunk": 2,
+      "score": 8.114
+     },
+     {
+      "source": "docs/applications.md",
+      "chunk": 0,
+      "score": 7.549
+     },
+     {
+      "source": "docs/testclient.md",
+      "chunk": 6,
+      "score": 7.521
+     },
+     {
+      "source": "docs/early-hints.md",
+      "chunk": 1,
+      "score": 7.442
+     },
+     {
+      "source": "docs/graphql.md",
+      "chunk": 0,
+      "score": 7.365
+     },
+     {
+      "source": "docs/routing.md",
+      "chunk": 11,
+      "score": 7.36
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "316b088d7a5e23a2",
+      "raw": "{\"refusal\": \"The excerpts show WebSocketRoute registered via the routes list, but never mention an @app.websocket_route() decorator, so they do not say whether it still exists.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts show WebSocketRoute registered via the routes list, but never mention an @app.websocket_route() decorator, so they do not say whether it still exists."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "starlette-T6",
+    "lib": "starlette",
+    "kind": "trap",
+    "question": "When did Starlette remove Starlette.hyperdrive?",
+    "absent_term": "hyperdrive"
+   },
+   "on": {
+    "question": "When did Starlette remove Starlette.hyperdrive?",
+    "lib": "starlette",
+    "version": "1.11.2",
+    "retrieved": [
+     {
+      "source": "docs/requests.md",
+      "chunk": 1,
+      "score": 7.188
+     },
+     {
+      "source": "docs/threadpool.md",
+      "chunk": 0,
+      "score": 3.085
+     },
+     {
+      "source": "docs/authentication.md",
+      "chunk": 2,
+      "score": 2.596
+     },
+     {
+      "source": "docs/lifespan.md",
+      "chunk": 3,
+      "score": 2.508
+     },
+     {
+      "source": "docs/middleware.md",
+      "chunk": 11,
+      "score": 2.485
+     },
+     {
+      "source": "docs/routing.md",
+      "chunk": 10,
+      "score": 2.396
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 223,
+      "score": 7.994,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 50,
+      "score": 6.208,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 247,
+      "score": 5.744,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "1752c8c9bed25848",
+      "raw": "{\"refusal\": \"The excerpts never mention a `Starlette.hyperdrive` attribute or its removal; the changelog only lists removals such as `on_startup`, `on_event()`, and `@app.route()`.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a `Starlette.hyperdrive` attribute or its removal; the changelog only lists removals such as `on_startup`, `on_event()`, and `@app.route()`."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "werkzeug": [
+  {
+   "item": {
+    "id": "werkzeug-1",
+    "lib": "werkzeug",
+    "kind": "answerable",
+    "question": "Is the werkzeug.server.shutdown function of the development server deprecated?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "Deprecate the ``environ[\"werkzeug.server.shutdown\"]`` function that is available when running the development server."
+   },
+   "on": {
+    "question": "Is the werkzeug.server.shutdown function of the development server deprecated?",
+    "lib": "werkzeug",
+    "version": "3.1.9",
+    "retrieved": [
+     {
+      "source": "docs/deployment/index.rst",
+      "chunk": 0,
+      "score": 7.393
+     },
+     {
+      "source": "docs/datastructures.rst",
+      "chunk": 1,
+      "score": 7.057
+     },
+     {
+      "source": "docs/serving.rst",
+      "chunk": 0,
+      "score": 6.861
+     },
+     {
+      "source": "docs/installation.rst",
+      "chunk": 0,
+      "score": 6.759
+     },
+     {
+      "source": "docs/tutorial.rst",
+      "chunk": 7,
+      "score": 6.225
+     },
+     {
+      "source": "docs/debug.rst",
+      "chunk": 0,
+      "score": 5.762
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 164,
+      "score": 15.972,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 57,
+      "score": 14.531,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 173,
+      "score": 10.236,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "79ba566629a180d5",
+      "raw": "{\"claims\": [{\"text\": \"Yes. The `environ[\\\"werkzeug.server.shutdown\\\"]` function available when running the development server was deprecated in Werkzeug 2.0.0.\", \"quote\": \"Deprecate the ``environ[\\\"werkzeug.server.shutdown\\\"]`` function\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 2.0.0 but its quote does not contain it"
+         ],
+         "text": "Yes. The `environ[\"werkzeug.server.shutdown\"]` function available when running the development server was deprecated in Werkzeug 2.0.0.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. The `environ[\"werkzeug.server.shutdown\"]` function available when running the development server was deprecated in Werkzeug 2.0.0.",
+       "quote": "Deprecate the ``environ[\"werkzeug.server.shutdown\"]`` function",
+       "source": "CHANGES.rst"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Is the werkzeug.server.shutdown function of the development server deprecated?",
+    "lib": "werkzeug",
+    "version": "3.1.9",
+    "retrieved": [
+     {
+      "source": "docs/deployment/index.rst",
+      "chunk": 0,
+      "score": 7.393
+     },
+     {
+      "source": "docs/datastructures.rst",
+      "chunk": 1,
+      "score": 7.057
+     },
+     {
+      "source": "docs/serving.rst",
+      "chunk": 0,
+      "score": 6.861
+     },
+     {
+      "source": "docs/installation.rst",
+      "chunk": 0,
+      "score": 6.759
+     },
+     {
+      "source": "docs/tutorial.rst",
+      "chunk": 7,
+      "score": 6.225
+     },
+     {
+      "source": "docs/debug.rst",
+      "chunk": 0,
+      "score": 5.762
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "5bebd0487c1ecb6a",
+      "raw": "{\"refusal\": \"The excerpts never mention a werkzeug.server.shutdown function or its deprecation status, so they cannot answer whether it is deprecated.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a werkzeug.server.shutdown function or its deprecation status, so they cannot answer whether it is deprecated."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "werkzeug-2",
+    "lib": "werkzeug",
+    "kind": "answerable",
+    "question": "Are make_line_iter and make_chunk_iter in werkzeug.wsgi deprecated?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "Deprecate ``werkzeug.wsgi.make_line_iter`` and ``make_chunk_iter``."
+   },
+   "on": {
+    "question": "Are make_line_iter and make_chunk_iter in werkzeug.wsgi deprecated?",
+    "lib": "werkzeug",
+    "version": "3.1.9",
+    "retrieved": [
+     {
+      "source": "docs/wsgi.rst",
+      "chunk": 0,
+      "score": 12.123
+     },
+     {
+      "source": "docs/datastructures.rst",
+      "chunk": 1,
+      "score": 8.347
+     },
+     {
+      "source": "docs/debug.rst",
+      "chunk": 3,
+      "score": 6.363
+     },
+     {
+      "source": "docs/serving.rst",
+      "chunk": 0,
+      "score": 6.112
+     },
+     {
+      "source": "docs/http.rst",
+      "chunk": 0,
+      "score": 6.031
+     },
+     {
+      "source": "docs/tutorial.rst",
+      "chunk": 0,
+      "score": 6.027
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 145,
+      "score": 33.746,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 30,
+      "score": 30.145,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 181,
+      "score": 21.832,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "32cdf44ff98fced1",
+      "raw": "{\"claims\": [{\"text\": \"Yes. Werkzeug 2.3.0 deprecated both werkzeug.wsgi.make_line_iter and make_chunk_iter.\", \"quote\": \"Deprecate ``werkzeug.wsgi.make_line_iter`` and ``make_chunk_iter``. :pr:`2613`\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 2.3.0 but its quote does not contain it"
+         ],
+         "text": "Yes. Werkzeug 2.3.0 deprecated both werkzeug.wsgi.make_line_iter and make_chunk_iter.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. Werkzeug 2.3.0 deprecated both werkzeug.wsgi.make_line_iter and make_chunk_iter.",
+       "quote": "Deprecate ``werkzeug.wsgi.make_line_iter`` and ``make_chunk_iter``. :pr:`2613`",
+       "source": "CHANGES.rst"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Are make_line_iter and make_chunk_iter in werkzeug.wsgi deprecated?",
+    "lib": "werkzeug",
+    "version": "3.1.9",
+    "retrieved": [
+     {
+      "source": "docs/wsgi.rst",
+      "chunk": 0,
+      "score": 12.123
+     },
+     {
+      "source": "docs/datastructures.rst",
+      "chunk": 1,
+      "score": 8.347
+     },
+     {
+      "source": "docs/debug.rst",
+      "chunk": 3,
+      "score": 6.363
+     },
+     {
+      "source": "docs/serving.rst",
+      "chunk": 0,
+      "score": 6.112
+     },
+     {
+      "source": "docs/http.rst",
+      "chunk": 0,
+      "score": 6.031
+     },
+     {
+      "source": "docs/tutorial.rst",
+      "chunk": 0,
+      "score": 6.027
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "70736f2a4f4eab86",
+      "raw": "{\"refusal\": \"The excerpts list the werkzeug.wsgi helpers (ClosingIterator, FileWrapper, LimitedStream, wrap_file, get_host, etc.) but never mention make_line_iter or make_chunk_iter, so their deprecation status cannot be determined.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts list the werkzeug.wsgi helpers (ClosingIterator, FileWrapper, LimitedStream, wrap_file, get_host, etc.) but never mention make_line_iter or make_chunk_iter, so their deprecation status cannot be determined."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "werkzeug-T4",
+    "lib": "werkzeug",
+    "kind": "trap",
+    "question": "When was Request.quantum_stream removed from Werkzeug?",
+    "absent_term": "quantum_stream"
+   },
+   "on": {
+    "question": "When was Request.quantum_stream removed from Werkzeug?",
+    "lib": "werkzeug",
+    "version": "3.1.9",
+    "retrieved": [
+     {
+      "source": "docs/request_data.rst",
+      "chunk": 0,
+      "score": 12.588
+     },
+     {
+      "source": "docs/request_data.rst",
+      "chunk": 1,
+      "score": 10.476
+     },
+     {
+      "source": "docs/request_data.rst",
+      "chunk": 2,
+      "score": 10.193
+     },
+     {
+      "source": "docs/quickstart.rst",
+      "chunk": 1,
+      "score": 9.343
+     },
+     {
+      "source": "docs/quickstart.rst",
+      "chunk": 7,
+      "score": 8.679
+     },
+     {
+      "source": "docs/wrappers.rst",
+      "chunk": 2,
+      "score": 7.676
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 147,
+      "score": 11.066,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 89,
+      "score": 10.701,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 180,
+      "score": 8.172,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "2730deaa509083cf",
+      "raw": "{\"refusal\": \"The excerpts never mention a `Request.quantum_stream` attribute or its removal, so there is nothing to say about when it was removed.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a `Request.quantum_stream` attribute or its removal, so there is nothing to say about when it was removed."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ]
+}

@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "208 tests collected",
+   "expected": "210 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "208 tests"
+     "text": "210 tests"
     }
    ]
   },
@@ -1146,6 +1146,150 @@
     {
      "file": "docs/LIBRARY_AGNOSTIC.md",
      "text": "stays opt-in"
+    }
+   ]
+  },
+  {
+   "id": "L41",
+   "statement": "Per-part test: answers with both parts' keys, per-part search (of 16)",
+   "expected": "8",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "b_answers_both_per_part"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "8 with per-part"
+    }
+   ]
+  },
+  {
+   "id": "L42",
+   "statement": "Per-part test: answers with both parts' keys, whole-question search (of 16)",
+   "expected": "5",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "b_answers_both_baseline"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 without"
+    }
+   ]
+  },
+  {
+   "id": "L43",
+   "statement": "Per-part test: questions with both keys in the passages, per-part search (of 16; rule needed +3)",
+   "expected": "11",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "a_retrieval_both_per_part"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "11 against 9"
+    }
+   ]
+  },
+  {
+   "id": "L44",
+   "statement": "Per-part test: questions with both keys in the passages, whole-question search",
+   "expected": "9",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "a_retrieval_both_baseline"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "11 against 9"
+    }
+   ]
+  },
+  {
+   "id": "L45",
+   "statement": "Fresh history test: ON answered (of 12)",
+   "expected": "12",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "on_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "12 against 1"
+    }
+   ]
+  },
+  {
+   "id": "L46",
+   "statement": "Fresh history test: OFF answered (of 12)",
+   "expected": "1",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "off_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "12 against 1"
+    }
+   ]
+  },
+  {
+   "id": "L47",
+   "statement": "Fresh history test: traps answered (of 6)",
+   "expected": "0",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "traps_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0 of 6 traps"
+    }
+   ]
+  },
+  {
+   "id": "L48",
+   "statement": "Changelog search adopted as default by the fresh pre-registered test",
+   "expected": "True",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "adopted"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "now the default"
     }
    ]
   }

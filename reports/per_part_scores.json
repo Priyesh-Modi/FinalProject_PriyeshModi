@@ -1,0 +1,14 @@
+{
+ "a_retrieval_both_baseline": 9,
+ "a_retrieval_both_per_part": 11,
+ "b_answers_both_baseline": 5,
+ "b_answers_both_per_part": 8,
+ "c_mixed_named": 12,
+ "c_mixed_A_answered": 12,
+ "nonempty_not_covered_baseline": 14,
+ "nonempty_not_covered_per_part": 12,
+ "a_pass": false,
+ "b_pass": true,
+ "c_pass": true,
+ "adopted": false
+}

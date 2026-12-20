@@ -1,0 +1,6 @@
+{
+ "reader": "Claude (one reader, not blind, not re-read by the author)",
+ "wrong_on_answers": 0,
+ "notes": "All 12 ON answers were read against the changelog. attrs-1, httpx-1, rich-1 and starlette-2 state more than my key sentence; each extra claim was checked against the changelog text and is correct (attrs.validators.provides() 'has been removed' at CHANGELOG.md line 172; HTTPX getlist 'now fully removed' at line 535; Rich added then removed the Layout height parameter; Starlette docs/templates.md shows TemplateResponse(request, ...)). Weak quoting was not counted as wrong. I did not check every cited page beyond these.",
+ "labelled": "2026-12-20, after seeing the answers (so not blind)"
+}
