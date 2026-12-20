@@ -116,8 +116,9 @@ LOW_VALUE_PAGE = re.compile(r"(?i)(^|/)(blog|news|changelog|changes|history|rele
 class BM25:
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75,
                  identifier_boost: float = DEFAULT_IDENTIFIER_BOOST, heading_weight: int = 0, page_prior: float = 1.0,
-                 stemming: bool = False):
+                 stemming: bool = False, prefix_min: int = 0):
         self.chunks, self.k1, self.b, self.boost, self.stemming = chunks, k1, b, identifier_boost, stemming
+        self.prefix_min = prefix_min                 # 0 = off; else a query word also (half-weight) matches document words it is a prefix of, or that are a prefix of it
         self.prior = [page_prior if (page_prior != 1.0 and LOW_VALUE_PAGE.search(c.source)) else 1.0 for c in chunks]
         # the page path is searchable too: 'migration' should favour docs/migration.md; heading_weight repeats the section heading
         self.tf = [Counter(tokenize(c.source + " " + (c.heading + " ") * heading_weight + c.text, stemming)) for c in chunks]
@@ -126,6 +127,15 @@ class BM25:
         df = Counter(w for t in self.tf for w in t)
         n = len(chunks)
         self.idf = {w: math.log(1 + (n - d + 0.5) / (d + 0.5)) for w, d in df.items()}
+
+    def related(self, t: str) -> list[str]:
+        """Document words that share a prefix relation with query word t ('async' ~ 'asynchronous', 'auth' ~ 'authentication').
+        The shorter word must have >= prefix_min letters and be >= 25% of the longer; at most 8, the rarest first."""
+        if not self.prefix_min or not t.isalpha() or len(t) < self.prefix_min: return []
+        if not hasattr(self, "_alpha"): self._alpha = [w for w in self.idf if w.isalpha()]
+        out = [w for w in self._alpha if w != t and (w.startswith(t) or t.startswith(w))
+               and min(len(w), len(t)) >= self.prefix_min and min(len(w), len(t)) / max(len(w), len(t)) >= 0.25]
+        return sorted(out, key=lambda w: -self.idf[w])[:8]
 
     @staticmethod
     def identifiers(query: str) -> list[str]:
@@ -136,7 +146,14 @@ class BM25:
         return out
 
     def search(self, query: str, k: int = 6) -> list[tuple[float, Chunk]]:
-        q = [t for t in set(tokenize(query, self.stemming)) if t in self.idf]
+        qt = set(tokenize(query, self.stemming))
+        q = [t for t in qt if t in self.idf]
+        weight = {t: 1.0 for t in q}
+        if self.prefix_min:
+            for t in qt:
+                for w in self.related(t):
+                    if w not in weight: weight[w] = 0.5
+            q = list(weight)
         idents = self.identifiers(query) if self.boost else []
         scored = []
         for i, tf in enumerate(self.tf):
@@ -144,7 +161,7 @@ class BM25:
             for t in q:
                 f = tf.get(t, 0)
                 if f:
-                    s += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.len[i] / self.avg))
+                    s += weight[t] * self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * self.len[i] / self.avg))
             if idents:  # exact, case-sensitive occurrence of a name from the question
                 text = self.chunks[i].text
                 s += self.boost * min(2, sum(1 for x in idents if x in text))

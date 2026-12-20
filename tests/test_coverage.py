@@ -31,3 +31,13 @@ def test_unaddressed_sentences():
     q = "How do I configure retries with a session? Also show how to set request timeouts per call."
     assert unaddressed_sentences(q, ans) == ["Also show how to set request timeouts per call."]
     assert unaddressed_sentences("How do I configure retries with a session?", ans) == []
+
+
+def test_prefix_matching_finds_abbreviations_both_ways():
+    from pinned_docs.retrieval import BM25
+    chunks = [Chunk("a.md", 0, "Use asynchronous code and authentication for the environment."), Chunk("b.md", 0, "Nothing relevant here about colours.")]
+    off, on = BM25(chunks), BM25(chunks, prefix_min=3)
+    assert off.search("async auth env") == []
+    assert on.search("async auth env")[0][1].source == "a.md"
+    assert BM25([Chunk("c.md", 0, "the async loop and auth")], prefix_min=3).search("asynchronous authentication")[0][1].source == "c.md"
+    assert on.related("cat") == []          # no prefix relation, nothing added

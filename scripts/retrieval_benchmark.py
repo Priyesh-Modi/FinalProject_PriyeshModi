@@ -24,18 +24,37 @@ VARIANTS = {   # name -> (chunk_pages kwargs, BM25 kwargs)
     "prior_only": ({}, {"page_prior": 0.6}),
     "heading_chunks_only": ({"by_heading": True}, {}),
     "stem": ({}, {"stemming": True}),
+    "prefix3": ({}, {"prefix_min": 3}),
+    "prefix4": ({}, {"prefix_min": 4}),
     "headings_stem": ({"by_heading": True}, {"heading_weight": 2, "stemming": True}),
     "headings_prior_stem": ({"by_heading": True}, {"heading_weight": 2, "page_prior": 0.6, "stemming": True}),
 }
+# --perturb: only questions containing a long word that people usually type short (or the reverse) are kept and rewritten that way
+ABBREV = {"authentication": "auth", "configuration": "config", "environment": "env", "directory": "dir", "parameter": "param", "parameters": "params",
+          "repository": "repo", "asynchronous": "async", "synchronous": "sync", "initialize": "init", "application": "app", "dependencies": "deps",
+          "documentation": "docs", "temporary": "temp", "administrator": "admin", "information": "info", "development": "dev", "production": "prod"}
+import re as _re
+def perturb(q):
+    for flip in (False, True):
+        m = {v: k for k, v in ABBREV.items()} if flip else ABBREV
+        pat = _re.compile(r"\b(" + "|".join(map(_re.escape, m)) + r")\b", _re.I)
+        if pat.search(q): return pat.sub(lambda x: m[x.group(1).lower()], q), ("expand" if flip else "abbreviate")
+    return None, None
 KS = (6, 10, 20, 50)
 LOW_OVERLAP = 0.35
 
 
-def run_lib(lib, variant):
+def run_lib(lib, variant, do_perturb=False):
     ck, bk = VARIANTS[variant]
     qs = [json.loads(l) for l in open(ROOT / f"data/eval/auto/{lib['name']}.jsonl") if l.strip()]
     pages = load_snapshot(ROOT / "data/snapshots" / lib["name"], lib["docs"], tuple(lib.get("suffixes", [".md", ".mdx", ".rst"])))
     t0 = time.time(); chunks = chunk_pages(pages, **ck); idx = BM25(chunks, **bk); build = time.time() - t0
+    if do_perturb:
+        new = []
+        for q in qs:
+            pq, how = perturb(q["question"])
+            if pq: new.append({**q, "question": pq, "perturb": how})
+        qs = new
     norm = {}
     rows, unresolved = [], 0
     qt = 0.0
@@ -64,7 +83,7 @@ def avg(rs, key): return round(statistics.mean(r[key] for r in rs), 3) if rs els
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--variant", default="baseline", choices=list(VARIANTS)); ap.add_argument("--only"); ap.add_argument("--tuning-only", action="store_true", help="skip the held-out libraries (use while choosing a variant)")
+    ap = argparse.ArgumentParser(); ap.add_argument("--variant", default="baseline", choices=list(VARIANTS)); ap.add_argument("--only"); ap.add_argument("--perturb", action="store_true", help="evaluate only questions containing a long word people usually type short (or the reverse), rewritten that way"); ap.add_argument("--tuning-only", action="store_true", help="skip the held-out libraries (use while choosing a variant)")
     a = ap.parse_args()
     split = json.load(open(ROOT / "data/benchmark_split.json"))
     lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}
@@ -73,7 +92,7 @@ if __name__ == "__main__":
     if a.only: names = [n for n in names if n in a.only.split(",")]
     res = []
     for n in names:
-        r = run_lib(lock[n], a.variant); r["set"] = "held_out" if n in split["held_out"] else "tuning"; res.append(r)
+        r = run_lib(lock[n], a.variant, a.perturb); r["set"] = "held_out" if n in split["held_out"] else "tuning"; res.append(r)
         print(f"{n:18} {r['set']:9} n={r['scored']:2} hit@6={r['hit@6']:.2f} hit@20={r['hit@20']:.2f} mrr={r['mrr']:.2f}  {r['chunks']:5} chunks  build {r['build_s']}s  {r['ms_per_query']}ms/q", flush=True)
     summ = {}
     for label, sel in (("all", res), ("tuning", [r for r in res if r["set"] == "tuning"]), ("held_out", [r for r in res if r["set"] == "held_out"])):
@@ -84,7 +103,7 @@ if __name__ == "__main__":
                        "low_overlap_hit@6": round(sum(x["rank"] is not None and x["rank"] <= 6 for x in allrows if x["overlap"] < LOW_OVERLAP) / max(1, sum(x["overlap"] < LOW_OVERLAP for x in allrows)), 3),
                        "low_overlap_n": sum(x["overlap"] < LOW_OVERLAP for x in allrows),
                        "worst_libs_hit@6": sorted([(r["hit@6"], r["lib"]) for r in sel])[:5]}
-    out = ROOT / f"reports/retrieval_benchmark_{a.variant}{'_tuning_only' if a.tuning_only else ''}"
+    out = ROOT / f"reports/retrieval_benchmark_{a.variant}{'_perturbed' if a.perturb else ''}{'_tuning_only' if a.tuning_only else ''}"
     json.dump({"variant": a.variant, "summary": summ, "libraries": [{k: v for k, v in r.items() if k != "rows"} for r in res]}, open(str(out) + ".json", "w"), indent=1)
     md = [f"# Retrieval benchmark: variant `{a.variant}`\n", "| Library | Set | Scored | hit@6 | hit@10 | hit@20 | MRR | Chunks | Build s | ms/query |", "|---|---|---|---|---|---|---|---|---|---|"]
     md += [f"| {r['lib']} | {r['set']} | {r['scored']} | {r['hit@6']:.2f} | {r['hit@10']:.2f} | {r['hit@20']:.2f} | {r['mrr']:.2f} | {r['chunks']} | {r['build_s']} | {r['ms_per_query']} |" for r in res]
