@@ -165,7 +165,8 @@ def test_load_changelogs_keeps_real_files_and_skips_stubs_and_other_files(tmp_pa
 def test_history_intent_detects_questions_about_change_over_time():
     from pinned_docs.retrieval import history_intent
     for q in ("When was before_first_request removed?", "Is X still available in the latest version?", "What replaced dict() in v2?",
-              "Which version deprecated sparse?", "Has the API changed since 1.4?", "What is the migration path?"):
+              "Which version deprecated sparse?", "Has the API changed since 1.4?", "What is the migration path?",
+              "What happened to the proxies argument in HTTPX 0.28?", "Does Pydantic still emit a warning?", "Which names became private, and until which version do the old ones work?"):
         assert history_intent(q), q
     for q in ("How do I set a cookie?", "What does the TESTING config do?", "Which method returns a list?"):
         assert not history_intent(q), q

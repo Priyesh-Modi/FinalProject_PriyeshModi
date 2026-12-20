@@ -40,7 +40,7 @@ python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: 
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."   # stops (VERSION_MISMATCH) if your version differs from the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project --allow-version-mismatch "..."   # answer anyway, with a warning
 .venv/bin/pinned-docs ask --lib reactjs/react.dev --ref main "..."   # a docs-only repo with no releases: pinned to the CURRENT COMMIT of main, labelled a snapshot, never a version
-.venv/bin/pinned-docs ask --lib flask --no-history "..."   # skip the changelog for "when was X removed?" questions (it is searched by default)
+.venv/bin/pinned-docs ask --lib flask --history "When was before_first_request removed?"   # also search the changelog (CHANGES.rst); opt-in, see FM9
 .venv/bin/pinned-docs ask --lib django --k 10 "..."   # show the model 10 passages instead of 6 (more recall, longer prompt; effect on answer quality untested)
 .venv/bin/pinned-docs manifest data/snapshots/pydantic        # page/word counts and content hash of a snapshot
 .venv/bin/pinned-docs ask --lib pydantic --replay recorded.json "..."   # same pipeline with recorded model replies, offline

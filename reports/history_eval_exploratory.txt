@@ -1,0 +1,40 @@
+EXPLORATORY, post-hoc: the detector was widened after seeing the pre-registered results; this cannot change that verdict.
+
+== click-1: QUOTES_FOUND | changelog passages shown: 3
+Q: Which click.utils helper names became private, and until which Click version do the old names keep working?
+KEY: The old names remain available with a `DeprecationWarning` until Click 9.0
+- CLAIM: Five click.utils names became private (underscore-prefixed): LazyFile, KeepOpenFile, make_default_short_help, PacifyFlushWrapper, and safecall. 
+    QUOTE: The following `click.utils` names were never intentionally public and are   now private (`_`-prefixed). [CHANGES.md]
+- CLAIM: The old names remain available, with a DeprecationWarning, until Click 9.0. 
+    QUOTE: The old names remain available with a   `DeprecationWarning` until Click 9.0: `LazyFile`, `KeepOpenFile`,   `make_default_short_help`, `Paci [CHANGES.md]
+
+== flask-4: QUOTES_FOUND | changelog passages shown: 3
+Q: What happened to the __version__ attribute in Flask 3.0.0 and what should I use instead?
+KEY: Deprecate the ``__version__`` attribute. Use feature detection, or ``importlib.metadata.version("flask")``, instead.
+- CLAIM: In Flask 3.0.0 the `__version__` attribute was deprecated. 
+    QUOTE: Deprecate the ``__version__`` attribute. Use feature detection, or [CHANGES.rst]
+- CLAIM: Instead of `__version__`, use feature detection or `importlib.metadata.version("flask")`. 
+    QUOTE: ``importlib.metadata.version("flask")``, instead. :issue:`5230` [CHANGES.rst]
+
+== httpx-1: QUOTES_FOUND | changelog passages shown: 10
+Q: What happened to the proxies argument in HTTPX 0.28?
+KEY: The deprecated `proxies` argument has now been removed.
+- CLAIM: In 0.28.0 the previously deprecated `proxies` argument was removed. 
+    QUOTE: The deprecated `proxies` argument has now been removed. [CHANGELOG.md]
+- CLAIM: The replacement is the `proxy` argument, or `mounts=` for more complex configurations. 
+    QUOTE: You should use the `proxy` argument instead of the deprecated `proxies`, or use `mounts=` for more complex configurations. [CHANGELOG.md]
+
+== httpx-2: QUOTES_FOUND | changelog passages shown: 3
+Q: How is a string passed as the verify argument treated since HTTPX 0.28?
+KEY: The `verify` argument as a string argument is now deprecated and will raise warnings.
+- CLAIM: Since HTTPX 0.28, passing the verify argument as a string is deprecated and raises warnings. 
+    QUOTE: * The `verify` argument as a string argument is now deprecated and will raise warnings. [CHANGELOG.md]
+
+== pydantic-2: QUOTES_FOUND | changelog passages shown: 3
+Q: Does Pydantic still emit a runtime warning for experimental features?
+KEY: Remove runtime warning for experimental features
+- CLAIM: A changelog entry says the runtime warning for experimental features was removed, so Pydantic no longer emits a general warning when experimental features are used. 
+    QUOTE: Remove runtime warning for experimental features [HISTORY.md]
+- CLAIM: The version policy still describes a warning for one case: a promoted feature whose original copy remains in the experimental module. That wording may predate the removal, and the excerpts do not say  
+    QUOTE: but it will show a warning when used [docs/version-policy.md]
+

@@ -29,6 +29,8 @@ Labels: **record** (a file in the repo or lock file), **script-output** (compute
 | Spot-check labels (supported / weak / wrong refusal) | **your-input** | my reading, labelled by Claude on the author's behalf, one labeller, not blind; the author should re-read them |
 | Predictions about onboarding and whether they held | your-input | made by Claude before the run, outcomes marked by Claude (`PREDICTIONS.md`) |
 | Repo, release and docs folder derived from a link | script-output + external-source | `links.py`; for Read the Docs the repo comes from that service's API (`repo` field); the output prints the decision; a branch link or `latest` means "latest release", not a pin |
+| Changelog passages shown for history-type questions (`--history`) | script-output | `snapshot.load_changelogs`, `retrieval.history_intent`; the version in a claim often comes from a section title that is shown to the model but is not quotable text, which the warnings flag |
+| Commit pin: branch, commit hash, commit date | script-output + external-source | read from git when pinned (`--ref`); a snapshot, never a release; the version gate returns `UNPINNED_COMMIT` |
 | Auto-onboarding choices (tag pinned to your project's version, or the latest) | script-output (heuristic) | `onboard.py`, `versions.py`; printed before the answer so a human can check; a version range cannot reveal what is installed |
 | `answered_on_second_pass` and the first pass's refusal | script-output | `agent.py`; the retried answer passes the same quote check as any other |
 | Refusal-retry test outcomes (80 questions) | script-output | `scripts/retry_eval.py`, `reports/retry_eval_results.json`; questions are model-written, the rule was committed first |

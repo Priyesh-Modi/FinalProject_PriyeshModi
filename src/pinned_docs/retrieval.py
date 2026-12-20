@@ -155,7 +155,7 @@ class BM25:
 
 
 _HISTORY = re.compile(r"\b(remov\w*|deprecat\w*|renam\w*|replac\w*|introduc\w*|added in|since (?:which |what )?version|changelog|release notes?|history|when was|which version|what version|"
-                      r"what changed|chang\w* (?:in|since|between|from)|since v?\d|no longer|still (?:available|supported|works?)|latest version|upgrad\w*|migrat\w*|breaking)\b", re.I)
+                      r"what changed|what happened to|chang\w* (?:in|since|between|from)|since\b|\bstill\b|\bbecame\b|\buntil\b|\bas of\b|\b\d+\.\d+(?:\.\d+)?\b|no longer|still (?:available|supported|works?)|latest version|upgrad\w*|migrat\w*|breaking)\b", re.I)
 
 
 def history_intent(question: str) -> bool:

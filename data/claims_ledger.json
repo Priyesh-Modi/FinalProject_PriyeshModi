@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "171 tests collected",
+   "expected": "185 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "171 tests"
+     "text": "185 tests"
     }
    ]
   },
@@ -818,6 +818,57 @@
     "file": "docs/LIBRARY_AGNOSTIC.md",
     "text": "7 of the 10 were handled correctly"
    }
+  },
+  {
+   "id": "L23",
+   "statement": "Changelog search, pre-registered test: answered questions and traps",
+   "expected": "13 answerable: changelog OFF answered 4, ON answered 9; traps answered with the changelog ON: 0 of 6",
+   "kind": "script-output",
+   "source": "reports/history_eval_results.json",
+   "extract": {
+    "type": "py",
+    "fn": "history"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "9 of 13"
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "statement": "Changelog search: my reading of the 9 ON answers",
+   "expected": "9 ON answers: 1 supported, 6 weak, 2 wrong",
+   "kind": "human-judgment",
+   "source": "data/eval/history_eval_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "history_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "1 supported, 6 weak and 2 wrong"
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "statement": "Commit pinning: live runs on two docs-only repositories",
+   "expected": "2 docs-only repositories pinned to a commit; 2 answers carried the snapshot notice",
+   "kind": "script-output",
+   "source": "reports/commit_pin_live.txt",
+   "extract": {
+    "type": "py",
+    "fn": "pin"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "2 docs-only repositories"
+    }
+   ]
   }
  ]
 }

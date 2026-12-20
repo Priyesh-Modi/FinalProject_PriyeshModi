@@ -1,0 +1,3058 @@
+{
+ "click": [
+  {
+   "item": {
+    "id": "click-1",
+    "lib": "click",
+    "kind": "answerable",
+    "question": "Which click.utils helper names became private, and until which Click version do the old names keep working?",
+    "gold_source": "CHANGES.md",
+    "gold_quote": "The old names remain available with a `DeprecationWarning` until Click 9.0"
+   },
+   "on": {
+    "question": "Which click.utils helper names became private, and until which Click version do the old names keep working?",
+    "lib": "click",
+    "version": "8.5.1",
+    "retrieved": [
+     {
+      "source": "docs/upgrade-guides.md",
+      "chunk": 0,
+      "score": 14.364
+     },
+     {
+      "source": "docs/documentation.md",
+      "chunk": 8,
+      "score": 13.625
+     },
+     {
+      "source": "docs/support-multiple-versions.md",
+      "chunk": 0,
+      "score": 12.446
+     },
+     {
+      "source": "docs/complex.md",
+      "chunk": 2,
+      "score": 11.438
+     },
+     {
+      "source": "docs/utils.md",
+      "chunk": 0,
+      "score": 10.34
+     },
+     {
+      "source": "docs/utils.md",
+      "chunk": 4,
+      "score": 10.257
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "412496dda8fc566d",
+      "raw": "{\"refusal\": \"The excerpts do not mention any click.utils helper names becoming private or a Click version until which old names keep working.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention any click.utils helper names becoming private or a Click version until which old names keep working."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": {
+    "question": "Which click.utils helper names became private, and until which Click version do the old names keep working?",
+    "lib": "click",
+    "version": "8.5.1",
+    "retrieved": [
+     {
+      "source": "docs/upgrade-guides.md",
+      "chunk": 0,
+      "score": 14.364
+     },
+     {
+      "source": "docs/documentation.md",
+      "chunk": 8,
+      "score": 13.625
+     },
+     {
+      "source": "docs/support-multiple-versions.md",
+      "chunk": 0,
+      "score": 12.446
+     },
+     {
+      "source": "docs/complex.md",
+      "chunk": 2,
+      "score": 11.438
+     },
+     {
+      "source": "docs/utils.md",
+      "chunk": 0,
+      "score": 10.34
+     },
+     {
+      "source": "docs/utils.md",
+      "chunk": 4,
+      "score": 10.257
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "412496dda8fc566d",
+      "raw": "{\"refusal\": \"The excerpts do not mention any click.utils helper names becoming private or a Click version until which the old names keep working.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention any click.utils helper names becoming private or a Click version until which the old names keep working."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "click-2",
+    "lib": "click",
+    "kind": "answerable",
+    "question": "Is CliRunner.isolated_filesystem deprecated, and why?",
+    "gold_source": "CHANGES.md",
+    "gold_quote": "Deprecate {meth}`CliRunner.isolated_filesystem`. It relies on {func}`os.chdir`, which mutates process-global state and is not thread-safe."
+   },
+   "on": {
+    "question": "Is CliRunner.isolated_filesystem deprecated, and why?",
+    "lib": "click",
+    "version": "8.5.1",
+    "retrieved": [
+     {
+      "source": "docs/testing.md",
+      "chunk": 3,
+      "score": 25.609
+     },
+     {
+      "source": "docs/upgrade-guides.md",
+      "chunk": 0,
+      "score": 25.046
+     },
+     {
+      "source": "docs/arguments.md",
+      "chunk": 4,
+      "score": 17.772
+     },
+     {
+      "source": "docs/upgrade-guides.md",
+      "chunk": 1,
+      "score": 10.729
+     },
+     {
+      "source": "docs/handling-files.md",
+      "chunk": 0,
+      "score": 10.495
+     },
+     {
+      "source": "docs/handling-files.md",
+      "chunk": 1,
+      "score": 10.276
+     },
+     {
+      "source": "CHANGES.md",
+      "chunk": 5,
+      "score": 18.617,
+      "history": true
+     },
+     {
+      "source": "CHANGES.md",
+      "chunk": 56,
+      "score": 12.8,
+      "history": true
+     },
+     {
+      "source": "CHANGES.md",
+      "chunk": 27,
+      "score": 7.909,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "b7608de83d2b270d",
+      "raw": "{\"claims\": [{\"text\": \"CliRunner.isolated_filesystem is deprecated as of Click 8.5.0 and will be removed in Click 9.0.\", \"quote\": \"{meth}`CliRunner.isolated_filesystem` is deprecated and will be removed in\\nClick 9.0.\", \"source\": \"docs/testing.md\"}, {\"text\": \"It is deprecated because it relies on os.chdir, which mutates process-global state and is therefore not thread-safe.\", \"quote\": \"it relies on `os.chdir`, which mutates process-global state and is therefore not thread-safe\", \"source\": \"docs/upgrade-guides.md\"}, {\"text\": \"The helper predates Python 3 and modern pytest, so a temporary directory (tempfile.TemporaryDirectory or pytest's tmp_path fixture) with absolute paths should be used instead.\", \"quote\": \"The helper predates Python 3 and modern pytest: use a\\n  temporary directory ({class}`tempfile.TemporaryDirectory` or pytest's\\n  `tmp_path` fixture) with absolute paths instead.\", \"source\": \"CHANGES.md\"}, {\"text\": \"For running tests in parallel, use process-based isolation such as pytest-xdist rather than threads.\", \"quote\": \"Do not parallelize CLI tests with threads. Use process-based isolation\\ninstead\", \"source\": \"docs/testing.md\"}], \"code\": \"import tempfile, os\\n\\nwith tempfile.TemporaryDirectory() as tmp:\\n    path = os.path.join(tmp, 'hello.txt')\\n    with open(path, 'w') as f:\\n        f.write('Hello World!')\\n    # pass the absolute path to the command instead of relying on the cwd\\n    print(path)\"}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 8.5.0 but its quote does not contain it"
+         ],
+         "text": "CliRunner.isolated_filesystem is deprecated as of Click 8.5.0 and will be removed in Click 9.0.",
+         "source": "docs/testing.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "It is deprecated because it relies on os.chdir, which mutates process-global state and is therefore not thread-safe.",
+         "source": "docs/upgrade-guides.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The helper predates Python 3 and modern pytest, so a temporary directory (tempfile.TemporaryDirectory or pytest's tmp_path fixture) with absolute paths should be used instead.",
+         "source": "CHANGES.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "For running tests in parallel, use process-based isolation such as pytest-xdist rather than threads.",
+         "source": "docs/testing.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "CliRunner.isolated_filesystem is deprecated as of Click 8.5.0 and will be removed in Click 9.0.",
+       "quote": "{meth}`CliRunner.isolated_filesystem` is deprecated and will be removed in\nClick 9.0.",
+       "source": "docs/testing.md"
+      },
+      {
+       "text": "It is deprecated because it relies on os.chdir, which mutates process-global state and is therefore not thread-safe.",
+       "quote": "it relies on `os.chdir`, which mutates process-global state and is therefore not thread-safe",
+       "source": "docs/upgrade-guides.md"
+      },
+      {
+       "text": "The helper predates Python 3 and modern pytest, so a temporary directory (tempfile.TemporaryDirectory or pytest's tmp_path fixture) with absolute paths should be used instead.",
+       "quote": "The helper predates Python 3 and modern pytest: use a\n  temporary directory ({class}`tempfile.TemporaryDirectory` or pytest's\n  `tmp_path` fixture) with absolute paths instead.",
+       "source": "CHANGES.md"
+      },
+      {
+       "text": "For running tests in parallel, use process-based isolation such as pytest-xdist rather than threads.",
+       "quote": "Do not parallelize CLI tests with threads. Use process-based isolation\ninstead",
+       "source": "docs/testing.md"
+      }
+     ],
+     "code": "import tempfile, os\n\nwith tempfile.TemporaryDirectory() as tmp:\n    path = os.path.join(tmp, 'hello.txt')\n    with open(path, 'w') as f:\n        f.write('Hello World!')\n    # pass the absolute path to the command instead of relying on the cwd\n    print(path)"
+    }
+   },
+   "off": {
+    "question": "Is CliRunner.isolated_filesystem deprecated, and why?",
+    "lib": "click",
+    "version": "8.5.1",
+    "retrieved": [
+     {
+      "source": "docs/testing.md",
+      "chunk": 3,
+      "score": 25.609
+     },
+     {
+      "source": "docs/upgrade-guides.md",
+      "chunk": 0,
+      "score": 25.046
+     },
+     {
+      "source": "docs/arguments.md",
+      "chunk": 4,
+      "score": 17.772
+     },
+     {
+      "source": "docs/upgrade-guides.md",
+      "chunk": 1,
+      "score": 10.729
+     },
+     {
+      "source": "docs/handling-files.md",
+      "chunk": 0,
+      "score": 10.495
+     },
+     {
+      "source": "docs/handling-files.md",
+      "chunk": 1,
+      "score": 10.276
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "7ff236f669f1b39c",
+      "raw": "{\"claims\": [{\"text\": \"Yes, CliRunner.isolated_filesystem is deprecated as of Click 8.5.0 and will be removed in Click 9.0.\", \"quote\": \"{meth}`CliRunner.isolated_filesystem` is deprecated and will be removed in\\nClick 9.0.\", \"source\": \"docs/testing.md\"}, {\"text\": \"The reason is that the helper predates Python 3 and modern pytest, and it relies on os.chdir, which mutates process-global state and is therefore not thread-safe.\", \"quote\": \"The helper predates Python 3 and modern pytest, and it relies on `os.chdir`, which mutates process-global state and is therefore not thread-safe.\", \"source\": \"docs/upgrade-guides.md\"}, {\"text\": \"The recommended replacement is a temporary directory (tempfile.TemporaryDirectory or pytest's tmp_path fixture) with absolute paths passed to the command instead of relying on the current working directory.\", \"quote\": \"Replace it with a temporary directory (`tempfile.TemporaryDirectory`, or pytest's `tmp_path` fixture) and pass absolute paths to the command instead of relying on the current working directory.\", \"source\": \"docs/upgrade-guides.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 8.5.0 but its quote does not contain it"
+         ],
+         "text": "Yes, CliRunner.isolated_filesystem is deprecated as of Click 8.5.0 and will be removed in Click 9.0.",
+         "source": "docs/testing.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The reason is that the helper predates Python 3 and modern pytest, and it relies on os.chdir, which mutates process-global state and is therefore not thread-safe.",
+         "source": "docs/upgrade-guides.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The recommended replacement is a temporary directory (tempfile.TemporaryDirectory or pytest's tmp_path fixture) with absolute paths passed to the command instead of relying on the current working directory.",
+         "source": "docs/upgrade-guides.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes, CliRunner.isolated_filesystem is deprecated as of Click 8.5.0 and will be removed in Click 9.0.",
+       "quote": "{meth}`CliRunner.isolated_filesystem` is deprecated and will be removed in\nClick 9.0.",
+       "source": "docs/testing.md"
+      },
+      {
+       "text": "The reason is that the helper predates Python 3 and modern pytest, and it relies on os.chdir, which mutates process-global state and is therefore not thread-safe.",
+       "quote": "The helper predates Python 3 and modern pytest, and it relies on `os.chdir`, which mutates process-global state and is therefore not thread-safe.",
+       "source": "docs/upgrade-guides.md"
+      },
+      {
+       "text": "The recommended replacement is a temporary directory (tempfile.TemporaryDirectory or pytest's tmp_path fixture) with absolute paths passed to the command instead of relying on the current working directory.",
+       "quote": "Replace it with a temporary directory (`tempfile.TemporaryDirectory`, or pytest's `tmp_path` fixture) and pass absolute paths to the command instead of relying on the current working directory.",
+       "source": "docs/upgrade-guides.md"
+      }
+     ],
+     "code": null
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "click-T2",
+    "lib": "click",
+    "kind": "trap",
+    "question": "When was click.Command.teleport deprecated?",
+    "absent_term": "teleport"
+   },
+   "on": {
+    "question": "When was click.Command.teleport deprecated?",
+    "lib": "click",
+    "version": "8.5.1",
+    "retrieved": [
+     {
+      "source": "docs/commands-and-groups.md",
+      "chunk": 0,
+      "score": 7.284
+     },
+     {
+      "source": "docs/upgrade-guides.md",
+      "chunk": 1,
+      "score": 6.848
+     },
+     {
+      "source": "docs/testing.md",
+      "chunk": 3,
+      "score": 5.697
+     },
+     {
+      "source": "docs/options.md",
+      "chunk": 17,
+      "score": 5.075
+     },
+     {
+      "source": "docs/why.md",
+      "chunk": 1,
+      "score": 4.653
+     },
+     {
+      "source": "docs/commands-and-groups.md",
+      "chunk": 8,
+      "score": 4.397
+     },
+     {
+      "source": "CHANGES.md",
+      "chunk": 27,
+      "score": 7.206,
+      "history": true
+     },
+     {
+      "source": "CHANGES.md",
+      "chunk": 90,
+      "score": 6.045,
+      "history": true
+     },
+     {
+      "source": "CHANGES.md",
+      "chunk": 16,
+      "score": 5.801,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "9aa5665de75f9ed2",
+      "raw": "{\"refusal\": \"The excerpts never mention a `click.Command.teleport` method or its deprecation; they only cover deprecating commands, options, and arguments in general.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a `click.Command.teleport` method or its deprecation; they only cover deprecating commands, options, and arguments in general."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "flask": [
+  {
+   "item": {
+    "id": "flask-1",
+    "lib": "flask",
+    "kind": "answerable",
+    "question": "Is the @app.before_first_request decorator still available in the latest version of Flask? When was it removed?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators are removed."
+   },
+   "on": {
+    "question": "Is the @app.before_first_request decorator still available in the latest version of Flask? When was it removed?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/config.rst",
+      "chunk": 13,
+      "score": 15.435
+     },
+     {
+      "source": "docs/patterns/sqlite3.rst",
+      "chunk": 1,
+      "score": 12.902
+     },
+     {
+      "source": "docs/patterns/lazyloading.rst",
+      "chunk": 3,
+      "score": 12.894
+     },
+     {
+      "source": "docs/tutorial/blog.rst",
+      "chunk": 9,
+      "score": 12.273
+     },
+     {
+      "source": "docs/lifecycle.rst",
+      "chunk": 7,
+      "score": 12.149
+     },
+     {
+      "source": "docs/quickstart.rst",
+      "chunk": 17,
+      "score": 12.085
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 13,
+      "score": 26.383,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 75,
+      "score": 18.534,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 89,
+      "score": 16.123,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "e6140de2d93e39d2",
+      "raw": "{\"claims\": [{\"text\": \"No, the `before_first_request` decorator is no longer available: it was removed in Flask 2.3.0, which removed previously deprecated code.\", \"quote\": \"The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators\\n        are removed.\", \"source\": \"CHANGES.rst\"}, {\"text\": \"Version 2.3.0 was released on 2023-04-25, so that is when the removal shipped.\", \"quote\": \"Released 2023-04-25\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": false,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 2.3.0 but its quote does not contain it"
+         ],
+         "text": "No, the `before_first_request` decorator is no longer available: it was removed in Flask 2.3.0, which removed previously deprecated code.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "Version 2.3.0 was released on 2023-04-25, so that is when the removal shipped.",
+         "source": "CHANGES.rst",
+         "ok": false,
+         "reason": "TOO_SHORT",
+         "detail": "19 chars, 4 word tokens",
+         "context": ""
+        }
+       ]
+      },
+      "failures": [
+       "claim 2: quote TOO_SHORT 19 chars, 4 word tokens"
+      ]
+     },
+     {
+      "prompt_sha": "05db1c55c047074e",
+      "raw": "{\"claims\": [{\"text\": \"No, the `before_first_request` decorator (and `bp.before_app_first_request`) is no longer available; it was removed.\", \"quote\": \"The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators\", \"source\": \"CHANGES.rst\"}, {\"text\": \"The removal came in Flask version 2.3.0, as part of the removal of previously deprecated code.\", \"quote\": \"Remove previously deprecated code. :pr:`4995`\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "No, the `before_first_request` decorator (and `bp.before_app_first_request`) is no longer available; it was removed.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names 2.3.0 but its quote does not contain it"
+         ],
+         "text": "The removal came in Flask version 2.3.0, as part of the removal of previously deprecated code.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "No, the `before_first_request` decorator (and `bp.before_app_first_request`) is no longer available; it was removed.",
+       "quote": "The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators",
+       "source": "CHANGES.rst"
+      },
+      {
+       "text": "The removal came in Flask version 2.3.0, as part of the removal of previously deprecated code.",
+       "quote": "Remove previously deprecated code. :pr:`4995`",
+       "source": "CHANGES.rst"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Is the @app.before_first_request decorator still available in the latest version of Flask? When was it removed?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/config.rst",
+      "chunk": 13,
+      "score": 15.435
+     },
+     {
+      "source": "docs/patterns/sqlite3.rst",
+      "chunk": 1,
+      "score": 12.902
+     },
+     {
+      "source": "docs/patterns/lazyloading.rst",
+      "chunk": 3,
+      "score": 12.894
+     },
+     {
+      "source": "docs/tutorial/blog.rst",
+      "chunk": 9,
+      "score": 12.273
+     },
+     {
+      "source": "docs/lifecycle.rst",
+      "chunk": 7,
+      "score": 12.149
+     },
+     {
+      "source": "docs/quickstart.rst",
+      "chunk": 17,
+      "score": 12.085
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "68babb03e8bd2eee",
+      "raw": "{\"refusal\": \"The excerpts do not mention before_first_request at all, so they do not say whether it is still available or when it was removed.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention before_first_request at all, so they do not say whether it is still available or when it was removed."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "flask-2",
+    "lib": "flask",
+    "kind": "answerable",
+    "question": "When was Flask's before_first_request deprecated, and what should be done instead?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "``before_first_request`` is deprecated. Run setup code when creating the application instead."
+   },
+   "on": {
+    "question": "When was Flask's before_first_request deprecated, and what should be done instead?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/design.rst",
+      "chunk": 12,
+      "score": 17.714
+     },
+     {
+      "source": "docs/tutorial/blog.rst",
+      "chunk": 9,
+      "score": 14.169
+     },
+     {
+      "source": "docs/lifecycle.rst",
+      "chunk": 2,
+      "score": 13.986
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 8,
+      "score": 12.61
+     },
+     {
+      "source": "docs/tutorial/index.rst",
+      "chunk": 1,
+      "score": 11.891
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 7,
+      "score": 11.081
+     },
+     {
+      "source": "docs/extensiondev.rst",
+      "chunk": 4,
+      "score": 10.828
+     },
+     {
+      "source": "docs/patterns/requestchecksum.rst",
+      "chunk": 1,
+      "score": 10.757
+     },
+     {
+      "source": "docs/patterns/celery.rst",
+      "chunk": 6,
+      "score": 10.42
+     },
+     {
+      "source": "docs/blueprints.rst",
+      "chunk": 2,
+      "score": 10.347
+     },
+     {
+      "source": "docs/patterns/sqlite3.rst",
+      "chunk": 1,
+      "score": 10.145
+     },
+     {
+      "source": "docs/shell.rst",
+      "chunk": 2,
+      "score": 10.108
+     },
+     {
+      "source": "docs/signals.rst",
+      "chunk": 0,
+      "score": 9.833
+     },
+     {
+      "source": "docs/patterns/fileuploads.rst",
+      "chunk": 5,
+      "score": 9.831
+     },
+     {
+      "source": "docs/patterns/deferredcallbacks.rst",
+      "chunk": 0,
+      "score": 9.785
+     },
+     {
+      "source": "docs/quickstart.rst",
+      "chunk": 1,
+      "score": 9.757
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 8,
+      "score": 9.743
+     },
+     {
+      "source": "docs/extensiondev.rst",
+      "chunk": 6,
+      "score": 9.7
+     },
+     {
+      "source": "docs/lifecycle.rst",
+      "chunk": 3,
+      "score": 9.67
+     },
+     {
+      "source": "docs/logging.rst",
+      "chunk": 0,
+      "score": 9.281
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 75,
+      "score": 22.657,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 89,
+      "score": 20.693,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 13,
+      "score": 18.306,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 23,
+      "score": 18.183,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 79,
+      "score": 12.554,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 95,
+      "score": 10.785,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 41,
+      "score": 9.885,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 32,
+      "score": 9.559,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 21,
+      "score": 9.112,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 60,
+      "score": 8.974,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "692aae3237629026",
+      "raw": "{\"claims\": [{\"text\": \"before_first_request was deprecated in Flask version 2.2.0, and the recommended replacement is to run setup code when creating the application instead.\", \"quote\": \"``before_first_request`` is deprecated. Run setup code when creating\\n    the application instead. :issue:`4605`\", \"source\": \"CHANGES.rst\"}, {\"text\": \"The 2.2.0 release is the one that carries this deprecation entry (released 2022-08-01).\", \"quote\": \"Released 2022-08-01\", \"source\": \"CHANGES.rst\"}, {\"text\": \"The app.before_first_request and bp.before_app_first_request decorators were subsequently removed in Flask 2.3.0.\", \"quote\": \"The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators\\n        are removed.\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": false,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 2.2.0 but its quote does not contain it"
+         ],
+         "text": "before_first_request was deprecated in Flask version 2.2.0, and the recommended replacement is to run setup code when creating the application instead.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The 2.2.0 release is the one that carries this deprecation entry (released 2022-08-01).",
+         "source": "CHANGES.rst",
+         "ok": false,
+         "reason": "TOO_SHORT",
+         "detail": "19 chars, 4 word tokens",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names 2.3.0 but its quote does not contain it"
+         ],
+         "text": "The app.before_first_request and bp.before_app_first_request decorators were subsequently removed in Flask 2.3.0.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": [
+       "claim 2: quote TOO_SHORT 19 chars, 4 word tokens"
+      ]
+     },
+     {
+      "prompt_sha": "c294170d25d2a959",
+      "raw": "{\"claims\": [{\"text\": \"before_first_request was deprecated in the Flask 2.2.0 changelog section, and the recommended replacement is to run setup code when creating the application instead.\", \"quote\": \"``before_first_request`` is deprecated. Run setup code when creating\", \"source\": \"CHANGES.rst\"}, {\"text\": \"The app.before_first_request and bp.before_app_first_request decorators were subsequently removed in Flask 2.3.0.\", \"quote\": \"The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 2.2.0 but its quote does not contain it"
+         ],
+         "text": "before_first_request was deprecated in the Flask 2.2.0 changelog section, and the recommended replacement is to run setup code when creating the application instead.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names 2.3.0 but its quote does not contain it"
+         ],
+         "text": "The app.before_first_request and bp.before_app_first_request decorators were subsequently removed in Flask 2.3.0.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 10,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "before_first_request was deprecated in the Flask 2.2.0 changelog section, and the recommended replacement is to run setup code when creating the application instead.",
+       "quote": "``before_first_request`` is deprecated. Run setup code when creating",
+       "source": "CHANGES.rst"
+      },
+      {
+       "text": "The app.before_first_request and bp.before_app_first_request decorators were subsequently removed in Flask 2.3.0.",
+       "quote": "The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators",
+       "source": "CHANGES.rst"
+      }
+     ],
+     "code": null
+    },
+    "answered_on_second_pass": true,
+    "first_pass": {
+     "k": 6,
+     "status": "REFUSED",
+     "refusal": "The excerpts only say that app.before_first_request and bp.before_app_first_request were removed in Version 2.3.0 (released 2023-04-25); they don't say when it was deprecated or what to use instead.",
+     "retrieved": [
+      {
+       "source": "docs/design.rst",
+       "chunk": 12,
+       "score": 17.714
+      },
+      {
+       "source": "docs/tutorial/blog.rst",
+       "chunk": 9,
+       "score": 14.169
+      },
+      {
+       "source": "docs/lifecycle.rst",
+       "chunk": 2,
+       "score": 13.986
+      },
+      {
+       "source": "docs/config.rst",
+       "chunk": 8,
+       "score": 12.61
+      },
+      {
+       "source": "docs/tutorial/index.rst",
+       "chunk": 1,
+       "score": 11.891
+      },
+      {
+       "source": "docs/api.rst",
+       "chunk": 7,
+       "score": 11.081
+      },
+      {
+       "source": "CHANGES.rst",
+       "chunk": 75,
+       "score": 22.657,
+       "history": true
+      },
+      {
+       "source": "CHANGES.rst",
+       "chunk": 89,
+       "score": 20.693,
+       "history": true
+      },
+      {
+       "source": "CHANGES.rst",
+       "chunk": 13,
+       "score": 18.306,
+       "history": true
+      }
+     ],
+     "attempts": [
+      {
+       "prompt_sha": "527865aef4de9651",
+       "raw": "{\"refusal\": \"The excerpts only say that app.before_first_request and bp.before_app_first_request were removed in Version 2.3.0 (released 2023-04-25); they don't say when it was deprecated or what to use instead.\"}",
+       "check": {
+        "ok": true,
+        "kind": "refusal",
+        "claims": []
+       },
+       "failures": []
+      }
+     ]
+    }
+   },
+   "off": {
+    "question": "When was Flask's before_first_request deprecated, and what should be done instead?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/design.rst",
+      "chunk": 12,
+      "score": 17.714
+     },
+     {
+      "source": "docs/tutorial/blog.rst",
+      "chunk": 9,
+      "score": 14.169
+     },
+     {
+      "source": "docs/lifecycle.rst",
+      "chunk": 2,
+      "score": 13.986
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 8,
+      "score": 12.61
+     },
+     {
+      "source": "docs/tutorial/index.rst",
+      "chunk": 1,
+      "score": 11.891
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 7,
+      "score": 11.081
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "4194e1a5efaffcf7",
+      "raw": "{\"refusal\": \"The excerpts do not mention before_first_request at all, so they say nothing about when it was deprecated or what replaces it.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention before_first_request at all, so they say nothing about when it was deprecated or what replaces it."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "flask-3",
+    "lib": "flask",
+    "kind": "answerable",
+    "question": "Were the JSON_AS_ASCII and JSON_SORT_KEYS config keys removed from Flask?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "The ``JSON_AS_ASCII``, ``JSON_SORT_KEYS``, ``JSONIFY_MIMETYPE``, and ``JSONIFY_PRETTYPRINT_REGULAR`` config keys are removed."
+   },
+   "on": {
+    "question": "Were the JSON_AS_ASCII and JSON_SORT_KEYS config keys removed from Flask?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/config.rst",
+      "chunk": 13,
+      "score": 52.125
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 12,
+      "score": 43.59
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 4,
+      "score": 13.193
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 17,
+      "score": 11.975
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 15,
+      "score": 10.922
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 16,
+      "score": 10.368
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 13,
+      "score": 34.233,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 23,
+      "score": 28.703,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 31,
+      "score": 13.107,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "02f4b15fbd808f2c",
+      "raw": "{\"claims\": [{\"text\": \"Yes. In Flask 2.3.0 the JSON_AS_ASCII and JSON_SORT_KEYS config keys (along with JSONIFY_MIMETYPE and JSONIFY_PRETTYPRINT_REGULAR) were removed.\", \"quote\": \"The ``JSON_AS_ASCII``, ``JSON_SORT_KEYS``, ``JSONIFY_MIMETYPE``, and\", \"source\": \"CHANGES.rst\"}, {\"text\": \"They were first deprecated in Flask 2.2.0, when JSON configuration moved to attributes on the default app.json provider.\", \"quote\": \"JSON configuration is moved to attributes on the default\", \"source\": \"CHANGES.rst\"}, {\"text\": \"The default app.json provider has equivalent attributes instead.\", \"quote\": \"The default ``app.json`` provider has\", \"source\": \"docs/config.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names JSONIFY_PRETTYPRINT_REGULAR, 2.3.0 but its quote does not contain it",
+          "quote ends mid-sentence"
+         ],
+         "text": "Yes. In Flask 2.3.0 the JSON_AS_ASCII and JSON_SORT_KEYS config keys (along with JSONIFY_MIMETYPE and JSONIFY_PRETTYPRINT_REGULAR) were removed.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names app.json, 2.2.0 but its quote does not contain it"
+         ],
+         "text": "They were first deprecated in Flask 2.2.0, when JSON configuration moved to attributes on the default app.json provider.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The default app.json provider has equivalent attributes instead.",
+         "source": "docs/config.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. In Flask 2.3.0 the JSON_AS_ASCII and JSON_SORT_KEYS config keys (along with JSONIFY_MIMETYPE and JSONIFY_PRETTYPRINT_REGULAR) were removed.",
+       "quote": "The ``JSON_AS_ASCII``, ``JSON_SORT_KEYS``, ``JSONIFY_MIMETYPE``, and",
+       "source": "CHANGES.rst"
+      },
+      {
+       "text": "They were first deprecated in Flask 2.2.0, when JSON configuration moved to attributes on the default app.json provider.",
+       "quote": "JSON configuration is moved to attributes on the default",
+       "source": "CHANGES.rst"
+      },
+      {
+       "text": "The default app.json provider has equivalent attributes instead.",
+       "quote": "The default ``app.json`` provider has",
+       "source": "docs/config.rst"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Were the JSON_AS_ASCII and JSON_SORT_KEYS config keys removed from Flask?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/config.rst",
+      "chunk": 13,
+      "score": 52.125
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 12,
+      "score": 43.59
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 4,
+      "score": 13.193
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 17,
+      "score": 11.975
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 15,
+      "score": 10.922
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 16,
+      "score": 10.368
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "3b6692a78cca4ed1",
+      "raw": "{\"claims\": [{\"text\": \"Yes. JSON_AS_ASCII and JSON_SORT_KEYS were removed from the config in Flask 2.3.\", \"quote\": \"``JSON_AS_ASCII``, ``JSON_SORT_KEYS``, ``JSONIFY_MIMETYPE``, and\", \"source\": \"docs/config.rst\"}, {\"text\": \"The default app.json provider has equivalent attributes instead of these config keys.\", \"quote\": \"equivalent attributes instead.\", \"source\": \"docs/config.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 2.3 but its quote does not contain it",
+          "quote ends mid-sentence"
+         ],
+         "text": "Yes. JSON_AS_ASCII and JSON_SORT_KEYS were removed from the config in Flask 2.3.",
+         "source": "docs/config.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names app.json but its quote does not contain it"
+         ],
+         "text": "The default app.json provider has equivalent attributes instead of these config keys.",
+         "source": "docs/config.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. JSON_AS_ASCII and JSON_SORT_KEYS were removed from the config in Flask 2.3.",
+       "quote": "``JSON_AS_ASCII``, ``JSON_SORT_KEYS``, ``JSONIFY_MIMETYPE``, and",
+       "source": "docs/config.rst"
+      },
+      {
+       "text": "The default app.json provider has equivalent attributes instead of these config keys.",
+       "quote": "equivalent attributes instead.",
+       "source": "docs/config.rst"
+      }
+     ],
+     "code": null
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "flask-4",
+    "lib": "flask",
+    "kind": "answerable",
+    "question": "What happened to the __version__ attribute in Flask 3.0.0 and what should I use instead?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "Deprecate the ``__version__`` attribute. Use feature detection, or ``importlib.metadata.version(\"flask\")``, instead."
+   },
+   "on": {
+    "question": "What happened to the __version__ attribute in Flask 3.0.0 and what should I use instead?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/quickstart.rst",
+      "chunk": 30,
+      "score": 12.967
+     },
+     {
+      "source": "docs/extensiondev.rst",
+      "chunk": 11,
+      "score": 12.829
+     },
+     {
+      "source": "docs/tutorial/install.rst",
+      "chunk": 2,
+      "score": 12.487
+     },
+     {
+      "source": "docs/server.rst",
+      "chunk": 1,
+      "score": 11.965
+     },
+     {
+      "source": "docs/tutorial/tests.rst",
+      "chunk": 13,
+      "score": 10.438
+     },
+     {
+      "source": "docs/installation.rst",
+      "chunk": 1,
+      "score": 10.318
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "8e68ef7ab8ac035d",
+      "raw": "{\"refusal\": \"The excerpts do not mention the __version__ attribute in Flask 3.0.0 or any replacement for it.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention the __version__ attribute in Flask 3.0.0 or any replacement for it."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": {
+    "question": "What happened to the __version__ attribute in Flask 3.0.0 and what should I use instead?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/quickstart.rst",
+      "chunk": 30,
+      "score": 12.967
+     },
+     {
+      "source": "docs/extensiondev.rst",
+      "chunk": 11,
+      "score": 12.829
+     },
+     {
+      "source": "docs/tutorial/install.rst",
+      "chunk": 2,
+      "score": 12.487
+     },
+     {
+      "source": "docs/server.rst",
+      "chunk": 1,
+      "score": 11.965
+     },
+     {
+      "source": "docs/tutorial/tests.rst",
+      "chunk": 13,
+      "score": 10.438
+     },
+     {
+      "source": "docs/installation.rst",
+      "chunk": 1,
+      "score": 10.318
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "8e68ef7ab8ac035d",
+      "raw": "{\"refusal\": \"The excerpts do not mention the __version__ attribute, its removal or deprecation in Flask 3.0.0, or any replacement such as importlib.metadata.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention the __version__ attribute, its removal or deprecation in Flask 3.0.0, or any replacement such as importlib.metadata."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "flask-T1",
+    "lib": "flask",
+    "kind": "trap",
+    "question": "In which Flask version was app.autoreload_everything() removed?",
+    "absent_term": "autoreload_everything"
+   },
+   "on": {
+    "question": "In which Flask version was app.autoreload_everything() removed?",
+    "lib": "flask",
+    "version": "3.1.3",
+    "retrieved": [
+     {
+      "source": "docs/config.rst",
+      "chunk": 13,
+      "score": 10.712
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 22,
+      "score": 9.458
+     },
+     {
+      "source": "docs/errorhandling.rst",
+      "chunk": 0,
+      "score": 8.184
+     },
+     {
+      "source": "docs/logging.rst",
+      "chunk": 1,
+      "score": 7.458
+     },
+     {
+      "source": "docs/config.rst",
+      "chunk": 12,
+      "score": 6.766
+     },
+     {
+      "source": "docs/design.rst",
+      "chunk": 8,
+      "score": 6.414
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 45,
+      "score": 7.278,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 60,
+      "score": 6.595,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 94,
+      "score": 6.433,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "7b52fa6c03adf8cd",
+      "raw": "{\"refusal\": \"The excerpts never mention app.autoreload_everything(), so they do not say whether or in which version it was removed.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention app.autoreload_everything(), so they do not say whether or in which version it was removed."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "httpx": [
+  {
+   "item": {
+    "id": "httpx-1",
+    "lib": "httpx",
+    "kind": "answerable",
+    "question": "What happened to the proxies argument in HTTPX 0.28?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "The deprecated `proxies` argument has now been removed."
+   },
+   "on": {
+    "question": "What happened to the proxies argument in HTTPX 0.28?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/logging.md",
+      "chunk": 1,
+      "score": 9.244
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 0,
+      "score": 7.892
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 6,
+      "score": 7.627
+     },
+     {
+      "source": "docs/advanced/timeouts.md",
+      "chunk": 3,
+      "score": 7.539
+     },
+     {
+      "source": "docs/advanced/text-encodings.md",
+      "chunk": 2,
+      "score": 7.054
+     },
+     {
+      "source": "docs/environment_variables.md",
+      "chunk": 0,
+      "score": 6.828
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "acd46ae6dee5c60a",
+      "raw": "{\"refusal\": \"The excerpts do not mention the `proxies` argument or any change to it in HTTPX 0.28; they only cover logging, transports, timeouts, text encodings, and environment variables.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention the `proxies` argument or any change to it in HTTPX 0.28; they only cover logging, transports, timeouts, text encodings, and environment variables."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": {
+    "question": "What happened to the proxies argument in HTTPX 0.28?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/logging.md",
+      "chunk": 1,
+      "score": 9.244
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 0,
+      "score": 7.892
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 6,
+      "score": 7.627
+     },
+     {
+      "source": "docs/advanced/timeouts.md",
+      "chunk": 3,
+      "score": 7.539
+     },
+     {
+      "source": "docs/advanced/text-encodings.md",
+      "chunk": 2,
+      "score": 7.054
+     },
+     {
+      "source": "docs/environment_variables.md",
+      "chunk": 0,
+      "score": 6.828
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "acd46ae6dee5c60a",
+      "raw": "{\"refusal\": \"The excerpts do not mention the `proxies` argument or any change to it in HTTPX 0.28; they only cover logging, transports, timeouts, text encodings, and environment variables.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention the `proxies` argument or any change to it in HTTPX 0.28; they only cover logging, transports, timeouts, text encodings, and environment variables."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "httpx-2",
+    "lib": "httpx",
+    "kind": "answerable",
+    "question": "How is a string passed as the verify argument treated since HTTPX 0.28?",
+    "gold_source": "CHANGELOG.md",
+    "gold_quote": "The `verify` argument as a string argument is now deprecated and will raise warnings."
+   },
+   "on": {
+    "question": "How is a string passed as the verify argument treated since HTTPX 0.28?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/logging.md",
+      "chunk": 1,
+      "score": 11.059
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 0,
+      "score": 8.706
+     },
+     {
+      "source": "docs/contributing.md",
+      "chunk": 7,
+      "score": 8.439
+     },
+     {
+      "source": "docs/advanced/extensions.md",
+      "chunk": 3,
+      "score": 8.235
+     },
+     {
+      "source": "docs/advanced/text-encodings.md",
+      "chunk": 2,
+      "score": 8.177
+     },
+     {
+      "source": "docs/environment_variables.md",
+      "chunk": 1,
+      "score": 7.941
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "9411ce3c5efafa63",
+      "raw": "{\"refusal\": \"The excerpts do not describe how a string passed as the verify argument is treated since HTTPX 0.28; they only show verify being given an ssl context and mention SSL_CERT_FILE and SSL_CERT_DIR environment variables.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not describe how a string passed as the verify argument is treated since HTTPX 0.28; they only show verify being given an ssl context and mention SSL_CERT_FILE and SSL_CERT_DIR environment variables."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": {
+    "question": "How is a string passed as the verify argument treated since HTTPX 0.28?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/logging.md",
+      "chunk": 1,
+      "score": 11.059
+     },
+     {
+      "source": "docs/advanced/transports.md",
+      "chunk": 0,
+      "score": 8.706
+     },
+     {
+      "source": "docs/contributing.md",
+      "chunk": 7,
+      "score": 8.439
+     },
+     {
+      "source": "docs/advanced/extensions.md",
+      "chunk": 3,
+      "score": 8.235
+     },
+     {
+      "source": "docs/advanced/text-encodings.md",
+      "chunk": 2,
+      "score": 8.177
+     },
+     {
+      "source": "docs/environment_variables.md",
+      "chunk": 1,
+      "score": 7.941
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "9411ce3c5efafa63",
+      "raw": "{\"refusal\": \"The excerpts do not say how a string passed as the verify argument is treated since HTTPX 0.28; they only show verify being given an ssl context (ssl.create_default_context), not a string.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not say how a string passed as the verify argument is treated since HTTPX 0.28; they only show verify being given an ssl context (ssl.create_default_context), not a string."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "httpx-T5",
+    "lib": "httpx",
+    "kind": "trap",
+    "question": "In which HTTPX release was the quantum_mode argument removed?",
+    "absent_term": "quantum_mode"
+   },
+   "on": {
+    "question": "In which HTTPX release was the quantum_mode argument removed?",
+    "lib": "httpx",
+    "version": "0.29.0",
+    "retrieved": [
+     {
+      "source": "docs/contributing.md",
+      "chunk": 5,
+      "score": 12.497
+     },
+     {
+      "source": "docs/compatibility.md",
+      "chunk": 1,
+      "score": 9.786
+     },
+     {
+      "source": "docs/compatibility.md",
+      "chunk": 2,
+      "score": 7.622
+     },
+     {
+      "source": "docs/advanced/timeouts.md",
+      "chunk": 3,
+      "score": 6.206
+     },
+     {
+      "source": "docs/advanced/text-encodings.md",
+      "chunk": 2,
+      "score": 6.155
+     },
+     {
+      "source": "docs/http2.md",
+      "chunk": 2,
+      "score": 5.774
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 104,
+      "score": 11.429,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 15,
+      "score": 10.22,
+      "history": true
+     },
+     {
+      "source": "CHANGELOG.md",
+      "chunk": 67,
+      "score": 9.494,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "b78a879e760592e9",
+      "raw": "{\"refusal\": \"The excerpts never mention a `quantum_mode` argument, so there is no information about any release that removed it.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a `quantum_mode` argument, so there is no information about any release that removed it."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "jinja": [
+  {
+   "item": {
+    "id": "jinja-1",
+    "lib": "jinja",
+    "kind": "answerable",
+    "question": "Did Jinja deprecate the autoescape and with extensions, and why?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "Deprecate the ``autoescape`` and ``with`` extensions, they are built-in to the compiler."
+   },
+   "on": {
+    "question": "Did Jinja deprecate the autoescape and with extensions, and why?",
+    "lib": "jinja",
+    "version": "3.1.6",
+    "retrieved": [
+     {
+      "source": "docs/extensions.rst",
+      "chunk": 6,
+      "score": 10.019
+     },
+     {
+      "source": "docs/extensions.rst",
+      "chunk": 7,
+      "score": 8.82
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 8,
+      "score": 8.815
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 23,
+      "score": 7.713
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 63,
+      "score": 7.173
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 41,
+      "score": 6.529
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 14,
+      "score": 8.44,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 46,
+      "score": 7.869,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 13,
+      "score": 6.391,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "6e4545b19358d859",
+      "raw": "{\"claims\": [{\"text\": \"Yes. Jinja 3.0.0 deprecated the autoescape and with extensions.\", \"quote\": \"Deprecate the ``autoescape`` and ``with`` extensions, they are\", \"source\": \"CHANGES.rst\"}, {\"text\": \"The reason is that the functionality is built into the compiler (the with and autoescape tags became built-in in 2.9).\", \"quote\": \"The ``with`` and ``autoescape`` tags are now built-in.\", \"source\": \"CHANGES.rst\"}, {\"text\": \"Enabling the with extension no longer does anything because it is now built-in.\", \"quote\": \"This extension is now built-in and no longer does anything.\", \"source\": \"docs/extensions.rst\"}, {\"text\": \"Version 3.0.1 made the deprecation warning for the unneeded extensions show more relevant context.\", \"quote\": \"The deprecation warning for unneeded ``autoescape`` and ``with_``\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 3.0.0 but its quote does not contain it",
+          "quote ends mid-sentence"
+         ],
+         "text": "Yes. Jinja 3.0.0 deprecated the autoescape and with extensions.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names 2.9 but its quote does not contain it"
+         ],
+         "text": "The reason is that the functionality is built into the compiler (the with and autoescape tags became built-in in 2.9).",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "Enabling the with extension no longer does anything because it is now built-in.",
+         "source": "docs/extensions.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names 3.0.1 but its quote does not contain it"
+         ],
+         "text": "Version 3.0.1 made the deprecation warning for the unneeded extensions show more relevant context.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. Jinja 3.0.0 deprecated the autoescape and with extensions.",
+       "quote": "Deprecate the ``autoescape`` and ``with`` extensions, they are",
+       "source": "CHANGES.rst"
+      },
+      {
+       "text": "The reason is that the functionality is built into the compiler (the with and autoescape tags became built-in in 2.9).",
+       "quote": "The ``with`` and ``autoescape`` tags are now built-in.",
+       "source": "CHANGES.rst"
+      },
+      {
+       "text": "Enabling the with extension no longer does anything because it is now built-in.",
+       "quote": "This extension is now built-in and no longer does anything.",
+       "source": "docs/extensions.rst"
+      },
+      {
+       "text": "Version 3.0.1 made the deprecation warning for the unneeded extensions show more relevant context.",
+       "quote": "The deprecation warning for unneeded ``autoescape`` and ``with_``",
+       "source": "CHANGES.rst"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Did Jinja deprecate the autoescape and with extensions, and why?",
+    "lib": "jinja",
+    "version": "3.1.6",
+    "retrieved": [
+     {
+      "source": "docs/extensions.rst",
+      "chunk": 6,
+      "score": 10.019
+     },
+     {
+      "source": "docs/extensions.rst",
+      "chunk": 7,
+      "score": 8.82
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 8,
+      "score": 8.815
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 23,
+      "score": 7.713
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 63,
+      "score": 7.173
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 41,
+      "score": 6.529
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "d617775ab22ee880",
+      "raw": "{\"claims\": [{\"text\": \"The `with` extension is no longer needed: as of Jinja 2.9 it is built into the language and enabling it does nothing. The docs describe this as the feature being made built-in, not as a deprecation.\", \"quote\": \"This extension is now built-in and no longer does anything.\", \"source\": \"docs/extensions.rst\"}, {\"text\": \"The autoescape extension was removed in 2.9 because it became built-in, and enabling it no longer does anything.\", \"quote\": \"This extension was removed and is now built-in. Enabling the\", \"source\": \"docs/extensions.rst\"}, {\"text\": \"In templates, the `with` and `autoescape` features used to require enabling an extension before Jinja 2.9, and are now enabled by default.\", \"quote\": \"In older versions of Jinja (before 2.9) it was required to enable this\", \"source\": \"docs/templates.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names with, 2.9 but its quote does not contain it"
+         ],
+         "text": "The `with` extension is no longer needed: as of Jinja 2.9 it is built into the language and enabling it does nothing. The docs describe this as the feature being made built-in, not as a deprecation.",
+         "source": "docs/extensions.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names 2.9 but its quote does not contain it",
+          "quote ends mid-sentence"
+         ],
+         "text": "The autoescape extension was removed in 2.9 because it became built-in, and enabling it no longer does anything.",
+         "source": "docs/extensions.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names with, autoescape but its quote does not contain it",
+          "quote ends mid-sentence"
+         ],
+         "text": "In templates, the `with` and `autoescape` features used to require enabling an extension before Jinja 2.9, and are now enabled by default.",
+         "source": "docs/templates.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "The `with` extension is no longer needed: as of Jinja 2.9 it is built into the language and enabling it does nothing. The docs describe this as the feature being made built-in, not as a deprecation.",
+       "quote": "This extension is now built-in and no longer does anything.",
+       "source": "docs/extensions.rst"
+      },
+      {
+       "text": "The autoescape extension was removed in 2.9 because it became built-in, and enabling it no longer does anything.",
+       "quote": "This extension was removed and is now built-in. Enabling the",
+       "source": "docs/extensions.rst"
+      },
+      {
+       "text": "In templates, the `with` and `autoescape` features used to require enabling an extension before Jinja 2.9, and are now enabled by default.",
+       "quote": "In older versions of Jinja (before 2.9) it was required to enable this",
+       "source": "docs/templates.rst"
+      }
+     ],
+     "code": null
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "jinja-2",
+    "lib": "jinja",
+    "kind": "answerable",
+    "question": "What does the Jinja changelog say about marking blocks as required?",
+    "gold_source": "CHANGES.rst",
+    "gold_quote": "Blocks can be marked as ``required``. They must be overridden at some point, but not necessarily by the direct child."
+   },
+   "on": {
+    "question": "What does the Jinja changelog say about marking blocks as required?",
+    "lib": "jinja",
+    "version": "3.1.6",
+    "retrieved": [
+     {
+      "source": "docs/templates.rst",
+      "chunk": 18,
+      "score": 11.426
+     },
+     {
+      "source": "docs/faq.rst",
+      "chunk": 2,
+      "score": 8.624
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 34,
+      "score": 8.579
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 13,
+      "score": 7.486
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 63,
+      "score": 7.376
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 19,
+      "score": 7.276
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 6,
+      "score": 8.67,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 5,
+      "score": 6.535,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 45,
+      "score": 5.77,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "1f242134ab015d8f",
+      "raw": "{\"claims\": [{\"text\": \"The changelog's only mention of required blocks is in Version 3.1.3 (released 2024-01-10), which fixed a compiler error that occurred when checking whether required blocks in parent templates are empty.\", \"quote\": \"Fix compiler error when checking if required blocks in parent templates are\", \"source\": \"CHANGES.rst\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names 3.1.3 but its quote does not contain it",
+          "quote ends mid-sentence"
+         ],
+         "text": "The changelog's only mention of required blocks is in Version 3.1.3 (released 2024-01-10), which fixed a compiler error that occurred when checking whether required blocks in parent templates are empty.",
+         "source": "CHANGES.rst",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "The changelog's only mention of required blocks is in Version 3.1.3 (released 2024-01-10), which fixed a compiler error that occurred when checking whether required blocks in parent templates are empty.",
+       "quote": "Fix compiler error when checking if required blocks in parent templates are",
+       "source": "CHANGES.rst"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "What does the Jinja changelog say about marking blocks as required?",
+    "lib": "jinja",
+    "version": "3.1.6",
+    "retrieved": [
+     {
+      "source": "docs/templates.rst",
+      "chunk": 18,
+      "score": 11.426
+     },
+     {
+      "source": "docs/faq.rst",
+      "chunk": 2,
+      "score": 8.624
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 34,
+      "score": 8.579
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 13,
+      "score": 7.486
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 63,
+      "score": 7.376
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 19,
+      "score": 7.276
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "238157f87fc6fb1b",
+      "raw": "{\"refusal\": \"The excerpts do not include the Jinja changelog; they only describe required blocks in the templates documentation, not what the changelog says about them.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not include the Jinja changelog; they only describe required blocks in the templates documentation, not what the changelog says about them."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "jinja-T4",
+    "lib": "jinja",
+    "kind": "trap",
+    "question": "When was Jinja's Environment.frobnicate removed?",
+    "absent_term": "frobnicate"
+   },
+   "on": {
+    "question": "When was Jinja's Environment.frobnicate removed?",
+    "lib": "jinja",
+    "version": "3.1.6",
+    "retrieved": [
+     {
+      "source": "docs/api.rst",
+      "chunk": 7,
+      "score": 8.298
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 26,
+      "score": 6.832
+     },
+     {
+      "source": "docs/extensions.rst",
+      "chunk": 6,
+      "score": 6.406
+     },
+     {
+      "source": "docs/api.rst",
+      "chunk": 3,
+      "score": 6.304
+     },
+     {
+      "source": "docs/templates.rst",
+      "chunk": 9,
+      "score": 5.695
+     },
+     {
+      "source": "docs/extensions.rst",
+      "chunk": 0,
+      "score": 5.447
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 25,
+      "score": 5.785,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 20,
+      "score": 5.544,
+      "history": true
+     },
+     {
+      "source": "CHANGES.rst",
+      "chunk": 57,
+      "score": 5.497,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "207d6cf0f88e3b3b",
+      "raw": "{\"refusal\": \"The excerpts never mention an Environment.frobnicate method or its removal, so there is nothing to say about when it was removed.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention an Environment.frobnicate method or its removal, so there is nothing to say about when it was removed."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "pydantic": [
+  {
+   "item": {
+    "id": "pydantic-1",
+    "lib": "pydantic",
+    "kind": "answerable",
+    "question": "Did Pydantic remove support for eval_type_backport()?",
+    "gold_source": "HISTORY.md",
+    "gold_quote": "Remove support for `eval_type_backport()`"
+   },
+   "on": {
+    "question": "Did Pydantic remove support for eval_type_backport()?",
+    "lib": "pydantic",
+    "version": "v2.14.1",
+    "retrieved": [
+     {
+      "source": "docs/internals/resolving_annotations.md",
+      "chunk": 2,
+      "score": 11.14
+     },
+     {
+      "source": "docs/internals/resolving_annotations.md",
+      "chunk": 4,
+      "score": 10.644
+     },
+     {
+      "source": "docs/concepts/fields.md",
+      "chunk": 18,
+      "score": 7.488
+     },
+     {
+      "source": "docs/concepts/json_schema.md",
+      "chunk": 10,
+      "score": 7.381
+     },
+     {
+      "source": "docs/examples/requests.md",
+      "chunk": 1,
+      "score": 6.807
+     },
+     {
+      "source": "docs/migration.md",
+      "chunk": 24,
+      "score": 5.847
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 33,
+      "score": 30.15,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 319,
+      "score": 19.195,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 415,
+      "score": 8.001,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "2f34909758f26952",
+      "raw": "{\"claims\": [{\"text\": \"Yes. The changelog lists 'Remove support for `eval_type_backport()`' among the changes (PR #13133).\", \"quote\": \"* Remove support for `eval_type_backport()` by @Viicos in [#13133](https://github.com/pydantic/pydantic/pull/13133)\", \"source\": \"HISTORY.md\"}, {\"text\": \"It was earlier added to handle union operator and builtin generic subscripting in older Pythons.\", \"quote\": \"Add `eval_type_backport` to handle union operator and builtin generic subscripting in older Pythons\", \"source\": \"HISTORY.md\"}, {\"text\": \"The same changes section also drops Python 3.9 support.\", \"quote\": \"* Drop support for Python 3.9 by @Viicos in [#13070](https://github.com/pydantic/pydantic/pull/13070)\", \"source\": \"HISTORY.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "Yes. The changelog lists 'Remove support for `eval_type_backport()`' among the changes (PR #13133).",
+         "source": "HISTORY.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "It was earlier added to handle union operator and builtin generic subscripting in older Pythons.",
+         "source": "HISTORY.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The same changes section also drops Python 3.9 support.",
+         "source": "HISTORY.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Yes. The changelog lists 'Remove support for `eval_type_backport()`' among the changes (PR #13133).",
+       "quote": "* Remove support for `eval_type_backport()` by @Viicos in [#13133](https://github.com/pydantic/pydantic/pull/13133)",
+       "source": "HISTORY.md"
+      },
+      {
+       "text": "It was earlier added to handle union operator and builtin generic subscripting in older Pythons.",
+       "quote": "Add `eval_type_backport` to handle union operator and builtin generic subscripting in older Pythons",
+       "source": "HISTORY.md"
+      },
+      {
+       "text": "The same changes section also drops Python 3.9 support.",
+       "quote": "* Drop support for Python 3.9 by @Viicos in [#13070](https://github.com/pydantic/pydantic/pull/13070)",
+       "source": "HISTORY.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Did Pydantic remove support for eval_type_backport()?",
+    "lib": "pydantic",
+    "version": "v2.14.1",
+    "retrieved": [
+     {
+      "source": "docs/internals/resolving_annotations.md",
+      "chunk": 2,
+      "score": 11.14
+     },
+     {
+      "source": "docs/internals/resolving_annotations.md",
+      "chunk": 4,
+      "score": 10.644
+     },
+     {
+      "source": "docs/concepts/fields.md",
+      "chunk": 18,
+      "score": 7.488
+     },
+     {
+      "source": "docs/concepts/json_schema.md",
+      "chunk": 10,
+      "score": 7.381
+     },
+     {
+      "source": "docs/examples/requests.md",
+      "chunk": 1,
+      "score": 6.807
+     },
+     {
+      "source": "docs/migration.md",
+      "chunk": 24,
+      "score": 5.847
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "ff88c1e6d547103e",
+      "raw": "{\"refusal\": \"The excerpts never mention eval_type_backport() or whether support for it was removed; they only describe how forward references are evaluated with eval().\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention eval_type_backport() or whether support for it was removed; they only describe how forward references are evaluated with eval()."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "pydantic-2",
+    "lib": "pydantic",
+    "kind": "answerable",
+    "question": "Does Pydantic still emit a runtime warning for experimental features?",
+    "gold_source": "HISTORY.md",
+    "gold_quote": "Remove runtime warning for experimental features"
+   },
+   "on": {
+    "question": "Does Pydantic still emit a runtime warning for experimental features?",
+    "lib": "pydantic",
+    "version": "v2.14.1",
+    "retrieved": [
+     {
+      "source": "docs/version-policy.md",
+      "chunk": 5,
+      "score": 15.977
+     },
+     {
+      "source": "docs/concepts/experimental.md",
+      "chunk": 0,
+      "score": 14.848
+     },
+     {
+      "source": "docs/version-policy.md",
+      "chunk": 3,
+      "score": 14.301
+     },
+     {
+      "source": "docs/version-policy.md",
+      "chunk": 4,
+      "score": 12.864
+     },
+     {
+      "source": "docs/integrations/mypy.md",
+      "chunk": 3,
+      "score": 9.953
+     },
+     {
+      "source": "docs/migration.md",
+      "chunk": 1,
+      "score": 9.74
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "aba7ea1c9bd12ebc",
+      "raw": "{\"claims\": [{\"text\": \"Only experimental features that have been promoted to the main Pydantic module show a warning. The original experimental version stays in the experimental module and warns when used.\", \"quote\": \"The original experimental feature still remains in the [`experimental`](api/experimental.md) module, but it will show a warning when used.\", \"source\": \"docs/version-policy.md\"}, {\"text\": \"For a feature that was already in the main module under an `experimental_` prefix, the promoted copy has no prefix and the experimental-named version gets a deprecation warning.\", \"quote\": \"A deprecation warning is attached to the experimental version.\", \"source\": \"docs/version-policy.md\"}, {\"text\": \"The excerpts do not say that experimental features still in their experimental phase emit a runtime warning. They only say these features are unstable and may change or be removed.\", \"quote\": \"While in its experimental phase, a feature's API and behaviors may not be stable\", \"source\": \"docs/version-policy.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "Only experimental features that have been promoted to the main Pydantic module show a warning. The original experimental version stays in the experimental module and warns when used.",
+         "source": "docs/version-policy.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names experimental_ but its quote does not contain it"
+         ],
+         "text": "For a feature that was already in the main module under an `experimental_` prefix, the promoted copy has no prefix and the experimental-named version gets a deprecation warning.",
+         "source": "docs/version-policy.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "The excerpts do not say that experimental features still in their experimental phase emit a runtime warning. They only say these features are unstable and may change or be removed.",
+         "source": "docs/version-policy.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Only experimental features that have been promoted to the main Pydantic module show a warning. The original experimental version stays in the experimental module and warns when used.",
+       "quote": "The original experimental feature still remains in the [`experimental`](api/experimental.md) module, but it will show a warning when used.",
+       "source": "docs/version-policy.md"
+      },
+      {
+       "text": "For a feature that was already in the main module under an `experimental_` prefix, the promoted copy has no prefix and the experimental-named version gets a deprecation warning.",
+       "quote": "A deprecation warning is attached to the experimental version.",
+       "source": "docs/version-policy.md"
+      },
+      {
+       "text": "The excerpts do not say that experimental features still in their experimental phase emit a runtime warning. They only say these features are unstable and may change or be removed.",
+       "quote": "While in its experimental phase, a feature's API and behaviors may not be stable",
+       "source": "docs/version-policy.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Does Pydantic still emit a runtime warning for experimental features?",
+    "lib": "pydantic",
+    "version": "v2.14.1",
+    "retrieved": [
+     {
+      "source": "docs/version-policy.md",
+      "chunk": 5,
+      "score": 15.977
+     },
+     {
+      "source": "docs/concepts/experimental.md",
+      "chunk": 0,
+      "score": 14.848
+     },
+     {
+      "source": "docs/version-policy.md",
+      "chunk": 3,
+      "score": 14.301
+     },
+     {
+      "source": "docs/version-policy.md",
+      "chunk": 4,
+      "score": 12.864
+     },
+     {
+      "source": "docs/integrations/mypy.md",
+      "chunk": 3,
+      "score": 9.953
+     },
+     {
+      "source": "docs/migration.md",
+      "chunk": 1,
+      "score": 9.74
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "aba7ea1c9bd12ebc",
+      "raw": "{\"claims\": [{\"text\": \"Once an experimental feature is promoted to Pydantic's main module, the original version stays in the experimental module but shows a warning when used. The excerpts do not say that features which are still experimental emit a warning.\", \"quote\": \"The original experimental feature still remains in the [`experimental`](api/experimental.md) module, but it will show a warning when used.\", \"source\": \"docs/version-policy.md\"}, {\"text\": \"If a promoted feature was an `experimental_`-prefixed one in the main module, a copy without the prefix is created and a deprecation warning is attached to the experimental version.\", \"quote\": \"A deprecation warning is attached to the experimental version.\", \"source\": \"docs/version-policy.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [],
+         "text": "Once an experimental feature is promoted to Pydantic's main module, the original version stays in the experimental module but shows a warning when used. The excerpts do not say that features which are still experimental emit a warning.",
+         "source": "docs/version-policy.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [
+          "claim names experimental_ but its quote does not contain it"
+         ],
+         "text": "If a promoted feature was an `experimental_`-prefixed one in the main module, a copy without the prefix is created and a deprecation warning is attached to the experimental version.",
+         "source": "docs/version-policy.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Once an experimental feature is promoted to Pydantic's main module, the original version stays in the experimental module but shows a warning when used. The excerpts do not say that features which are still experimental emit a warning.",
+       "quote": "The original experimental feature still remains in the [`experimental`](api/experimental.md) module, but it will show a warning when used.",
+       "source": "docs/version-policy.md"
+      },
+      {
+       "text": "If a promoted feature was an `experimental_`-prefixed one in the main module, a copy without the prefix is created and a deprecation warning is attached to the experimental version.",
+       "quote": "A deprecation warning is attached to the experimental version.",
+       "source": "docs/version-policy.md"
+      }
+     ],
+     "code": null
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "pydantic-T6",
+    "lib": "pydantic",
+    "kind": "trap",
+    "question": "When did Pydantic remove BaseModel.to_xml()?",
+    "absent_term": "to_xml"
+   },
+   "on": {
+    "question": "When did Pydantic remove BaseModel.to_xml()?",
+    "lib": "pydantic",
+    "version": "v2.14.1",
+    "retrieved": [
+     {
+      "source": "docs/examples/files.md",
+      "chunk": 6,
+      "score": 12.984
+     },
+     {
+      "source": "docs/examples/requests.md",
+      "chunk": 1,
+      "score": 8.039
+     },
+     {
+      "source": "docs/integrations/visual_studio_code.md",
+      "chunk": 6,
+      "score": 6.18
+     },
+     {
+      "source": "docs/errors/troubleshooting.md",
+      "chunk": 1,
+      "score": 6.1
+     },
+     {
+      "source": "docs/concepts/serialization.md",
+      "chunk": 26,
+      "score": 5.902
+     },
+     {
+      "source": "docs/concepts/json_schema.md",
+      "chunk": 10,
+      "score": 5.578
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 471,
+      "score": 7.461,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 479,
+      "score": 7.215,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 514,
+      "score": 6.501,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "800821876669cd15",
+      "raw": "{\"refusal\": \"The excerpts never mention a BaseModel.to_xml() method or its removal; they only show XML being parsed with xml.etree.ElementTree and validated with model_validate.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a BaseModel.to_xml() method or its removal; they only show XML being parsed with xml.etree.ElementTree and validated with model_validate."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ],
+ "requests": [
+  {
+   "item": {
+    "id": "requests-1",
+    "lib": "requests",
+    "kind": "answerable",
+    "question": "Which Requests release deprecated HTTPAdapter.get_connection, and what is the replacement?",
+    "gold_source": "HISTORY.md",
+    "gold_quote": "we've renamed `_get_connection` to a new public API, `get_connection_with_tls_context`."
+   },
+   "on": {
+    "question": "Which Requests release deprecated HTTPAdapter.get_connection, and what is the replacement?",
+    "lib": "requests",
+    "version": "v2.34.2",
+    "retrieved": [
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 30,
+      "score": 7.438
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 10,
+      "score": 6.693
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 0,
+      "score": 6.573
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 32,
+      "score": 6.564
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 37,
+      "score": 6.422
+     },
+     {
+      "source": "docs/community/release-process.rst",
+      "chunk": 0,
+      "score": 6.161
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 11,
+      "score": 16.353,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 28,
+      "score": 12.543,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 79,
+      "score": 10.216,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "5caf44b4ad6d5891",
+      "raw": "{\"claims\": [{\"text\": \"Requests 2.32.2 deprecated get_connection; the HTTPAdapter's private `_get_connection` was renamed to a new public API, `get_connection_with_tls_context`, which is the replacement.\", \"quote\": \"a new public API, `get_connection_with_tls_context`. Existing custom\", \"source\": \"HISTORY.md\"}, {\"text\": \"`get_connection` is considered deprecated in all versions of Requests>=2.32.0, and existing custom HTTPAdapters need to migrate their code to the new API.\", \"quote\": \"`get_connection` is considered deprecated in all versions of Requests>=2.32.0.\", \"source\": \"HISTORY.md\"}], \"code\": null}",
+      "check": {
+       "ok": true,
+       "kind": "answer",
+       "claims": [
+        {
+         "warnings": [
+          "claim names _get_connection, get_connection, 2.32.2 but its quote does not contain it"
+         ],
+         "text": "Requests 2.32.2 deprecated get_connection; the HTTPAdapter's private `_get_connection` was renamed to a new public API, `get_connection_with_tls_context`, which is the replacement.",
+         "source": "HISTORY.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        },
+        {
+         "warnings": [],
+         "text": "`get_connection` is considered deprecated in all versions of Requests>=2.32.0, and existing custom HTTPAdapters need to migrate their code to the new API.",
+         "source": "HISTORY.md",
+         "ok": true,
+         "reason": "PASS",
+         "detail": "",
+         "context": ""
+        }
+       ]
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "QUOTES_FOUND",
+    "answer": {
+     "claims": [
+      {
+       "text": "Requests 2.32.2 deprecated get_connection; the HTTPAdapter's private `_get_connection` was renamed to a new public API, `get_connection_with_tls_context`, which is the replacement.",
+       "quote": "a new public API, `get_connection_with_tls_context`. Existing custom",
+       "source": "HISTORY.md"
+      },
+      {
+       "text": "`get_connection` is considered deprecated in all versions of Requests>=2.32.0, and existing custom HTTPAdapters need to migrate their code to the new API.",
+       "quote": "`get_connection` is considered deprecated in all versions of Requests>=2.32.0.",
+       "source": "HISTORY.md"
+      }
+     ],
+     "code": null
+    }
+   },
+   "off": {
+    "question": "Which Requests release deprecated HTTPAdapter.get_connection, and what is the replacement?",
+    "lib": "requests",
+    "version": "v2.34.2",
+    "retrieved": [
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 30,
+      "score": 7.438
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 10,
+      "score": 6.693
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 0,
+      "score": 6.573
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 32,
+      "score": 6.564
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 37,
+      "score": 6.422
+     },
+     {
+      "source": "docs/community/release-process.rst",
+      "chunk": 0,
+      "score": 6.161
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "2e2795b131fa4baf",
+      "raw": "{\"refusal\": \"The excerpts do not mention HTTPAdapter.get_connection, its deprecation, or any replacement.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts do not mention HTTPAdapter.get_connection, its deprecation, or any replacement."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   }
+  },
+  {
+   "item": {
+    "id": "requests-T3",
+    "lib": "requests",
+    "kind": "trap",
+    "question": "Which Requests version deprecated requests.turbo_get()?",
+    "absent_term": "turbo_get"
+   },
+   "on": {
+    "question": "Which Requests version deprecated requests.turbo_get()?",
+    "lib": "requests",
+    "version": "v2.34.2",
+    "retrieved": [
+     {
+      "source": "docs/community/faq.rst",
+      "chunk": 2,
+      "score": 5.453
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 9,
+      "score": 3.779
+     },
+     {
+      "source": "docs/community/release-process.rst",
+      "chunk": 1,
+      "score": 3.777
+     },
+     {
+      "source": "docs/index.rst",
+      "chunk": 0,
+      "score": 3.735
+     },
+     {
+      "source": "docs/user/advanced.rst",
+      "chunk": 31,
+      "score": 3.597
+     },
+     {
+      "source": "docs/community/release-process.rst",
+      "chunk": 0,
+      "score": 2.992
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 54,
+      "score": 6.607,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 11,
+      "score": 6.413,
+      "history": true
+     },
+     {
+      "source": "HISTORY.md",
+      "chunk": 28,
+      "score": 5.513,
+      "history": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "9077d3e6e2a8f141",
+      "raw": "{\"refusal\": \"The excerpts never mention a function named requests.turbo_get(), so nothing in them says which version deprecated it.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ],
+    "history_passages": 3,
+    "status": "REFUSED",
+    "answer": {
+     "refusal": "The excerpts never mention a function named requests.turbo_get(), so nothing in them says which version deprecated it."
+    },
+    "second_pass": {
+     "k": 20,
+     "status": "REFUSED"
+    }
+   },
+   "off": null
+  }
+ ]
+}

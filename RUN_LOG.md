@@ -122,3 +122,9 @@
 | 2026-12-20T16:37:29 | `ask --lib flask` 'Is the @app.before_first_request decorator still available i' (claude -p default) | REFUSED; record `output/runs/2026-12-20T163729-flask.json` |
 | 2026-12-20T16:37:38 | `ask --lib scikit-learn` 'Does OneHotEncoder still accept the sparse=False parameter i' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T163738-scikit-learn.json` |
 | 2026-12-20T16:39:45 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 126 checks |
+| 2026-12-20T16:48:07 | `scripts/history_eval.py run` | 19 questions; (kind, OFF status, ON status) {('answerable', 'REFUSED', 'REFUSED'): 4, ('answerable', 'QUOTES_FOUND', 'QUOTES_FOUND'): 4, ('trap', '-', 'REFUSED'): 6, ('answerable', 'REFUSED', 'QUOTES_FOUND'): 5}; `reports/history_eval.md` |
+| 2026-12-20T16:49:58 | `ask --lib react.dev` 'Does the latest version of React still require forwardRef() ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T164958-react.dev.json` |
+| 2026-12-20T16:50:10 | `ask --lib tailwindcss.com` 'Is tailwind.config.js still supported in Tailwind CSS v4? Ho' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165010-tailwindcss.com.json` |
+| 2026-12-20T16:50:24 | `ask --lib flask` 'Is the @app.before_first_request decorator still available i' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165024-flask.json` |
+| 2026-12-20T16:51:12 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 132 checks |
+| 2026-12-20T16:51:16 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |

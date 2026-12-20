@@ -252,6 +252,25 @@ def py_userq():
     return f"10 questions: QUOTES_FOUND={c['QUOTES_FOUND']}, REFUSED={c['REFUSED']}, ONBOARD_REFUSED={c['ONBOARD_REFUSED']}"
 
 
+def py_history():
+    d = json.load(open(ROOT / "reports/history_eval_results.json")); rows = [r for rr in d.values() for r in rr]
+    ans = [r for r in rows if r["item"]["kind"] == "answerable"]; trp = [r for r in rows if r["item"]["kind"] == "trap"]
+    return (f"{len(ans)} answerable: changelog OFF answered {sum(r['off']['status'] == 'QUOTES_FOUND' for r in ans)}, ON answered "
+            f"{sum(r['on']['status'] == 'QUOTES_FOUND' for r in ans)}; traps answered with the changelog ON: {sum(r['on']['status'] == 'QUOTES_FOUND' for r in trp)} of {len(trp)}")
+
+
+def py_history_labels():
+    c = Counter(v["label"] for v in json.load(open(ROOT / "data/eval/history_eval_labels.json"))["on_arm_answers"].values())
+    return f"{sum(c.values())} ON answers: {c['SUPPORTED']} supported, {c['WEAK']} weak, {c['WRONG']} wrong"
+
+
+def py_pin():
+    t = (ROOT / "reports/commit_pin_live.txt").read_text()
+    pinned = len(re.findall(r"^registered \S+ at \S+@[0-9a-f]{7} \(pinned to a COMMIT, not a release\)", t, re.M))
+    snap = len(re.findall(r"^docs source: a SNAPSHOT of", t, re.M))
+    return f"{pinned} docs-only repositories pinned to a commit; {snap} answers carried the snapshot notice"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 
