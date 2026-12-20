@@ -1,0 +1,299 @@
+[
+ {
+  "run": "20261220T134223-pydantic",
+  "id": "A09",
+  "lib": "pydantic",
+  "status": "CODE_MISSING_DEPENDENCY",
+  "detail": "ModuleNotFoundError: No module named 'pytest'",
+  "stdout": "",
+  "code": "import pytest\n\nfrom pydantic import BaseModel, field_validator\n\nclass Model(BaseModel):\n    x: int\n\n    @field_validator('x')\n    def val_x(cls, v: int) -> int:\n        return str.lower(v)  # raises a TypeError\n\nwith pytest.raises(TypeError):\n    Model(x=1)"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A02",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "banana=0 foo='hello' bar=BarModel(whatever=123)\nFalse\n",
+  "code": "from pydantic import BaseModel\n\nclass BarModel(BaseModel):\n    whatever: int\n\nclass FooBarModel(BaseModel):\n    banana: float\n    foo: str\n    bar: BarModel\n\nm = FooBarModel(banana=3.14, foo='hello', bar={'whatever': 123})\n\nprint(m.model_copy(update={'banana': 0}))\nprint(id(m.bar) == id(m.model_copy(deep=True).bar))"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A07",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "Model\nTrue\n",
+  "code": "from pydantic import BaseModel, ValidationInfo, field_validator\n\nclass Model(BaseModel):\n    x: int\n\n    @field_validator('x')\n    def val_x(cls, v: int, info: ValidationInfo) -> int:\n        assert info.config is not None\n        print(info.config.get('title'))\n        print(cls.model_fields[info.field_name].is_required())\n        return v\n\nModel(x=1)"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A08",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "values=[1, 2, 3]\n",
+  "code": "from typing import Annotated\n\nfrom pydantic import BaseModel, Field\n\nclass Model(BaseModel):\n    values: list[Annotated[int, Field(ge=0)]]\n\nprint(Model(values=[1, 2, 3]))"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A11",
+  "lib": "pydantic",
+  "status": "CODE_MISSING_DEPENDENCY",
+  "detail": "ModuleNotFoundError: No module named 'pydantic_settings'",
+  "stdout": "",
+  "code": "from pydantic_settings import BaseSettings"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A13",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "{'items': {'type': 'integer'}, 'type': 'array'}\n",
+  "code": "from pydantic import TypeAdapter\n\nadapter = TypeAdapter(list[int])\nassert adapter.validate_python(['1', '2', '3']) == [1, 2, 3]\nprint(adapter.json_schema())"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A15",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "x=10\nint_from_float\n",
+  "code": "from pydantic import BaseModel, ValidationError\n\nclass Model(BaseModel):\n    x: int\n\nprint(Model(x=10.0))\n#> x=10\ntry:\n    Model(x=10.2)\nexcept ValidationError as err:\n    print(err.errors()[0]['type'])\n    #> int_from_float"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A16",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "",
+  "code": "from pydantic import AnyUrl\n\nurl = AnyUrl(url='https://google.com')\nassert not isinstance(url, str)\nassert str(url) == 'https://google.com/'"
+ },
+ {
+  "run": "20261220T134329-pydantic",
+  "id": "A18",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "HelloWorld\n",
+  "code": "from pydantic.alias_generators import to_pascal\n\nprint(to_pascal('hello_world'))"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H01",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "name='Alice' age=30\n",
+  "code": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    name: str\n    age: int\n\njson_data = '{\"name\": \"Alice\", \"age\": 30}'\nuser = User.model_validate_json(json_data)\nprint(user)"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H02",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "1 validation error for list[int]\n1\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='a', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing\n",
+  "code": "from typing import Annotated\n\nfrom pydantic import FailFast, TypeAdapter, ValidationError\n\nta = TypeAdapter(Annotated[list[int], FailFast()])\n\ntry:\n    ta.validate_python([1, 'a', 2, 'b'])\nexcept ValidationError as exc:\n    print(exc)"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H03",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "items=[1, 2, 3]\n",
+  "code": "from pydantic import BaseModel\n\nclass Model(BaseModel):\n    items: list[int]\n\nprint(Model(items=(1, 2, 3)))\n#> items=[1, 2, 3]"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H04",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "x='1'\nx=1\n",
+  "code": "from pydantic import BaseModel, Field\n\nclass Smart(BaseModel):\n    x: int | str  # default union_mode='smart'\n\nclass LeftToRight(BaseModel):\n    x: int | str = Field(union_mode='left_to_right')\n\nprint(Smart(x='1'))\n#> x='1'\nprint(LeftToRight(x='1'))\n#> x=1"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H05",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "id=123\nid=456\n",
+  "code": "from pydantic import BaseModel, Field\n\nclass User(BaseModel):\n    id: int | str = Field(union_mode='left_to_right')\n\nprint(User(id=123))\nprint(User(id='456'))"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H06",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "2 validation errors for User\nid.str\n  Input should be a valid string [type=string_type, input_value=[], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/string_type\nid.int\n  Input should be a valid integer [type=int_type, input_value=[], input_type=list]\n    For ",
+  "code": "from pydantic import BaseModel, Field, ValidationError\n\nclass User(BaseModel):\n    id: str | int = Field(union_mode='left_to_right')\n\ntry:\n    User(id=[])\nexcept ValidationError as e:\n    print(e)"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H09",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "x=123\n1 validation error for MyModel\nx\n  Input should be a valid integer [type=int_type, input_value='123', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_type\n",
+  "code": "from pydantic import BaseModel, ValidationError\n\nclass MyModel(BaseModel):\n    x: int\n\nprint(MyModel.model_validate({'x': '123'}))  # lax mode\n\ntry:\n    MyModel.model_validate({'x': '123'}, strict=True)  # strict mode\nexcept ValidationError as exc:\n    print(exc)"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H10",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "name='John' age=42\n1 validation error for User\nage\n  Input should be a valid integer [type=int_type, input_value='42', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_type\n",
+  "code": "from pydantic import BaseModel, Field, ValidationError\n\nclass User(BaseModel):\n    name: str\n    age: int = Field(strict=True)\n\nuser = User(name='John', age=42)\nprint(user)\n\ntry:\n    User(name='John', age='42')\nexcept ValidationError as e:\n    print(e)"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H11",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "",
+  "code": "from pydantic import ConfigDict, TypeAdapter\n\nta = TypeAdapter('MyInt', config=ConfigDict(defer_build=True))\n\n# some time later, the forward reference is defined\nMyInt = int\n\nta.rebuild()\nassert ta.validate_python(1) == 1"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H12",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "[1, 2, 3]\n{'items': {'type': 'integer'}, 'type': 'array'}\n",
+  "code": "from pydantic import TypeAdapter\n\nadapter = TypeAdapter(list[int])\nprint(adapter.validate_python([1, 2, 3]))\nprint(adapter.json_schema())\n#> {'items': {'type': 'integer'}, 'type': 'array'}"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H14",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "{'user': {'name': 'pydantic'}}\n{'user': {'name': 'pydantic', 'password': 'password'}}\n",
+  "code": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    name: str\n\nclass UserLogin(User):\n    password: str\n\nclass OuterModel(BaseModel):\n    user: User\n\nouter_model = OuterModel(\n    user=UserLogin(name='pydantic', password='password'),\n)\n\nprint(outer_model.model_dump())\n#> {'user': {'name': 'pydantic'}}\nprint(outer_model.model_dump(polymorphic_serialization=True))\n#> {'user': {'name': 'pydantic', 'password': 'password'}}"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H15",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "{'x': 'foo', 'y': 'bar'}\n{'extra': 'allow', 'str_to_lower': True}\n",
+  "code": "from pydantic import BaseModel, ConfigDict\n\nclass Parent(BaseModel):\n    model_config = ConfigDict(extra='allow', str_to_lower=False)\n\nclass Model(Parent):\n    model_config = ConfigDict(str_to_lower=True)\n\n    x: str\n\nm = Model(x='FOO', y='bar')\nprint(m.model_dump())\n#> {'x': 'foo', 'y': 'bar'}\nprint(Model.model_config)\n#> {'extra': 'allow', 'str_to_lower': True}"
+ },
+ {
+  "run": "20261220T135456-pydantic",
+  "id": "H16",
+  "lib": "pydantic",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "a=1\n",
+  "code": "from typing import Any\n\nfrom pydantic import BaseModel\n\nclass Model(BaseModel):\n    a: Any\n\nmodel = Model(a=1)\nprint(model)"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F01",
+  "lib": "flask",
+  "status": "CODE_UNSAFE",
+  "detail": "not run: calls .run()",
+  "stdout": "",
+  "code": "from flask import Flask\n\napp = Flask(__name__)\n\nif __name__ == \"__main__\":\n    app.run(debug=True)"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F03",
+  "lib": "flask",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "f4ee06b16d81c9943b57e9b3679c2c6bf5d53fd19ab2fcdf032d440692c77ff2\n",
+  "code": "import secrets\nprint(secrets.token_hex())\n\n# then in your app:\n# app.secret_key = '<generated value>'\n# or in config: SECRET_KEY = '<generated value>'"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F04",
+  "lib": "flask",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "",
+  "code": "from datetime import timedelta\nfrom flask import Flask\n\napp = Flask(__name__)\n\n# As an int (seconds)\napp.config.update(PERMANENT_SESSION_LIFETIME=600)\n\n# Or as a timedelta\napp.config.update(PERMANENT_SESSION_LIFETIME=timedelta(minutes=10))"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F05",
+  "lib": "flask",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "",
+  "code": "from flask import Flask\n\napp = Flask(__name__)\napp.config['MAX_CONTENT_LENGTH'] = 16 * 1000 * 1000"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F07",
+  "lib": "flask",
+  "status": "CODE_INCOMPLETE",
+  "detail": "NameError: name 'app' is not defined",
+  "stdout": "",
+  "code": "app.config.update(\n    SESSION_COOKIE_SECURE=True,\n)"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F09",
+  "lib": "flask",
+  "status": "CODE_INCOMPLETE",
+  "detail": "NameError: name 'app' is not defined",
+  "stdout": "",
+  "code": "def handle_bad_request(e):\n    return 'bad request!', 400\n\napp.register_error_handler(400, handle_bad_request)"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F10",
+  "lib": "flask",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "",
+  "code": "import werkzeug.exceptions\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.errorhandler(werkzeug.exceptions.BadRequest)\ndef handle_bad_request(e):\n    return 'bad request!', 400\n\n# or, without the decorator\n# app.register_error_handler(400, handle_bad_request)"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F12",
+  "lib": "flask",
+  "status": "CODE_INCOMPLETE",
+  "detail": "NameError: name 'Blueprint' is not defined",
+  "stdout": "",
+  "code": "parent = Blueprint('parent', __name__, url_prefix='/parent')\nchild = Blueprint('child', __name__, url_prefix='/child')\nparent.register_blueprint(child)\napp.register_blueprint(parent)\n\nurl_for('parent.child.create')  # /parent/child/create"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F13",
+  "lib": "flask",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "",
+  "code": "from flask import Flask, Blueprint\n\napp = Flask(__name__)\nparent = Blueprint('parent', __name__, subdomain='parent')\nchild = Blueprint('child', __name__, subdomain='child')\nparent.register_blueprint(child)\napp.register_blueprint(parent)"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F14",
+  "lib": "flask",
+  "status": "CODE_OK",
+  "detail": "exited 0 with DeprecationWarning as error",
+  "stdout": "",
+  "code": "from flask import Flask, Blueprint\n\napp = Flask(__name__)\nparent = Blueprint('parent', __name__, url_prefix='/parent')\nchild = Blueprint('child', __name__, url_prefix='/child')\n\n@parent.before_request\ndef parent_before():\n    pass  # runs for requests handled by parent and child\n\nparent.register_blueprint(child)\napp.register_blueprint(parent)"
+ },
+ {
+  "run": "20261220T140725-flask",
+  "id": "F16",
+  "lib": "flask",
+  "status": "CODE_MISSING_DEPENDENCY",
+  "detail": "ModuleNotFoundError: No module named 'pytest'",
+  "stdout": "",
+  "code": "import pytest\nfrom my_project import create_app\n\n@pytest.fixture()\ndef app():\n    app = create_app()\n    app.config.update({\n        \"TESTING\": True,\n    })\n    yield app\n\n@pytest.fixture()\ndef client(app):\n    return app.test_client()"
+ }
+]

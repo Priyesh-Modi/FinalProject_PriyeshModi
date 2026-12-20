@@ -8,6 +8,20 @@ from .quotes import check_answer
 from .snapshot import SnapshotError, load_snapshot, manifest
 
 
+def code_check(lib: dict, code: str, root, runner=None) -> dict:
+    """Run a snippet against the pinned version, or say plainly why it was not run."""
+    from .coderun import pip_spec, run_snippet, venv_python
+    spec = pip_spec(lib)
+    if spec is None:
+        return {"status": "CODE_NOT_RUN", "detail": f"no pip mapping for {lib['name']} yet (not implemented)", "stdout": "", "stderr": ""}
+    try:
+        py = venv_python(spec, root / "data" / "venvs")
+    except Exception as e:  # network down, bad pin, no venv module
+        return {"status": "CODE_NOT_RUN", "detail": f"could not build venv for {spec}: {e}", "stdout": "", "stderr": ""}
+    r = (runner or run_snippet)(code, py, lib_module=lib["pip"]); r["ran_against"] = spec
+    return r
+
+
 def _ask(a) -> int:
     import datetime, pathlib
     from .agent import Agent
@@ -21,6 +35,8 @@ def _ask(a) -> int:
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
     res = Agent(a.lib, lib["tag"], pages, model).ask(a.question)
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
+    if a.run_code and (res.get("answer") or {}).get("code"):
+        res["code_check"] = code_check(lib, res["answer"]["code"], root)
     res["date"] = datetime.datetime.now().isoformat(timespec="seconds")
     out = root / "output/runs"; out.mkdir(parents=True, exist_ok=True)
     f = out / f"{res['date'].replace(':','')}-{a.lib}.json"; f.write_text(json.dumps(res, indent=2))
@@ -41,7 +57,11 @@ def _ask(a) -> int:
                 print(f"- {c['text']}\n    > {c['quote']}\n    ({c['source']})")
                 if h: print(f"    table header (found by the checker): {h}")
                 for w in k.get("warnings", []): print(f"    WARNING: {w}")
-            if ans.get("code"): print("\ncode (NOT yet run-checked):\n" + ans["code"])
+            if ans.get("code"):
+                cc = res.get("code_check")
+                print("\ncode (" + (f"{cc['status']}: {cc['detail']}; ran against {cc.get('ran_against', '-')}. "
+                      "This shows it ran, not that it is correct" if cc else "NOT run-checked; use --run-code") + "):\n" + ans["code"])
+                if cc and cc.get("stdout"): print("output:\n" + cc["stdout"].rstrip())
         elif res["status"] == "REFUSED": print(ans["refusal"])
         elif res["status"] == "REJECTED":
             print("The model's answer failed the quote check twice, so it is not shown as an answer:")
@@ -67,6 +87,8 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--lib", required=True, help="name in data/libraries.lock.json")
     q.add_argument("--replay", help="recorded replies JSON (offline; no model)")
     q.add_argument("--model", help="model name passed to claude -p")
+    q.add_argument("--run-code", action="store_true",
+                   help="run the answer's snippet in a throwaway venv with the library pinned (guarded, NOT a sandbox)")
     q.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:

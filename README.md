@@ -13,7 +13,7 @@ A command-line tool that answers coding questions from a library's official docs
 | Quote checker (`src/pinned_docs/quotes.py`) + mutation harness | built |
 | BM25 retrieval, prompt contract, `ask` CLI via `claude -p` (one retry, then REJECTED) | built; 1 real question run so far, no eval yet |
 | Version detection from `requirements.txt` | **not implemented yet** |
-| Run-the-code check | **not implemented yet** |
+| Run-the-code check (`--run-code`, opt-in; `src/pinned_docs/coderun.py`) | built for pydantic and flask only; other libraries report `CODE_NOT_RUN` |
 | Eval set and baseline comparison | **not implemented yet** |
 
 ## 2. How to run it (clean clone, no model, no network needed for tests)
@@ -71,6 +71,12 @@ Again the plain model was at least as accurate. **The status is `QUOTES_FOUND` (
 | Plain model | 19/23 | 23/23 (the 4 "fails" were scorer misses) |
 
 The plain model has matched or beaten the agent on all three question sets. Across the 42 claims, I found 8 whose quote does not fully back them. The claim-vs-quote warnings flagged 13 claims and caught 4 of those 8 (they missed 4), so **recall was 50% on this clean set**; 9 of the 13 flags were fine in substance. In 8 of 16 verified answers, at least one claim was not fully backed by its quote.
+
+### Run-the-code check
+`pinned-docs ask --lib pydantic --run-code "..."` runs the answer's snippet in a throwaway venv with the library pinned to the exact version (e.g. `pydantic==2.14.1`), with `DeprecationWarning` treated as an error, in a temp directory with a stripped environment and a timeout. **It is not a sandbox.** A static guard refuses snippets that import `subprocess`/network modules, write files, call `eval`/`exec`/`open`, or start servers, but names built at run time get past it (a test documents this gap). Use a container for untrusted input. A pass means "ran under that version without error", **not** "correct".
+
+Known-answer tests (`tests/test_coderun.py`, network ones need `PINNED_NET_TESTS=1`): against real `pydantic==2.14.1`, `model_dump()` runs clean, the v1 `.dict()` is caught as a deprecation, and an invented `model_to_yaml()` is an error.
+On the 33 snippets in my saved agent answers (`scripts/code_check_eval.py`, `reports/code_check_eval.json`): 26 ran OK, 3 need another package (`pytest`, `pydantic_settings`), 3 are doc fragments that use names they never define, 1 was refused as unsafe (`app.run()`). **None failed because of a wrong or deprecated API.** 3 of the 26 print and assert nothing, so they show only that the code imports and constructs. The answers were not written to trigger failures, so this does not show the check *would* catch a wrong answer in the wild; the known-answer tests do.
 
 ### Claim-vs-quote warnings
 (Pydantic numbers below are from the set the check was designed on and are optimistic; see the Flask numbers above.)

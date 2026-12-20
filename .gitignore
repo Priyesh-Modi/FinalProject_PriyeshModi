@@ -7,3 +7,4 @@ __pycache__/
 data/snapshots/
 output/
 *.egg-info/
+data/venvs/

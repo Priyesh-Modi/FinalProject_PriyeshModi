@@ -1,0 +1,131 @@
+import os
+import sys
+from pathlib import Path
+
+import pytest
+
+from pinned_docs.coderun import pip_spec, run_snippet, unsafe_reason, venv_python
+
+PY = sys.executable
+
+
+def st(code, **kw): return run_snippet(code, PY, **kw)["status"]
+
+
+def test_clean_snippet_is_ok():
+    r = run_snippet("print(1 + 1)", PY); assert r["status"] == "CODE_OK" and r["stdout"].strip() == "2"
+
+
+def test_exception_is_code_error():
+    r = run_snippet("1 / 0", PY); assert r["status"] == "CODE_ERROR" and "ZeroDivisionError" in r["detail"]
+
+
+def test_syntax_error_is_code_error_not_unsafe():
+    assert st("def f(:\n  pass") == "CODE_ERROR"
+
+
+def test_deprecation_warning_fails_the_snippet():
+    assert st("import warnings\nwarnings.warn('old name', DeprecationWarning)\n") == "CODE_DEPRECATION"
+
+
+def test_other_warnings_do_not_fail_it():
+    assert st("import warnings\nwarnings.warn('hmm', UserWarning)\n") == "CODE_OK"
+
+
+def test_timeout():
+    assert st("while True:\n    pass\n", timeout=2) == "CODE_TIMEOUT"
+
+
+@pytest.mark.parametrize("code", [
+    "import subprocess\nsubprocess.run(['ls'])",
+    "import socket",
+    "from urllib.request import urlopen",
+    "import os\nos.system('echo hi')",
+    "eval('1+1')",
+    "open('x.txt', 'w').write('x')",
+    "app.run()",
+    "from pathlib import Path\nPath('x').write_text('x')",
+])
+def test_unsafe_snippets_are_refused_and_not_run(code):
+    assert st(code) == "CODE_UNSAFE"
+
+
+def test_asyncio_run_is_allowed():
+    assert st("import asyncio\nasyncio.run(asyncio.sleep(0))") == "CODE_OK"
+
+
+def test_api_key_is_not_visible_to_the_snippet(monkeypatch):
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-not-real")
+    r = run_snippet("import os\nprint(os.environ.get('ANTHROPIC_API_KEY'))", PY)
+    assert r["stdout"].strip() == "None"
+
+
+def test_runs_in_a_temp_directory_not_the_repo():
+    r = run_snippet("import os\nprint(os.getcwd())", PY)
+    assert str(Path(__file__).resolve().parents[1]) not in r["stdout"]
+
+
+def test_KNOWN_GAP_guard_is_not_a_sandbox_dynamic_access_gets_through():
+    # Documented limit, not a feature: a static guard cannot see names built at run time.
+    sneaky = "b = __builtins__\nf = getattr(b, 'ev' + 'al')\nprint(f('1+1'))"
+    assert unsafe_reason(sneaky) is None
+
+
+def test_pip_spec_strips_v_and_needs_a_mapping():
+    assert pip_spec({"pip": "pydantic", "tag": "v2.14.1"}) == "pydantic==2.14.1"
+    assert pip_spec({"tag": "3.1.3"}) is None
+
+
+# --- known-answer tests against the REAL pinned library: need network + pip, so opt-in ---
+net = pytest.mark.skipif(os.environ.get("PINNED_NET_TESTS") != "1", reason="set PINNED_NET_TESTS=1 (installs pydantic==2.14.1)")
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture(scope="module")
+def pyd():
+    return venv_python("pydantic==2.14.1", ROOT / "data" / "venvs")
+
+
+@net
+def test_pydantic_new_name_runs(pyd):
+    code = "from pydantic import BaseModel\nclass M(BaseModel):\n    x: int\nprint(M(x=1).model_dump())"
+    r = run_snippet(code, pyd); assert r["status"] == "CODE_OK" and "{'x': 1}" in r["stdout"]
+
+
+@net
+def test_pydantic_v1_name_is_caught_as_deprecation(pyd):
+    code = "from pydantic import BaseModel\nclass M(BaseModel):\n    x: int\nprint(M(x=1).dict())"
+    assert run_snippet(code, pyd)["status"] == "CODE_DEPRECATION"
+
+
+@net
+def test_pydantic_nonexistent_method_is_an_error(pyd):
+    code = "from pydantic import BaseModel\nclass M(BaseModel):\n    x: int\nM(x=1).model_to_yaml()"
+    assert run_snippet(code, pyd)["status"] == "CODE_ERROR"
+
+
+def test_code_check_reports_not_run_when_library_has_no_pip_mapping(tmp_path):
+    from pinned_docs.cli import code_check
+    r = code_check({"name": "django", "tag": "6.1.4"}, "print(1)", tmp_path)
+    assert r["status"] == "CODE_NOT_RUN" and "not implemented" in r["detail"]
+
+
+def test_code_check_reports_not_run_when_venv_cannot_be_built(tmp_path, monkeypatch):
+    import pinned_docs.coderun as cr
+    from pinned_docs.cli import code_check
+    monkeypatch.setattr(cr, "venv_python", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("offline")))
+    r = code_check({"name": "x", "pip": "x", "tag": "1.0"}, "print(1)", tmp_path)
+    assert r["status"] == "CODE_NOT_RUN" and "offline" in r["detail"]
+
+
+def test_undefined_name_is_incomplete_not_a_wrong_api():
+    assert run_snippet("app.config.update(X=1)", PY)["status"] == "CODE_INCOMPLETE"
+
+
+def test_missing_third_party_module_is_a_dependency_not_an_api_error():
+    assert run_snippet("import not_a_real_pkg_xyz", PY, lib_module="pydantic")["status"] == "CODE_MISSING_DEPENDENCY"
+
+
+def test_missing_module_under_the_librarys_own_name_stays_a_real_error():
+    r = run_snippet("import json.not_a_submodule", PY, lib_module="json")
+    assert r["status"] == "CODE_ERROR"          # made-up import inside the pinned library
