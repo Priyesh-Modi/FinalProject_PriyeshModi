@@ -20,20 +20,23 @@ Each gate has a failure path. A gate with no failure path is decoration; the adv
 **G0. Snapshot gate.** The library has a lock entry with `status` `ok`, and a manifest of at least 5 pages and 5,000 words.
 Failure path: status `suspect_small` or `error`, STOP. Do not ask questions against it; report the manifest numbers.
 
-**G1. Retrieval gate.** The question has at least 2 word tokens and at least one chunk matches it.
+**G1. Version gate (only with `--project DIR`).** The version your project's dependency files give for this library is compared with the pinned docs' version.
+Failure path: status `VERSION_MISMATCH` (a different minor or major version, or a declared range that excludes the pinned version): the model is **not called**; print the detail and the `pinned-docs add ... --tag <your version> --name <lib>@<version>` command that pins the right docs. Proceeds with a warning only on `--allow-version-mismatch`. Without `--project` the version is **unchecked**: say so.
+
+**G2. Retrieval gate.** The question has at least 2 word tokens and at least one chunk matches it.
 Failure path: status `NO_CONTEXT`; the model is **not called**; tell the user the question was empty or the docs returned nothing. (A question with real words always retrieves the 6 best chunks however weak, so a weak match still reaches the model.)
 
-**G2. Contract gate.** The model reply contains a JSON object with either `refusal` or a non-empty `claims` list.
+**G3. Contract gate.** The model reply contains a JSON object with either `refusal` or a non-empty `claims` list.
 Failure path: retry once with the reason; if it fails again, status `REJECTED` and **no claim is shown as an answer**.
 
-**G3. Quote gate.** Every claim's `quote` appears verbatim (whitespace-normalised only) on its cited `source` page, is at least 20 characters with 3 word tokens (a table row needs 2 tokens and a header the checker can find).
+**G4. Quote gate.** Every claim's `quote` appears verbatim (whitespace-normalised only) on its cited `source` page, is at least 20 characters with 3 word tokens (a table row needs 2 tokens and a header the checker can find).
 Failure path: retry once with the checker's verdict; if any quote still fails, status `REJECTED`.
 
-**G4. Code gate (only with `--run-code`).** A guarded, sandboxed run of the snippet against the pinned version, with `DeprecationWarning` as an error.
+**G5. Code gate (only with `--run-code`).** A guarded, sandboxed run of the snippet against the pinned version, with `DeprecationWarning` as an error.
 Success is `CODE_OK` (it ran; that is all it means).
 Failure path: statuses `CODE_ERROR`, `CODE_DEPRECATION`, `CODE_INCOMPLETE`, `CODE_MISSING_DEPENDENCY`, `CODE_TIMEOUT`, `CODE_UNSAFE`, `CODE_NOT_RUN`. With no OS sandbox the run is refused (`CODE_NOT_RUN`) unless `--allow-unsandboxed`. Report the status; never describe a failing snippet as working.
 
-**G5. Ethics gate (before any commit, push or reported run).** `scripts/ethics_gate.py` exits 0.
+**G6. Ethics gate (before any commit, push or reported run).** `scripts/ethics_gate.py` exits 0.
 Failure path: exit code 1 means the run does not happen: fix the listed failures, do not edit the gate to pass.
 
 *Advisory, not a gate:* claim-vs-quote **warnings** (names the claim uses that its quote lacks; a quote cut off mid-sentence; low content-word overlap). They do not reject anything. Print every warning next to its claim. Their measured recall on Flask was 5 of 8 real problems, so a claim with no warning is not thereby supported.
@@ -42,6 +45,9 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | Command (verbatim) | Does |
 |---|---|
 | `python3 scripts/fetch_snapshots.py --only <lib>` | pins and sparse-clones a library's docs; writes `data/libraries.lock.json` |
+| `.venv/bin/pinned-docs add <owner/repo or git URL> [--tag T] [--name N] [--docs D] [--suffixes S] [--no-pypi] [--force]` | onboards any library whose docs are text files in a git repo: finds the latest stable tag and the docs folder, fetches, sanity-checks, registers; **refuses with a reason** when it cannot |
+| `.venv/bin/pinned-docs versions <project-dir>` | which version of each registered library the project uses vs the pinned docs |
+| `.venv/bin/pinned-docs ask --lib <lib> --project <project-dir> [--allow-version-mismatch] "<question>"` | the pipeline with the version gate |
 | `.venv/bin/pinned-docs manifest <snapshot-dir> --docs-subdir <dir>` | page count, word count, content hash |
 | `.venv/bin/pinned-docs ask --lib <lib> "<question>"` | the full pipeline; writes `output/runs/*.json` and a `RUN_LOG.md` row |
 | `.venv/bin/pinned-docs ask --lib <lib> --replay <file> "<question>"` | same, with recorded model replies (offline) |
@@ -52,12 +58,12 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `python3 scripts/ethics_gate.py --log` | privacy and honesty gate |
 | `python3 scripts/check_pair.py` | recipe/card/code drift check |
 
-**No stored script exists** for: version detection from `requirements.txt` / `pyproject.toml`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
+**No stored script exists** for: documentation that is not text files in a git repo (generated API docs such as rustdoc/Javadoc/typedoc, notebooks, AsciiDoc, websites); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
 
 ## 5. Workflow
 1. Read section 2 in order.
 2. Run `.venv/bin/pytest -q` and `python3 scripts/ethics_gate.py`. If either fails: STOP.
-3. Check G0 for the library. If the user's installed version is not the pinned tag, **say so before answering**: no version detection exists, so a mismatch is invisible to the tool.
+3. Check G0 for the library. Run `.venv/bin/pinned-docs versions <project-dir>` or pass `--project`. If the user's version is not the pinned tag and `--project` was not given, **say so before answering**: without it a mismatch is invisible. If the library is not registered, onboard it with `pinned-docs add`; if that refuses, report the refusal reason and stop.
 4. Run `.venv/bin/pinned-docs ask --lib <lib> "<question>"`.
 5. Report the printed status, every claim with its quote and source, and every WARNING, verbatim.
 6. For code, only if asked: add `--run-code`; report the code status and that "ran" is not "correct".
@@ -75,4 +81,4 @@ Run all before reporting results: `.venv/bin/pytest -q`; `python3 scripts/ethics
 Every run appends a row to `RUN_LOG.md`: `| <ISO time> | <command> | <status or counts>; record <path> |`. The scripts do this themselves (`--log` for the gate); if you ran something by hand, add the row and mark it `(manual)`. Every working session adds a dated `FRICTIONAL.md` entry with the five labelled rows: **Attempts**, **Friction and response**, **Human and AI contributions**, **Learning and uncertainty**, **Evidence** (commit hashes, file paths). Say what actually happened; a failed attempt counts. Never commit `output/`, `data/snapshots/`, `data/venvs/`, `.env`.
 
 ## 9. Stop conditions
-STOP and report when: any test or the ethics gate fails; a snapshot is `suspect_small`; the user asks about a version other than the pinned one and no snapshot for it exists; a model reply fails G2 or G3 twice; `--run-code` has no sandbox and the user has not allowed `--allow-unsandboxed`; a number you are about to print has no source file or script; you are asked to certify honesty or sign the attestation (a human signs it); a step needs a credential or API key (none is ever used: model calls go through `claude -p` only).
+STOP and report when: any test or the ethics gate fails; a snapshot is `suspect_small`; `pinned-docs add` refuses a library (its docs are not text files in a git repo, or are too small); status `VERSION_MISMATCH` and the user has not pinned their version or allowed the mismatch; a model reply fails G2 or G3 twice; `--run-code` has no sandbox and the user has not allowed `--allow-unsandboxed`; a number you are about to print has no source file or script; you are asked to certify honesty or sign the attestation (a human signs it); a step needs a credential or API key (none is ever used: model calls go through `claude -p` only).

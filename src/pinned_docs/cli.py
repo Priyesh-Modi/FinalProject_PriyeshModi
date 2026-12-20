@@ -8,6 +8,19 @@ from .quotes import check_answer
 from .snapshot import SnapshotError, load_snapshot, manifest
 
 
+def _versions(a) -> int:
+    import pathlib
+    from .versions import version_check
+    root = pathlib.Path(__file__).resolve().parents[2]
+    lock = json.load(open(root / "data/libraries.lock.json"))["libraries"]
+    print(f"{'library':24} {'pinned docs':14} {'your project':28} verdict")
+    for lib in lock:
+        vc = version_check(lib, a.project); f = vc["found"]
+        print(f"{lib['name']:24} {lib['tag']:14} {(f['version'] + ' (' + f['kind'] + ', ' + f['source'] + ')') if f else '-':28} {vc['verdict']}")
+    print("\nOnly libraries your project actually lists are meaningful; NOT_LISTED means it was not found in its dependency files.")
+    return 0
+
+
 def _add(a) -> int:
     import pathlib
     from .onboard import OnboardError, onboard
@@ -24,7 +37,8 @@ def _add(a) -> int:
     if r["candidates"]: print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
     print(f"  code check  : {'pip package ' + r['pip'] if r['pip'] else 'not available (no Python package found or --no-pypi); answers still work'}")
-    if r["tag_how"] == "loose": print("  NOTE: the tag matched only a looser monorepo-style pattern; check it, or pass --tag")
+    if r["tag_how"] not in ("strict", "given"):
+        print(f"  NOTE: tag scheme is '{r['tag_how']}' (a monorepo-style tag); check it is the right package, or pass --tag")
     print(f"  try         : .venv/bin/pinned-docs ask --lib {r['name']} \"your question\"")
     from .runlog import log_run
     log_run(f"pinned-docs add {a.repo}", f"registered {r['name']} {r['tag']}: {m['pages']} pages, docs={r['docs']} {r['suffixes']}")
@@ -54,9 +68,27 @@ def _ask(a) -> int:
     if a.lib not in lock:
         print(f"ERROR: unknown library {a.lib!r}; known: {', '.join(sorted(lock))}", file=sys.stderr); return 2
     lib = lock[a.lib]
+    vcheck = None
+    if a.project:
+        from .versions import version_check
+        vcheck = version_check(lib, a.project)
+        if vcheck["blocks"] and not a.allow_version_mismatch:
+            res = {"question": a.question, "lib": a.lib, "version": lib["tag"], "retrieved": [], "attempts": [], "status": "VERSION_MISMATCH",
+                   "version_check": vcheck, "model": "not called",
+                   "date": datetime.datetime.now().isoformat(timespec="seconds")}
+            out = root / "output/runs"; out.mkdir(parents=True, exist_ok=True)
+            f = out / f"{res['date'].replace(':','')}-{a.lib}.json"; f.write_text(json.dumps(res, indent=2))
+            from .runlog import log_run
+            log_run(f"pinned-docs ask --lib {a.lib} --project ...", f"VERSION_MISMATCH ({vcheck['verdict']}); model not called; record `{f.relative_to(root)}`")
+            print(f"[VERSION_MISMATCH] {a.lib}: the pinned docs ({lib['tag']}) may not describe what your project uses. The model was not called.")
+            print(f"  {vcheck['detail']}")
+            if vcheck.get("fix"): print(f"  to get docs for your version:  {vcheck['fix']}")
+            print("  to answer from the pinned docs anyway:  add --allow-version-mismatch")
+            return 1
     pages = load_snapshot(root / "data/snapshots" / a.lib, lib["docs"], tuple(lib.get("suffixes", [".md", ".mdx", ".rst"])))
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
     res = Agent(a.lib, lib["tag"], pages, model).ask(a.question)
+    res["version_check"] = vcheck or {"verdict": "NOT_CHECKED", "detail": "no --project given"}
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
     if a.run_code and (res.get("answer") or {}).get("code"):
         res["code_check"] = code_check(lib, res["answer"]["code"], root, sandbox="auto" if a.allow_unsandboxed else "require")
@@ -68,6 +100,8 @@ def _ask(a) -> int:
     if a.json: print(json.dumps(res, indent=2))
     else:
         print(f"[{res['status']}] {a.lib} {lib['tag']}  (record: {f.relative_to(root)})")
+        if vcheck is None: print("version not checked: pass --project DIR to compare the docs' version with the one your project uses")
+        else: print(f"version check: {vcheck['verdict']}: {vcheck['detail']}" + ("  (answering anyway)" if vcheck["blocks"] else ""))
         ans = res.get("answer") or {}
         nwarn = sum(bool(k.get("warnings")) for a_ in res["attempts"][-1:] for k in a_.get("check", {}).get("claims", []))
         if res["status"] == "QUOTES_FOUND" and nwarn:
@@ -112,6 +146,8 @@ def main(argv: list[str] | None = None) -> int:
     ad.add_argument("--suffixes", help="comma-separated, e.g. .md,.rst (skips detection of file types)")
     ad.add_argument("--no-pypi", action="store_true", help="do not look the name up on PyPI (offline)")
     ad.add_argument("--force", action="store_true", help="replace an existing registration of the same name")
+    vv = sub.add_parser("versions", help="show which version of each registered library a project uses, vs the pinned docs")
+    vv.add_argument("project", help="a project folder with requirements.txt / pyproject.toml / package.json / go.mod / lockfiles")
     q = sub.add_parser("ask", help="answer a question from a pinned snapshot, with checked quotes")
     q.add_argument("question")
     q.add_argument("--lib", required=True, help="name in data/libraries.lock.json")
@@ -121,6 +157,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="run the answer's snippet in a throwaway venv with the library pinned (guarded, NOT a sandbox)")
     q.add_argument("--allow-unsandboxed", action="store_true",
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
+    q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
+    q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")
     q.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:
@@ -129,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.cmd == "add":
             return _add(a)
+        if a.cmd == "versions":
+            return _versions(a)
         if a.cmd == "ask":
             return _ask(a)
         pages = load_snapshot(a.snapshot, a.docs_subdir, tuple(a.suffixes.split(",")))

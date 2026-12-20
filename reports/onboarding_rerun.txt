@@ -1,0 +1,38 @@
+$ pinned-docs add sveltejs/svelte --force
+registered svelte at svelte@5.63.0 (tag chosen: repo-name-prefix)
+  docs folder : documentation/docs  (108 files; file types ['.md'])
+  considered  : [('documentation', 111), ('documentation/docs', 108)]; descended via ['documentation/docs']
+  snapshot    : 108 pages, 59518 words, sha256 e8359b8d1f70...
+  code check  : not available (no Python package found or --no-pypi); answers still work
+  NOTE: tag scheme is 'repo-name-prefix' (a monorepo-style tag); check it is the right package, or pass --tag
+  try         : .venv/bin/pinned-docs ask --lib svelte "your question"
+[exit 0]
+
+$ pinned-docs add tokio-rs/axum --force
+registered axum at axum-v0.8.9 (tag chosen: repo-name-prefix)
+  docs folder : axum/src/docs  (21 files; file types ['.md'])
+  considered  : [('axum/src/docs', 21)]
+  snapshot    : 21 pages, 10556 words, sha256 4a9ca037cf64...
+  code check  : not available (no Python package found or --no-pypi); answers still work
+  NOTE: tag scheme is 'repo-name-prefix' (a monorepo-style tag); check it is the right package, or pass --tag
+  try         : .venv/bin/pinned-docs ask --lib axum "your question"
+[exit 0]
+
+$ pinned-docs add axios/axios --force
+registered axios at v1.22.0 (tag chosen: strict)
+  docs folder : docs/pages/advanced  (25 files; file types ['.md'])
+  considered  : [('docs', 32)]; descended via ['docs/pages', 'docs/pages/advanced']
+  snapshot    : 25 pages, 22584 words, sha256 852aa06bb672...
+  code check  : not available (no Python package found or --no-pypi); answers still work
+  try         : .venv/bin/pinned-docs ask --lib axios "your question"
+[exit 0]
+
+$ pinned-docs add spring-projects/spring-boot --force
+REFUSED (nothing registered): the documentation here is mostly .adoc (217 files vs 19 readable ones); that format is not supported yet, so nothing was registered
+[exit 0]
+
+registered axios at v1.22.0 (tag chosen: strict)
+  docs folder : docs/pages  (31 files; file types ['.md'])
+  considered  : [('docs', 32)]; descended via ['docs/pages']
+  snapshot    : 34 pages, 27683 words, sha256 4d3b044124ac...
+  code check  : not available (no Python package found or --no-pypi); answers still work

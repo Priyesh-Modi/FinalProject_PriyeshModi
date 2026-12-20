@@ -93,20 +93,59 @@ def test_too_small_docs_are_refused_and_not_registered(tmp_path):
 
 def test_unsupported_asciidoc_only_docs_are_refused(tmp_path):
     repo = make_repo(tmp_path, pages("docs", 8, ".adoc"))
-    with pytest.raises(OnboardError, match="no docs folder found"): onboard(str(repo), root_of(tmp_path), use_pypi=False)
+    with pytest.raises(OnboardError, match="no docs folder found"): onboard(str(repo), root_of(tmp_path), use_pypi=False)   # fewer than 10: generic reason
 
 
-def test_tag_choice_prefers_strict_and_ignores_monorepo_tags():
+def test_tag_choice_ignores_other_packages_tags():
     refs = ["refs/tags/v1.2.0", "refs/tags/v1.10.0", "refs/tags/core-v9.9.9", "refs/tags/v2.0.0rc1", "refs/tags/v1.10.0^{}"]
-    assert pick_tag(refs) == ("v1.10.0", "strict")
+    assert pick_tag(refs, "pydantic") == ("v1.10.0", "strict")          # core-v9.9.9 is another package
 
 
-def test_loose_tag_pattern_is_used_only_as_a_flagged_fallback():
-    assert pick_tag(["refs/tags/svelte-5.1.2", "refs/tags/svelte-4.0.0"]) == ("svelte-5.1.2", "loose")
+def test_project_that_changed_its_tag_scheme_gets_the_newest_not_the_old_scheme():
+    svelte = ["refs/tags/v3.59.2", "refs/tags/svelte@5.1.2", "refs/tags/svelte@5.63.0", "refs/tags/@sveltejs/kit@2.0.0"]
+    assert pick_tag(svelte, "svelte") == ("svelte@5.63.0", "repo-name-prefix")
+    axum = ["refs/tags/v0.4.0", "refs/tags/axum-v0.8.8", "refs/tags/axum-v0.8.9", "refs/tags/axum-core-v0.5.0"]
+    assert pick_tag(axum, "axum") == ("axum-v0.8.9", "repo-name-prefix")
+
+
+def test_plain_tags_still_win_when_they_are_newer_than_prefixed_ones():
+    assert pick_tag(["refs/tags/v2.0.0", "refs/tags/foo-1.0.0"], "foo") == ("v2.0.0", "strict")
+
+
+def test_foreign_prefix_is_used_only_as_a_flagged_last_resort():
+    assert pick_tag(["refs/tags/svelte-5.1.2", "refs/tags/svelte-4.0.0"]) == ("svelte-5.1.2", "other-prefix-unverified")
 
 
 def test_no_tags_is_refused():
-    with pytest.raises(OnboardError, match="no stable release tag"): pick_tag(["refs/tags/nightly", "refs/tags/v1.0.0-rc1"])
+    with pytest.raises(OnboardError, match="no stable release tag"): pick_tag(["refs/tags/nightly", "refs/tags/v1.0.0-rc1"], "x")
+
+
+def test_translations_beside_root_english_are_dropped_even_without_an_en_folder():
+    files = list(pages("docs/pages", 10)) + list(pages("docs/es/pages", 30)) + list(pages("docs/fr/pages", 30)) + list(pages("docs/zh/pages", 30))
+    r = choose_docs(files)
+    assert r["docs"] == "docs/pages" and r["files"] == 10          # axios layout
+
+
+def test_does_not_drop_sibling_sections_when_one_is_merely_the_largest():
+    files = (list(pages("docs/pages/advanced", 25)) + list(pages("docs/pages/getting-started", 5)) + list(pages("docs/pages/misc", 4))
+             + list(pages("docs/es/pages", 30)) + list(pages("docs/fr/pages", 30)) + list(pages("docs/zh/pages", 30)))
+    r = choose_docs(files)
+    assert r["docs"] == "docs/pages" and r["files"] == 34          # axios layout: all three sections kept
+
+
+def test_a_folder_of_only_language_dirs_is_not_emptied():
+    files = list(pages("docs/de", 8)) + list(pages("docs/fr", 8)) + list(pages("docs/es", 8))
+    assert choose_docs(files)["files"] == 24
+
+
+def test_never_narrows_the_docs_to_a_tutorial_folder():
+    files = list(pages("site/content/tutorial", 90)) + list(pages("site/content/docs", 6))
+    assert choose_docs(files)["docs"] == "site/content"
+
+
+def test_asciidoc_docs_are_refused_with_the_true_reason(tmp_path):
+    files = list(pages("documentation/docs", 15, ".adoc")) + ["documentation/docs/stray.md"]
+    with pytest.raises(OnboardError, match=r"\.adoc.*not supported yet"): choose_docs(files)
 
 
 def test_explicit_docs_path_skips_detection(tmp_path):

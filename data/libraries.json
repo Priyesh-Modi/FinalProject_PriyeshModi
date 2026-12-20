@@ -187,24 +187,6 @@
    ]
   },
   {
-   "name": "axios",
-   "repo": "axios/axios",
-   "docs": "docs",
-   "tag": "v1.22.0",
-   "suffixes": [
-    ".md"
-   ]
-  },
-  {
-   "name": "svelte",
-   "repo": "sveltejs/svelte",
-   "docs": "site/content/tutorial",
-   "tag": "v3.59.2",
-   "suffixes": [
-    ".md"
-   ]
-  },
-  {
    "name": "traefik",
    "repo": "traefik/traefik",
    "docs": "docs/content",
@@ -241,19 +223,46 @@
    ]
   },
   {
-   "name": "axum",
-   "repo": "tokio-rs/axum",
-   "docs": "axum/src/docs",
-   "tag": "v0.4.0",
+   "name": "rails",
+   "repo": "rails/rails",
+   "docs": "guides/source",
+   "tag": "v8.1.4.1",
    "suffixes": [
     ".md"
    ]
   },
   {
-   "name": "rails",
-   "repo": "rails/rails",
-   "docs": "guides/source",
-   "tag": "v8.1.4.1",
+   "name": "svelte",
+   "repo": "sveltejs/svelte",
+   "docs": "documentation/docs",
+   "tag": "svelte@5.63.0",
+   "suffixes": [
+    ".md"
+   ]
+  },
+  {
+   "name": "axum",
+   "repo": "tokio-rs/axum",
+   "docs": "axum/src/docs",
+   "tag": "axum-v0.8.9",
+   "suffixes": [
+    ".md"
+   ]
+  },
+  {
+   "name": "axios",
+   "repo": "axios/axios",
+   "docs": "docs/pages",
+   "tag": "v1.22.0",
+   "suffixes": [
+    ".md"
+   ]
+  },
+  {
+   "name": "pydantic@2.0.1",
+   "repo": "pydantic/pydantic",
+   "docs": "docs",
+   "tag": "v2.0.1",
    "suffixes": [
     ".md"
    ]

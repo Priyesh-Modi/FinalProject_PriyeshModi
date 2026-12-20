@@ -553,46 +553,6 @@
       }
     },
     {
-      "name": "axios",
-      "repo": "axios/axios",
-      "docs": "docs",
-      "tag": "v1.22.0",
-      "suffixes": [
-        ".md"
-      ],
-      "status": "ok",
-      "manifest": {
-        "root": "axios",
-        "git_commit": "c3ce6ee3de8fe82bed2141f14846e2722021865a",
-        "git_tags_at_commit": [
-          "v1.22.0"
-        ],
-        "pages": 142,
-        "words": 102645,
-        "content_sha256": "cce424d1ea82c810f9ba060a0107c19e20ea48c92326bfc003cd32392aa6fec4"
-      }
-    },
-    {
-      "name": "svelte",
-      "repo": "sveltejs/svelte",
-      "docs": "site/content/tutorial",
-      "tag": "v3.59.2",
-      "suffixes": [
-        ".md"
-      ],
-      "status": "ok",
-      "manifest": {
-        "root": "svelte",
-        "git_commit": "06553d9b0927bcd9016842abef749a226b86dd9e",
-        "git_tags_at_commit": [
-          "v3.59.2"
-        ],
-        "pages": 88,
-        "words": 11215,
-        "content_sha256": "50d07a22aff4cf8cf3871373954a723cb4775abd056db7e22606ca5d9c07c452"
-      }
-    },
-    {
       "name": "traefik",
       "repo": "traefik/traefik",
       "docs": "docs/content",
@@ -674,29 +634,6 @@
       }
     },
     {
-      "name": "axum",
-      "repo": "tokio-rs/axum",
-      "docs": "axum/src/docs",
-      "tag": "v0.4.0",
-      "suffixes": [
-        ".md"
-      ],
-      "status": "ok",
-      "manifest": {
-        "root": "axum",
-        "git_commit": "a63843d6c5039ee843469d1e0f9542205150b4fa",
-        "git_tags_at_commit": [
-          "axum-core-v0.1.0",
-          "axum-extra-v0.1.0",
-          "axum-v0.4.0",
-          "v0.4.0"
-        ],
-        "pages": 16,
-        "words": 5315,
-        "content_sha256": "633b0e0f0597745235282f80db66993e627fb2d3731d91120f14328ce86b2c7a"
-      }
-    },
-    {
       "name": "rails",
       "repo": "rails/rails",
       "docs": "guides/source",
@@ -714,6 +651,88 @@
         "pages": 75,
         "words": 383142,
         "content_sha256": "bc0e06cf2cc303a99ab63c894bb5d8e120e17e1e31b2e6e7be21ab60b1ff664b"
+      }
+    },
+    {
+      "name": "svelte",
+      "repo": "sveltejs/svelte",
+      "docs": "documentation/docs",
+      "tag": "svelte@5.63.0",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "svelte",
+        "git_commit": "cd687687b668404ffce62be97e1887e1e3521ed1",
+        "git_tags_at_commit": [
+          "svelte@5.63.0"
+        ],
+        "pages": 108,
+        "words": 59518,
+        "content_sha256": "e8359b8d1f7024010a52f732b5868df23b2d3ca3576c5e04b00e764897840197"
+      }
+    },
+    {
+      "name": "axum",
+      "repo": "tokio-rs/axum",
+      "docs": "axum/src/docs",
+      "tag": "axum-v0.8.9",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "axum",
+        "git_commit": "c59208c86fded335cd85e388030ad59347b0e5ae",
+        "git_tags_at_commit": [
+          "axum-extra-v0.12.6",
+          "axum-macros-v0.5.1",
+          "axum-v0.8.9"
+        ],
+        "pages": 21,
+        "words": 10556,
+        "content_sha256": "4a9ca037cf6462b1f5ac10b785a47cdb9b4d43ecc55d051f5c884ff66c084fa7"
+      }
+    },
+    {
+      "name": "axios",
+      "repo": "axios/axios",
+      "docs": "docs/pages",
+      "tag": "v1.22.0",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "axios",
+        "git_commit": "c3ce6ee3de8fe82bed2141f14846e2722021865a",
+        "git_tags_at_commit": [
+          "v1.22.0"
+        ],
+        "pages": 34,
+        "words": 27683,
+        "content_sha256": "4d3b044124ac10c82908e61124006b468aee440d1d15bf0cd11ad6c0c3b8868d"
+      }
+    },
+    {
+      "name": "pydantic@2.0.1",
+      "repo": "pydantic/pydantic",
+      "docs": "docs",
+      "tag": "v2.0.1",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "pydantic@2.0.1",
+        "git_commit": "53b13626e1dbb3b0d408715a70a89373afbe42c2",
+        "git_tags_at_commit": [
+          "v2.0.1"
+        ],
+        "pages": 86,
+        "words": 59899,
+        "content_sha256": "12a67c8f6af64464c235f5936c2f14349911efe901064d1a4a88a306dd7c2851"
       }
     }
   ]

@@ -37,7 +37,7 @@ def _pep508(line: str):
     m = re.match(r"^([A-Za-z0-9][A-Za-z0-9._-]*)\s*(\[[^\]]*\])?\s*(.*)$", line)
     if not m or not m.group(1): return None
     spec = m.group(3).strip()
-    if spec.startswith("@"): return m.group(1), ""
+    if spec.startswith("@"): return None            # direct URL install: no version to read
     return m.group(1), spec
 
 
@@ -47,7 +47,7 @@ def _add_pep508(out, line, source):
     name, spec = r
     em = re.fullmatch(r"===?\s*([0-9][\w.!+-]*)", spec)
     if em: _put(out, name, em.group(1), "pinned", source)
-    elif spec: _put(out, name, spec, "range", source)
+    else: _put(out, name, spec or "*", "range", source)     # listed without a version means any version is allowed
 
 
 def _caret_tilde(spec: str) -> str | None:
@@ -130,7 +130,11 @@ def detect(project: str | Path) -> dict:
     if f.exists():
         for line in f.read_text().splitlines():
             m = re.match(r"^\s*(?:require\s+)?([\w./~-]+)\s+(v\d[\w.+-]*)", line)
-            if m and not line.strip().startswith(("module", "go ", "//")): _put(out, m.group(1), m.group(2).lstrip("v"), "resolved", "go.mod")
+            if m and not line.strip().startswith(("module", "go ", "//")):
+                _put(out, m.group(1), m.group(2).lstrip("v"), "resolved", "go.mod")
+                parts = m.group(1).split("/")
+                if parts[0] == "github.com" and len(parts) >= 3:      # also findable as owner/repo, which is how a library is registered
+                    _put(out, "/".join(parts[1:3]), m.group(2).lstrip("v"), "resolved", "go.mod")
     f = p / "Cargo.lock"
     if f.exists():
         try: d = tomllib.loads(f.read_text())
@@ -200,3 +204,20 @@ def lookup(found_all: dict, names: list[str]) -> dict | None:
     for n in names:
         if n and norm(n) in found_all: return found_all[norm(n)]
     return None
+
+
+def library_names(lib: dict) -> list[str]:
+    """Every name a project might use for this library (registry name without @version, pip name, repo basename)."""
+    repo = str(lib.get("repo", "")).rstrip("/").split("/")[-1].removesuffix(".git")
+    return [lib["name"].split("@")[0], lib.get("pip"), repo, str(lib.get("repo", ""))]
+
+
+def version_check(lib: dict, project: str | Path) -> dict:
+    """What the project uses vs what the docs are pinned to. Includes the command that would pin the right version."""
+    found = lookup(detect(project), library_names(lib))
+    vc = compare(found, lib["tag"])
+    vc["pinned"] = lib["tag"]; vc["found"] = found
+    if vc["verdict"] in ("MINOR_DIFF", "MAJOR_DIFF") and found:
+        tag = ("v" if lib["tag"].startswith("v") else "") + found["version"]
+        vc["fix"] = f"pinned-docs add {lib.get('repo', '<owner/repo>')} --tag {tag} --name {lib['name'].split('@')[0]}@{found['version']}"
+    return vc

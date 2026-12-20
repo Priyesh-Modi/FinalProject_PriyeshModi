@@ -21,6 +21,7 @@ def code_statuses():
     s |= set(re.findall(r'"(QUOTES_FOUND|REFUSED|REJECTED|NO_CONTEXT|ERROR)"', (ROOT / "src/pinned_docs/agent.py").read_text()))
     s |= set(re.findall(r'"(CODE_[A-Z_]+)"', (ROOT / "src/pinned_docs/coderun.py").read_text()))
     s |= set(re.findall(r'"(CODE_[A-Z_]+)"', (ROOT / "src/pinned_docs/cli.py").read_text()))
+    s |= set(re.findall(r'"status":\s*"([A-Z_]+)"', (ROOT / "src/pinned_docs/cli.py").read_text()))
     return sorted(s)
 
 

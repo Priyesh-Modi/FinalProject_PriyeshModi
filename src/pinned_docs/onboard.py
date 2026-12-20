@@ -20,7 +20,8 @@ from pathlib import Path, PurePosixPath
 from .snapshot import DOC_SUFFIXES, SnapshotError, manifest
 
 STRICT_TAG = re.compile(r"^refs/tags/(?:v|rel_)?(\d+(?:[._]\d+)+)$")            # 1.2.3  v1.2.3  rel_2_1_10
-LOOSE_TAG = re.compile(r"^refs/tags/[A-Za-z][A-Za-z0-9_.-]*?[-_v@](\d+(?:[._]\d+)+)$")  # name-1.2.3 (monorepo style)
+# monorepo-style: svelte@5.1.2  axum-v0.8.4  name-1.2.3 (the prefix must be the repo's own name to count)
+PREFIXED_TAG = re.compile(r"^refs/tags/(?P<prefix>[A-Za-z][A-Za-z0-9_.]*?)(?:[-_@]v?)(?P<ver>\d+(?:[._]\d+)+)$")
 DOCNAMES = {"docs", "doc", "documentation", "guide", "guides", "manual", "handbook", "reference", "content", "website", "site"}
 SKIP_PARTS = {"node_modules", "vendor", "third_party", "tests", "test", "__tests__", "examples", "example", "samples",
               "fixtures", "i18n", "locales", "translations", ".github", "changelog", "changelogs", "blog", "_build",
@@ -29,6 +30,8 @@ SKIP_FILES = {"changelog", "changes", "history", "news", "license", "licence", "
               "security", "authors", "notice", "readme"}
 LANG = re.compile(r"^[a-z]{2}([-_][A-Za-z]{2,4})?$")
 MIN_PAGES, MIN_WORDS = 5, 5000
+PERIPHERAL = {"tutorial", "tutorials", "examples", "example", "blog", "playground", "demo", "demos", "community", "showcase", "faq"}
+UNSUPPORTED = {".adoc", ".asciidoc", ".ipynb", ".org", ".textile"}
 
 
 class OnboardError(Exception):
@@ -48,19 +51,36 @@ def _git(*args: str, cwd=None, timeout=900) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout)
 
 
-def pick_tag(refs: list[str]) -> tuple[str, str]:
-    """Latest stable release tag. Returns (tag, how). Strict pattern first; a looser monorepo-style pattern only if
-    nothing strict exists, and then `how` says so, because that guess can pick the wrong package's tag."""
-    for pat, how in ((STRICT_TAG, "strict"), (LOOSE_TAG, "loose")):
-        best = None
-        for ref in refs:
-            ref = ref[:-3] if ref.endswith("^{}") else ref
-            m = pat.match(ref)
-            if m:
-                key = tuple(int(x) for x in re.split(r"[._]", m.group(1)))
-                if best is None or key > best[0]: best = (key, ref[len("refs/tags/"):])
-        if best: return best[1], how
-    raise OnboardError("no stable release tag found (looked for 1.2.3, v1.2.3, rel_1_2_3, name-1.2.3); pass --tag")
+def _key(v: str) -> tuple:
+    return tuple(int(x) for x in re.split(r"[._]", v))
+
+
+def pick_tag(refs: list[str], repo_name: str | None = None) -> tuple[str, str]:
+    """Latest stable release tag as (tag, how). A project can change its tag scheme (svelte: v3.x, then svelte@5.x;
+    axum: v0.4, then axum-v0.8), so a plain-pattern 'latest' can be years stale. So: take the highest version across
+    plain tags AND tags prefixed with the repo's own name; ignore tags prefixed with some other package's name
+    (pydantic's core-v2.50 is pydantic-core, not pydantic). `how` says which scheme won."""
+    strict = prefixed = other = None
+    for ref in refs:
+        ref = ref[:-3] if ref.endswith("^{}") else ref
+        m = STRICT_TAG.match(ref)
+        if m:
+            k = _key(m.group(1))
+            if strict is None or k > strict[0]: strict = (k, ref[len("refs/tags/"):])
+            continue
+        m = PREFIXED_TAG.match(ref)
+        if m:
+            k = _key(m.group("ver")); tag = ref[len("refs/tags/"):]
+            if repo_name and m.group("prefix").lower() == repo_name.lower():
+                if prefixed is None or k > prefixed[0]: prefixed = (k, tag)
+            elif other is None or k > other[0]: other = (k, tag)
+    cands = [(strict, "strict"), (prefixed, "repo-name-prefix")]
+    cands = [(c, h) for c, h in cands if c]
+    if cands:
+        (k, tag), how = max(cands, key=lambda x: x[0][0])
+        return tag, how
+    if other: return other[1], "other-prefix-unverified"
+    raise OnboardError("no stable release tag found (looked for 1.2.3, v1.2.3, rel_1_2_3, <repo>-1.2.3, <repo>@1.2.3); pass --tag")
 
 
 def list_refs(url: str) -> list[str]:
@@ -92,18 +112,25 @@ def _is_doc_file(p: str, suffixes) -> bool:
 
 
 def _drop_translations(files: list[str]) -> list[str]:
-    """If a directory holds >=3 language-code subfolders including 'en', keep only 'en' (translations would flood the corpus)."""
+    """A folder with >=3 language-code subfolders is a translation container. Translations are dropped if an 'en' sibling
+    exists (keep only 'en') or if other, non-language docs sit alongside (axios keeps English at the root, es/fr/zh beside it)."""
     kids: dict[str, set[str]] = {}
     for p in files:
         parts = PurePosixPath(p).parts
         for i in range(len(parts) - 1):
             kids.setdefault("/".join(parts[:i]), set()).add(parts[i])
-    containers = {d for d, ks in kids.items() if len([k for k in ks if LANG.match(k)]) >= 3 and "en" in ks}
-    if not containers: return files
+    drop_in = set()
+    for d, ks in kids.items():
+        langs = {k for k in ks if LANG.match(k)}
+        if len(langs) < 3: continue
+        others = [p for p in files if p.startswith((d + "/") if d else "")
+                  and not (len(PurePosixPath(p).parts) > len(PurePosixPath(d).parts if d else ()) and LANG.match(PurePosixPath(p).parts[len(PurePosixPath(d).parts) if d else 0]))]
+        if "en" in ks or others: drop_in.add(d)
+    if not drop_in: return files
     keep = []
     for p in files:
         parts = PurePosixPath(p).parts
-        bad = any("/".join(parts[:i]) in containers and LANG.match(parts[i]) and parts[i] != "en" for i in range(len(parts) - 1))
+        bad = any("/".join(parts[:i]) in drop_in and LANG.match(parts[i]) and parts[i] != "en" for i in range(len(parts) - 1))
         if not bad: keep.append(p)
     return keep
 
@@ -119,17 +146,24 @@ def choose_docs(files: list[str]) -> dict:
     if not count:  # no folder is called docs/doc/...: accept a top-level folder that is mostly documents
         for p in cand: count[PurePosixPath(p).parts[0]] += 1
         count = Counter({k: v for k, v in count.items() if v >= 10})
+    unsupported = [f for f in files if PurePosixPath(f).suffix.lower() in UNSUPPORTED
+                   and any(part.lower() in DOCNAMES for part in PurePosixPath(f).parts[:-1])
+                   and not any(part.lower() in SKIP_PARTS for part in PurePosixPath(f).parts[:-1])]
+    if len(unsupported) >= 10 and len(unsupported) >= len(cand):
+        kinds = sorted({PurePosixPath(f).suffix.lower() for f in unsupported})
+        raise OnboardError(f"the documentation here is mostly {', '.join(kinds)} ({len(unsupported)} files vs {len(cand)} readable ones); "
+                           f"that format is not supported yet, so nothing was registered")
     if not count:
         raise OnboardError("no docs folder found (no docs/, doc/, documentation/ ... holding text files, and no top-level folder "
                            "with 10+ documents). The docs may be generated from code, in another repository, or in an unsupported format.")
     ranked = sorted(count.items(), key=lambda kv: (-kv[1], len(kv[0])))
     top, steps = ranked[0][0], []
-    while True:   # descend into a child folder that holds >=80% of the files (doc -> doc/source, docs -> docs/en/docs)
+    while True:   # descend into a child folder that holds >=90% of the files (doc -> doc/source, docs -> docs/en/docs)
         under = [p for p in cand if p.startswith(top + "/")]
         child = Counter(PurePosixPath(p).parts[len(PurePosixPath(top).parts)] for p in under if len(PurePosixPath(p).parts) > len(PurePosixPath(top).parts) + 1)
         if not child: break
         name, n = child.most_common(1)[0]
-        if n / max(1, len(under)) < 0.8: break
+        if n / max(1, len(under)) < 0.9 or name.lower() in PERIPHERAL: break   # never narrow the docs to a tutorials/examples folder
         top = f"{top}/{name}"; steps.append(top)
     files_in = [p for p in cand if p.startswith(top + "/")]
     sfx = Counter(PurePosixPath(p).suffix.lower() for p in files_in)
@@ -162,7 +196,7 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
         raise OnboardError(f"{name!r} is already registered; use --name to register another version, or --force to replace it")
     how = "given"
     if not tag:
-        tag, how = pick_tag(list_refs(url))
+        tag, how = pick_tag(list_refs(url), url.rstrip("/").split("/")[-1].removesuffix(".git"))
     if docs:
         pick = {"docs": docs.strip("/"), "suffixes": suffixes or list(DOC_SUFFIXES), "files": None, "candidates": [], "descended": [],
                 "suffix_counts": {}}

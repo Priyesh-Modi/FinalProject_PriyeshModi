@@ -48,3 +48,10 @@
 | 2026-12-20T14:50:38 | `pinned-docs add tokio-rs/axum` | registered axum v0.4.0: 16 pages, docs=axum/src/docs ['.md'] |
 | 2026-12-20T14:50:43 | `pinned-docs add rails/rails` | registered rails v8.1.4.1: 75 pages, docs=guides/source ['.md'] |
 | 2026-12-20T14:50:43 | `scripts/onboard_batch.py` | 17 candidates: 14 registered, 3 refused, 0 error; `reports/onboarding_results.md` |
+| 2026-12-20T14:52:25 | `pinned-docs add sveltejs/svelte` | registered svelte svelte@5.63.0: 108 pages, docs=documentation/docs ['.md'] |
+| 2026-12-20T14:52:27 | `pinned-docs add tokio-rs/axum` | registered axum axum-v0.8.9: 21 pages, docs=axum/src/docs ['.md'] |
+| 2026-12-20T14:52:29 | `pinned-docs add axios/axios` | registered axios v1.22.0: 25 pages, docs=docs/pages/advanced ['.md'] |
+| 2026-12-20T14:52:50 | `pinned-docs add axios/axios` | registered axios v1.22.0: 34 pages, docs=docs/pages ['.md'] |
+| 2026-12-20T14:54:20 | `pinned-docs ask --lib pydantic --project ...` | VERSION_MISMATCH (MINOR_DIFF); model not called; record `output/runs/2026-12-20T145420-pydantic.json` |
+| 2026-12-20T14:54:27 | `pinned-docs add pydantic/pydantic` | registered pydantic@2.0.1 v2.0.1: 86 pages, docs=docs ['.md'] |
+| 2026-12-20T14:54:31 | `ask --lib pydantic@2.0.1` 'What replaced the dict() method in Pydantic v2?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T145431-pydantic@2.0.1.json` |
