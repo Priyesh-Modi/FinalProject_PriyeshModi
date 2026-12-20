@@ -1363,6 +1363,96 @@
      "text": "32 registered Python entries"
     }
    ]
+  },
+  {
+   "id": "L53",
+   "statement": "Blind check: agreement between the author and my labels on 'fully supported' vs not (16 answers)",
+   "expected": "12/16",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "agreement_fully_supported_vs_not"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "12/16"
+    }
+   ]
+  },
+  {
+   "id": "L54",
+   "statement": "Blind check: Cohen's kappa",
+   "expected": "0.522",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "cohens_kappa"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "0.522"
+    }
+   ]
+  },
+  {
+   "id": "L55",
+   "statement": "Blind check: answers the author rated fully supported (of 16)",
+   "expected": "5/16",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "human_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "5/16"
+    }
+   ]
+  },
+  {
+   "id": "L56",
+   "statement": "Blind check: answers I had labelled fully supported (of 16)",
+   "expected": "9/16",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "mine_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "9/16"
+    }
+   ]
+  },
+  {
+   "id": "L57",
+   "statement": "Blind check: controls rated not fully supported (of 4)",
+   "expected": "3/4",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "controls_caught_as_not_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "3/4"
+    }
+   ]
   }
  ]
 }

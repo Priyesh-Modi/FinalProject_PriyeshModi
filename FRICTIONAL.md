@@ -499,3 +499,12 @@ What I did next: Fixed all three with tests; wrote section 24; added ledger L52 
 What Claude or another person contributed: Claude wrote the script, fixes and tests; you asked for it.
 What I understand now / still do not understand: I understated the problem to you when I first described it; a mapping count would have shown it. Not checked: whether snippets run correctly for the other libraries, or whether the guard is now too strict or too loose for them.
 Evidence, commit, and next step: scripts/remap_pip.py; reports/pip_remap.json; src/pinned_docs/coderun.py; docs/LIBRARY_AGNOSTIC.md section 24. Next: the submission items.
+
+
+Date (mark retrospective entries): 2026-12-20 (retrospective: original notes written at the time, these rows added later)
+What I tried and expected: The blind human check of claim support promised in the pitch. I expected the author and me to agree on most labels and the controls to be caught.
+What happened / what I found difficult or checked: 12 of 16 agreed (kappa 0.522), 3 of 4 controls caught, but all four disagreements went the same way: I had called answers fully supported that the author rated lower, and on reading the four against their quotes the author was right on three and defensible on the fourth. The author also rated one blunt control as supported (A03.1), so the ratings carry noise too.
+What I did next: Scored with the plan fixed in advance; wrote docs/blind_check/RESULT.md; added ledger L53-L57; marked the README's "18 fully supported" and the attestation as upper bounds; did NOT re-label other answers or invent a corrected figure.
+What Claude or another person contributed: Claude built the sheet, the controls, the key and the scoring; the author did the rating (the part only a human could do).
+What I understand now / still do not understand: My labelling is lenient in a systematic way (it lets a claim pass when an added parenthetical or "so ..." clause is not in its quote). I do not know how lenient it is across all 35 labelled answers; 16 is a small sample.
+Evidence, commit, and next step: scripts/blind_check.py; data/blind_check_plan.json; data/eval/blind_check_responses.txt; reports/blind_check.json; docs/blind_check/RESULT.md. Next: the submission items.
