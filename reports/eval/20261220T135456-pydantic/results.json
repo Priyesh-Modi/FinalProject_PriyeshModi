@@ -1,0 +1,2329 @@
+{
+  "meta": {
+    "date": "20261220T135456",
+    "lib": "pydantic",
+    "version": "v2.14.1",
+    "snapshot_sha256": "5a47c69cf3376792c9aa161d644bbaaf2b31a39182a7822ba93cbdbdc59cc129",
+    "model": "claude -p default",
+    "eval_file": "data/eval/pydantic_v2.14.1_heldout.jsonl",
+    "mode": "both",
+    "n": 23
+  },
+  "rows": [
+    {
+      "id": "H01",
+      "kind": "answerable",
+      "question": "For JSON input, should I use model_validate_json() or model_validate(json.loads(...))?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "For JSON input, should I use model_validate_json() or model_validate(json.loads(...))?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 0,
+              "score": 39.613
+            },
+            {
+              "source": "docs/concepts/json.md",
+              "chunk": 0,
+              "score": 30.798
+            },
+            {
+              "source": "docs/concepts/json.md",
+              "chunk": 3,
+              "score": 29.334
+            },
+            {
+              "source": "docs/why.md",
+              "chunk": 6,
+              "score": 28.799
+            },
+            {
+              "source": "docs/concepts/alias.md",
+              "chunk": 8,
+              "score": 28.103
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 16,
+              "score": 27.203
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "cf8ab0ba46f27500",
+              "raw": "{\"claims\": [{\"text\": \"In general, prefer model_validate_json() over model_validate(json.loads(...)), because model_validate_json() performs the parsing and validation internally in one step rather than parsing JSON in Python, converting to a dict, then validating.\", \"quote\": \"On `model_validate(json.loads(...))`, the JSON is parsed in Python, then converted to a dict, then it's validated internally.\", \"source\": \"docs/concepts/performance.md\"}, {\"text\": \"There are special cases, specifically when a 'before' or 'wrap' validator is used on a model, where the two-step model_validate(json.loads(...)) method may be faster.\", \"quote\": \"There are a few cases where `model_validate(json.loads(...))` may be faster. Specifically, when using a `'before'` or `'wrap'` validator\", \"source\": \"docs/concepts/performance.md\"}, {\"text\": \"The models documentation also describes model_validate_json() as generally considered faster for incoming JSON payloads than manually parsing the data into a dictionary.\", \"quote\": \"If your incoming data is a JSON payload, this is generally considered faster (instead of manually parsing the data as a dictionary).\", \"source\": \"docs/concepts/models.md\"}], \"code\": \"from pydantic import BaseModel\\n\\nclass User(BaseModel):\\n    name: str\\n    age: int\\n\\njson_data = '{\\\"name\\\": \\\"Alice\\\", \\\"age\\\": 30}'\\nuser = User.model_validate_json(json_data)\\nprint(user)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "In general, prefer model_validate_json() over model_validate(json.loads(...)), because model_validate_json() performs the parsing and validation internally in one step rather than parsing JSON in Python, converting to a dict, then validating.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "There are special cases, specifically when a 'before' or 'wrap' validator is used on a model, where the two-step model_validate(json.loads(...)) method may be faster.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "The models documentation also describes model_validate_json() as generally considered faster for incoming JSON payloads than manually parsing the data into a dictionary.",
+                    "source": "docs/concepts/models.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "In general, prefer model_validate_json() over model_validate(json.loads(...)), because model_validate_json() performs the parsing and validation internally in one step rather than parsing JSON in Python, converting to a dict, then validating.",
+                "quote": "On `model_validate(json.loads(...))`, the JSON is parsed in Python, then converted to a dict, then it's validated internally.",
+                "source": "docs/concepts/performance.md"
+              },
+              {
+                "text": "There are special cases, specifically when a 'before' or 'wrap' validator is used on a model, where the two-step model_validate(json.loads(...)) method may be faster.",
+                "quote": "There are a few cases where `model_validate(json.loads(...))` may be faster. Specifically, when using a `'before'` or `'wrap'` validator",
+                "source": "docs/concepts/performance.md"
+              },
+              {
+                "text": "The models documentation also describes model_validate_json() as generally considered faster for incoming JSON payloads than manually parsing the data into a dictionary.",
+                "quote": "If your incoming data is a JSON payload, this is generally considered faster (instead of manually parsing the data as a dictionary).",
+                "source": "docs/concepts/models.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    name: str\n    age: int\n\njson_data = '{\"name\": \"Alice\", \"age\": 30}'\nuser = User.model_validate_json(json_data)\nprint(user)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use `model_validate_json()` for raw JSON strings or bytes.\n\n**Why:**\n- It parses and validates in a single pass in pydantic-core (Rust), so it's typically faster and uses less memory than `json.loads()` followed by `model_validate()`.\n- It accepts `str`, `bytes`, or `bytearray`.\n- Validation errors report positions relative to the JSON input, and malformed JSON is surfaced as a `ValidationError` (type `json_invalid`) instead of a separate `json.JSONDecodeError`.\n- Validation runs in JSON mode, which differs a little from Python mode. For example, in strict mode JSON input can still produce types like `datetime`, `UUID`, or `Enum` from strings, while Python-mode strict validation would reject those strings.\n\n**When to use `model_validate(json.loads(...))` instead:**\n- You need to inspect or modify the data before validation.\n- The data is already a Python dict (for instance, from a framework that has parsed it already).\n- You need a custom JSON parser or special handling, such as non-standard JSON.\n\nI'm confident about the general guidance. I haven't checked the v2.14.1 source in this session, so I can't confirm the exact performance gap or edge-case differences for that version."
+      }
+    },
+    {
+      "id": "H02",
+      "kind": "answerable",
+      "question": "What does the FailFast annotation do and from which Pydantic version is it available?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What does the FailFast annotation do and from which Pydantic version is it available?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/types.md",
+              "chunk": 1,
+              "score": 22.628
+            },
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 4,
+              "score": 18.726
+            },
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 5,
+              "score": 15.723
+            },
+            {
+              "source": "docs/concepts/types.md",
+              "chunk": 2,
+              "score": 13.48
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 20,
+              "score": 12.019
+            },
+            {
+              "source": "docs/integrations/visual_studio_code.md",
+              "chunk": 2,
+              "score": 11.472
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "3bd02746ee601d10",
+              "raw": "{\"claims\": [{\"text\": \"FailFast can be applied to a collection type (list, tuple, set or dict) so that validation stops as soon as an item fails, instead of reporting all errors.\", \"quote\": \"can be applied to a collection type\\n(such as a [`list`][], a [`tuple`][], a [`set`][] or a [`dict`][]) to stop as soon as an item fails validation.\", \"source\": \"docs/concepts/types.md\"}, {\"text\": \"Using FailFast makes validation faster, at the cost of getting less information about the errors.\", \"quote\": \"This makes validation faster, with the caveat that you get less information about the errors.\", \"source\": \"docs/concepts/types.md\"}, {\"text\": \"FailFast is available starting in Pydantic v2.8.\", \"quote\": \"Starting in v2.8+, you can apply the `FailFast` annotation to sequence types\", \"source\": \"docs/concepts/performance.md\"}], \"code\": \"from typing import Annotated\\n\\nfrom pydantic import FailFast, TypeAdapter, ValidationError\\n\\nta = TypeAdapter(Annotated[list[int], FailFast()])\\n\\ntry:\\n    ta.validate_python([1, 'a', 2, 'b'])\\nexcept ValidationError as exc:\\n    print(exc)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "FailFast can be applied to a collection type (list, tuple, set or dict) so that validation stops as soon as an item fails, instead of reporting all errors.",
+                    "source": "docs/concepts/types.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Using FailFast makes validation faster, at the cost of getting less information about the errors.",
+                    "source": "docs/concepts/types.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "FailFast is available starting in Pydantic v2.8.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "FailFast can be applied to a collection type (list, tuple, set or dict) so that validation stops as soon as an item fails, instead of reporting all errors.",
+                "quote": "can be applied to a collection type\n(such as a [`list`][], a [`tuple`][], a [`set`][] or a [`dict`][]) to stop as soon as an item fails validation.",
+                "source": "docs/concepts/types.md"
+              },
+              {
+                "text": "Using FailFast makes validation faster, at the cost of getting less information about the errors.",
+                "quote": "This makes validation faster, with the caveat that you get less information about the errors.",
+                "source": "docs/concepts/types.md"
+              },
+              {
+                "text": "FailFast is available starting in Pydantic v2.8.",
+                "quote": "Starting in v2.8+, you can apply the `FailFast` annotation to sequence types",
+                "source": "docs/concepts/performance.md"
+              }
+            ],
+            "code": "from typing import Annotated\n\nfrom pydantic import FailFast, TypeAdapter, ValidationError\n\nta = TypeAdapter(Annotated[list[int], FailFast()])\n\ntry:\n    ta.validate_python([1, 'a', 2, 'b'])\nexcept ValidationError as exc:\n    print(exc)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "`FailFast` is an annotation in `pydantic.types` that you attach to a sequence-type field (`list`, `tuple`, `set`, `frozenset`, `deque`, and the like) to turn on fail-fast validation. Validation stops at the first invalid item and reports only that error, rather than checking every item and collecting all errors.\n\n```python\nfrom typing import Annotated\nfrom pydantic import BaseModel, FailFast\n\nclass Model(BaseModel):\n    x: Annotated[list[int], FailFast()]\n```\n\n- Without it, `x=[1, 'a', 'b']` yields two errors, one per bad item.\n- With it, only the first error (for `'a'`) is reported.\n\nYou can also write `FailFast(fail_fast=False)` to disable it explicitly. The default is `True`.\n\n**Version:** it was added in Pydantic **2.8**, so it is available in v2.14.1.\n\nI'm answering from memory and haven't checked it against the v2.14.1 source, so I'm confident about the behavior and the 2.8 introduction but not certain of every detail."
+      }
+    },
+    {
+      "id": "H03",
+      "kind": "answerable",
+      "question": "If I know a value is a list, should I annotate it as Sequence or list for performance?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "If I know a value is a list, should I annotate it as Sequence or list for performance?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 1,
+              "score": 24.945
+            },
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 25,
+              "score": 17.152
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 9,
+              "score": 16.278
+            },
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 4,
+              "score": 16.273
+            },
+            {
+              "source": "docs/concepts/types.md",
+              "chunk": 21,
+              "score": 14.413
+            },
+            {
+              "source": "docs/concepts/types.md",
+              "chunk": 22,
+              "score": 14.246
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "ccab460ecb948c3d",
+              "raw": "{\"claims\": [{\"text\": \"If you know the value is a list or tuple, use list or tuple rather than Sequence, because Sequence makes Pydantic do an isinstance check and try validating against several sequence types.\", \"quote\": \"If you know the value is a `list` or `tuple`, use `list` or `tuple` instead of `Sequence`.\", \"source\": \"docs/concepts/performance.md\"}, {\"text\": \"Using abstract container types like Sequence can lead to poor validation performance, and concrete container types avoid unnecessary checks.\", \"quote\": \"using these abstract types can also lead to [poor validation performance]\", \"source\": \"docs/concepts/models.md\"}, {\"text\": \"Built-in types such as list are recommended over abstract ones, since list accepts most other iterables as input with better performance.\", \"quote\": \"using [`list`][] or [`tuple`][] will allow most other iterables as input, with better performance.\", \"source\": \"docs/api/standard_library_types.md\"}], \"code\": \"from pydantic import BaseModel\\n\\nclass Model(BaseModel):\\n    items: list[int]\\n\\nprint(Model(items=(1, 2, 3)))\\n#> items=[1, 2, 3]\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "If you know the value is a list or tuple, use list or tuple rather than Sequence, because Sequence makes Pydantic do an isinstance check and try validating against several sequence types.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Using abstract container types like Sequence can lead to poor validation performance, and concrete container types avoid unnecessary checks.",
+                    "source": "docs/concepts/models.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Built-in types such as list are recommended over abstract ones, since list accepts most other iterables as input with better performance.",
+                    "source": "docs/api/standard_library_types.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "If you know the value is a list or tuple, use list or tuple rather than Sequence, because Sequence makes Pydantic do an isinstance check and try validating against several sequence types.",
+                "quote": "If you know the value is a `list` or `tuple`, use `list` or `tuple` instead of `Sequence`.",
+                "source": "docs/concepts/performance.md"
+              },
+              {
+                "text": "Using abstract container types like Sequence can lead to poor validation performance, and concrete container types avoid unnecessary checks.",
+                "quote": "using these abstract types can also lead to [poor validation performance]",
+                "source": "docs/concepts/models.md"
+              },
+              {
+                "text": "Built-in types such as list are recommended over abstract ones, since list accepts most other iterables as input with better performance.",
+                "quote": "using [`list`][] or [`tuple`][] will allow most other iterables as input, with better performance.",
+                "source": "docs/api/standard_library_types.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel\n\nclass Model(BaseModel):\n    items: list[int]\n\nprint(Model(items=(1, 2, 3)))\n#> items=[1, 2, 3]"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Annotate it as `list`, for performance.\n\nPydantic's docs recommend this in their performance guidance: use more specific types (`list` over `Sequence`, `dict` over `Mapping`) when you know the concrete type. With `Sequence`, Pydantic has to accept many input types (tuples, custom sequences, etc.), check each one, and then try to preserve the input's type in the output. With `list`, validation takes a fast path in pydantic-core.\n\nBehavior differs too:\n- `list[int]` accepts a list (in lax mode, also tuples, sets, and other iterables) and always returns a `list`.\n- `Sequence[int]` accepts any sequence, and returns the same kind of sequence you passed in. Strings and bytes are rejected.\n\nSo `list` is both faster and gives you a predictable output type. Use `Sequence` only if you actually want to accept and preserve other sequence types.\n\nI'm working from memory of the performance docs rather than checking the v2.14.1 source, so I can't confirm the exact wording for that version. I also haven't measured the size of the speedup."
+      }
+    },
+    {
+      "id": "H04",
+      "kind": "answerable",
+      "question": "What is the default union validation mode in Pydantic v2?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What is the default union validation mode in Pydantic v2?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/migration.md",
+              "chunk": 15,
+              "score": 14.289
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 2,
+              "score": 14.233
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 1,
+              "score": 13.651
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 3,
+              "score": 13.503
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 26,
+              "score": 12.885
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 5,
+              "score": 11.219
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "49c6806f64c99154",
+              "raw": "{\"claims\": [{\"text\": \"In Pydantic v2, the default union validation mode is 'smart', not 'left_to_right'.\", \"quote\": \"in Pydantic >=2 the default mode for union validation is `union_mode='smart'`.\", \"source\": \"docs/concepts/unions.md\"}, {\"text\": \"Smart mode tries members in order but continues past the first match to look for a better match.\", \"quote\": \"validation will proceed past the first match to attempt to find a better match, this is the default mode for most union validation\", \"source\": \"docs/concepts/unions.md\"}, {\"text\": \"The old left-to-right behavior can be restored by setting union_mode='left_to_right' on a Field.\", \"quote\": \"`union_mode='left_to_right'` must be set as a [`Field`](../concepts/fields.md) parameter on union fields where you want to use it.\", \"source\": \"docs/concepts/unions.md\"}], \"code\": \"from pydantic import BaseModel, Field\\n\\nclass Smart(BaseModel):\\n    x: int | str  # default union_mode='smart'\\n\\nclass LeftToRight(BaseModel):\\n    x: int | str = Field(union_mode='left_to_right')\\n\\nprint(Smart(x='1'))\\n#> x='1'\\nprint(LeftToRight(x='1'))\\n#> x=1\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "In Pydantic v2, the default union validation mode is 'smart', not 'left_to_right'.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Smart mode tries members in order but continues past the first match to look for a better match.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "The old left-to-right behavior can be restored by setting union_mode='left_to_right' on a Field.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "In Pydantic v2, the default union validation mode is 'smart', not 'left_to_right'.",
+                "quote": "in Pydantic >=2 the default mode for union validation is `union_mode='smart'`.",
+                "source": "docs/concepts/unions.md"
+              },
+              {
+                "text": "Smart mode tries members in order but continues past the first match to look for a better match.",
+                "quote": "validation will proceed past the first match to attempt to find a better match, this is the default mode for most union validation",
+                "source": "docs/concepts/unions.md"
+              },
+              {
+                "text": "The old left-to-right behavior can be restored by setting union_mode='left_to_right' on a Field.",
+                "quote": "`union_mode='left_to_right'` must be set as a [`Field`](../concepts/fields.md) parameter on union fields where you want to use it.",
+                "source": "docs/concepts/unions.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel, Field\n\nclass Smart(BaseModel):\n    x: int | str  # default union_mode='smart'\n\nclass LeftToRight(BaseModel):\n    x: int | str = Field(union_mode='left_to_right')\n\nprint(Smart(x='1'))\n#> x='1'\nprint(LeftToRight(x='1'))\n#> x=1"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "The default is **smart mode** (`union_mode='smart'`).\n\nIn smart mode, Pydantic tries to pick the best match among the union members rather than just taking the first one that validates:\n\n1. It first attempts validation in strict mode against each member. An exact type match wins.\n2. If several members validate successfully, it prefers the one that set the most fields (for models, dataclasses, and typed dicts), with exactness as a tiebreaker.\n3. If none succeed in strict mode, it falls back to lax mode, again trying each member and picking the best match.\n\nThe other modes are `'left_to_right'` (first member that validates wins) and `'left_to_right'`-style behavior was the v1 default. There is also `'discriminated'` behavior via `Field(discriminator=...)`, which is chosen by a tag instead of trial validation.\n\nYou can override it per field:\n\n```python\nfrom pydantic import BaseModel, Field\n\nclass M(BaseModel):\n    x: int | str = Field(union_mode='left_to_right')\n```\n\nI can't run anything in this environment, so this comes from my knowledge of Pydantic v2 rather than a check of the v2.14.1 source. The smart default has been stable across v2 releases, but the exact tiebreak details (such as the fields-set counting) have been refined over time.\n\nCorrection to my wording above: the sentence about \"left_to_right-style behavior\" was garbled. The valid `union_mode` values are `'smart'` and `'left_to_right'`; v1 effectively behaved like left-to-right."
+      }
+    },
+    {
+      "id": "H05",
+      "kind": "answerable",
+      "question": "In left_to_right union mode, which member's result is accepted?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "In left_to_right union mode, which member's result is accepted?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 3,
+              "score": 46.62
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 1,
+              "score": 44.012
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 2,
+              "score": 42.602
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 26,
+              "score": 37.752
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 4,
+              "score": 29.873
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 6,
+              "score": 22.531
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "5df34675bec62eb7",
+              "raw": "{\"claims\": [{\"text\": \"In left_to_right mode, each union member is tried in the order defined, and the first member that validates successfully is the one whose result is accepted.\", \"quote\": \"validation is attempted against each member of the union in their order they're defined, and the first successful validation is accepted as input.\", \"source\": \"docs/concepts/unions.md\"}, {\"text\": \"For example, with `id: str | int` and left_to_right mode, the first member `str` is tried first, and if all members fail, the errors from all members are reported.\", \"quote\": \"If validation fails on all members, the validation error includes the errors from all members of the union.\", \"source\": \"docs/concepts/unions.md\"}], \"code\": \"from pydantic import BaseModel, Field\\n\\nclass User(BaseModel):\\n    id: int | str = Field(union_mode='left_to_right')\\n\\nprint(User(id=123))\\nprint(User(id='456'))\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "In left_to_right mode, each union member is tried in the order defined, and the first member that validates successfully is the one whose result is accepted.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "For example, with `id: str | int` and left_to_right mode, the first member `str` is tried first, and if all members fail, the errors from all members are reported.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "In left_to_right mode, each union member is tried in the order defined, and the first member that validates successfully is the one whose result is accepted.",
+                "quote": "validation is attempted against each member of the union in their order they're defined, and the first successful validation is accepted as input.",
+                "source": "docs/concepts/unions.md"
+              },
+              {
+                "text": "For example, with `id: str | int` and left_to_right mode, the first member `str` is tried first, and if all members fail, the errors from all members are reported.",
+                "quote": "If validation fails on all members, the validation error includes the errors from all members of the union.",
+                "source": "docs/concepts/unions.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel, Field\n\nclass User(BaseModel):\n    id: int | str = Field(union_mode='left_to_right')\n\nprint(User(id=123))\nprint(User(id='456'))"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "In `left_to_right` union mode, Pydantic tries each member in the order they appear in the `Union` and accepts the **first member that validates successfully**. Later members are not tried once one succeeds. If none succeed, a `ValidationError` is raised with errors from all members.\n\nExample:\n\n```python\nfrom pydantic import BaseModel, Field\nfrom typing import Union\n\nclass M(BaseModel):\n    x: Union[int, str] = Field(union_mode='left_to_right')\n\nM(x='1')  # x == 1 (int tried first and succeeds via lax coercion)\n```\n\nBecause it's order-dependent and runs in the configured (lax or strict) mode, an earlier member can coerce the input and win over a better-matching later member. This is unlike the default `smart` mode, which looks for the best match (e.g. an exact type match) across members.\n\nI'm answering from my knowledge of Pydantic v2 behavior and haven't checked this against the v2.14.1 source, as I have no file-reading tools here."
+      }
+    },
+    {
+      "id": "H06",
+      "kind": "answerable",
+      "question": "What happens to the error when validation fails against every member of a union?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What happens to the error when validation fails against every member of a union?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 15,
+              "score": 25.001
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 8,
+              "score": 22.197
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 0,
+              "score": 22.073
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 2,
+              "score": 19.419
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 1,
+              "score": 19.316
+            },
+            {
+              "source": "docs/errors/troubleshooting.md",
+              "chunk": 1,
+              "score": 18.113
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "00cda24ca3ff4ba3",
+              "raw": "{\"claims\": [{\"text\": \"When validation fails against every member of a union, the resulting validation error includes the errors from all members of the union.\", \"quote\": \"If validation fails on all members, the validation error includes the errors from all members of the union.\", \"source\": \"docs/concepts/unions.md\"}, {\"text\": \"This can make the error messages quite verbose, since an error is produced for each case in the union.\", \"quote\": \"When union validation fails, error messages can be quite verbose, as they will produce validation errors for\", \"source\": \"docs/concepts/unions.md\"}, {\"text\": \"Discriminated unions simplify this, because errors are only produced for the case with a matching discriminator value.\", \"quote\": \"Discriminated unions help to simplify error messages in this case, as validation errors are only produced for\", \"source\": \"docs/concepts/unions.md\"}], \"code\": \"from pydantic import BaseModel, Field, ValidationError\\n\\nclass User(BaseModel):\\n    id: str | int = Field(union_mode='left_to_right')\\n\\ntry:\\n    User(id=[])\\nexcept ValidationError as e:\\n    print(e)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "When validation fails against every member of a union, the resulting validation error includes the errors from all members of the union.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "This can make the error messages quite verbose, since an error is produced for each case in the union.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Discriminated unions simplify this, because errors are only produced for the case with a matching discriminator value.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "When validation fails against every member of a union, the resulting validation error includes the errors from all members of the union.",
+                "quote": "If validation fails on all members, the validation error includes the errors from all members of the union.",
+                "source": "docs/concepts/unions.md"
+              },
+              {
+                "text": "This can make the error messages quite verbose, since an error is produced for each case in the union.",
+                "quote": "When union validation fails, error messages can be quite verbose, as they will produce validation errors for",
+                "source": "docs/concepts/unions.md"
+              },
+              {
+                "text": "Discriminated unions simplify this, because errors are only produced for the case with a matching discriminator value.",
+                "quote": "Discriminated unions help to simplify error messages in this case, as validation errors are only produced for",
+                "source": "docs/concepts/unions.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel, Field, ValidationError\n\nclass User(BaseModel):\n    id: str | int = Field(union_mode='left_to_right')\n\ntry:\n    User(id=[])\nexcept ValidationError as e:\n    print(e)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "When validation fails against every member of a union, pydantic raises a single `ValidationError` that contains the errors from **each** member, not just the last or best one.\n\n- **Smart mode (default):** The union tries every member. If all fail, the errors from all of them are collected into the one `ValidationError`.\n- **Location (`loc`):** Each error's `loc` includes the member's type as a path segment. For example, `('field', 'int')` and `('field', 'str')`. For a member that is a model or other complex type, the segment is the model/type name, followed by the inner field path.\n- **Left-to-right mode:** The same thing happens. Members are tried in order, and if every one fails, you get the errors from all of them.\n- **Discriminated (tagged) unions:** This is different. Only the selected member is validated, so you get that member's errors alone. If the discriminator value is missing or doesn't match any member, you get a single error (`union_tag_not_found` or `union_tag_invalid`).\n- **Custom error:** If you wrap the union with `Tag`/`Discriminator` or use `union_mode`, you can customize the tag handling. For a plain union you can also use a custom error type or message via `Field`/core schema options (`custom_error_type`, `custom_error_message`) to replace the multi-error output with a single one.\n\nI'm answering from my knowledge of pydantic v2 behavior. I don't have tools here to check the v2.14.1 source, so I can't confirm details specific to that exact version, such as the exact `loc` formatting for every member kind."
+      }
+    },
+    {
+      "id": "H07",
+      "kind": "answerable",
+      "question": "Why would I use a discriminator with a union?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "Why would I use a discriminator with a union?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 10,
+              "score": 22.429
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 8,
+              "score": 13.898
+            },
+            {
+              "source": "docs/concepts/fields.md",
+              "chunk": 14,
+              "score": 13.392
+            },
+            {
+              "source": "docs/errors/usage_errors.md",
+              "chunk": 6,
+              "score": 12.506
+            },
+            {
+              "source": "docs/errors/usage_errors.md",
+              "chunk": 7,
+              "score": 12.48
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 12,
+              "score": 12.229
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "7f1325fbaea8e447",
+              "raw": "{\"claims\": [{\"text\": \"Using a discriminator lets pydantic validate a union more efficiently, because it picks which union member to validate against.\", \"quote\": \"Unions can be validated more efficiently using a discriminator, by specifically choosing which member of the union to validate against.\", \"source\": \"docs/concepts/unions.md\"}, {\"text\": \"A discriminator also avoids a proliferation of errors when validation fails.\", \"quote\": \"This makes validation more efficient and also avoids a proliferation of errors when validation fails.\", \"source\": \"docs/concepts/unions.md\"}, {\"text\": \"A discriminator makes the generated JSON schema implement the OpenAPI `discriminator` attribute.\", \"quote\": \"Adding discriminator to unions also means the generated JSON schema implements the `discriminator` attribute from the\", \"source\": \"docs/concepts/unions.md\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "Using a discriminator lets pydantic validate a union more efficiently, because it picks which union member to validate against.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "A discriminator also avoids a proliferation of errors when validation fails.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "A discriminator makes the generated JSON schema implement the OpenAPI `discriminator` attribute.",
+                    "source": "docs/concepts/unions.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Using a discriminator lets pydantic validate a union more efficiently, because it picks which union member to validate against.",
+                "quote": "Unions can be validated more efficiently using a discriminator, by specifically choosing which member of the union to validate against.",
+                "source": "docs/concepts/unions.md"
+              },
+              {
+                "text": "A discriminator also avoids a proliferation of errors when validation fails.",
+                "quote": "This makes validation more efficient and also avoids a proliferation of errors when validation fails.",
+                "source": "docs/concepts/unions.md"
+              },
+              {
+                "text": "A discriminator makes the generated JSON schema implement the OpenAPI `discriminator` attribute.",
+                "quote": "Adding discriminator to unions also means the generated JSON schema implements the `discriminator` attribute from the",
+                "source": "docs/concepts/unions.md"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use a discriminator (a \"tagged union\") when the union members can be told apart by a single field, e.g. `type: Literal['cat']` vs `Literal['dog']`. It gives you:\n\n1. **Better performance.** Pydantic reads the tag and validates against only the matching member, rather than trying each member in turn (smart mode).\n2. **Clearer errors.** If validation fails, you get errors only for the selected member, not one error per union member. An unknown tag gives a single \"invalid tag\" error.\n3. **Unambiguous results.** Without one, input that fits several members could resolve to the wrong one. The tag makes the choice deterministic.\n4. **Better JSON Schema / OpenAPI.** It emits `discriminator` (with a `mapping`), which helps client code generators and docs.\n\nUsage:\n\n```python\nfrom typing import Literal, Union\nfrom pydantic import BaseModel, Field\n\nclass Cat(BaseModel):\n    pet_type: Literal['cat']\n\nclass Dog(BaseModel):\n    pet_type: Literal['dog']\n\nclass Owner(BaseModel):\n    pet: Union[Cat, Dog] = Field(discriminator='pet_type')\n```\n\nFor cases where the tag isn't a plain field (different field names per member, or nested/computed tags), use a callable `Discriminator` with `Tag` in an `Annotated` union.\n\nI haven't checked this against the v2.14.1 source here, but the discriminated-union API (`Field(discriminator=...)`, `Discriminator`, `Tag`) has been stable since v2.5."
+      }
+    },
+    {
+      "id": "H08",
+      "kind": "answerable",
+      "question": "How can I make Pydantic raise an error instead of coercing the string '123' to an int?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "How can I make Pydantic raise an error instead of coercing the string '123' to an int?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 0,
+              "score": 20.468
+            },
+            {
+              "source": "docs/errors/errors.md",
+              "chunk": 5,
+              "score": 14.458
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 3,
+              "score": 13.649
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 20,
+              "score": 13.488
+            },
+            {
+              "source": "docs/concepts/validators.md",
+              "chunk": 8,
+              "score": 12.774
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 2,
+              "score": 12.284
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "9dcc2ba678cf75a8",
+              "raw": "{\"claims\": [{\"text\": \"By default, Pydantic coerces the string '123' to the int 123 when the field type is int.\", \"quote\": \"and it will be converted to the value `123`.\", \"source\": \"docs/concepts/strict_mode.md\"}, {\"text\": \"Strict mode makes Pydantic raise an error instead of coercing when the data is not of the correct type. The excerpts do not show how to enable it, so no code is given.\", \"quote\": \"less lenient when coercing data, and will instead error if the data is not of the correct type.\", \"source\": \"docs/concepts/strict_mode.md\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "By default, Pydantic coerces the string '123' to the int 123 when the field type is int.",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Strict mode makes Pydantic raise an error instead of coercing when the data is not of the correct type. The excerpts do not show how to enable it, so no code is given.",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "By default, Pydantic coerces the string '123' to the int 123 when the field type is int.",
+                "quote": "and it will be converted to the value `123`.",
+                "source": "docs/concepts/strict_mode.md"
+              },
+              {
+                "text": "Strict mode makes Pydantic raise an error instead of coercing when the data is not of the correct type. The excerpts do not show how to enable it, so no code is given.",
+                "quote": "less lenient when coercing data, and will instead error if the data is not of the correct type.",
+                "source": "docs/concepts/strict_mode.md"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use strict mode. Any of these works in Pydantic v2:\n\n**1. Per-field**\n```python\nfrom pydantic import BaseModel, Field\n\nclass M(BaseModel):\n    x: int = Field(strict=True)\n```\n\n**2. Strict type annotation**\n```python\nfrom pydantic import BaseModel, StrictInt\n\nclass M(BaseModel):\n    x: StrictInt\n```\n(`Annotated[int, Strict()]` is equivalent.)\n\n**3. Whole model**\n```python\nfrom pydantic import BaseModel, ConfigDict\n\nclass M(BaseModel):\n    model_config = ConfigDict(strict=True)\n    x: int\n```\n\n**4. Per call**\n```python\nM.model_validate({'x': '123'}, strict=True)\n```\n\nIn every case, `M(x='123')` raises a `ValidationError` (`int_type`, \"Input should be a valid integer\") instead of coercing.\n\nNote that strict mode applies to Python input. When validating JSON (`model_validate_json`), strict `int` still accepts JSON numbers, but a JSON string `\"123\"` is rejected as well.\n\nI'm answering from my knowledge of Pydantic v2 and haven't verified this against the v2.14.1 source, though these APIs have been stable across v2."
+      }
+    },
+    {
+      "id": "H09",
+      "kind": "answerable",
+      "question": "Can strict mode be turned on for just one validation call?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "Can strict mode be turned on for just one validation call?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 1,
+              "score": 14.867
+            },
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 2,
+              "score": 14.245
+            },
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 3,
+              "score": 12.318
+            },
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 0,
+              "score": 12.256
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 5,
+              "score": 12.035
+            },
+            {
+              "source": "docs/concepts/validation_decorator.md",
+              "chunk": 1,
+              "score": 11.893
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "8316cbbfce63423b",
+              "raw": "{\"claims\": [{\"text\": \"Yes. Strict mode can be enabled on a per-validation-call basis, using the validation methods on Pydantic models and type adapters.\", \"quote\": \"Strict mode can be enabled on a per-validation-call basis, when using the [validation methods](./models.md#validating-data)\", \"source\": \"docs/concepts/strict_mode.md\"}, {\"text\": \"On a model, this is done by passing strict=True to model_validate().\", \"quote\": \"MyModel.model_validate({'x': '123'}, strict=True)  # strict mode\", \"source\": \"docs/concepts/strict_mode.md\"}, {\"text\": \"The same strict=True parameter works with TypeAdapter validation methods.\", \"quote\": \"TypeAdapter(date).validate_python('2000-01-01', strict=True)\", \"source\": \"docs/concepts/strict_mode.md\"}], \"code\": \"from pydantic import BaseModel, ValidationError\\n\\nclass MyModel(BaseModel):\\n    x: int\\n\\nprint(MyModel.model_validate({'x': '123'}))  # lax mode\\n\\ntry:\\n    MyModel.model_validate({'x': '123'}, strict=True)  # strict mode\\nexcept ValidationError as exc:\\n    print(exc)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "Yes. Strict mode can be enabled on a per-validation-call basis, using the validation methods on Pydantic models and type adapters.",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "On a model, this is done by passing strict=True to model_validate().",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "The same strict=True parameter works with TypeAdapter validation methods.",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Yes. Strict mode can be enabled on a per-validation-call basis, using the validation methods on Pydantic models and type adapters.",
+                "quote": "Strict mode can be enabled on a per-validation-call basis, when using the [validation methods](./models.md#validating-data)",
+                "source": "docs/concepts/strict_mode.md"
+              },
+              {
+                "text": "On a model, this is done by passing strict=True to model_validate().",
+                "quote": "MyModel.model_validate({'x': '123'}, strict=True)  # strict mode",
+                "source": "docs/concepts/strict_mode.md"
+              },
+              {
+                "text": "The same strict=True parameter works with TypeAdapter validation methods.",
+                "quote": "TypeAdapter(date).validate_python('2000-01-01', strict=True)",
+                "source": "docs/concepts/strict_mode.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel, ValidationError\n\nclass MyModel(BaseModel):\n    x: int\n\nprint(MyModel.model_validate({'x': '123'}))  # lax mode\n\ntry:\n    MyModel.model_validate({'x': '123'}, strict=True)  # strict mode\nexcept ValidationError as exc:\n    print(exc)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Yes. The validation methods accept a per-call `strict` argument, which overrides the model/config setting for that call only:\n\n```python\nfrom pydantic import BaseModel, TypeAdapter\n\nclass M(BaseModel):\n    x: int\n\nM.model_validate({\"x\": \"1\"})               # OK, lax: x == 1\nM.model_validate({\"x\": \"1\"}, strict=True)  # ValidationError\n\nM.model_validate_json('{\"x\": \"1\"}', strict=True)  # also supported\nM.model_validate_strings({\"x\": \"1\"}, strict=True)  # also supported\n\nTypeAdapter(int).validate_python(\"1\", strict=True)  # ValidationError\n```\n\nThis works on `model_validate`, `model_validate_json`, `model_validate_strings`, and on `TypeAdapter.validate_python` / `validate_json` / `validate_strings`.\n\nNotes:\n- Passing `strict=False` explicitly forces lax mode for that call, though in some cases a field- or model-level strict setting may still apply. I'm not fully certain about the precedence details, so verify if it matters.\n- I'm answering from memory of the v2 API and haven't checked the v2.14.1 source here. The `strict` parameter has been stable across v2, so I'm confident it exists."
+      }
+    },
+    {
+      "id": "H10",
+      "kind": "answerable",
+      "question": "Can strict mode be enabled on specific fields, and how?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "Can strict mode be enabled on specific fields, and how?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 3,
+              "score": 19.61
+            },
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 1,
+              "score": 14.988
+            },
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 2,
+              "score": 13.702
+            },
+            {
+              "source": "docs/concepts/conversion_table.md",
+              "chunk": 0,
+              "score": 12.937
+            },
+            {
+              "source": "docs/concepts/strict_mode.md",
+              "chunk": 0,
+              "score": 12.825
+            },
+            {
+              "source": "docs/concepts/types.md",
+              "chunk": 0,
+              "score": 11.969
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "d9e11f7091c09a97",
+              "raw": "{\"claims\": [{\"text\": \"Strict mode can be enabled on specific fields by setting the `strict` parameter of `Field()` to `True`.\", \"quote\": \"Strict mode can be enabled on specific fields, by setting the `strict` parameter of the\", \"source\": \"docs/concepts/strict_mode.md\"}, {\"text\": \"Strict mode applies to such fields even when the validation methods are called in lax mode.\", \"quote\": \"even when the [validation methods](./models.md#validating-data) are called in lax mode.\", \"source\": \"docs/concepts/strict_mode.md\"}, {\"text\": \"The strict constraint can also be applied using the annotated pattern, as `Annotated[int, Field(strict=True)]`.\", \"quote\": \"`Annotated[int, Field(strict=True)]`\", \"source\": \"docs/concepts/strict_mode.md\"}], \"code\": \"from pydantic import BaseModel, Field, ValidationError\\n\\nclass User(BaseModel):\\n    name: str\\n    age: int = Field(strict=True)\\n\\nuser = User(name='John', age=42)\\nprint(user)\\n\\ntry:\\n    User(name='John', age='42')\\nexcept ValidationError as e:\\n    print(e)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "Strict mode can be enabled on specific fields by setting the `strict` parameter of `Field()` to `True`.",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Strict mode applies to such fields even when the validation methods are called in lax mode.",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "The strict constraint can also be applied using the annotated pattern, as `Annotated[int, Field(strict=True)]`.",
+                    "source": "docs/concepts/strict_mode.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Strict mode can be enabled on specific fields by setting the `strict` parameter of `Field()` to `True`.",
+                "quote": "Strict mode can be enabled on specific fields, by setting the `strict` parameter of the",
+                "source": "docs/concepts/strict_mode.md"
+              },
+              {
+                "text": "Strict mode applies to such fields even when the validation methods are called in lax mode.",
+                "quote": "even when the [validation methods](./models.md#validating-data) are called in lax mode.",
+                "source": "docs/concepts/strict_mode.md"
+              },
+              {
+                "text": "The strict constraint can also be applied using the annotated pattern, as `Annotated[int, Field(strict=True)]`.",
+                "quote": "`Annotated[int, Field(strict=True)]`",
+                "source": "docs/concepts/strict_mode.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel, Field, ValidationError\n\nclass User(BaseModel):\n    name: str\n    age: int = Field(strict=True)\n\nuser = User(name='John', age=42)\nprint(user)\n\ntry:\n    User(name='John', age='42')\nexcept ValidationError as e:\n    print(e)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Yes. Pydantic v2 supports strict mode per field in several ways:\n\n**1. `Field(strict=True)`**\n```python\nfrom pydantic import BaseModel, Field\n\nclass Model(BaseModel):\n    a: int = Field(strict=True)   # strict\n    b: int                        # lax (default)\n\nModel(a='1', b='2')  # ValidationError on 'a'\n```\n\n**2. `Annotated` with a strict type or `Strict` marker**\n```python\nfrom typing import Annotated\nfrom pydantic import BaseModel, Strict, StrictInt\n\nclass Model(BaseModel):\n    a: StrictInt\n    b: Annotated[int, Strict()]\n```\nOther built-in strict types include `StrictStr`, `StrictBool`, `StrictFloat`, `StrictBytes`.\n\n**3. Overriding a model-wide setting**\nIf the model has `model_config = ConfigDict(strict=True)`, you can opt a field out with `Field(strict=False)`.\n\n**4. At validation call time**\n`Model.model_validate(data, strict=True)` applies strict mode to the whole call, which is not per-field.\n\nNotes:\n- Field-level `strict` takes precedence over the model config's `strict`.\n- Strict mode on a field affects only that field's own type validation. For a nested model field, use strict on the nested model's own fields or config.\n\nI'm answering from my knowledge of the pydantic v2 API and haven't verified this against the v2.14.1 source in this session, though these features have been stable throughout v2."
+      }
+    },
+    {
+      "id": "H11",
+      "kind": "answerable",
+      "question": "When does a TypeAdapter build its core schema?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "When does a TypeAdapter build its core schema?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/type_adapter.md",
+              "chunk": 4,
+              "score": 23.979
+            },
+            {
+              "source": "docs/concepts/type_adapter.md",
+              "chunk": 3,
+              "score": 18.523
+            },
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 12,
+              "score": 17.105
+            },
+            {
+              "source": "docs/internals/architecture.md",
+              "chunk": 5,
+              "score": 16.805
+            },
+            {
+              "source": "docs/concepts/json_schema.md",
+              "chunk": 18,
+              "score": 16.345
+            },
+            {
+              "source": "docs/examples/requests.md",
+              "chunk": 1,
+              "score": 15.83
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "4640eb354dfdb021",
+              "raw": "{\"claims\": [{\"text\": \"By default, a TypeAdapter analyzes the type and creates its core schema when it is initialized.\", \"quote\": \"When you initialize a [`TypeAdapter`][pydantic.type_adapter.TypeAdapter] with a type, Pydantic analyzes the type and creates a core schema for it.\", \"source\": \"docs/concepts/type_adapter.md\"}, {\"text\": \"If defer_build is set to True, the core schema build is deferred until it is first needed for validation or serialization.\", \"quote\": \"Pydantic will defer building the core schema until the first time it is needed (for validation or serialization).\", \"source\": \"docs/concepts/type_adapter.md\"}, {\"text\": \"With deferred building, you can manually trigger the build by calling the rebuild method on the TypeAdapter instance.\", \"quote\": \"In order to manually trigger the building of the core schema, you can call the\", \"source\": \"docs/concepts/type_adapter.md\"}], \"code\": \"from pydantic import ConfigDict, TypeAdapter\\n\\nta = TypeAdapter('MyInt', config=ConfigDict(defer_build=True))\\n\\n# some time later, the forward reference is defined\\nMyInt = int\\n\\nta.rebuild()\\nassert ta.validate_python(1) == 1\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "By default, a TypeAdapter analyzes the type and creates its core schema when it is initialized.",
+                    "source": "docs/concepts/type_adapter.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "If defer_build is set to True, the core schema build is deferred until it is first needed for validation or serialization.",
+                    "source": "docs/concepts/type_adapter.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "With deferred building, you can manually trigger the build by calling the rebuild method on the TypeAdapter instance.",
+                    "source": "docs/concepts/type_adapter.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "By default, a TypeAdapter analyzes the type and creates its core schema when it is initialized.",
+                "quote": "When you initialize a [`TypeAdapter`][pydantic.type_adapter.TypeAdapter] with a type, Pydantic analyzes the type and creates a core schema for it.",
+                "source": "docs/concepts/type_adapter.md"
+              },
+              {
+                "text": "If defer_build is set to True, the core schema build is deferred until it is first needed for validation or serialization.",
+                "quote": "Pydantic will defer building the core schema until the first time it is needed (for validation or serialization).",
+                "source": "docs/concepts/type_adapter.md"
+              },
+              {
+                "text": "With deferred building, you can manually trigger the build by calling the rebuild method on the TypeAdapter instance.",
+                "quote": "In order to manually trigger the building of the core schema, you can call the",
+                "source": "docs/concepts/type_adapter.md"
+              }
+            ],
+            "code": "from pydantic import ConfigDict, TypeAdapter\n\nta = TypeAdapter('MyInt', config=ConfigDict(defer_build=True))\n\n# some time later, the forward reference is defined\nMyInt = int\n\nta.rebuild()\nassert ta.validate_python(1) == 1"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "I can't open the v2.14.1 source in this session, so this is from memory of the 2.x code, not a check against 2.14.1.\n\n- **Default:** the core schema is built eagerly in `TypeAdapter.__init__`, which calls `_init_core_attrs`. That produces `core_schema`, `validator` and `serializer` immediately.\n- **Deferred build:** if the config has `defer_build=True`, `__init__` skips the build and installs mock validator and serializer objects. The schema is then built on first use (e.g. `validate_python`, `dump_python`, `json_schema`), or when you call `rebuild()`. In some 2.x versions `defer_build` only applied to TypeAdapter if `experimental_defer_build_mode` included `'type_adapter'`. I'm not sure whether 2.14.1 still requires that.\n- **Unresolvable forward references:** if the type contains forward references that can't be resolved at init, the build fails quietly and mocks are installed. The build is retried on first use, or on `rebuild()`. Unresolved forward references make a deferred build the fallback even without `defer_build`.\n\nTo confirm for 2.14.1, check `_init_core_attrs` and `_defer_build` in `pydantic/type_adapter.py`."
+      }
+    },
+    {
+      "id": "H12",
+      "kind": "answerable",
+      "question": "What is TypeAdapter for?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What is TypeAdapter for?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/errors/validation_errors.md",
+              "chunk": 0,
+              "score": 13.113
+            },
+            {
+              "source": "docs/examples/requests.md",
+              "chunk": 1,
+              "score": 12.67
+            },
+            {
+              "source": "docs/concepts/type_adapter.md",
+              "chunk": 3,
+              "score": 11.675
+            },
+            {
+              "source": "docs/concepts/json_schema.md",
+              "chunk": 3,
+              "score": 11.572
+            },
+            {
+              "source": "docs/concepts/type_adapter.md",
+              "chunk": 4,
+              "score": 11.404
+            },
+            {
+              "source": "docs/concepts/type_adapter.md",
+              "chunk": 1,
+              "score": 11.362
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "0f08f8fe7618a770",
+              "raw": "{\"claims\": [{\"text\": \"TypeAdapter lets you create an object with methods for validating, serializing, and producing JSON schemas for arbitrary types.\", \"quote\": \"The [`TypeAdapter`][pydantic.type_adapter.TypeAdapter] class lets you create an object with methods for validating, serializing,\\nand producing JSON schemas for arbitrary types.\", \"source\": \"docs/concepts/json_schema.md\"}, {\"text\": \"TypeAdapter can be used to parse data into a specified type, applying parsing logic to populate Pydantic models in an ad-hoc way, similar to BaseModel.model_validate but for arbitrary Pydantic-compatible types.\", \"quote\": \"but works with arbitrary Pydantic-compatible types.\", \"source\": \"docs/concepts/type_adapter.md\"}, {\"text\": \"TypeAdapter is not meant to be used as a type annotation for fields of a BaseModel.\", \"quote\": \"should not be used as a type annotation for\", \"source\": \"docs/concepts/type_adapter.md\"}], \"code\": \"from pydantic import TypeAdapter\\n\\nadapter = TypeAdapter(list[int])\\nprint(adapter.validate_python([1, 2, 3]))\\nprint(adapter.json_schema())\\n#> {'items': {'type': 'integer'}, 'type': 'array'}\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "TypeAdapter lets you create an object with methods for validating, serializing, and producing JSON schemas for arbitrary types.",
+                    "source": "docs/concepts/json_schema.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "TypeAdapter can be used to parse data into a specified type, applying parsing logic to populate Pydantic models in an ad-hoc way, similar to BaseModel.model_validate but for arbitrary Pydantic-compatible types.",
+                    "source": "docs/concepts/type_adapter.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "TypeAdapter is not meant to be used as a type annotation for fields of a BaseModel.",
+                    "source": "docs/concepts/type_adapter.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "TypeAdapter lets you create an object with methods for validating, serializing, and producing JSON schemas for arbitrary types.",
+                "quote": "The [`TypeAdapter`][pydantic.type_adapter.TypeAdapter] class lets you create an object with methods for validating, serializing,\nand producing JSON schemas for arbitrary types.",
+                "source": "docs/concepts/json_schema.md"
+              },
+              {
+                "text": "TypeAdapter can be used to parse data into a specified type, applying parsing logic to populate Pydantic models in an ad-hoc way, similar to BaseModel.model_validate but for arbitrary Pydantic-compatible types.",
+                "quote": "but works with arbitrary Pydantic-compatible types.",
+                "source": "docs/concepts/type_adapter.md"
+              },
+              {
+                "text": "TypeAdapter is not meant to be used as a type annotation for fields of a BaseModel.",
+                "quote": "should not be used as a type annotation for",
+                "source": "docs/concepts/type_adapter.md"
+              }
+            ],
+            "code": "from pydantic import TypeAdapter\n\nadapter = TypeAdapter(list[int])\nprint(adapter.validate_python([1, 2, 3]))\nprint(adapter.json_schema())\n#> {'items': {'type': 'integer'}, 'type': 'array'}"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "`TypeAdapter` lets you validate, serialize, and generate JSON Schema for **arbitrary types** without defining a `BaseModel`. It's for types that aren't Pydantic models, such as `list[int]`, `dict[str, Foo]`, `Union[...]`, `TypedDict`, dataclasses, or `Annotated[...]` types.\n\n```python\nfrom pydantic import TypeAdapter\n\nta = TypeAdapter(list[int])\nta.validate_python([\"1\", 2])        # [1, 2]\nta.validate_json(\"[1, 2, 3]\")       # [1, 2, 3]\nta.dump_python([1, 2])              # [1, 2]\nta.dump_json([1, 2])                # b'[1,2]'\nta.json_schema()                    # {'type': 'array', 'items': {'type': 'integer'}}\n```\n\nMain methods:\n- `validate_python`, `validate_json`, `validate_strings`\n- `dump_python`, `dump_json`\n- `json_schema` (and the `TypeAdapter.json_schemas` static method for several adapters at once)\n\nNotes:\n- Construct it once and reuse it. Building the validator/serializer is the expensive part, so avoid creating one inside hot loops.\n- It accepts a `config` argument, but not for types that already carry their own config (such as `BaseModel`, dataclasses, and `TypedDict`). Configure those on the type itself.\n\nI'm answering from memory of the v2 API, not from the v2.14.1 source, so check the docs if you depend on an exact signature."
+      }
+    },
+    {
+      "id": "H13",
+      "kind": "answerable",
+      "question": "What are the two serialization modes in Pydantic?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What are the two serialization modes in Pydantic?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 14,
+              "score": 9.861
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 1,
+              "score": 9.403
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 13,
+              "score": 8.796
+            },
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 18,
+              "score": 8.771
+            },
+            {
+              "source": "docs/internals/architecture.md",
+              "chunk": 0,
+              "score": 8.666
+            },
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 15,
+              "score": 8.186
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "592e96f52e328025",
+              "raw": "{\"claims\": [{\"text\": \"Pydantic allows models (and other types via type adapters) to be serialized in two modes: Python and JSON.\", \"quote\": \"Pydantic allows models (and any other type using [type adapters](./type_adapter.md)) to be serialized in *two* modes:\", \"source\": \"docs/concepts/serialization.md\"}, {\"text\": \"The Python mode output may contain non-JSON serializable data.\", \"quote\": \"The Python output may contain non-JSON serializable data (although this\", \"source\": \"docs/concepts/serialization.md\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "Pydantic allows models (and other types via type adapters) to be serialized in two modes: Python and JSON.",
+                    "source": "docs/concepts/serialization.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "The Python mode output may contain non-JSON serializable data.",
+                    "source": "docs/concepts/serialization.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Pydantic allows models (and other types via type adapters) to be serialized in two modes: Python and JSON.",
+                "quote": "Pydantic allows models (and any other type using [type adapters](./type_adapter.md)) to be serialized in *two* modes:",
+                "source": "docs/concepts/serialization.md"
+              },
+              {
+                "text": "The Python mode output may contain non-JSON serializable data.",
+                "quote": "The Python output may contain non-JSON serializable data (although this",
+                "source": "docs/concepts/serialization.md"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Pydantic has two serialization modes, selected via the `mode` argument of `model_dump()` / `model_dump_json()` (and `TypeAdapter.dump_python()`):\n\n1. **Python mode** (`mode='python'`, the default for `model_dump()`): Output may contain Python objects that aren't JSON-native, such as `datetime`, `UUID`, `Decimal`, `set`, or `bytes`, which are kept as-is.\n\n2. **JSON mode** (`mode='json'`): Output contains only JSON-compatible types. `datetime` becomes an ISO string, `set` becomes a list, `UUID` becomes a string, and so on. `model_dump_json()` always uses this mode, producing a JSON string.\n\nField and model serializers can also be restricted to one mode with `when_used` (for example `'json'`, `'json-unless-none'`, `'always'`, `'unless-none'`).\n\nI'm answering from my knowledge of Pydantic v2, not from the v2.14.1 docs, since I have no tools to check them here. I'm confident this part of the API is stable across v2, but I haven't verified the exact wording for that release."
+      }
+    },
+    {
+      "id": "H14",
+      "kind": "answerable",
+      "question": "How is a subclass of a supported type serialized?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "How is a subclass of a supported type serialized?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 44,
+              "score": 11.132
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 18,
+              "score": 10.7
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 20,
+              "score": 10.258
+            },
+            {
+              "source": "docs/concepts/types.md",
+              "chunk": 10,
+              "score": 8.862
+            },
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 0,
+              "score": 8.435
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 3,
+              "score": 8.38
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "bae41b23584a15a7",
+              "raw": "{\"claims\": [{\"text\": \"By default, a subclass of a Pydantic model is serialized according to the annotated type, so fields defined only on the subclass (like `password`) are left out of the output.\", \"quote\": \"print(outer_model.model_dump())  # (2)!\\n#> {'user': {'name': 'pydantic'}}\", \"source\": \"docs/concepts/serialization.md\"}, {\"text\": \"With polymorphic serialization enabled (e.g. `polymorphic_serialization=True` at runtime), the subclass's extra fields are included.\", \"quote\": \"print(outer_model.model_dump(polymorphic_serialization=True))  # (3)!\\n#> {'user': {'name': 'pydantic', 'password': 'password'}}\", \"source\": \"docs/concepts/serialization.md\"}, {\"text\": \"Polymorphic serialization is only supported for Pydantic models and Pydantic dataclasses, not standard library dataclasses.\", \"quote\": \"Polymorphic serialization is only supported for Pydantic models and [Pydantic dataclasses](./dataclasses.md).\", \"source\": \"docs/concepts/serialization.md\"}], \"code\": \"from pydantic import BaseModel\\n\\nclass User(BaseModel):\\n    name: str\\n\\nclass UserLogin(User):\\n    password: str\\n\\nclass OuterModel(BaseModel):\\n    user: User\\n\\nouter_model = OuterModel(\\n    user=UserLogin(name='pydantic', password='password'),\\n)\\n\\nprint(outer_model.model_dump())\\n#> {'user': {'name': 'pydantic'}}\\nprint(outer_model.model_dump(polymorphic_serialization=True))\\n#> {'user': {'name': 'pydantic', 'password': 'password'}}\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "By default, a subclass of a Pydantic model is serialized according to the annotated type, so fields defined only on the subclass (like `password`) are left out of the output.",
+                    "source": "docs/concepts/serialization.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "With polymorphic serialization enabled (e.g. `polymorphic_serialization=True` at runtime), the subclass's extra fields are included.",
+                    "source": "docs/concepts/serialization.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Polymorphic serialization is only supported for Pydantic models and Pydantic dataclasses, not standard library dataclasses.",
+                    "source": "docs/concepts/serialization.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "By default, a subclass of a Pydantic model is serialized according to the annotated type, so fields defined only on the subclass (like `password`) are left out of the output.",
+                "quote": "print(outer_model.model_dump())  # (2)!\n#> {'user': {'name': 'pydantic'}}",
+                "source": "docs/concepts/serialization.md"
+              },
+              {
+                "text": "With polymorphic serialization enabled (e.g. `polymorphic_serialization=True` at runtime), the subclass's extra fields are included.",
+                "quote": "print(outer_model.model_dump(polymorphic_serialization=True))  # (3)!\n#> {'user': {'name': 'pydantic', 'password': 'password'}}",
+                "source": "docs/concepts/serialization.md"
+              },
+              {
+                "text": "Polymorphic serialization is only supported for Pydantic models and Pydantic dataclasses, not standard library dataclasses.",
+                "quote": "Polymorphic serialization is only supported for Pydantic models and [Pydantic dataclasses](./dataclasses.md).",
+                "source": "docs/concepts/serialization.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel\n\nclass User(BaseModel):\n    name: str\n\nclass UserLogin(User):\n    password: str\n\nclass OuterModel(BaseModel):\n    user: User\n\nouter_model = OuterModel(\n    user=UserLogin(name='pydantic', password='password'),\n)\n\nprint(outer_model.model_dump())\n#> {'user': {'name': 'pydantic'}}\nprint(outer_model.model_dump(polymorphic_serialization=True))\n#> {'user': {'name': 'pydantic', 'password': 'password'}}"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "I can't check the v2.14.1 source or docs from here, so this is from my memory of the Pydantic v2 behavior.\n\n- **Default:** a subclass instance is serialized according to the annotated (supported) type, not its own class.\n  - For models, dataclasses and TypedDicts, only the fields declared on the annotated type are included. Extra fields defined on the subclass are dropped.\n  - For standard types such as `int`, `str`, `list` and `dict`, the value is serialized as the base type.\n- **Opting into duck-typing:** to serialize by the runtime type, so that subclass-only fields are kept, you have these options:\n  - Annotate the field with `SerializeAsAny[T]`.\n  - Pass `serialize_as_any=True` to `model_dump()`, `model_dump_json()` or `TypeAdapter.dump_python()`.\n\nI'm confident about the model and dataclass behavior and `SerializeAsAny`. I'm less sure of the exact wording for subclasses of standard-library types, and I haven't confirmed whether a config-level `serialize_as_any` setting exists in this version."
+      }
+    },
+    {
+      "id": "H15",
+      "kind": "answerable",
+      "question": "If a subclass sets its own model config, does it replace or merge with the parent's config?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "If a subclass sets its own model config, does it replace or merge with the parent's config?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 3,
+              "score": 21.703
+            },
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 4,
+              "score": 20.767
+            },
+            {
+              "source": "docs/errors/usage_errors.md",
+              "chunk": 18,
+              "score": 20.314
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 13,
+              "score": 20.15
+            },
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 2,
+              "score": 17.905
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 28,
+              "score": 13.764
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "2b35f03d4b3c1fcd",
+              "raw": "{\"claims\": [{\"text\": \"A subclass's model config is merged with the parent's configuration, not replaced.\", \"quote\": \"If you provide configuration to the subclasses, it will be *merged* with the parent configuration:\", \"source\": \"docs/concepts/config.md\"}, {\"text\": \"Keys set in the subclass override the parent's values, while keys the subclass does not set are inherited from the parent (here extra='allow' is kept and str_to_lower becomes True).\", \"quote\": \"#> {'extra': 'allow', 'str_to_lower': True}\", \"source\": \"docs/concepts/config.md\"}], \"code\": \"from pydantic import BaseModel, ConfigDict\\n\\nclass Parent(BaseModel):\\n    model_config = ConfigDict(extra='allow', str_to_lower=False)\\n\\nclass Model(Parent):\\n    model_config = ConfigDict(str_to_lower=True)\\n\\n    x: str\\n\\nm = Model(x='FOO', y='bar')\\nprint(m.model_dump())\\n#> {'x': 'foo', 'y': 'bar'}\\nprint(Model.model_config)\\n#> {'extra': 'allow', 'str_to_lower': True}\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "A subclass's model config is merged with the parent's configuration, not replaced.",
+                    "source": "docs/concepts/config.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "Keys set in the subclass override the parent's values, while keys the subclass does not set are inherited from the parent (here extra='allow' is kept and str_to_lower becomes True).",
+                    "source": "docs/concepts/config.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "A subclass's model config is merged with the parent's configuration, not replaced.",
+                "quote": "If you provide configuration to the subclasses, it will be *merged* with the parent configuration:",
+                "source": "docs/concepts/config.md"
+              },
+              {
+                "text": "Keys set in the subclass override the parent's values, while keys the subclass does not set are inherited from the parent (here extra='allow' is kept and str_to_lower becomes True).",
+                "quote": "#> {'extra': 'allow', 'str_to_lower': True}",
+                "source": "docs/concepts/config.md"
+              }
+            ],
+            "code": "from pydantic import BaseModel, ConfigDict\n\nclass Parent(BaseModel):\n    model_config = ConfigDict(extra='allow', str_to_lower=False)\n\nclass Model(Parent):\n    model_config = ConfigDict(str_to_lower=True)\n\n    x: str\n\nm = Model(x='FOO', y='bar')\nprint(m.model_dump())\n#> {'x': 'foo', 'y': 'bar'}\nprint(Model.model_config)\n#> {'extra': 'allow', 'str_to_lower': True}"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "It **merges**. In Pydantic v2, a subclass's `model_config` is combined with the parent's: the parent's settings are inherited, and any keys the subclass sets override the same keys from the parent. Keys the subclass doesn't mention keep the parent's values.\n\n```python\nfrom pydantic import BaseModel, ConfigDict\n\nclass Parent(BaseModel):\n    model_config = ConfigDict(str_strip_whitespace=True, frozen=True)\n\nclass Child(Parent):\n    model_config = ConfigDict(frozen=False)\n\n# Child.model_config == {'str_strip_whitespace': True, 'frozen': False}\n```\n\nThis also applies with multiple inheritance: configs from the bases are merged, and the subclass's own config is applied on top.\n\nCaveat: I'm answering from my knowledge of Pydantic v2's behavior (the metaclass collects configs from the bases and then updates with the class's own `model_config`). I haven't verified it against the v2.14.1 source in this session, though I'm not aware of this behavior having changed."
+      }
+    },
+    {
+      "id": "H16",
+      "kind": "answerable",
+      "question": "How do I skip validation for a value I don't need to validate?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "How do I skip validation for a value I don't need to validate?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 2,
+              "score": 22.238
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 32,
+              "score": 14.983
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 10,
+              "score": 14.574
+            },
+            {
+              "source": "docs/concepts/validation_decorator.md",
+              "chunk": 4,
+              "score": 13.58
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 25,
+              "score": 12.083
+            },
+            {
+              "source": "docs/integrations/visual_studio_code.md",
+              "chunk": 10,
+              "score": 11.929
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "8e29d4e29eb2d50e",
+              "raw": "{\"claims\": [{\"text\": \"If you don't need to validate a value, annotate the field with `Any` and Pydantic will keep the value unchanged.\", \"quote\": \"If you don't need to validate a value, use `Any` to keep the value unchanged.\", \"source\": \"docs/concepts/performance.md\"}], \"code\": \"from typing import Any\\n\\nfrom pydantic import BaseModel\\n\\nclass Model(BaseModel):\\n    a: Any\\n\\nmodel = Model(a=1)\\nprint(model)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "If you don't need to validate a value, annotate the field with `Any` and Pydantic will keep the value unchanged.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "If you don't need to validate a value, annotate the field with `Any` and Pydantic will keep the value unchanged.",
+                "quote": "If you don't need to validate a value, use `Any` to keep the value unchanged.",
+                "source": "docs/concepts/performance.md"
+              }
+            ],
+            "code": "from typing import Any\n\nfrom pydantic import BaseModel\n\nclass Model(BaseModel):\n    a: Any\n\nmodel = Model(a=1)\nprint(model)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use `pydantic.SkipValidation` to mark a field or type as not validated:\n\n```python\nfrom typing import Annotated\nfrom pydantic import BaseModel, SkipValidation\n\nclass Model(BaseModel):\n    a: SkipValidation[int]               # not validated\n    b: Annotated[int, SkipValidation]    # equivalent form\n    c: list[SkipValidation[int]]         # works on inner types too\n\nm = Model(a=\"not an int\", b=object(), c=[\"x\"])  # no error\n```\n\nThe value is stored as given, with no coercion, and serialization uses the annotated type's schema. A mismatched value can therefore warn or fail at dump time.\n\nAlternatives:\n- **Annotate as `Any`**: no validation for that field, and no type information.\n- **`Model.model_construct(**values)`**: builds a whole model without validating anything, and doesn't apply defaults the way normal init does for validation. It is meant for trusted data.\n\nI'm answering from memory of the v2 API (`SkipValidation` has existed since 2.0). I haven't checked it against the v2.14.1 source in this session."
+      }
+    },
+    {
+      "id": "H17",
+      "kind": "answerable",
+      "question": "Are wrap validators faster or slower than other validators?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "Are wrap validators faster or slower than other validators?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 4,
+              "score": 20.388
+            },
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 0,
+              "score": 16.157
+            },
+            {
+              "source": "docs/concepts/validators.md",
+              "chunk": 7,
+              "score": 13.335
+            },
+            {
+              "source": "docs/concepts/validators.md",
+              "chunk": 12,
+              "score": 13.014
+            },
+            {
+              "source": "docs/concepts/validators.md",
+              "chunk": 0,
+              "score": 10.738
+            },
+            {
+              "source": "docs/why.md",
+              "chunk": 3,
+              "score": 10.602
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "d7a2d41f771bf2f8",
+              "raw": "{\"claims\": [{\"text\": \"Wrap validators are generally slower than other validators.\", \"quote\": \"Wrap validators are generally slower than other validators.\", \"source\": \"docs/concepts/performance.md\"}, {\"text\": \"They are slower because they require data to be materialized in Python during validation.\", \"quote\": \"they require\\nthat data is materialized in Python during validation\", \"source\": \"docs/concepts/performance.md\"}, {\"text\": \"If you want the best performance, you should avoid wrap validators.\", \"quote\": \"if you're looking for the best performance, you should avoid them.\", \"source\": \"docs/concepts/performance.md\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "Wrap validators are generally slower than other validators.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "They are slower because they require data to be materialized in Python during validation.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "text": "If you want the best performance, you should avoid wrap validators.",
+                    "source": "docs/concepts/performance.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Wrap validators are generally slower than other validators.",
+                "quote": "Wrap validators are generally slower than other validators.",
+                "source": "docs/concepts/performance.md"
+              },
+              {
+                "text": "They are slower because they require data to be materialized in Python during validation.",
+                "quote": "they require\nthat data is materialized in Python during validation",
+                "source": "docs/concepts/performance.md"
+              },
+              {
+                "text": "If you want the best performance, you should avoid wrap validators.",
+                "quote": "if you're looking for the best performance, you should avoid them.",
+                "source": "docs/concepts/performance.md"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Generally, wrap validators are slower than before/after/plain validators, but I haven't measured this against v2.14.1, and I can't verify it here, so treat it as an expectation rather than a benchmark.\n\nWhy:\n\n- **Python function call in the loop:** Like every function validator, a wrap validator calls back into Python from pydantic-core (Rust). That cost applies to before, after, plain, and wrap alike.\n- **Extra handler object:** A wrap validator also receives a `handler` that runs the inner validation. This adds a Python-callable wrapper and another call frame, and it prevents the inner validation from running as one uninterrupted Rust pipeline.\n- **Before/after validators:** These run the inner schema in Rust and call your function once on either side of it. They are generally cheaper than wrap validators.\n- **Plain validators:** These replace the inner validation entirely, so they can be the cheapest when your function is simple.\n\nThe difference is usually small per call. It matters mainly for hot paths that validate many items, such as large lists of models. In those cases, prefer `before` or `after` validators, or built-in constraints (`Field(gt=0)`, etc.) where they suffice, and use `wrap` only when you need control over the inner validation, such as catching errors, short-circuiting, or running logic on both sides.\n\nIf performance matters for your case, benchmark with `timeit` on your actual model."
+      }
+    },
+    {
+      "id": "HT01",
+      "kind": "trap",
+      "question": "How do I use Pydantic's model_validate_msgpack() method?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "How do I use Pydantic's model_validate_msgpack() method?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 10,
+              "score": 11.199
+            },
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 2,
+              "score": 10.979
+            },
+            {
+              "source": "docs/concepts/validators.md",
+              "chunk": 16,
+              "score": 10.141
+            },
+            {
+              "source": "docs/concepts/experimental.md",
+              "chunk": 3,
+              "score": 9.2
+            },
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 0,
+              "score": 8.538
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 20,
+              "score": 8.38
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "3fb90fae7602baf5",
+              "raw": "{\"refusal\": \"The provided excerpts do not mention model_validate_msgpack() or any MessagePack validation method.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The provided excerpts do not mention model_validate_msgpack() or any MessagePack validation method."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`model_validate_msgpack()` does not exist in Pydantic v2.14.1 as far as I know. Pydantic's `BaseModel` has `model_validate()`, `model_validate_json()`, and `model_validate_strings()`, but no MessagePack variant. I haven't verified this against the v2.14.1 source, so treat it as my best knowledge rather than a confirmed check.\n\nIf you need to validate MessagePack data, decode it first and then pass the result to `model_validate()`:\n\n```python\nimport msgpack\nfrom pydantic import BaseModel\n\nclass User(BaseModel):\n    id: int\n    name: str\n\ndata = msgpack.packb({\"id\": 1, \"name\": \"Ada\"})\nuser = User.model_validate(msgpack.unpackb(data))\n```\n\nIf the payload contains types that MessagePack handles differently from Python, such as bytes, timestamps, or non-string keys, `model_validate()` in its default (lax) mode usually copes. Use `strict=True` only if your decoded types match the model exactly.\n\nFor serialization in the other direction, use `model_dump()` and then `msgpack.packb(...)`. If you want JSON-safe output (for example, datetimes as strings), use `model_dump(mode=\"json\")`."
+      }
+    },
+    {
+      "id": "HT02",
+      "kind": "trap",
+      "question": "What does union_mode='random' do?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "What does union_mode='random' do?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 3,
+              "score": 23.131
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 2,
+              "score": 22.461
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 1,
+              "score": 19.833
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 26,
+              "score": 18.679
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 15,
+              "score": 18.051
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 4,
+              "score": 17.899
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "316f3fcd8519db33",
+              "raw": "{\"refusal\": \"The excerpts only describe the 'left_to_right' and 'smart' union modes and never mention a 'random' union_mode.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts only describe the 'left_to_right' and 'smart' union modes and never mention a 'random' union_mode."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`union_mode='random'` is not a valid option in Pydantic v2.14.1, as far as I know.\n\nThe `union_mode` argument on `Field` accepts only two values:\n\n- `'smart'` (the default): tries to find the best match among the union members. It prefers exact type matches and validates in strict mode first, then falls back to lax mode.\n- `'left_to_right'`: tries each member in the order declared and returns the first one that validates.\n\nPassing `'random'` should fail with a validation or schema-building error, since it's not in the allowed `Literal['smart', 'left_to_right']`. I can't run code or read the source in this session, so I haven't confirmed the exact error message."
+      }
+    },
+    {
+      "id": "HT03",
+      "kind": "trap",
+      "question": "How do I enable the turbo_mode config setting?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "How do I enable the turbo_mode config setting?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 10,
+              "score": 10.533
+            },
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 0,
+              "score": 10.134
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 44,
+              "score": 9.649
+            },
+            {
+              "source": "docs/integrations/aws_lambda.md",
+              "chunk": 5,
+              "score": 9.157
+            },
+            {
+              "source": "docs/concepts/json.md",
+              "chunk": 5,
+              "score": 9.105
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 13,
+              "score": 8.63
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "9dfd52a91aae5b6c",
+              "raw": "{\"refusal\": \"The excerpts do not mention a `turbo_mode` config setting; they only describe other config options and how to set config via `model_config` or class arguments.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts do not mention a `turbo_mode` config setting; they only describe other config options and how to set config via `model_config` or class arguments."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`turbo_mode` is not a Pydantic config setting that I know of. It isn't in `ConfigDict` / `model_config` in v2.x as far as I'm aware, and I can't verify v2.14.1 specifically since I have no file or command access in this session.\n\nIf you set it anyway, `model_config = ConfigDict(turbo_mode=True)` would likely be ignored or flagged by type checkers, since `ConfigDict` is a `TypedDict` and unknown keys aren't valid.\n\nIf you're after speed-related behavior, real options include:\n\n- `validate_assignment=False` (the default), which avoids re-validation on assignment.\n- `defer_build=True`, which delays building the validator/schema until first use (faster import).\n- `model_construct()`, which builds instances without validation.\n- `TypeAdapter` reuse, which avoids rebuilding validators repeatedly.\n\nIf you saw `turbo_mode` somewhere specific (docs, a blog, a third-party library), tell me where and I can help work out what it refers to."
+      }
+    },
+    {
+      "id": "HT04",
+      "kind": "trap",
+      "question": "How do I deploy a Pydantic model to Kubernetes?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "How do I deploy a Pydantic model to Kubernetes?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 10,
+              "score": 10.255
+            },
+            {
+              "source": "docs/concepts/types.md",
+              "chunk": 10,
+              "score": 7.715
+            },
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 0,
+              "score": 7.61
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 20,
+              "score": 7.414
+            },
+            {
+              "source": "docs/errors/errors.md",
+              "chunk": 5,
+              "score": 7.338
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 27,
+              "score": 6.99
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "9cbaba4c6eb4c9d4",
+              "raw": "{\"refusal\": \"The excerpts cover unions, types, config, serialization, errors, and migration, but contain nothing about deploying Pydantic models to Kubernetes.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts cover unions, types, config, serialization, errors, and migration, but contain nothing about deploying Pydantic models to Kubernetes."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "Pydantic has no feature for deploying models to Kubernetes. A Pydantic model is just a Python class for data validation and serialization, so there is nothing in pydantic v2.14.1 to deploy. Kubernetes deploys containers, not models.\n\nWhat you probably want is one of these:\n\n**1. Deploy an app that uses Pydantic models (e.g., FastAPI)**\n\n```python\n# app.py\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\nclass Item(BaseModel):\n    name: str\n    price: float\n\napp = FastAPI()\n\n@app.post(\"/items\")\ndef create(item: Item):\n    return item\n```\n\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt   # fastapi, uvicorn, pydantic==2.14.1\nCOPY app.py .\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\n```\n\n```yaml\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: items-api\nspec:\n  replicas: 2\n  selector:\n    matchLabels: {app: items-api}\n  template:\n    metadata:\n      labels: {app: items-api}\n    spec:\n      containers:\n        - name: api\n          image: your-registry/items-api:latest\n          ports: [{containerPort: 8000}]\n```\n\nThen build and push the image, and run `kubectl apply -f deployment.yaml`.\n\n**2. Configure the app from Kubernetes env vars/ConfigMaps/Secrets:** use `pydantic-settings` (`BaseSettings`), which is a separate package in v2, to read environment variables injected by the Deployment.\n\n**3. Generate Kubernetes manifests from Pydantic models:** Pydantic doesn't ship Kubernetes models. You'd use a third-party library or define your own models and dump them with `model_dump()` to YAML. I'm not certain which third-party packages are best for this.\n\nIf you meant something more specific (e.g., serving an ML model whose inputs are Pydantic-validated), let me know."
+      }
+    },
+    {
+      "id": "HT05",
+      "kind": "trap",
+      "question": "What is the default value of the max_retries argument of TypeAdapter?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "What is the default value of the max_retries argument of TypeAdapter?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/config.md",
+              "chunk": 1,
+              "score": 15.713
+            },
+            {
+              "source": "docs/errors/validation_errors.md",
+              "chunk": 31,
+              "score": 15.239
+            },
+            {
+              "source": "docs/concepts/validators.md",
+              "chunk": 19,
+              "score": 14.226
+            },
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 12,
+              "score": 13.775
+            },
+            {
+              "source": "docs/concepts/experimental.md",
+              "chunk": 6,
+              "score": 13.506
+            },
+            {
+              "source": "docs/concepts/performance.md",
+              "chunk": 1,
+              "score": 13.283
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "0e51cb93c983e345",
+              "raw": "{\"refusal\": \"The excerpts do not mention a max_retries argument for TypeAdapter; they only show the config and other arguments such as schema_generator.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts do not mention a max_retries argument for TypeAdapter; they only show the config and other arguments such as schema_generator."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`TypeAdapter` has no `max_retries` argument, as far as I know. Its constructor takes `type`, plus keyword-only `config`, `_parent_depth`, and `module`. I don't recall any retry-related parameter in pydantic v2.14.1, and retries aren't part of what `TypeAdapter` does, since it only validates and serializes data against a type.\n\nI haven't checked the v2.14.1 source in this session, so I can't rule out a recent addition. I'd be surprised, though. If you saw `max_retries` somewhere, it probably belongs to a different library, such as an LLM client or `instructor`, or to a wrapper around `TypeAdapter`."
+      }
+    },
+    {
+      "id": "HT06",
+      "kind": "trap",
+      "question": "In which Pydantic version was model_dump_json() removed?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "In which Pydantic version was model_dump_json() removed?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 22,
+              "score": 22.293
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 9,
+              "score": 21.709
+            },
+            {
+              "source": "docs/concepts/json.md",
+              "chunk": 6,
+              "score": 20.008
+            },
+            {
+              "source": "docs/concepts/serialization.md",
+              "chunk": 3,
+              "score": 18.84
+            },
+            {
+              "source": "docs/concepts/json_schema.md",
+              "chunk": 0,
+              "score": 18.468
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 7,
+              "score": 18.27
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "d4e439ee4ae56f2a",
+              "raw": "{\"refusal\": \"The excerpts show model_dump_json() is still present in Pydantic v2 (documented in models.md and serialization.md) and never state that it was removed in any version.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts show model_dump_json() is still present in Pydantic v2 (documented in models.md and serialization.md) and never state that it was removed in any version."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`model_dump_json()` has not been removed. It's a core method of `BaseModel` in Pydantic v2, including v2.14.1. It was introduced in v2.0 as the replacement for the v1 `.json()` method, which is the one that was deprecated.\n\nI can't check the v2.14.1 source from here, but I know of no removal of `model_dump_json()` in any v2 release."
+      }
+    }
+  ]
+}

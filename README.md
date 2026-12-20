@@ -52,6 +52,15 @@ Reproduce: `python scripts/validate_evalset.py data/eval/pydantic_v2.14.1.jsonl 
 
 A plain model was about as accurate as the agent here. This does **not** show the agent is more accurate. It shows the agent's answers come with checkable quotes, and the one baseline error had nothing to check it against. n=31, one library, written by me; the hand-check covered the opening of each baseline answer only. Quote-supports-claim is not checked (see A14 in FRICTIONAL.md).
 
+**Held-out set** (`data/eval/pydantic_v2.14.1_heldout.jsonl`, 23 new questions from pages the dev set never used, committed before running, run once):
+
+| | Keyword score | After my read of the answers |
+|---|---|---|
+| Agent | 23/23 | 22 correct, 1 partial (H08); in 4 of 17 answerable replies a claim went beyond its verbatim quote |
+| Plain model | 19/23 | 23/23 (the 4 "fails" were scorer misses) |
+
+Again the plain model was at least as accurate. **"VERIFIED" means every quote exists on the cited page. It does not mean each claim is supported by its quote.** Dev-set numbers above used the earlier quote rule/prompt.
+
 ### Quote checker across 25 libraries
 `reports/all_libraries.md`: for 25 Python-ecosystem libraries x 2 seeds, 0 of the genuine quotes were rejected and 0 broken quotes were missed. Near-tautological for text not on the page; see the caveat above.
 
