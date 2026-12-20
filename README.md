@@ -124,4 +124,4 @@ Dated record of choices, mistakes and corrections: [`FRICTIONAL.md`](FRICTIONAL.
 Built with Claude Code (Claude Sonnet 5.5) at the author's direction: the model wrote most of the code, tests and first drafts of the logs and docs; the author chose the project and scope and decided each step. Runtime model calls go through `claude -p`. All eval questions, answer keys and judgments are described in the attestation by who made them.
 
 ## License
-MIT (see `LICENSE`). **Provisional:** the course audit asks that the licence be confirmed with the instructor.
+MIT (see `LICENSE`), chosen by the author.
