@@ -1,0 +1,114 @@
+[
+ {
+  "spec": "astral-sh/ruff",
+  "expect": "registered",
+  "expected_docs": "docs",
+  "confidence": 0.8,
+  "why": "markdown docs under docs/, tags like 0.x"
+ },
+ {
+  "spec": "astral-sh/uv",
+  "expect": "registered",
+  "expected_docs": "docs",
+  "confidence": 0.8,
+  "why": "markdown docs under docs/"
+ },
+ {
+  "spec": "tiangolo/sqlmodel",
+  "expect": "registered",
+  "expected_docs": "docs",
+  "confidence": 0.6,
+  "why": "markdown docs under docs/ (maybe docs/en)"
+ },
+ {
+  "spec": "scrapy/scrapy",
+  "expect": "registered",
+  "expected_docs": "docs",
+  "confidence": 0.85,
+  "why": "rst docs under docs/"
+ },
+ {
+  "spec": "networkx/networkx",
+  "expect": "registered",
+  "expected_docs": "doc",
+  "confidence": 0.75,
+  "why": "rst docs under doc/"
+ },
+ {
+  "spec": "mkdocs/mkdocs",
+  "expect": "registered",
+  "expected_docs": "docs",
+  "confidence": 0.8,
+  "why": "markdown docs under docs/"
+ },
+ {
+  "spec": "pre-commit/pre-commit.com",
+  "expect": "refused",
+  "expected_docs": "",
+  "confidence": 0.7,
+  "why": "a website repo without release tags"
+ },
+ {
+  "spec": "expressjs/express",
+  "expect": "refused",
+  "expected_docs": "",
+  "confidence": 0.7,
+  "why": "the docs live in a different repository (expressjs.com)"
+ },
+ {
+  "spec": "gin-gonic/gin",
+  "expect": "refused",
+  "expected_docs": "",
+  "confidence": 0.5,
+  "why": "docs/ holds one or two files: too small"
+ },
+ {
+  "spec": "tokio-rs/tokio",
+  "expect": "refused",
+  "expected_docs": "",
+  "confidence": 0.65,
+  "why": "documentation is rustdoc in the source, no docs folder"
+ },
+ {
+  "spec": "huggingface/datasets",
+  "expect": "registered",
+  "expected_docs": "docs/source",
+  "confidence": 0.8,
+  "why": "markdown and mdx under docs/source"
+ },
+ {
+  "spec": "pydantic/pydantic-settings",
+  "expect": "registered",
+  "expected_docs": "docs",
+  "confidence": 0.5,
+  "why": "docs/ may fall under the 5000-word floor"
+ },
+ {
+  "spec": "sympy/sympy",
+  "expect": "registered",
+  "expected_docs": "doc/src",
+  "confidence": 0.5,
+  "why": "rst under doc/src, large"
+ },
+ {
+  "spec": "docker/compose",
+  "expect": "refused",
+  "expected_docs": "",
+  "confidence": 0.5,
+  "why": "docs/ is mostly generated reference or small"
+ },
+ {
+  "spec": "nodejs/node",
+  "expect": "registered",
+  "expected_docs": "doc/api",
+  "confidence": 0.55,
+  "why": "markdown API docs under doc/api; tag scheme v22.x"
+ },
+ {
+  "spec": "cli/cli",
+  "expect": "refused",
+  "expected_docs": "",
+  "confidence": 0.6,
+  "why": "docs/ holds a few contributor notes: too small"
+ }
+]

@@ -6,7 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from pinned_docs.runlog import log_run
-cands = json.load(open(ROOT / "data/onboarding_candidates.json"))
+CAND = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data/onboarding_candidates.json"
+TAG = "" if len(sys.argv) <= 1 else "_" + CAND.stem.split("_")[-1]     # a second batch writes its own reports
+cands = json.load(open(CAND))
 done = {l["name"] for l in json.load(open(ROOT / "data/libraries.json"))["libraries"]}
 rows = []
 for c in cands:
@@ -25,11 +27,11 @@ for c in cands:
                        ("pages", r"(\d+) pages"), ("words", r"(\d+) words"), ("suffixes", r"file types (\[[^\]]*\])")):
             m = re.search(pat, out); row[k] = m.group(1) if m else None
     rows.append(row); print(f"{c['spec']:34} predicted {c['expect']:10} -> {outcome:10} {row.get('docs','')} {row.get('pages','')}p", flush=True)
-json.dump(rows, open(ROOT / "reports/onboarding_results.json", "w"), indent=1)
+json.dump(rows, open(ROOT / f"reports/onboarding_results{TAG}.json", "w"), indent=1)
 md = ["| Library | Predicted (confidence) | Outcome | Docs folder | Pages | Words | Tag (how) |", "|---|---|---|---|---|---|---|"]
 for r in rows:
     md.append(f"| {r['spec']} | {r['expect']} ({int(r['confidence']*100)}%) | {r['outcome']} | {r.get('docs') or ''} | {r.get('pages') or ''} | {r.get('words') or ''} | {r.get('tag') or ''} ({r.get('tag_how') or ''}) |")
 md.append("\nRefusal reasons:\n"); md += [f"- **{r['spec']}**: {r['detail'].splitlines()[0][:260]}" for r in rows if r["outcome"] == "refused"]
-(ROOT / "reports/onboarding_results.md").write_text("\n".join(md) + "\n")
+(ROOT / f"reports/onboarding_results{TAG}.md").write_text("\n".join(md) + "\n")
 ok = sum(r["outcome"] == "registered" for r in rows)
-log_run("scripts/onboard_batch.py", f"{len(rows)} candidates: {ok} registered, {sum(r['outcome']=='refused' for r in rows)} refused, {sum(r['outcome']=='error' for r in rows)} error; `reports/onboarding_results.md`")
+log_run("scripts/onboard_batch.py", f"{len(rows)} candidates: {ok} registered, {sum(r['outcome']=='refused' for r in rows)} refused, {sum(r['outcome']=='error' for r in rows)} error; `reports/onboarding_results{TAG}.md`")
