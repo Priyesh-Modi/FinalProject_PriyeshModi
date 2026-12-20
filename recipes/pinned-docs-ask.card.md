@@ -44,6 +44,7 @@ python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: 
 .venv/bin/pinned-docs ask --lib flask --history "When was before_first_request removed?"   # also search the changelog (CHANGES.rst); opt-in, see FM9
 .venv/bin/pinned-docs examples --lib fastapi [--dir docs_src]   # once: fetch docs_src/, the code the docs include from outside the docs folder
 .venv/bin/pinned-docs ask --lib fastapi --examples "Show me an example of OAuth2 JWT login"   # also searches those example files for code questions (opt-in)
+.venv/bin/pinned-docs ask --lib flask --per-part "How do I register a blueprint? Also how do I use the session?"   # search each part of the question separately (opt-in)
 .venv/bin/pinned-docs ask --lib requests --coverage "How do I set retries and timeouts?"   # also lists parts of the question the excerpts do not answer (the model's own list, unchecked; opt-in)
 .venv/bin/pinned-docs ask --lib django --k 10 "..."   # show the model 10 passages instead of 6 (more recall, longer prompt; effect on answer quality untested)
 .venv/bin/pinned-docs manifest data/snapshots/pydantic        # page/word counts and content hash of a snapshot

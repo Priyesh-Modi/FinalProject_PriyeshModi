@@ -41,3 +41,23 @@ def test_prefix_matching_finds_abbreviations_both_ways():
     assert on.search("async auth env")[0][1].source == "a.md"
     assert BM25([Chunk("c.md", 0, "the async loop and auth")], prefix_min=3).search("asynchronous authentication")[0][1].source == "c.md"
     assert on.related("cat") == []          # no prefix relation, nothing added
+
+
+def test_split_parts():
+    from pinned_docs.coverage import split_parts
+    assert len(split_parts("How do I add a blueprint? Also how do I read the session?")) == 2
+    assert len(split_parts("How do I skip a test conditionally, and how do I capture log output in a test?")) == 2
+    q = "How do I add a blueprint to the app and register it?"
+    assert split_parts(q) == [q]
+    assert split_parts("What is X?") == ["What is X?"]
+
+
+def test_per_part_search_mixes_both_parts_and_is_a_noop_for_one_part():
+    from pinned_docs.agent import Agent
+    pages = {f"a{i}.md": "Blueprints register routes with the app. blueprint blueprint " * 3 for i in range(8)}
+    pages["s.md"] = "The session stores data between requests in a signed cookie."
+    q = "How do I register a blueprint? Also how do I use the session cookie?"
+    base = Agent("l", "1", pages, None, k=3); pp = Agent("l", "1", pages, None, k=3, per_part=True)
+    assert "s.md" in [c.source for _, c in pp._search(q, 3)]
+    one = "How do I register a blueprint with the app"
+    assert [c.source for _, c in base._search(one, 3)] == [c.source for _, c in pp._search(one, 3)]

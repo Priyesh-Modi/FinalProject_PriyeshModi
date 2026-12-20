@@ -47,3 +47,11 @@ def unaddressed_sentences(question: str, ans: dict) -> list[str]:
         if words and len(words & covered) / len(words) < 0.2:
             out.append(p)
     return out
+
+
+def split_parts(question: str) -> list[str]:
+    """The separate asks inside one question: sentences, ';' and 'also'/'and also'/'as well as' joins, plus ', and how/what/where ...'.
+    Pieces shorter than 3 word tokens are dropped. One part (or none) means the question is not multi-part."""
+    pieces = re.split(r"(?<=[.?!])\s+|\s*;\s*|\s+(?:and also|also|as well as)\s+|,\s+and\s+(?=(?:how|what|where|when|why|which|can|do|does|is)\b)", question.strip(), flags=re.I)
+    parts = [p.strip(" ,") for p in pieces if p and sum(len(t) >= 2 for t in tokenize(p)) >= 3]
+    return parts if len(parts) >= 2 else [question]

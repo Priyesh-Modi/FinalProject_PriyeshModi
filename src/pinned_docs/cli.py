@@ -149,7 +149,7 @@ def _ask(a) -> int:
     history = load_changelogs(root / "data/snapshots" / a.lib) if a.history else {}
     examples = load_examples(root / "data/snapshots" / a.lib, lib["examples"]) if a.examples and lib.get("examples") else {}
     if a.examples and not lib.get("examples"): print(f"note: --examples given but {a.lib} has no example folder registered; run `pinned-docs examples --lib {a.lib}` first", file=sys.stderr)
-    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history, coverage=a.coverage, example_pages=examples, example_context=include_context(pages, examples) if examples else None).ask(a.question)
+    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history, coverage=a.coverage, per_part=a.per_part, example_pages=examples, example_context=include_context(pages, examples) if examples else None).ask(a.question)
     res["history_files"] = sorted(history)
     res["version_check"] = vcheck or {"verdict": "NOT_CHECKED", "detail": "no --project given"}
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
@@ -242,6 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--history", action="store_true", help="for history-type questions (removed? deprecated? since which version?) also search the library's root-level changelog. OFF by default: in the pre-registered test it answered more but 2 of 9 answers were wrong")
     q.add_argument("--coverage", action="store_true", help="ask the model to list the parts of a multi-part question the excerpts do not answer, and print them. OFF by default: in the pre-registered test (data/coverage_adoption_rule.json) it often listed gaps on questions the docs fully answer")
     q.add_argument("--examples", action="store_true", help="for questions that ask for code, also search the example files the docs include from outside the docs folder (FastAPI's docs_src/). Needs `pinned-docs examples --lib NAME` once. OFF by default until its pre-registered test (data/examples_adoption_rule.json) is run")
+    q.add_argument("--per-part", action="store_true", help="for a question with several parts (sentences, 'also ...'), retrieve passages for each part separately so one part cannot crowd out the other. OFF by default until its pre-registered test (data/per_part_adoption_rule.json) is run")
     q.add_argument("--retry-k", type=int, default=20, help="if the model refuses, retry once showing it this many passages (default 20; 0 = off). Costs one extra model call per refusal")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")

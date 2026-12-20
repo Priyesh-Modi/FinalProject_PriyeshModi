@@ -15,7 +15,7 @@ Status values:
 """
 from __future__ import annotations
 
-from .coverage import parse_not_covered, unaddressed_sentences
+from .coverage import parse_not_covered, split_parts, unaddressed_sentences
 from .contract import build_prompt, parse_answer, retry_prompt, sha
 from .models import ModelError
 from .quotes import check_answer
@@ -24,8 +24,9 @@ from .retrieval import BM25, chunk_pages, code_intent, history_intent, tokenize
 
 class Agent:
     def __init__(self, lib: str, version: str, pages: dict, model, k: int = 6, refusal_retry_k: int = 0,
-                 history_pages: dict | None = None, coverage: bool = False, example_pages: dict | None = None, example_context: dict | None = None):
+                 history_pages: dict | None = None, coverage: bool = False, example_pages: dict | None = None, example_context: dict | None = None, per_part: bool = False):
         self.example_pages = example_pages or {}      # example files the docs include from outside the docs folder: a SEPARATE index, searched only for code questions
+        self.per_part = per_part                     # multi-part question: retrieve for each part separately and fill the k slots from all parts
         self.coverage = coverage                     # ask the model to list question parts the excerpts do not answer
         self.lib, self.version, self.model, self.k = lib, version, model, k
         self.refusal_retry_k = refusal_retry_k       # 0 = off
@@ -53,11 +54,25 @@ class Agent:
             raise ValueError(f"second_pass needs refusal_retry_k > k (got {self.refusal_retry_k} and {self.k}); a silent empty retrieval would look like a result")
         return self._ask_with(question, self.refusal_retry_k)
 
+    def _search(self, question: str, k: int) -> list:
+        full = self.index.search(question, k)
+        parts = split_parts(question) if self.per_part else [question]
+        if len(parts) < 2: return full
+        per = max(1, k // len(parts)); chosen, seen = [], set()
+        for ps in zip(*[self.index.search(p, k) for p in parts]):          # round-robin over the parts, best first
+            for h in ps:
+                key = (h[1].source, h[1].index)
+                if key not in seen and len(chosen) < k: seen.add(key); chosen.append(h)
+        for h in full:                                                        # leftover slots: the whole-question ranking
+            key = (h[1].source, h[1].index)
+            if key not in seen and len(chosen) < k: seen.add(key); chosen.append(h)
+        return chosen
+
     def _ask_with(self, question: str, k: int) -> dict:
         if sum(len(t) >= 2 for t in tokenize(question)) < 2:   # "x", "?!", "" carry no question
             return {"question": question, "lib": self.lib, "version": self.version, "retrieved": [], "attempts": [],
                     "status": "NO_CONTEXT", "reason": "question has fewer than 2 word tokens; model not called"}
-        hits = self.index.search(question, k)
+        hits = self._search(question, k)
         n_docs = len(hits)
         if self.history_index is not None and history_intent(question):
             hits = hits + self.history_index.search(question, max(3, k // 2))
