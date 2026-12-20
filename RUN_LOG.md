@@ -111,3 +111,14 @@
 | 2026-12-20T16:25:06 | `ask --lib pydantic` 'How do I convert a Pydantic model to a dictionary using mode' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162506-pydantic.json` |
 | 2026-12-20T16:25:55 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 123 checks |
 | 2026-12-20T16:26:04 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 123 checks |
+| 2026-12-20T16:37:08 | `ask --lib pandas` 'Is DataFrame.append() still available in the latest version ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T163708-pandas.json` |
+| 2026-12-20T16:37:10 | `ask --lib react` 'Does the latest version of React still require forwardRef() ' (claude -p default) | REFUSED; record `output/runs/2026-12-20T163710-react.json` |
+| 2026-12-20T16:37:11 | `ask --lib numpy` 'Is np.float_ still supported in NumPy 2.x? If not, when was ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T163711-numpy.json` |
+| 2026-12-20T16:37:18 | `ask --lib next.js` 'Can I access cookies() synchronously in the latest version o' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T163718-next.js.json` |
+| 2026-12-20T16:37:19 | `pinned-docs ask --lib tailwindlabs/tailwindcss` | ONBOARD_REFUSED: no docs folder found (no docs/, doc/, documentation/ ... holding text files, and no top-level folder with 10+ documents); model not called; record `output/runs/2026-12-20T163719-onboard-refused.json` |
+| 2026-12-20T16:37:21 | `ask --lib sqlalchemy` 'Can I still use engine.execute() in the latest version of SQ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T163721-sqlalchemy.json` |
+| 2026-12-20T16:37:26 | `ask --lib pydantic` 'Are @validator and @root_validator still supported in the la' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T163726-pydantic.json` |
+| 2026-12-20T16:37:26 | `ask --lib pytorch` 'Does the latest version of PyTorch support torch.auto_optimi' (claude -p default) | REFUSED; record `output/runs/2026-12-20T163726-pytorch.json` |
+| 2026-12-20T16:37:29 | `ask --lib flask` 'Is the @app.before_first_request decorator still available i' (claude -p default) | REFUSED; record `output/runs/2026-12-20T163729-flask.json` |
+| 2026-12-20T16:37:38 | `ask --lib scikit-learn` 'Does OneHotEncoder still accept the sparse=False parameter i' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T163738-scikit-learn.json` |
+| 2026-12-20T16:39:45 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 126 checks |

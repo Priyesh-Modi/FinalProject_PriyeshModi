@@ -158,3 +158,12 @@ def test_explicit_docs_path_skips_detection(tmp_path):
     repo = make_repo(tmp_path, pages("handbook/text", 8))
     r = onboard(str(repo), root_of(tmp_path), docs="handbook/text", use_pypi=False)
     assert r["docs"] == "handbook/text"
+
+
+def test_a_deeply_nested_internal_docs_folder_is_refused_not_registered():
+    files = list(pages("compiler/packages/babel-plugin/docs/passes", 12)) + list(pages("compiler/docs", 3)) + ["README.md", "packages/react/index.js"]
+    with pytest.raises(OnboardError, match="nested .* levels deep inside a sub-package"): choose_docs(files)
+
+
+def test_a_three_level_docs_folder_like_axum_is_still_accepted():
+    assert choose_docs(list(pages("axum/src/docs", 12)))["docs"] == "axum/src/docs"

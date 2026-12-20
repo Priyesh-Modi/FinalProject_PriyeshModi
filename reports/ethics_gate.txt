@@ -1,5 +1,5 @@
 == PRIVACY gate
-  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 253 files
+  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 254 files
   [PASS] no secret-shaped strings
   [PASS] no home-directory or scratch paths
   [PASS] no credential files, snapshots, venvs or generated output in scope
@@ -8,9 +8,9 @@
   [PASS] code never reads an API key
   [PASS] no transcript-like file names
   [WARN] working tree: nothing staged or untracked outside .gitignore beyond this commit
-         untracked=['reports/manual_test_run.txt'] staged=[]
+         untracked=['reports/user_questions_run.txt'] staged=[]
   [WARN] commit author identities (HUMAN DECISION: public repos show these)
-         Priyesh-Modi <modi.priyes@northeastern.edu> x34
+         Priyesh-Modi <modi.priyes@northeastern.edu> x35
 == HONESTY gate
   [PASS] ledger N01 [script-output] Pydantic v2.14.1 snapshot: pages  -> 91  (source: reports/mutation/pydantic-seed7.json)
   [PASS] ledger N02 [script-output] Pydantic v2.14.1 snapshot: words  -> 82272  (source: reports/mutation/pydantic-seed7.json)
@@ -36,8 +36,8 @@
   [PASS] ledger N16 [script-output] Overlap warning at 0.15: real claims flagged  -> 7/127  (source: reports/break/4c_relevance_overlap.txt)
   [PASS] ledger N17 [script-output] Overlap warning at 0.15: same-page mismatches caught  -> 94/122  (source: reports/break/4d_relevance_hard_case.txt)
   [PASS] ledger N18 [script-output] Break attempt 1: guard bypasses and sandbox outcome  -> 5 of 5 passed the guard and ran before; 5 of 5 leaked nothing after the sandbox; canary file written after sandbox: no  (source: reports/break/1_guard_bypass.txt)
-  [PASS] ledger N19 [script-output] Test suite size  -> 169 tests collected  (source: pytest --collect-only)
-  [PASS]   doc states ledger N19  -> README.md must contain '169 tests'
+  [PASS] ledger N19 [script-output] Test suite size  -> 171 tests collected  (source: pytest --collect-only)
+  [PASS]   doc states ledger N19  -> README.md must contain '171 tests'
   [PASS] ledger H01 [human-judgment] Claims with a real evidence problem (my reading of flagged claims)  -> 19 claims with a real evidence problem  (source: data/eval/anchor_labels.json)
   [PASS] ledger H02 [human-judgment] Dev set, agent, hand-judged  -> 29/31  (source: FRICTIONAL.md)
   [PASS] ledger H03 [human-judgment] Dev set, plain model, hand-judged (A18 wrong)  -> 30/31  (source: FRICTIONAL.md)
@@ -94,6 +94,9 @@
   [PASS]   doc states ledger L20  -> docs/LIBRARY_AGNOSTIC.md must contain '5 supported, 3 weak'
   [PASS] ledger L21 [script-output] Live check of six links through `add`: registered and refused  -> 6 links: 4 registered, 2 refused  (source: reports/link_support_live.txt)
   [PASS]   doc states ledger L21  -> docs/LIBRARY_AGNOSTIC.md must contain '4 registered and 2 refused'
+  [PASS] ledger L22 [script-output] The author's 10 questions: statuses  -> 10 questions: QUOTES_FOUND=6, REFUSED=3, ONBOARD_REFUSED=1  (source: reports/user_questions_run.txt)
+  [PASS]   doc states ledger L22  -> docs/LIBRARY_AGNOSTIC.md must contain '6 answered, 3 refused, 1 refused at onboarding'
+  [PASS] ledger H08 [human-judgment] The author's 10 questions: my reading of correctness  -> 7 of 10 handled correctly  (source: docs/LIBRARY_AGNOSTIC.md)
   [PASS] current docs never call an answer VERIFIED without the QUOTES_FOUND caveat
   [PASS] no current doc says version detection does not exist (it was built; the break-attempt record keeps its dated wording)
   [PASS] pair: recipe section 'Executive summary'
@@ -127,4 +130,4 @@
   [WARN] attestation signed by a human
          UNSIGNED: the human author must sign docs/ATTESTATION.md
 
-123 checks: 120 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)
+126 checks: 123 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)

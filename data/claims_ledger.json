@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "169 tests collected",
+   "expected": "171 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "169 tests"
+     "text": "171 tests"
     }
    ]
   },
@@ -789,6 +789,35 @@
      "text": "4 registered and 2 refused"
     }
    ]
+  },
+  {
+   "id": "L22",
+   "statement": "The author's 10 questions: statuses",
+   "expected": "10 questions: QUOTES_FOUND=6, REFUSED=3, ONBOARD_REFUSED=1",
+   "kind": "script-output",
+   "source": "reports/user_questions_run.txt",
+   "extract": {
+    "type": "py",
+    "fn": "userq"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 answered, 3 refused, 1 refused at onboarding"
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "statement": "The author's 10 questions: my reading of correctness",
+   "expected": "7 of 10 handled correctly",
+   "kind": "human-judgment",
+   "source": "docs/LIBRARY_AGNOSTIC.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "docs/LIBRARY_AGNOSTIC.md",
+    "text": "7 of the 10 were handled correctly"
+   }
   }
  ]
 }

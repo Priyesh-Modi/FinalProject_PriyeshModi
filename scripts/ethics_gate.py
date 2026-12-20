@@ -246,6 +246,12 @@ def py_links():
     return f"{reg + ref} links: {reg} registered, {ref} refused"
 
 
+def py_userq():
+    t = (ROOT / "reports/user_questions_run.txt").read_text()
+    c = Counter(re.findall(r"^\[(QUOTES_FOUND|REFUSED|ONBOARD_REFUSED|VERSION_MISMATCH|NO_CONTEXT)\]", t, re.M))
+    return f"10 questions: QUOTES_FOUND={c['QUOTES_FOUND']}, REFUSED={c['REFUSED']}, ONBOARD_REFUSED={c['ONBOARD_REFUSED']}"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 

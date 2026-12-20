@@ -33,6 +33,7 @@ SKIP_FILES = {"changelog", "changes", "history", "news", "license", "licence", "
               "security", "authors", "notice", "readme"}
 LANG = re.compile(r"^[a-z]{2}([-_][A-Za-z]{2,4})?$")
 MIN_PAGES, MIN_WORDS = 5, 5000
+MAX_DOCS_DEPTH = 3   # deepest registered docs folder is axum/src/docs (3); react's compiler/packages/.../docs/passes (5) was an internal folder
 PERIPHERAL = {"tutorial", "tutorials", "examples", "example", "blog", "playground", "demo", "demos", "community", "showcase", "faq"}
 UNSUPPORTED = {".ipynb", ".org", ".textile"}
 
@@ -171,6 +172,10 @@ def choose_docs(files: list[str]) -> dict:
         name, n = child.most_common(1)[0]
         if n / max(1, len(under)) < 0.9 or name.lower() in PERIPHERAL: break   # never narrow the docs to a tutorials/examples folder
         top = f"{top}/{name}"; steps.append(top)
+    if len(PurePosixPath(top).parts) > MAX_DOCS_DEPTH:
+        raise OnboardError(f"the only documentation-like folder found is {top!r}, nested {len(PurePosixPath(top).parts)} levels deep inside a sub-package; "
+                           f"that looks like an internal folder, not the project's documentation (React's real docs, for example, live in another repository). "
+                           f"If you know the docs folder, give it with --docs")
     files_in = [p for p in cand if p.startswith(top + "/")]
     sfx = Counter(PurePosixPath(p).suffix.lower() for p in files_in)
     total = sum(sfx.values())
