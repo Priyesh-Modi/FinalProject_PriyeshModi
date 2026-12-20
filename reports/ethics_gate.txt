@@ -7,10 +7,9 @@
   [PASS] .gitignore covers private/generated paths  -> missing: 
   [PASS] code never reads an API key
   [PASS] no transcript-like file names
-  [WARN] working tree: nothing staged or untracked outside .gitignore beyond this commit
-         untracked=['data/eval/spotcheck_labels.json', 'docs/LIBRARY_AGNOSTIC.md', 'reports/spot_check.stdout.txt', 'reports/spot_check/django.md'] staged=[]
+  [PASS] working tree: nothing staged or untracked outside .gitignore beyond this commit  -> untracked=[] staged=[]
   [WARN] commit author identities (HUMAN DECISION: public repos show these)
-         Priyesh-Modi <modi.priyes@northeastern.edu> x26
+         Priyesh-Modi <modi.priyes@northeastern.edu> x27
 == HONESTY gate
   [PASS] ledger N01 [script-output] Pydantic v2.14.1 snapshot: pages  -> 91  (source: reports/mutation/pydantic-seed7.json)
   [PASS] ledger N02 [script-output] Pydantic v2.14.1 snapshot: words  -> 82272  (source: reports/mutation/pydantic-seed7.json)
@@ -79,6 +78,8 @@
   [PASS]   doc states ledger L13  -> README.md must contain '3 wrong refusals'
   [PASS] ledger L14 [script-output] Spot check: how often warnings fired on weak vs supported answers  -> 7 of 11 weak answers warned; 4 of 18 supported answers warned  (source: reports/spot_check/results.json + data/eval/spotcheck_labels.json)
   [PASS]   doc states ledger L14  -> docs/LIBRARY_AGNOSTIC.md must contain '7 of 11'
+  [PASS] ledger L15 [human-judgment] Calibration of my 17 onboarding predictions (descriptive; 16 yes/no, too few to judge skill)  -> 16 yes/no predictions: mean confidence 0.76, share held 0.81, Brier 0.120  (source: PREDICTIONS.md)
+  [PASS]   doc states ledger L15  -> docs/LIBRARY_AGNOSTIC.md must contain 'Brier 0.120'
   [PASS] current docs never call an answer VERIFIED without the QUOTES_FOUND caveat
   [PASS] pair: recipe section 'Executive summary'
   [PASS] pair: recipe section 'Required reads'
@@ -106,9 +107,9 @@
   [PASS] pair: every script path named in the pair exists
   [PASS] pair: card has >= 4 named failure modes  -> 7: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'Onboarding registers the wrong docs', 'Code runs outside the sandbox']
   [PASS] pair: card names 'drift' and 'contract-violation'
-  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: ['recipes/pinned-docs-ask.card.md', 'recipes/pinned-docs-ask.md']
+  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: []
   [PASS] attestation exists and is not signed by this tool
   [WARN] attestation signed by a human
          UNSIGNED: the human author must sign docs/ATTESTATION.md
 
-107 checks: 104 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)
+109 checks: 107 PASS, 2 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)

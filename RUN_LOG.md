@@ -65,3 +65,4 @@
 | 2026-12-20 (afternoon) | `scripts/validate_evalset.py` on the 4 trap files of the spot check (retrospective; logging off) | 3 clean; 1 violation (fastify trap "CACHES" is in the docs), replaced and re-checked clean |
 | 2026-12-20T15:08:54 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 107 checks |
 | 2026-12-20T15:09:01 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |
+| 2026-12-20T15:09:21 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 109 checks |

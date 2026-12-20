@@ -201,6 +201,14 @@ def py_paired():
     return f"{t['newly_found']} / {t['newly_lost']}"
 
 
+def py_calibration():
+    t = (ROOT / "PREDICTIONS.md").read_text()
+    conf = [int(x) / 100 for x in re.findall(r"Confidence and reason: (\d+)%", t)]; held = re.findall(r"Prediction held: (\w+)", t)
+    pairs = [(conf[i], 1 if h == "yes" else 0) for i, h in enumerate(held) if h in ("yes", "no")]
+    n = len(pairs)
+    return f"{n} yes/no predictions: mean confidence {sum(c for c, _ in pairs) / n:.2f}, share held {sum(y for _, y in pairs) / n:.2f}, Brier {sum((c - y) ** 2 for c, y in pairs) / n:.3f}"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 
