@@ -33,3 +33,18 @@
 | 2026-12-20 (approx. 13:40-14:04) | `scripts/validate_evalset.py` on the dev, held-out and Flask sets (retrospective) | 0 violations each |
 | 2026-12-20T14:39:38 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 77 checks |
 | 2026-12-20T14:39:46 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 77 checks |
+| 2026-12-20T14:50:10 | `pinned-docs add pallets/jinja` | registered jinja 3.1.6: 13 pages, docs=docs ['.rst'] |
+| 2026-12-20T14:50:13 | `pinned-docs add python-poetry/poetry` | registered poetry 2.5.3: 16 pages, docs=docs ['.md'] |
+| 2026-12-20T14:50:15 | `pinned-docs add pypa/pip` | registered pip 26.3.1: 91 pages, docs=docs/html ['.md', '.rst'] |
+| 2026-12-20T14:50:17 | `pinned-docs add encode/django-rest-framework` | registered django-rest-framework 3.18.3: 69 pages, docs=docs ['.md'] |
+| 2026-12-20T14:50:19 | `pinned-docs add fastify/fastify` | registered fastify v5.12.10: 42 pages, docs=docs ['.md'] |
+| 2026-12-20T14:50:22 | `pinned-docs add vitejs/vite` | registered vite v8.4.4: 58 pages, docs=docs ['.md'] |
+| 2026-12-20T14:50:24 | `pinned-docs add axios/axios` | registered axios v1.22.0: 142 pages, docs=docs ['.md'] |
+| 2026-12-20T14:50:27 | `pinned-docs add sveltejs/svelte` | registered svelte v3.59.2: 88 pages, docs=site/content/tutorial ['.md'] |
+| 2026-12-20T14:50:31 | `pinned-docs add traefik/traefik` | registered traefik v3.8.3: 175 pages, docs=docs/content ['.md'] |
+| 2026-12-20T14:50:33 | `pinned-docs add prometheus/prometheus` | registered prometheus v3.17.0: 30 pages, docs=docs ['.md'] |
+| 2026-12-20T14:50:34 | `pinned-docs add spf13/cobra` | registered cobra v1.10.2: 13 pages, docs=site/content ['.md'] |
+| 2026-12-20T14:50:36 | `pinned-docs add rust-lang/mdBook` | registered mdbook v0.5.4: 35 pages, docs=guide/src ['.md'] |
+| 2026-12-20T14:50:38 | `pinned-docs add tokio-rs/axum` | registered axum v0.4.0: 16 pages, docs=axum/src/docs ['.md'] |
+| 2026-12-20T14:50:43 | `pinned-docs add rails/rails` | registered rails v8.1.4.1: 75 pages, docs=guides/source ['.md'] |
+| 2026-12-20T14:50:43 | `scripts/onboard_batch.py` | 17 candidates: 14 registered, 3 refused, 0 error; `reports/onboarding_results.md` |
