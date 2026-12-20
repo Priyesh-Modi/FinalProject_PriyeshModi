@@ -1,0 +1,189 @@
+{
+ "seed": "blind-check-2026-12-20",
+ "items": [
+  {
+   "code": "A01",
+   "id": "django-11",
+   "lib": "django",
+   "mine": "WEAK",
+   "note": "FETCH_PEERS name and 'controlling on-demand loading' are not in their quotes",
+   "origin": "spot_check",
+   "n_claims": 3
+  },
+  {
+   "code": "A02",
+   "id": "fastify-05",
+   "lib": "fastify",
+   "mine": "CONTROL",
+   "note": "claim 1's quote was replaced by a quote from fastify-07; original quote: Only the `authenticatedContext` has access to the `@fastify/bearer-auth`\n   plugin.",
+   "origin": "spot_check",
+   "swapped_claim": 1,
+   "n_claims": 1
+  },
+  {
+   "code": "A03",
+   "id": "django-04",
+   "lib": "django",
+   "mine": "CONTROL",
+   "note": "claim 1's quote was replaced by a quote from tornado-01; original quote: set a ``do_not_call_in_templates`` attribute on the\n  callable with the value ``True``.",
+   "origin": "spot_check",
+   "swapped_claim": 1,
+   "n_claims": 2
+  },
+  {
+   "code": "A04",
+   "id": "tornado-04",
+   "lib": "tornado",
+   "mine": "WEAK",
+   "note": "'unlike RequestHandler.redirect' beyond its quote",
+   "origin": "spot_check",
+   "n_claims": 2
+  },
+  {
+   "code": "A05",
+   "id": "mdbook-08",
+   "lib": "mdbook",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "spot_check",
+   "n_claims": 1
+  },
+  {
+   "code": "A06",
+   "id": "django-14",
+   "lib": "django",
+   "mine": "WEAK",
+   "note": "'header and HTML nonces match' is not in its quote",
+   "origin": "spot_check",
+   "n_claims": 3
+  },
+  {
+   "code": "A07",
+   "id": "fastify-01",
+   "lib": "fastify",
+   "mine": "WEAK",
+   "note": "'written in node' cut off the quote",
+   "origin": "spot_check",
+   "n_claims": 1
+  },
+  {
+   "code": "A08",
+   "id": "tornado-13",
+   "lib": "tornado",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "spot_check",
+   "n_claims": 3
+  },
+  {
+   "code": "A09",
+   "id": "tornado-03",
+   "lib": "tornado",
+   "mine": "CONTROL",
+   "note": "claim 1's quote was replaced by a quote from mdbook-12; original quote: asynchronous networking library, originally developed at `FriendFeed\n<https://en.wikipedia.org/wiki/FriendFeed>`_.",
+   "origin": "spot_check",
+   "swapped_claim": 1,
+   "n_claims": 1
+  },
+  {
+   "code": "A10",
+   "id": "tornado-05",
+   "lib": "tornado",
+   "mine": "WEAK",
+   "note": "'generic protocol implementations' beyond its quote",
+   "origin": "spot_check",
+   "n_claims": 2
+  },
+  {
+   "code": "A11",
+   "id": "mdbook-01",
+   "lib": "mdbook",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "spot_check",
+   "n_claims": 1
+  },
+  {
+   "code": "A12",
+   "id": "fastify-09",
+   "lib": "fastify",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "spot_check",
+   "n_claims": 3
+  },
+  {
+   "code": "A13",
+   "id": "fastify-10",
+   "lib": "fastify",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "spot_check",
+   "n_claims": 2
+  },
+  {
+   "code": "A14",
+   "id": "aiohttp-03",
+   "lib": "aiohttp",
+   "mine": "WEAK",
+   "note": "'then send the buffer as the request body with the writer's headers' is beyond its quote",
+   "origin": "retry_eval",
+   "n_claims": 2
+  },
+  {
+   "code": "A15",
+   "id": "django-09",
+   "lib": "django",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "spot_check",
+   "n_claims": 3
+  },
+  {
+   "code": "A16",
+   "id": "rails-13",
+   "lib": "rails",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "retry_eval",
+   "n_claims": 1
+  },
+  {
+   "code": "A17",
+   "id": "rails-08",
+   "lib": "rails",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "retry_eval",
+   "n_claims": 2
+  },
+  {
+   "code": "A18",
+   "id": "tornado-12",
+   "lib": "tornado",
+   "mine": "WEAK",
+   "note": "run_in_executor named in a claim whose quote lacks it",
+   "origin": "spot_check",
+   "n_claims": 5
+  },
+  {
+   "code": "A19",
+   "id": "django-05",
+   "lib": "django",
+   "mine": "CONTROL",
+   "note": "claim 4's quote was replaced by a quote from fastify-01; original quote: As this depends on transactions, the tests must use\n:class:`~django.test.TransactionTestCase` instead of\n:class:`~django",
+   "origin": "spot_check",
+   "swapped_claim": 4,
+   "n_claims": 4
+  },
+  {
+   "code": "A20",
+   "id": "aiohttp-05",
+   "lib": "aiohttp",
+   "mine": "SUPPORTED",
+   "note": "",
+   "origin": "retry_eval",
+   "n_claims": 3
+  }
+ ]
+}

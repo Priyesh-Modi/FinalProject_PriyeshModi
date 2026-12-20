@@ -83,3 +83,11 @@ def test_status_line_does_not_claim_an_unsafe_snippet_ran():
     from pinned_docs.cli import code_status_line
     line = code_status_line({"status": "CODE_UNSAFE", "detail": "not run: imports socket"})
     assert "NOT executed" in line and "ran against" not in line
+
+
+def test_blind_check_derives_answer_level_label():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("blind_check", pathlib.Path(__file__).resolve().parents[1] / "scripts/blind_check.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.derive(["Y", "Y"]) == "SUPPORTED" and m.derive(["Y", "P"]) == "WEAK" and m.derive(["P", "N"]) == "UNSUPPORTED"
+    assert m.derive(["?", "-"]) is None
