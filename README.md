@@ -1,6 +1,6 @@
 # Pinned Docs, Cited Answers
 
-**Status: work in progress (milestone 1 of 9). Only what is marked "built" below exists.**
+**Status: work in progress. Only what is marked "built" below exists.**
 
 ## 1. What it is
 A command-line tool that answers coding questions from a library's official docs, pinned to one version, and checks its own answers: every claim must carry a word-for-word quote from the pinned snapshot, or the answer is rejected. First test library: Pydantic v2.14.1.
@@ -9,7 +9,8 @@ A command-line tool that answers coding questions from a library's official docs
 |---|---|
 | Snapshot loader + manifest (`src/pinned_docs/snapshot.py`) | built |
 | Quote checker (`src/pinned_docs/quotes.py`) + mutation harness | built |
-| Prompt contract, retrieval, agent CLI, version detection | **not implemented yet** |
+| BM25 retrieval, prompt contract, `ask` CLI via `claude -p` (one retry, then REJECTED) | built; 1 real question run so far, no eval yet |
+| Version detection from `requirements.txt` | **not implemented yet** |
 | Run-the-code check | **not implemented yet** |
 | Eval set and baseline comparison | **not implemented yet** |
 
@@ -22,7 +23,12 @@ git clone --depth 1 --branch v2.14.1 https://github.com/pydantic/pydantic data/s
 .venv/bin/pinned-docs manifest data/snapshots/pydantic-v2.14.1
 .venv/bin/python scripts/mutation_check.py data/snapshots/pydantic-v2.14.1 --n 300 --seed 7
 ```
-Model-backed steps (not built yet) will call `claude -p` only. No API key is read or needed anywhere.
+Ask a question (needs a logged-in `claude`, no API key; uses your plan's usage):
+```bash
+.venv/bin/python scripts/fetch_snapshots.py --only pydantic
+.venv/bin/pinned-docs ask --lib pydantic "What replaced the dict() method in Pydantic v2?"
+```
+Model steps call `claude -p` only. No API key is read or needed anywhere.
 
 ## 3. How it was validated (so far)
 `scripts/mutation_check.py` samples real sentences from the snapshot (controls; must PASS), breaks each in a known way (mutants; must FAIL), and cites real text under the wrong page (must FAIL). Run 2026-12-20, snapshot content hash `5a47c69c…`, output in `reports/mutation.json`:

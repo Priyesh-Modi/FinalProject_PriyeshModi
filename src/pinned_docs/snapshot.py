@@ -9,6 +9,9 @@ import subprocess
 from pathlib import Path
 
 
+DOC_SUFFIXES = (".md", ".mdx", ".rst")  # .ipynb and generated API pages are NOT read
+
+
 class SnapshotError(Exception):
     pass
 
@@ -22,23 +25,23 @@ def _git(root: Path, *args: str) -> str | None:
     return out.stdout.strip() if out.returncode == 0 else None
 
 
-def load_snapshot(root: str | Path, docs_subdir: str = "docs") -> dict:
+def load_snapshot(root: str | Path, docs_subdir: str = "docs", suffixes: tuple = DOC_SUFFIXES) -> dict:
     """Return {path -> text} for every .md under root/docs_subdir (paths relative to root)."""
     root = Path(root)
     docs = root / docs_subdir
     if not docs.is_dir():
         raise SnapshotError(f"no '{docs_subdir}/' directory under {root}")
     pages = {}
-    for p in sorted(docs.rglob("*.md")):
+    for p in sorted(q for q in docs.rglob("*") if q.is_file() and q.suffix in suffixes):
         pages[p.relative_to(root).as_posix()] = p.read_text(encoding="utf-8", errors="replace")
     if not pages:
-        raise SnapshotError(f"no Markdown files under {docs}")
+        raise SnapshotError(f"no .md/.mdx/.rst files under {docs}")
     return pages
 
 
-def manifest(root: str | Path, docs_subdir: str = "docs") -> dict:
+def manifest(root: str | Path, docs_subdir: str = "docs", suffixes: tuple = DOC_SUFFIXES) -> dict:
     root = Path(root)
-    pages = load_snapshot(root, docs_subdir)
+    pages = load_snapshot(root, docs_subdir, suffixes)
     h = hashlib.sha256()
     for path, text in pages.items():  # sorted, so the hash is stable
         h.update(path.encode()); h.update(b"\0"); h.update(text.encode()); h.update(b"\0")

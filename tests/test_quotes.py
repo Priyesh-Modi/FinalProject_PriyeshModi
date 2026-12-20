@@ -59,7 +59,7 @@ def test_one_bad_claim_fails_the_answer():
 
 def test_manifest_counts_come_from_files():
     m = manifest(FIX)
-    assert m["pages"] == 2 and m["words"] == sum(len(t.split()) for t in PAGES.values())
+    assert m["pages"] == 3 and m["words"] == sum(len(t.split()) for t in PAGES.values())
     assert manifest(FIX)["content_sha256"] == m["content_sha256"]
 
 
@@ -70,3 +70,9 @@ def test_missing_docs_dir_is_an_error(tmp_path):
 
 def test_normalize():
     assert normalize("  a \n b\t") == "a b"
+
+
+def test_rst_pages_are_loaded_and_wrapped_lines_match():
+    assert "docs/guide.rst" in PAGES
+    r = check_quote("never opens a socket until the first request.", "docs/guide.rst", PAGES)
+    assert r.ok

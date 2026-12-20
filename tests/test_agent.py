@@ -1,0 +1,80 @@
+import json
+from pathlib import Path
+
+from pinned_docs.agent import Agent
+from pinned_docs.contract import parse_answer
+from pinned_docs.models import ModelError
+from pinned_docs.retrieval import BM25, chunk_pages
+from pinned_docs.snapshot import load_snapshot
+
+PAGES = load_snapshot(Path(__file__).parent / "fixtures")
+GOOD = {"claims": [{"text": "Use model_dump.", "quote": "Use `model_dump()` instead of the old name.",
+                    "source": "docs/migration.md"}], "code": None}
+FAKE = {"claims": [{"text": "Invented.", "quote": "Call .to_dict() which was added in v2.9 for speed.",
+                    "source": "docs/migration.md"}], "code": None}
+
+
+class Script:
+    """A fake model that replays a list of replies and records the prompts it was given."""
+    def __init__(self, *replies): self.replies, self.prompts = list(replies), []
+    def __call__(self, prompt):
+        self.prompts.append(prompt)
+        r = self.replies.pop(0)
+        if isinstance(r, Exception): raise r
+        return r if isinstance(r, str) else json.dumps(r)
+
+
+def agent(model): return Agent("fixture", "0.0", PAGES, model, k=3)
+
+
+def test_retrieval_puts_the_relevant_page_first():
+    top = BM25(chunk_pages(PAGES)).search("what replaced dict() model_dump migration", 3)[0][1]
+    assert top.source == "docs/migration.md"
+
+
+def test_chunks_are_verbatim_slices_of_pages():
+    for c in chunk_pages(PAGES):
+        assert c.text in PAGES[c.source]
+
+
+def test_verified_answer():
+    r = agent(Script(GOOD)).ask("what replaced dict()?")
+    assert r["status"] == "VERIFIED" and len(r["attempts"]) == 1
+
+
+def test_fenced_json_is_parsed():
+    assert parse_answer("```json\n" + json.dumps(GOOD) + "\n```") == GOOD
+
+
+def test_refusal_is_reported_as_refused_not_verified():
+    r = agent(Script({"refusal": "Docs do not cover this."})).ask("what replaced dict()?")
+    assert r["status"] == "REFUSED"
+
+
+def test_fabricated_quote_then_corrected_on_retry():
+    m = Script(FAKE, GOOD); r = agent(m).ask("what replaced dict()?")
+    assert r["status"] == "VERIFIED" and len(r["attempts"]) == 2
+    assert "NOT_FOUND" in m.prompts[1]          # the checker's verdict was fed back
+
+
+def test_fabricated_quote_twice_is_rejected_and_not_presented_as_an_answer():
+    r = agent(Script(FAKE, FAKE)).ask("what replaced dict()?")
+    assert r["status"] == "REJECTED" and "answer" not in r
+
+
+def test_right_text_wrong_citation_is_rejected():
+    wrong = {"claims": [{"text": "x", "quote": "Validators run after the field has been parsed",
+                         "source": "docs/migration.md"}]}
+    assert agent(Script(wrong, wrong)).ask("validators dict model_dump").get("status") == "REJECTED"
+
+
+def test_non_json_reply_is_rejected():
+    assert agent(Script("sure! use model_dump", "still not json")).ask("dict model_dump")["status"] == "REJECTED"
+
+
+def test_no_context_does_not_call_the_model():
+    m = Script(); r = agent(m).ask("zzzz qqqq"); assert r["status"] == "NO_CONTEXT" and m.prompts == []
+
+
+def test_model_failure_is_an_error_not_an_answer():
+    assert agent(Script(ModelError("boom"))).ask("dict model_dump")["status"] == "ERROR"

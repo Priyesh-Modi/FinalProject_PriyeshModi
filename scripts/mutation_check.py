@@ -60,8 +60,8 @@ MUTATORS = {"word_swap": m_swap, "number_change": m_number, "negation": m_negate
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("snapshot")
     ap.add_argument("--n", type=int, default=300); ap.add_argument("--seed", type=int, default=7)
-    ap.add_argument("--out", default="reports/mutation.json"); a = ap.parse_args()
-    pages = load_snapshot(a.snapshot); rng = random.Random(a.seed)
+    ap.add_argument("--out", default="reports/mutation.json"); ap.add_argument("--docs-subdir", default="docs"); ap.add_argument("--suffixes", default=".md,.mdx,.rst"); a = ap.parse_args()
+    sfx = tuple(a.suffixes.split(",")); pages = load_snapshot(a.snapshot, a.docs_subdir, sfx); rng = random.Random(a.seed)
     sents = sentences(pages); rng.shuffle(sents); sents = sents[:a.n]
     paths = sorted(pages)
     controls_pass = 0
@@ -83,7 +83,7 @@ def main():
             wrong_src["valid_mutants"] += 1
             if not check_quote(s, other, pages).ok: wrong_src["caught"] += 1
             else: misses.append({"kind": "wrong_source", "source": other, "quote": s})
-    rep = {"snapshot": manifest(a.snapshot), "seed": a.seed, "controls": len(sents),
+    rep = {"snapshot": manifest(a.snapshot, a.docs_subdir, sfx), "seed": a.seed, "controls": len(sents),
            "controls_passed": controls_pass, "false_reject_rate": round(1 - controls_pass / len(sents), 4),
            "mutators": per, "wrong_source": wrong_src, "misses": misses[:20]}
     tv = sum(v["valid_mutants"] for v in per.values()) + wrong_src["valid_mutants"]
