@@ -79,3 +79,9 @@
 - **Dead end, logged:** I briefly thought quotes could start mid-word (H13 c1 looked like `c allows models`). It was my own display slicing (`[-110:]`). Measured: 0 of 85 quotes start or end mid-word.
 - **Pattern worth acting on:** the model often stops a quote at a line break, just before the noun the claim depends on. Fixing the prompt (quote whole sentences) is cheaper than rejecting; but any rerun on the dev/held-out sets is now contaminated, because this check was designed after reading their answers. A clean test needs a new set, ideally a second library.
 - **Open decision:** keep as warnings, or reject + retry on flags (would raise rejections; 10 of 27 anchor flags are subject-elided and fine in substance).
+
+## 2026-12-20: second-library eval set (Flask 3.1.3), committed before any model ran on it
+- **Why:** the anchor/truncation checks were designed after reading the Pydantic dev and held-out answers, so those sets can no longer test them. This set is the clean test, and the first evidence for "works on other libraries" beyond the quote checker's text matching. Flask differs in format (reStructuredText, not Markdown) and style.
+- **Set:** `data/eval/flask_3.1.3.jsonl`, 23 questions (17 answerable from config, quickstart, errorhandling, blueprints, testing, appcontext; 6 traps: nonexistent method, nonexistent config x2, other library, nonexistent feature, false premise). Audit: 0 violations. Written by me from the pages, one author again.
+- **Frozen before running:** code under `src/` and `scripts/` is not to be changed between this commit and the run; the runner now records the git commit and whether `src`/`scripts` were dirty. Retrieval (model-free) on this set: see `reports/retrieval_flask.txt`.
+- **Note on the gold-quote audit:** it checks the key against the docs, not against the checker's own quote rules (e.g. F10's gold is a fragment).

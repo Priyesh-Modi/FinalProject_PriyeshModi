@@ -5,7 +5,7 @@ usage: run_eval.py --lib pydantic --eval data/eval/pydantic_v2.14.1.jsonl --mode
                    [--ids A01,T01 | --limit N] [--model NAME]
 Uses `claude -p` only. Each call counts against your plan's usage limit.
 """
-import argparse, datetime, json, sys
+import argparse, datetime, json, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -46,7 +46,9 @@ def main():
         rows.append(row)
         print(it["id"], *(f"{m}={'PASS' if row[m]['score']['pass'] else 'FAIL'}" for m in ("agent", "baseline") if m in row), flush=True)
     meta = {"date": stamp, "lib": a.lib, "version": lib["tag"], "snapshot_sha256": lib["manifest"]["content_sha256"],
-            "model": a.model or "claude -p default", "eval_file": a.eval, "mode": a.mode, "n": len(rows)}
+            "model": a.model or "claude -p default",
+            "code_commit": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
+            "code_dirty": bool(subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "src", "scripts"], capture_output=True, text=True).stdout.strip()), "eval_file": a.eval, "mode": a.mode, "n": len(rows)}
     (out / "results.json").write_text(json.dumps({"meta": meta, "rows": rows}, indent=2))
     for m in ("agent", "baseline"):
         got = [r for r in rows if m in r]
