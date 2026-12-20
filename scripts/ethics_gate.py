@@ -271,6 +271,12 @@ def py_pin():
     return f"{pinned} docs-only repositories pinned to a commit; {snap} answers carried the snapshot notice"
 
 
+def py_userq2():
+    t = (ROOT / "reports/user_questions_run_2.txt").read_text()
+    c = Counter(re.findall(r"^\[(QUOTES_FOUND|REFUSED|ONBOARD_REFUSED|VERSION_MISMATCH|NO_CONTEXT)\]", t, re.M))
+    return f"10 questions: QUOTES_FOUND={c['QUOTES_FOUND']}, REFUSED={c['REFUSED']}, ONBOARD_REFUSED={c['ONBOARD_REFUSED']}"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 

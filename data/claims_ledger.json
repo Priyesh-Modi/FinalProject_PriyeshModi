@@ -869,6 +869,35 @@
      "text": "2 docs-only repositories"
     }
    ]
+  },
+  {
+   "id": "L26",
+   "statement": "The author's second 10 questions: statuses",
+   "expected": "10 questions: QUOTES_FOUND=7, REFUSED=2, ONBOARD_REFUSED=1",
+   "kind": "script-output",
+   "source": "reports/user_questions_run_2.txt",
+   "extract": {
+    "type": "py",
+    "fn": "userq2"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "7 answered, 2 refused, 1 refused at onboarding"
+    }
+   ]
+  },
+  {
+   "id": "H11",
+   "statement": "The author's second 10 questions: my reading",
+   "expected": "5 correct, 3 partly answered, 2 not answerable",
+   "kind": "human-judgment",
+   "source": "docs/LIBRARY_AGNOSTIC.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "docs/LIBRARY_AGNOSTIC.md",
+    "text": "5 correct, 3 partly answered, 2 not answerable"
+   }
   }
  ]
 }

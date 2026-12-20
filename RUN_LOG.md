@@ -128,3 +128,14 @@
 | 2026-12-20T16:50:24 | `ask --lib flask` 'Is the @app.before_first_request decorator still available i' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165024-flask.json` |
 | 2026-12-20T16:51:12 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 132 checks |
 | 2026-12-20T16:51:16 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |
+| 2026-12-20T16:56:44 | `ask --lib cpython` 'Is the distutils module still available in Python 3.12 and l' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165644-cpython.json` |
+| 2026-12-20T16:56:50 | `ask --lib redux` 'Is the legacy createStore() API still available in Redux 5? ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165650-redux.json` |
+| 2026-12-20T16:56:52 | `ask --lib fastapi` 'How do I implement JWT authentication in FastAPI, including ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165652-fastapi.json` |
+| 2026-12-20T16:57:05 | `ask --lib boto3` 'How do I upload a large file to Amazon S3 using Boto3 with m' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165705-boto3.json` |
+| 2026-12-20T16:57:05 | `pinned-docs ask --lib tensorflow/docs` | ONBOARD_REFUSED: the documentation here is mostly .ipynb (185 files vs 99 readable ones); that format is not supported yet, so nothing wa; model not called; record `output/runs/2026-12-20T165705-onboard-refused.json` |
+| 2026-12-20T16:57:07 | `ask --lib requests` 'How do I implement automatic retries with exponential backof' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165707-requests.json` |
+| 2026-12-20T16:57:11 | `ask --lib zod` 'Does Zod 4 still support z.string().email()? How has email v' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165711-zod.json` |
+| 2026-12-20T16:57:12 | `ask --lib sqlalchemy` "How do I implement a database transaction using SQLAlchemy's" (claude -p default) | REFUSED; record `output/runs/2026-12-20T165712-sqlalchemy.json` |
+| 2026-12-20T16:57:16 | `ask --lib fastapi` 'Does FastAPI provide a built-in @app.rate_limit() decorator ' (claude -p default) | REFUSED; record `output/runs/2026-12-20T165716-fastapi.json` |
+| 2026-12-20T16:57:24 | `ask --lib pytorch` 'How do I implement a custom training loop in PyTorch with mi' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165724-pytorch.json` |
+| 2026-12-20T16:59:08 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 135 checks |

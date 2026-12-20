@@ -1,0 +1,321 @@
+# The author's second set of ten questions, run on 2026-12-20 (raw output)
+
+## Q1
+$ pinned-docs ask --lib fastapi  "How do I implement JWT authentication in FastAPI, including token generation, expiration, password hashing, and protected endpoints? Provide a working code example using the currently supported APIs."
+[QUOTES_FOUND] fastapi 0.168.3  (record: output/runs/2026-12-20T165652-fastapi.json)
+(the first 6 passages led to a refusal; this answer comes from a retry with 20 passages: read the quotes closely)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+5 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- A JWT is signed, so you can verify that you issued a token you receive.
+    > when you receive a token that you issued, you can verify that it was you who issued it.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- Install PyJWT to generate and verify JWT tokens in Python.
+    > We need to install `PyJWT` to generate and verify the JWT tokens in Python.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- For password hashing, install pwdlib with Argon2, the recommended algorithm.
+    > Add `pwdlib` with Argon2 to your project:
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+    WARNING: quote ends mid-sentence
+- Create a PasswordHash instance with the recommended settings and use it to hash and verify passwords.
+    > Create a PasswordHash instance with recommended settings - it will be used for hashing and verifying passwords.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- Create a random secret key to sign the tokens. The docs generate one with `openssl rand -hex 32`.
+    > Create a random secret key that will be used to sign the JWT tokens.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+    WARNING: claim names openssl rand -hex 32 but its quote does not contain it
+- Define an ALGORITHM variable for signing the token, set to HS256.
+    > Create a variable `ALGORITHM` with the algorithm used to sign the JWT token
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- Define a variable for the token expiration.
+    > Create a variable for the expiration of the token.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- Expired tokens are no longer authorized, and the user must sign in again to get a new token.
+    > After a week, the token will be expired and the user will not be authorized and will have to sign in again to get a new token.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- Use OAuth2PasswordBearer with a tokenUrl, the URL where the client sends the username and password to get a token.
+    > When we create an instance of the `OAuth2PasswordBearer` class we pass in the `tokenUrl` parameter.
+    (docs/en/docs/tutorial/security/first-steps.md)
+- Clients authenticate to protected endpoints by sending an Authorization header with Bearer plus the token.
+    > it sends a header `Authorization` with a value of `Bearer ` plus the token.
+    (docs/en/docs/tutorial/security/first-steps.md)
+- The get_current_user dependency, which protects endpoints, decodes and verifies the JWT and returns the user.
+    > Decode the received token, verify it, and return the current user.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+    WARNING: claim names get_current_user but its quote does not contain it
+    WARNING: claim shares few content words with its quote (overlap 0.12); the quote may not be about the claim
+- If the token is invalid, get_current_user returns an HTTP error right away.
+    > If the token is invalid, return an HTTP error right away.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+    WARNING: claim names get_current_user but its quote does not contain it
+- The /token path operation creates a timedelta for the expiration and returns a real JWT access token.
+    > Create a `timedelta` with the expiration time of the token.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- The token response must include an access_token and a token_type of bearer.
+    > And it should have an `access_token`, with a string containing our access token.
+    (docs/en/docs/tutorial/security/simple-oauth2.md)
+    WARNING: claim names token_type but its quote does not contain it
+- The user's identification goes in the JWT sub key.
+    > that's where you would put the user's identification, so we are using it here.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+[exit 0]
+
+## Q2
+$ pinned-docs ask --lib python/cpython  "Is the distutils module still available in Python 3.12 and later? When was it deprecated and removed, and what are the recommended alternatives?"
+python/cpython is not registered: onboarding it first (downloads only its docs folder)...
+registered cpython at v3.15.3 (tag chosen: strict)
+  docs folder : Doc  (557 files; file types ['.rst'])
+  considered  : [('Doc', 557), ('Doc/reference', 11)]
+  snapshot    : 557 pages, 1674378 words, sha256 f61e02339fa5...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] cpython v3.15.3  (record: output/runs/2026-12-20T165644-cpython.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- The distutils module is no longer available in Python 3.12 and later; it is no longer part of the standard library.
+    > This module is no longer part of the Python standard library.
+    (Doc/library/distutils.rst)
+    WARNING: claim names 3.12 but its quote does not contain it
+- It was deprecated in Python 3.10 and removed in Python 3.12, a decision made in PEP 632.
+    > It was :ref:`removed in Python 3.12 <whatsnew312-removed-distutils>` after
+being deprecated in Python 3.10.
+    (Doc/library/distutils.rst)
+- PEP 632 provides migration advice for projects that used distutils.
+    > The removal was decided in :pep:`632`,
+which has `migration advice
+<https://peps.python.org/pep-0632/#migration-advice>`_.
+    (Doc/library/distutils.rst)
+- The 3.10 notes say distutils' package-build functionality was replaced by the third-party packages setuptools and packaging.
+    > completely replaced by third-party packages ``setuptools`` and
+``packaging``
+    (Doc/whatsnew/3.10.rst)
+    WARNING: claim names 3.10 but its quote does not contain it
+- Other commonly used distutils APIs are available elsewhere in the standard library, such as platform, shutil, subprocess or sysconfig.
+    > most other commonly used APIs are available elsewhere
+in the standard library (such as :mod:`platform`, :mod:`shutil`,
+:mod:`subprocess` or :mod:`sysconfig`)
+    (Doc/whatsnew/3.10.rst)
+- For projects that still use distutils and cannot move to something else, setuptools can be installed and still provides distutils.
+    > the ``setuptools``
+  project can be installed: it still provides ``distutils``.
+    (Doc/whatsnew/3.12.rst)
+[exit 0]
+
+## Q3
+$ pinned-docs ask --lib requests  "How do I implement automatic retries with exponential backoff and request timeouts using the Python Requests library? Provide a working code example."
+[QUOTES_FOUND] requests v2.34.2  (record: output/runs/2026-12-20T165707-requests.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Requests does not retry failed connections by default, so retries must be configured explicitly.
+    > By default, Requests does not retry failed connections.
+    (docs/user/advanced.rst)
+- Automatic retries with backoff are configured by passing a urllib3 Retry object (with backoff_factor, status_forcelist and so on) to an HTTPAdapter and mounting it on a Session. The excerpts only say 'backoff' and do not say the delay is exponential. They also do not show how to set a request timeout, so th
+    > s.mount('https://', HTTPAdapter(max_retries=retries))
+    (docs/user/advanced.rst)
+    WARNING: claim names backoff_factor, status_forcelist but its quote does not contain it
+    WARNING: claim shares few content words with its quote (overlap 0.10); the quote may not be about the claim
+
+code (NOT run-checked; use --run-code):
+from urllib3.util import Retry
+from requests import Session
+from requests.adapters import HTTPAdapter
+
+s = Session()
+retries = Retry(
+    total=3,
+    backoff_factor=0.1,
+    status_forcelist=[502, 503, 504],
+    allowed_methods={'POST'},
+)
+s.mount('https://', HTTPAdapter(max_retries=retries))
+[exit 0]
+
+## Q4
+$ pinned-docs ask --lib reduxjs/redux  "Is the legacy createStore() API still available in Redux 5? Is it deprecated or removed, and what is the recommended approach to configuring a Redux store today?"
+reduxjs/redux is not registered: onboarding it first (downloads only its docs folder)...
+registered redux at v5.0.1 (tag chosen: strict)
+  docs folder : docs  (84 files; file types ['.md'])
+  considered  : [('docs', 84)]
+  snapshot    : 79 pages, 164475 words, sha256 b881a245b32d...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] redux v5.0.1  (record: output/runs/2026-12-20T165650-redux.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- createStore is still available in Redux 5 and will continue to work indefinitely; it will not be removed.
+    > **`createStore` will continue to work indefinitely, and will _not_ ever be removed**.
+    (docs/api/createStore.md)
+- It is marked @deprecated, but this is only a visual strikethrough with no runtime errors or warnings, and it is not a breaking change nor new in 5.0.
+    > The deprecation results in a **visual strikethrough** when imported and used, like **~~`createStore`~~**, but with **_no_ runtime errors or warnings**.
+    (docs/usage/migrations/migrating-rtk-2.md)
+    WARNING: claim names 5.0 but its quote does not contain it
+- The recommended approach today is to use Redux Toolkit's configureStore, which wraps createStore with a better default setup and configuration approach.
+    > you should use [the `configureStore` method](https://redux-toolkit.js.org/api/configureStore) from our official [Redux Toolkit](https://redux-toolkit.js.org) package, which wraps `createStore` to provide a better default setup and configuration approach.
+    (docs/api/createStore.md)
+- To avoid the deprecation strikethrough without migrating, you can import the legacy_createStore export, which is the same function without the @deprecated tag.
+    > Switch to using the `legacy_createStore` API that is now exported, which is the exact same function but with no `@deprecated` tag.
+    (docs/api/createStore.md)
+[exit 0]
+
+## Q5
+$ pinned-docs ask --lib boto/boto3  "How do I upload a large file to Amazon S3 using Boto3 with multipart uploads, progress tracking, and error handling?"
+boto/boto3 is not registered: onboarding it first (downloads only its docs folder)...
+registered boto3 at 1.45.5 (tag chosen: strict)
+  docs folder : docs/source  (76 files; file types ['.rst'])
+  considered  : [('docs', 76), ('docs/source/guide', 66), ('docs/source/reference', 9)]; descended via ['docs/source']
+  snapshot    : 77 pages, 41880 words, sha256 5169f31cf4c5...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] boto3 1.45.5  (record: output/runs/2026-12-20T165705-boto3.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+5 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Multipart transfers happen when the file size exceeds the multipart_threshold attribute of the transfer configuration.
+    > Multipart transfers occur when the file size exceeds the value of the
+    (docs/source/guide/s3.rst)
+    WARNING: claim names multipart_threshold but its quote does not contain it
+    WARNING: quote ends mid-sentence
+- Transfer settings are held in a TransferConfig object, which you pass to upload_file through the Config= parameter.
+    > a transfer method (``upload_file``, ``download_file``, etc.) in the ``Config=``
+    (docs/source/guide/s3.rst)
+    WARNING: claim names TransferConfig but its quote does not contain it
+- upload_file splits large files into chunks and uploads them in parallel.
+    > and uploading each chunk in parallel.
+    (docs/source/guide/s3-uploading-files.rst)
+    WARNING: claim names upload_file but its quote does not contain it
+    WARNING: claim shares few content words with its quote (overlap 0.14); the quote may not be about the claim
+- upload_file accepts an optional Callback parameter, which is invoked during the transfer and can be used to implement a progress monitor.
+    > Both ``upload_file`` and ``upload_fileobj`` accept an optional ``Callback``
+    (docs/source/guide/s3-uploading-files.rst)
+- The callback's __call__ method is passed the number of bytes transferred so far.
+    > to that point. This information can be used to implement a progress monitor.
+    (docs/source/guide/s3-uploading-files.rst)
+    WARNING: claim shares few content words with its quote (overlap 0.00); the quote may not be about the claim
+- For error handling, the docs example wraps upload_file in try/except and catches botocore's ClientError.
+    > except ClientError as e:
+    (docs/source/guide/s3-uploading-files.rst)
+    WARNING: claim names upload_file but its quote does not contain it
+    WARNING: quote ends mid-sentence
+
+code (NOT run-checked; use --run-code):
+import logging
+import os
+import sys
+import threading
+
+import boto3
+from boto3.s3.transfer import TransferConfig
+from botocore.exceptions import ClientError
+
+
+class ProgressPercentage(object):
+    def __init__(self, filename):
+        self._filename = filename
+        self._size = float(os.path.getsize(filename))
+        self._seen_so_far = 0
+        self._lock = threading.Lock()
+
+    def __call__(self, bytes_amount):
+        with self._lock:
+            self._seen_so_far += bytes_amount
+            percentage = (self._seen_so_far / self._size) * 100
+            sys.stdout.write("\r%s  %s / %s  (%.2f%%)" % (
+                self._filename, self._seen_so_far, self._size, percentage))
+            sys.stdout.flush()
+
+
+def upload_file(file_name, bucket, object_name=None):
+    if object_name is None:
+        object_name = os.path.basename(file_name)
+
+    config = TransferConfig(multipart_threshold=8 * 1024 * 1024)
+    s3_client = boto3.client('s3')
+    try:
+        s3_client.upload_file(
+            file_name, bucket, object_name,
+            Config=config,
+            Callback=ProgressPercentage(file_name),
+        )
+    except ClientError as e:
+        logging.error(e)
+        return False
+    return True
+
+[exit 0]
+
+## Q6
+$ pinned-docs ask --lib tensorflow/docs --ref HEAD "Can I still use tf.contrib in TensorFlow 2.x? When was it removed, and how should developers migrate code that depends on it?"
+tensorflow/docs is not registered: onboarding it first (downloads only its docs folder)...
+[ONBOARD_REFUSED] tensorflow/docs: nothing was registered and the model was not called.
+  the documentation here is mostly .ipynb (185 files vs 99 readable ones); that format is not supported yet, so nothing was registered
+[exit 1]
+
+## Q7
+$ pinned-docs ask --lib sqlalchemy  "How do I implement a database transaction using SQLAlchemy's asynchronous API, ensuring that changes are automatically rolled back if an exception occurs?"
+[REFUSED] sqlalchemy rel_2_1_10  (record: output/runs/2026-12-20T165712-sqlalchemy.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts only show synchronous Session transaction handling (session.begin() as a context manager that rolls back on exception) and say nothing about SQLAlchemy's asynchronous API (AsyncSession, async with, etc.).
+(a retry with 20 passages also refused)
+[exit 0]
+
+## Q8
+$ pinned-docs ask --lib colinhacks/zod  "Does Zod 4 still support z.string().email()? How has email validation changed compared to Zod 3, and which approach is currently recommended?"
+colinhacks/zod is not registered: onboarding it first (downloads only its docs folder)...
+registered zod at v4.6.7 (tag chosen: strict)
+  docs folder : packages/docs  (18 files; file types ['.mdx'])
+  considered  : [('packages/docs', 18), ('packages/docs/content', 16)]
+  snapshot    : 24 pages, 47569 words, sha256 66f333b1c802...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] zod v4.6.7  (record: output/runs/2026-12-20T165711-zod.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Zod 4 still supports the method form z.string().email(), but it is deprecated and will be removed in the next major version.
+    > The method equivalents (`z.string().email()`, etc.) are still available but have been deprecated. They'll be removed in the next major version.
+    (packages/docs/content/v4/index.mdx)
+- In Zod 4, string formats such as email were promoted to top-level functions on the z module, which is more concise and more tree-shakable.
+    > All "string formats" (email, etc.) have been promoted to top-level functions on the `z` module. This is both more concise and more tree-shakable.
+    (packages/docs/content/v4/index.mdx)
+- z.email() now supports a custom regular expression, since there is no single canonical email regex.
+    > The `z.email()` API now supports a custom regular expression.
+    (packages/docs/content/v4/index.mdx)
+- The top-level z.email() can be used either as a type or as a check on z.string().
+    > z.string().check(z.email()).parse("user@example.com")
+    (packages/docs/content/packages/core.mdx)
+[exit 0]
+
+## Q9
+$ pinned-docs ask --lib pytorch/pytorch  "How do I implement a custom training loop in PyTorch with mixed-precision training and gradient accumulation? Are torch.cuda.amp.autocast() and torch.cuda.amp.GradScaler() still recommended in the current version?"
+pytorch/pytorch is not registered: onboarding it first (downloads only its docs folder)...
+registered pytorch at v2.16.0 (tag chosen: strict)
+  docs folder : docs  (327 files; file types ['.md'])
+  considered  : [('docs', 327), ('functorch/docs', 7), ('torch/csrc/jit/docs', 1)]
+  snapshot    : 322 pages, 281908 words, sha256 f9ca571db32b...
+  NOTE: 117 of 322 pages (36%) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] pytorch v2.16.0  (record: output/runs/2026-12-20T165724-pytorch.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- torch.cuda.amp.autocast() (and the torch.cpu.amp variant) is deprecated, so it is no longer the recommended spelling.
+    > `torch.cuda.amp.autocast(args...)` and `torch.cpu.amp.autocast(args...)` is deprecated.
+    (docs/source/amp.md)
+- torch.cuda.amp.GradScaler() (and the torch.cpu.amp variant) is also deprecated.
+    > `torch.cuda.amp.GradScaler(args...)` and `torch.cpu.amp.GradScaler(args...)` is deprecated.
+    (docs/source/amp.md)
+- The replacement for GradScaler is torch.amp.GradScaler with the device passed as the first argument.
+    > Please use `torch.amp.GradScaler("cuda", args...)` or `torch.amp.GradScaler("cpu", args...)` instead.
+    (docs/source/amp.md)
+- Mixed-precision training with float16 ordinarily uses torch.autocast and torch.amp.GradScaler together.
+    > Ordinarily, "automatic mixed precision training" means training with
+    (docs/source/notes/amp_examples.md)
+    WARNING: claim names torch.autocast, torch.amp.GradScaler, GradScaler but its quote does not contain it
+    WARNING: quote ends mid-sentence
+[exit 0]
+
+## Q10
+$ pinned-docs ask --lib fastapi  "Does FastAPI provide a built-in @app.rate_limit() decorator for limiting API requests? If so, when was it introduced, and how do I configure it to allow 100 requests per minute per user?"
+[REFUSED] fastapi 0.168.3  (record: output/runs/2026-12-20T165716-fastapi.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts do not mention any built-in `@app.rate_limit()` decorator or any rate-limiting feature, its introduction version, or per-user request limit configuration; they only cover request body size limits (`max_body_size`) and path operation decorators like `@app.get()`.
+(a retry with 20 passages also refused)
+[exit 0]
