@@ -16,3 +16,24 @@ httpx              kept 12/12  dropped {}
 starlette          kept 13/13  dropped {}
 uvicorn            kept  5/ 5  dropped {}
 celery             kept 15/15  dropped {}
+black              kept 15/15  dropped {}
+attrs              kept 11/11  dropped {}
+aiohttp            kept 14/14  dropped {}
+sphinx             kept 15/15  dropped {}
+rich               kept 15/15  dropped {}
+transformers       kept  6/15  dropped {}
+tornado            kept 13/13  dropped {}
+jinja              kept  7/ 7  dropped {}
+poetry             kept 13/13  dropped {}
+pip                kept 15/15  dropped {}
+django-rest-framework kept 15/15  dropped {}
+fastify            kept 14/15  dropped {'question_copies_passage': 1}
+vite               kept 15/15  dropped {}
+traefik            kept 12/15  dropped {'question_copies_passage': 2, 'answer_sentence_not_verbatim': 1}
+prometheus         kept 14/15  dropped {'question_copies_passage': 1}
+cobra              kept  4/ 4  dropped {}
+mdbook             kept 15/15  dropped {}
+rails              kept 15/15  dropped {}
+svelte             kept 15/15  dropped {}
+axum               kept  7/ 8  dropped {'question_copies_passage': 1}
+axios              kept 15/15  dropped {}

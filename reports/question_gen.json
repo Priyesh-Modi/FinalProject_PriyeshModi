@@ -1,8 +1,247 @@
 [
  {
-  "lib": "jinja",
+  "lib": "pydantic",
+  "passages": 15,
+  "kept": 13,
+  "dropped": {
+   "question_copies_passage": 2
+  }
+ },
+ {
+  "lib": "requests",
+  "passages": 6,
+  "kept": 6,
+  "dropped": {}
+ },
+ {
+  "lib": "flask",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "click",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "django",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "fastapi",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "typer",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "pandas",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "numpy",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "scipy",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "scikit-learn",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "matplotlib",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "sqlalchemy",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "pytest",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "httpx",
+  "passages": 12,
+  "kept": 12,
+  "dropped": {}
+ },
+ {
+  "lib": "starlette",
+  "passages": 13,
+  "kept": 13,
+  "dropped": {}
+ },
+ {
+  "lib": "uvicorn",
   "passages": 5,
   "kept": 5,
+  "dropped": {}
+ },
+ {
+  "lib": "celery",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "black",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "attrs",
+  "passages": 11,
+  "kept": 11,
+  "dropped": {}
+ },
+ {
+  "lib": "aiohttp",
+  "passages": 14,
+  "kept": 14,
+  "dropped": {}
+ },
+ {
+  "lib": "sphinx",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "rich",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "transformers",
+  "passages": 15,
+  "kept": 6,
+  "dropped": {}
+ },
+ {
+  "lib": "tornado",
+  "passages": 13,
+  "kept": 13,
+  "dropped": {}
+ },
+ {
+  "lib": "jinja",
+  "passages": 7,
+  "kept": 7,
+  "dropped": {}
+ },
+ {
+  "lib": "poetry",
+  "passages": 13,
+  "kept": 13,
+  "dropped": {}
+ },
+ {
+  "lib": "pip",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "django-rest-framework",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "fastify",
+  "passages": 15,
+  "kept": 14,
+  "dropped": {
+   "question_copies_passage": 1
+  }
+ },
+ {
+  "lib": "vite",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "traefik",
+  "passages": 15,
+  "kept": 12,
+  "dropped": {
+   "question_copies_passage": 2,
+   "answer_sentence_not_verbatim": 1
+  }
+ },
+ {
+  "lib": "prometheus",
+  "passages": 15,
+  "kept": 14,
+  "dropped": {
+   "question_copies_passage": 1
+  }
+ },
+ {
+  "lib": "cobra",
+  "passages": 4,
+  "kept": 4,
+  "dropped": {}
+ },
+ {
+  "lib": "mdbook",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "rails",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "svelte",
+  "passages": 15,
+  "kept": 15,
+  "dropped": {}
+ },
+ {
+  "lib": "axum",
+  "passages": 8,
+  "kept": 7,
+  "dropped": {
+   "question_copies_passage": 1
+  }
+ },
+ {
+  "lib": "axios",
+  "passages": 15,
+  "kept": 15,
   "dropped": {}
  }
 ]

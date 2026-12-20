@@ -56,3 +56,4 @@
 | 2026-12-20T14:54:27 | `pinned-docs add pydantic/pydantic` | registered pydantic@2.0.1 v2.0.1: 86 pages, docs=docs ['.md'] |
 | 2026-12-20T14:54:31 | `ask --lib pydantic@2.0.1` 'What replaced the dict() method in Pydantic v2?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T145431-pydantic@2.0.1.json` |
 | 2026-12-20T14:56:21 | `scripts/gen_questions.py --n 5 --only jinja --workers 1` | 1 libraries; 5 questions kept; `data/eval/auto/` |
+| 2026-12-20T14:58:26 | `scripts/gen_questions.py --n 15 --workers 3` | 39 libraries; 509 questions kept; `data/eval/auto/` |
