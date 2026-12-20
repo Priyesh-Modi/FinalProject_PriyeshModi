@@ -84,3 +84,9 @@
 | 2026-12-20T16:09:04 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 122 checks |
 | 2026-12-20T16:09:04 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |
 | 2026-12-20T16:13:30 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 123 checks |
+| 2026-12-20T16:18:06 | `pinned-docs ask --lib pydantic --project ...` | VERSION_MISMATCH (MINOR_DIFF); model not called; record `output/runs/2026-12-20T161806-pydantic.json` |
+| 2026-12-20T16:18:11 | `ask --lib pydantic` 'What replaced the dict() method in Pydantic v2?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T161811-pydantic.json` |
+| 2026-12-20T16:18:20 | `ask --lib pydantic` 'How do I use model_to_yaml()?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T161820-pydantic.json` |
+| 2026-12-20T16:18:20 | `ask --lib pydantic` 'x' (claude -p default) | NO_CONTEXT; record `output/runs/2026-12-20T161820-pydantic.json` |
+| 2026-12-20T16:18:25 | `ask --lib jinja` 'How do I stop autoescaping for one variable?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T161825-jinja.json` |
+| 2026-12-20T16:18:42 | `ask --lib textual` 'How do I run a function when a Button is pressed?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T161842-textual.json` |
