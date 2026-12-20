@@ -157,3 +157,4 @@
 | 2026-12-20T17:33:59 | `scripts/retrieval_benchmark.py --variant prefix4 --only aiohttp,axum,django,fastify,mdbook,numpy,poetry,pytest,scikit-learn,sphinx,tornado,typer,uvicorn --perturb --tag _heldout` | 13 libraries; macro hit@6 all=0.776 tuning=None held_out=0.776; `reports/retrieval_benchmark_prefix4_perturbed_heldout.md` |
 | 2026-12-20T17:38:05 | `ask --lib fastapi` 'How do I build JWT authentication in FastAPI with a login en' (claude -p default) | REFUSED; record `output/runs/2026-12-20T173805-fastapi.json` |
 | 2026-12-20T17:40:50 | `scripts/examples_eval.py run` | 32 agent runs on fastapi (variant 'context' ON for the 12 test questions and 6 traps, OFF for the 12 test questions); raw `reports/examples_eval_results.json` |
+| 2026-12-20T17:51:10 | `scripts/per_part_eval.py run` | 44 agent runs (coverage ON): 16 two-part questions with per_part OFF and ON, 12 mixed with per_part ON; raw `reports/per_part_results.json` |

@@ -1,0 +1,13 @@
+{
+ "declared": "2026-12-20, before scripts/history_eval2.py run. This is a SECOND test: the first (data/history_adoption_rule.json) failed condition (c) with 2 wrong answers of 9, so changelog search shipped opt-in. The detector was widened afterwards (5 misses fixed, exploratory), and this test uses 12 fresh questions the detector and the model have not seen.",
+ "question": "With the widened detector, does searching the root-level changelog answer 'removed/deprecated?' questions correctly enough to be the default?",
+ "design": "12 answerable questions on 8 libraries (attrs, rich, poetry, werkzeug, requests, httpx, starlette; the key is a verbatim changelog line, verified present and absent from the docs folder) and 6 traps (absent from docs and changelog). Lines were drawn by seed 'history-fresh-2026-12-20' from lines that state a removal or deprecation; I discarded truncated fragments and lines that were not about an API (traefik maintainers, celery packaging, aiohttp docs, black and click fragments) BEFORE writing any question. Real agent, retry on, changelog OFF vs ON; traps ON.",
+ "adopt_changelog_search_as_default_iff": [
+  "(a) the ON arm answers (QUOTES_FOUND) at least 8 of the 12 AND at least twice as many as the OFF arm",
+  "(b) none of the 6 traps is answered with quotes on the ON arm",
+  "(c) by my reading no ON answer is wrong: none contradicts its key sentence or states a wrong version (same strictness as the first test; I do not loosen it after seeing it fail)"
+ ],
+ "default_means": "for a library with a root-level changelog, a history-type question also searches it unless --no-history is given",
+ "otherwise": "stays opt-in (--history) and the result is reported",
+ "known_limits": "12 questions on 7 libraries; I drew and filtered the lines; one reader judges 'wrong'; versions in a claim may come from section titles a quote does not contain (warned, not counted as wrong unless the version is wrong)"
+}

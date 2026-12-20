@@ -13,6 +13,7 @@ from pinned_docs.models import ClaudeCLI
 from pinned_docs.runlog import log_run
 from pinned_docs.snapshot import load_changelogs, load_snapshot
 SET = ROOT / "data/eval/history_eval.jsonl"
+TAG = ""     # history_eval2.py sets "_fresh" so a second test never overwrites the first test's reports
 A = [  # (id, lib, question, gold_source, gold_quote)
  ("flask-1", "flask", "Is the @app.before_first_request decorator still available in the latest version of Flask? When was it removed?", "CHANGES.rst", "The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators are removed."),
  ("flask-2", "flask", "When was Flask's before_first_request deprecated, and what should be done instead?", "CHANGES.rst", "``before_first_request`` is deprecated. Run setup code when creating the application instead."),
@@ -69,7 +70,7 @@ def sheet(allr):
                 for c, k in zip(a.get("claims", []), chk):
                     md.append(f"  - claim: {c['text']}\n    - quote ({c['source']}): {c['quote']}\n" + "".join(f"    - WARNING: {w}\n" for w in k.get("warnings", [])))
             md.append("")
-    (ROOT / "reports/history_eval.md").write_text("\n".join(md))
+    (ROOT / f"reports/history_eval{TAG}.md").write_text("\n".join(md))
 
 
 if __name__ == "__main__":
@@ -78,7 +79,7 @@ if __name__ == "__main__":
     items = [json.loads(l) for l in open(SET)]; libs = sorted({i["lib"] for i in items})
     lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}
     with ThreadPoolExecutor(3) as ex: done = list(ex.map(lambda lib: lib_run(lib, [i for i in items if i["lib"] == lib], lock), libs))
-    allr = dict(done); json.dump(allr, open(ROOT / "reports/history_eval_results.json", "w"), indent=1); sheet(allr)
+    allr = dict(done); json.dump(allr, open(ROOT / f"reports/history_eval{TAG}_results.json", "w"), indent=1); sheet(allr)
     from collections import Counter
     c = Counter((r["item"]["kind"], (r["off"] or {}).get("status", "-"), r["on"]["status"]) for rows in allr.values() for r in rows)
-    log_run("scripts/history_eval.py run", f"{sum(c.values())} questions; (kind, OFF status, ON status) {dict(c)}; `reports/history_eval.md`")
+    log_run(f"scripts/history_eval{TAG or ''}.py run", f"{sum(c.values())} questions; (kind, OFF status, ON status) {dict(c)}; `reports/history_eval{TAG}.md`")
