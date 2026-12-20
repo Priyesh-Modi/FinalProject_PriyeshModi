@@ -1,0 +1,3 @@
+  MISS A04: gold chunk rank=8 (gold chunks found: 1)
+  MISS A19: gold chunk rank=178 (gold chunks found: 1)
+gold chunk in top 6: 19/21  boost=0.0

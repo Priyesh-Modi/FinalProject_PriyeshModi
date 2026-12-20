@@ -82,3 +82,11 @@ def test_model_failure_is_an_error_not_an_answer():
 
 def test_reply_with_two_json_objects_uses_the_first():
     assert parse_answer(json.dumps(GOOD) + "\n\nAlso: " + json.dumps(FAKE)) == GOOD
+
+
+def test_long_block_without_blank_lines_is_split_and_stays_verbatim():
+    page = "# Removed\n\n" + "\n".join(f"* `pkg.Name{i}` was removed in this release" for i in range(200))
+    cs = chunk_pages({"d.md": page}, words=50)
+    assert len(cs) > 5 and max(len(c.text.split()) for c in cs) <= 60
+    norm = " ".join(page.split())
+    assert all(" ".join(c.text.split()) in norm for c in cs)

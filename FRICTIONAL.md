@@ -48,3 +48,9 @@
 - 43 tests pass. Mutation check on Pydantic after the change: 300/300 controls and 1614/1614 mutants on seeds 7 and 99.
 - **Side effect, not resolved:** A19's real evidence is the bullet `* pydantic.Required` (2 tokens), which the new rule rejects. Its context is the heading "Removed in Pydantic V2", which the checker does not look up for bullets the way it does for tables. So A19 cannot get a verified answer right now. Options: treat list items like table rows (code finds the nearest heading), or leave it as a known limit.
 - The prompt text changed (contract rule 4), so earlier eval results were produced under the old rule and prompt. They are not comparable to reruns without saying so.
+
+## 2026-12-20: step 2 of 2 — retrieval
+- **Model-free metric** (`scripts/retrieval_check.py`): is the chunk holding the gold quote in the top 6? Before: **19/21** (misses A04 rank 9, A19 rank 177). After identifier boost + chunk-size cap: **20/21** (A04 fixed; A19 rank 7, still a miss by one place).
+- **Identifier boost:** a name in the question (`pydantic.Required`, `model_dump`, `dict()`) adds +6 per exact, case-sensitive occurrence in a chunk (max 2). **Chunk cap:** the real cause of A19's rank 177 was a 414-word "Removed" bullet list with no blank lines becoming one chunk that BM25 length-normalised into oblivion; blocks over 160 words now split at line breaks. Alone, the cap changed nothing (19/21); with the boost, A19 went 177 → 7.
+- **Not tuned further.** I did not raise k or the boost to make A19 pass: both are chosen after seeing these 21 questions, so any gain is already partly fitted. These 31 questions are now a development set; claims about the agent will use new held-out questions.
+- A19 would also still fail the quote rule (single-bullet evidence, see step 1), so it stays a documented limit.
