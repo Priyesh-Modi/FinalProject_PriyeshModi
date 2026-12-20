@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the anchor check over every VERIFIED answer in saved eval runs and list the flags."""
+"""Run the anchor check over every QUOTES_FOUND (formerly VERIFIED) answer in saved eval runs and list the flags."""
 import glob, json, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,7 +9,7 @@ rows = []
 for f in sorted(glob.glob(str(ROOT / "reports/eval/*/results.json"))):
     for r in json.load(open(f))["rows"]:
         a = r["agent"]["result"]
-        if a["status"] != "VERIFIED": continue
+        if a["status"] not in ("QUOTES_FOUND", "VERIFIED"): continue
         for i, c in enumerate(a["answer"]["claims"]):
             rows.append({"id": r["id"], "n": i + 1, "text": c["text"], "quote": c["quote"],
                          "anchors": anchors(c["text"]), "missing": unanchored(c["text"], c["quote"])})

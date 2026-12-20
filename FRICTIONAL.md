@@ -94,3 +94,9 @@
 - **8 of 16 verified answerable answers (50%) contained at least one claim whose quote does not fully back it.** "VERIFIED" means the quotes exist, not that the claims are supported.
 - **Why the misses:** anchors only fire on code-like names; plain-prose claims ("secrets module"), `False`, and quotes cut before a short phrase slip through.
 - 4 of 42 claims for context: my reading is one person's judgement, and a stricter or looser reader would count differently.
+
+## 2026-12-20: Option A taken — "VERIFIED" renamed `QUOTES_FOUND`
+- **Why:** the Flask run showed that half the answers carrying that label had at least one claim its quote did not fully back, and my warning checks caught half of those problems. A label that sounds like "checked and correct" is the overclaim this course warns about. The status now names what the code actually checks: every quote exists word for word on the cited page.
+- **Done:** renamed in `agent.py`, `scoring.py`, CLI, tests, `anchor_eval.py`; the CLI prints the caveat before the claims and counts warned claims; the README opens with a plain statement of what the status does and does not guarantee, including that the plain model matched the agent's accuracy on all three sets. 54 tests pass. Checked the CLI output by replaying a saved Flask answer (no model call).
+- **Left as written:** saved eval records (`reports/eval/*`) and earlier dated entries in this log still say VERIFIED, because they are a record of what was said and run at the time. Scoring and `anchor_eval.py` accept both names so old runs still read.
+- **Not changed:** the checks themselves. Warnings still do not reject. Option B (stricter prompt and check, tested on a third library) stays open if time allows.

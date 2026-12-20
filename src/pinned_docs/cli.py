@@ -30,7 +30,11 @@ def _ask(a) -> int:
     else:
         print(f"[{res['status']}] {a.lib} {lib['tag']}  (record: {f.relative_to(root)})")
         ans = res.get("answer") or {}
-        if res["status"] == "VERIFIED":
+        nwarn = sum(bool(k.get("warnings")) for a_ in res["attempts"][-1:] for k in a_.get("check", {}).get("claims", []))
+        if res["status"] == "QUOTES_FOUND" and nwarn:
+            print(f"{nwarn} claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.")
+        if res["status"] == "QUOTES_FOUND":
+            print("Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.")
             chk = res["attempts"][-1]["check"]["claims"]
             for c, k in zip(ans["claims"], chk):
                 h = k.get("context", "")
@@ -43,7 +47,7 @@ def _ask(a) -> int:
             print("The model's answer failed the quote check twice, so it is not shown as an answer:")
             for x in res["attempts"][-1]["failures"]: print(" -", x)
         elif res["status"] == "ERROR": print(res["error"])
-    return 0 if res["status"] in ("VERIFIED", "REFUSED") else 1
+    return 0 if res["status"] in ("QUOTES_FOUND", "REFUSED") else 1
 
 
 def main(argv: list[str] | None = None) -> int:

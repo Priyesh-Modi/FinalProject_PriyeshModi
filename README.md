@@ -2,6 +2,8 @@
 
 **Status: work in progress. Only what is marked "built" below exists.**
 
+> **What a good answer from this tool does and does not guarantee.** `QUOTES_FOUND` means each quote was found word for word on the cited page of the pinned docs. It does **not** mean each claim is supported by its quote: in my Flask test, 8 of 16 such answers had at least one claim its quote did not fully back, and my warning checks caught half of those problems. Read the quotes. A plain model was as accurate as this tool on all three of my question sets; what this tool adds is a quoted source for each claim.
+
 ## 1. What it is
 A command-line tool that answers coding questions from a library's official docs, pinned to one version, and checks its own answers: every claim must carry a word-for-word quote from the pinned snapshot, or the answer is rejected. First test library: Pydantic v2.14.1.
 
@@ -59,7 +61,7 @@ A plain model was about as accurate as the agent here. This does **not** show th
 | Agent | 23/23 | 22 correct, 1 partial (H08); in 4 of 17 answerable replies a claim went beyond its verbatim quote |
 | Plain model | 19/23 | 23/23 (the 4 "fails" were scorer misses) |
 
-Again the plain model was at least as accurate. **"VERIFIED" means every quote exists on the cited page. It does not mean each claim is supported by its quote.** Dev-set numbers above used the earlier quote rule/prompt.
+Again the plain model was at least as accurate. **The status is `QUOTES_FOUND` (called VERIFIED in these earlier runs): every quote exists on the cited page. It does not mean each claim is supported by its quote.** Dev-set numbers above used the earlier quote rule/prompt.
 
 ### Second library: Flask 3.1.3 (23 questions, committed before running, run once, code frozen at `4673b27`)
 

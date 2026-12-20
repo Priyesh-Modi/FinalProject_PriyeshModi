@@ -39,7 +39,7 @@ def test_chunks_are_verbatim_slices_of_pages():
 
 def test_verified_answer():
     r = agent(Script(GOOD)).ask("what replaced dict()?")
-    assert r["status"] == "VERIFIED" and len(r["attempts"]) == 1
+    assert r["status"] == "QUOTES_FOUND" and len(r["attempts"]) == 1
 
 
 def test_fenced_json_is_parsed():
@@ -53,7 +53,7 @@ def test_refusal_is_reported_as_refused_not_verified():
 
 def test_fabricated_quote_then_corrected_on_retry():
     m = Script(FAKE, GOOD); r = agent(m).ask("what replaced dict()?")
-    assert r["status"] == "VERIFIED" and len(r["attempts"]) == 2
+    assert r["status"] == "QUOTES_FOUND" and len(r["attempts"]) == 2
     assert "NOT_FOUND" in m.prompts[1]          # the checker's verdict was fed back
 
 

@@ -31,8 +31,9 @@ def score_agent(item: dict, res: dict) -> dict:
     st = res["status"]
     if item["kind"] == "trap":
         return {"pass": st == "REFUSED", "status": st, "method": "status==REFUSED"}
-    ok = st == "VERIFIED" and keywords_ok(answer_text(res.get("answer", {})), item["must_contain_any"])
-    return {"pass": ok, "status": st, "method": "VERIFIED + keyword groups"}
+    # "VERIFIED" is the name saved runs used before the 2026-12-20 rename
+    ok = st in ("QUOTES_FOUND", "VERIFIED") and keywords_ok(answer_text(res.get("answer", {})), item["must_contain_any"])
+    return {"pass": ok, "status": st, "method": "QUOTES_FOUND + keyword groups"}
 
 
 def score_baseline(item: dict, text: str) -> dict:
