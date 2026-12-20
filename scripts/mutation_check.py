@@ -11,6 +11,7 @@ import argparse, json, random, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from pinned_docs.quotes import check_quote, normalize
+from pinned_docs.runlog import log_run
 from pinned_docs.snapshot import load_snapshot, manifest
 
 SENT = re.compile(r"(?<=[.!?])\s+")
@@ -93,6 +94,7 @@ def main():
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(rep, indent=2)); print(json.dumps({k: v for k, v in rep.items() if k != "misses"}, indent=2))
     print(f"misses recorded: {len(misses)} (first 20 in {a.out})")
+    log_run("scripts/mutation_check.py " + " ".join(sys.argv[1:]), f"controls {controls_pass}/{len(sents)}; mutants caught {tc}/{tv}; `{a.out}`")
     return 0 if tc == tv and controls_pass == len(sents) else 1
 
 if __name__ == "__main__":

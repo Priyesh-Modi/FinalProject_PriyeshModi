@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from pinned_docs.cli import code_check
+from pinned_docs.runlog import log_run
 lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}
 out = []
 for f in sorted(glob.glob(str(ROOT / "reports/eval/*/results.json"))):
@@ -19,3 +20,4 @@ for f in sorted(glob.glob(str(ROOT / "reports/eval/*/results.json"))):
 json.dump(out, open(ROOT / "reports/code_check_eval.json", "w"), indent=1)
 from collections import Counter
 print("snippets:", len(out), dict(Counter(o["status"] for o in out)))
+log_run("scripts/code_check_eval.py", f"{len(out)} snippets: {dict(Counter(o['status'] for o in out))}; `reports/code_check_eval.json`")

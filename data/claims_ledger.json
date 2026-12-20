@@ -36,7 +36,13 @@
     "file": "reports/mutation/pydantic-seed7.json",
     "num": "controls_passed",
     "den": "controls"
-   }
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "300 / 300"
+    }
+   ]
   },
   {
    "id": "N04",
@@ -49,7 +55,13 @@
     "file": "reports/mutation/pydantic-seed7.json",
     "num": "total_caught",
     "den": "total_valid_mutants"
-   }
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "1614 / 1614"
+    }
+   ]
   },
   {
    "id": "N05",
@@ -84,7 +96,13 @@
     "type": "regex",
     "file": "reports/retrieval_after.txt",
     "pattern": "top 6: (\\d+/\\d+)"
-   }
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "20/21"
+    }
+   ]
   },
   {
    "id": "N08",
@@ -274,13 +292,19 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "90 tests collected",
+   "expected": "94 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
     "type": "py",
     "fn": "tests"
-   }
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "94 tests"
+    }
+   ]
   },
   {
    "id": "H01",
@@ -352,6 +376,45 @@
     "file": "FRICTIONAL.md",
     "text": "Recall on this set: 4 of 8 (50%)"
    }
+  },
+  {
+   "id": "N20",
+   "statement": "Live break-attempt prompts",
+   "expected": "13 live prompts (5 false-premise, 4 wrong-version, 4 pressure)",
+   "kind": "script-output",
+   "source": "reports/break/*.json",
+   "extract": {
+    "type": "py",
+    "fn": "break_prompts"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "13 prompts"
+    },
+    {
+     "file": "docs/HONEST_RUN.md",
+     "text": "13 hostile prompts"
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "statement": "Flask: verified answers with at least one claim its quote does not fully back",
+   "expected": "8 of 16",
+   "kind": "human-judgment",
+   "source": "FRICTIONAL.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "FRICTIONAL.md",
+    "text": "8 of 16 verified answerable answers (50%) contained at least one claim"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "8 of 16"
+    }
+   ]
   }
  ]
 }

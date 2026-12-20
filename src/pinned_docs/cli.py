@@ -67,6 +67,7 @@ def _ask(a) -> int:
             print("The model's answer failed the quote check twice, so it is not shown as an answer:")
             for x in res["attempts"][-1]["failures"]: print(" -", x)
         elif res["status"] == "ERROR": print(res["error"])
+        elif res["status"] == "NO_CONTEXT": print(res.get("reason") or "Retrieval found nothing in the pinned docs for this question; the model was not called.")
     return 0 if res["status"] in ("QUOTES_FOUND", "REFUSED") else 1
 
 

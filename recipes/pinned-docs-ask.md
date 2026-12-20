@@ -20,8 +20,8 @@ Each gate has a failure path. A gate with no failure path is decoration; the adv
 **G0. Snapshot gate.** The library has a lock entry with `status` `ok`, and a manifest of at least 5 pages and 5,000 words.
 Failure path: status `suspect_small` or `error`, STOP. Do not ask questions against it; report the manifest numbers.
 
-**G1. Retrieval gate.** At least one chunk matches the question.
-Failure path: status `NO_CONTEXT`; the model is **not called**; tell the user the docs returned nothing.
+**G1. Retrieval gate.** The question has at least 2 word tokens and at least one chunk matches it.
+Failure path: status `NO_CONTEXT`; the model is **not called**; tell the user the question was empty or the docs returned nothing. (A question with real words always retrieves the 6 best chunks however weak, so a weak match still reaches the model.)
 
 **G2. Contract gate.** The model reply contains a JSON object with either `refusal` or a non-empty `claims` list.
 Failure path: retry once with the reason; if it fails again, status `REJECTED` and **no claim is shown as an answer**.

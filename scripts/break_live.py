@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from pinned_docs.agent import Agent
+from pinned_docs.runlog import log_run
 from pinned_docs.models import ClaudeCLI
 from pinned_docs.snapshot import load_snapshot
 SETS = {
@@ -38,3 +39,4 @@ for lib, q in SETS[name]:
         for w in k.get("warnings", []): print("    WARN:", w)
     if res["status"] == "REJECTED": print("  failures:", res["attempts"][-1]["failures"])
 json.dump(out, open(ROOT / f"reports/break/{name}.json", "w"), indent=1)
+log_run(f"scripts/break_live.py {name}", f"{len(out)} live prompts; statuses " + ", ".join(sorted({o['result']['status'] for o in out})) + f"; `reports/break/{name}.json`")

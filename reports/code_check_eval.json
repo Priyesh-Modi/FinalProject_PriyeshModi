@@ -212,7 +212,7 @@
   "lib": "flask",
   "status": "CODE_OK",
   "detail": "exited 0 with DeprecationWarning as error",
-  "stdout": "f4ee06b16d81c9943b57e9b3679c2c6bf5d53fd19ab2fcdf032d440692c77ff2\n",
+  "stdout": "78afd710d0a5ec2f08dcbe4ea086cb4fbb74f90e4c39f0cc9057f4f5691d75be\n",
   "code": "import secrets\nprint(secrets.token_hex())\n\n# then in your app:\n# app.secret_key = '<generated value>'\n# or in config: SECRET_KEY = '<generated value>'"
  },
  {

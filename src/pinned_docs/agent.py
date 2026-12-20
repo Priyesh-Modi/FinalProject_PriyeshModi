@@ -16,7 +16,7 @@ from __future__ import annotations
 from .contract import build_prompt, parse_answer, retry_prompt, sha
 from .models import ModelError
 from .quotes import check_answer
-from .retrieval import BM25, chunk_pages
+from .retrieval import BM25, chunk_pages, tokenize
 
 
 class Agent:
@@ -25,6 +25,9 @@ class Agent:
         self.index = BM25(chunk_pages(pages))
 
     def ask(self, question: str) -> dict:
+        if sum(len(t) >= 2 for t in tokenize(question)) < 2:   # "x", "?!", "" carry no question
+            return {"question": question, "lib": self.lib, "version": self.version, "retrieved": [], "attempts": [],
+                    "status": "NO_CONTEXT", "reason": "question has fewer than 2 word tokens; model not called"}
         hits = self.index.search(question, self.k)
         rec = {"question": question, "lib": self.lib, "version": self.version,
                "retrieved": [{"source": c.source, "chunk": c.index, "score": round(s, 3)} for s, c in hits],

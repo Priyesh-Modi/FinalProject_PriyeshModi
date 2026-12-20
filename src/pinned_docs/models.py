@@ -1,7 +1,8 @@
 """Model adapters. A model is any callable prompt -> str.
 
-ClaudeCLI uses `claude -p` (your logged-in plan). It never reads ANTHROPIC_API_KEY and
-removes it from the child's environment so the API cannot be billed by accident.
+ClaudeCLI uses `claude -p` (your logged-in plan). It never reads an API key. It drops every environment
+variable whose name ends in _API_KEY from the child's environment, so the API cannot be billed by accident
+and `claude -p` falls back to the logged-in plan.
 Replay returns recorded replies, keyed by the prompt hash, so tests run offline.
 """
 from __future__ import annotations
@@ -23,7 +24,7 @@ class ClaudeCLI:
     def __call__(self, prompt: str) -> str:
         cmd = ["claude", "-p", "--tools", "", "--no-session-persistence", "--output-format", "json"]
         if self.model: cmd += ["--model", self.model]
-        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+        env = {k: v for k, v in os.environ.items() if not k.endswith("_API_KEY")}
         try:
             r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=self.timeout, env=env)
         except (OSError, subprocess.TimeoutExpired) as e:

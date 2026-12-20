@@ -35,7 +35,7 @@ python3 scripts/check_pair.py                                 # recipe, card and
 ```
 
 ## What it produces
-A printed answer with one status. **Answer statuses:** `QUOTES_FOUND` (every quote found on its page; not "verified"), `REFUSED` (the model says the docs are silent; unchecked), `REJECTED` (failed the checks twice; claims withheld), `NO_CONTEXT` (retrieval found nothing; model not called), `ERROR` (the model could not be run). **Code statuses (with `--run-code`):** `CODE_OK`, `CODE_ERROR`, `CODE_DEPRECATION`, `CODE_INCOMPLETE`, `CODE_MISSING_DEPENDENCY`, `CODE_TIMEOUT`, `CODE_UNSAFE`, `CODE_NOT_RUN`. Plus claims, quotes and warnings; `output/runs/<time>-<lib>.json` (everything the model was given and returned; gitignored); a row in `RUN_LOG.md`; for evals, `reports/eval/*/results.json`.
+A printed answer with one status. **Answer statuses:** `QUOTES_FOUND` (every quote found on its page; not "verified"), `REFUSED` (the model says the docs are silent; unchecked), `REJECTED` (failed the checks twice; claims withheld), `NO_CONTEXT` (empty or one-token question, or retrieval found nothing; model not called), `ERROR` (the model could not be run). **Code statuses (with `--run-code`):** `CODE_OK`, `CODE_ERROR`, `CODE_DEPRECATION`, `CODE_INCOMPLETE`, `CODE_MISSING_DEPENDENCY`, `CODE_TIMEOUT`, `CODE_UNSAFE`, `CODE_NOT_RUN`. Plus claims, quotes and warnings; `output/runs/<time>-<lib>.json` (everything the model was given and returned; gitignored); a row in `RUN_LOG.md`; for evals, `reports/eval/*/results.json`.
 
 ## Failure modes
 ### FM1. Drift

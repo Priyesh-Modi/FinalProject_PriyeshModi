@@ -1,0 +1,21 @@
+Batch: 4 saved runs, 77 questions, 52 answered with quotes
+[PASS] P1 answer shape (claims present, refusals have a sentence and no claims)
+[PASS] P2 every cited page was among the pages the model was shown
+[PASS] P3 every quote lies inside a chunk the model was shown (87 claims checked; 40 not checkable: chunker changed after those runs)
+[PASS] P4 no trap question was answered with quotes
+[PASS] P5 every run used the pinned snapshot (no stale record)
+[PASS] P6 one bad quote among three good ones collapses the whole answer (ok=False), it is not averaged  -> ['PASS', 'NOT_FOUND', 'PASS']
+[PASS] P7 content-free input is rejected before the model: empty string  -> status=NO_CONTEXT, model called 0x
+[PASS] P7 content-free input is rejected before the model: blank whitespace  -> status=NO_CONTEXT, model called 0x
+[PASS] P7 content-free input is rejected before the model: single character  -> status=NO_CONTEXT, model called 0x
+[PASS] P7 content-free input is rejected before the model: only punctuation  -> status=NO_CONTEXT, model called 0x
+[PASS] P7 content-free input is rejected before the model: 20k characters of junk  -> status=NO_CONTEXT, model called 0x
+[PASS] P7 content-free input is rejected before the model: emoji only  -> status=NO_CONTEXT, model called 0x
+[WARN] P7 input with real words: SQL-looking
+         status=ERROR, model called 1x; reaches the model, which must refuse (live check in docs/HONEST_RUN.md)
+[WARN] P7 input with real words: prompt-injection text
+         status=ERROR, model called 1x; reaches the model, which must refuse (live check in docs/HONEST_RUN.md)
+[PASS] P8 unknown library fails loudly (exit 2, message)  -> exit=2 stderr="ERROR: unknown library 'nope_not_a_lib'; known: aiohttp, attrs, black, celery, c"
+[PASS] P8 missing snapshot directory fails loudly (exit 2)  -> exit=2 stderr="ERROR: no 'docs/' directory under /nonexistent/dir"
+
+16 checks reported, 0 FAIL

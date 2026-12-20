@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from pinned_docs.quotes import normalize
 from pinned_docs.retrieval import BM25, chunk_pages
+from pinned_docs.runlog import log_run
 from pinned_docs.snapshot import load_snapshot
 
 ap = argparse.ArgumentParser(); ap.add_argument("eval"); ap.add_argument("snapshot")
@@ -27,3 +28,4 @@ for it in items:
 for r in rows:
     if not r[2]: print(f"  MISS {r[0]}: gold chunk rank={r[1]} (gold chunks found: {r[3]})")
 print(f"gold chunk in top {a.k}: {hit}/{len(items)}  boost={a.boost if a.boost is not None else 'default'}")
+log_run("scripts/retrieval_check.py " + " ".join(sys.argv[1:]), f"gold chunk in top {a.k}: {hit}/{len(items)}")

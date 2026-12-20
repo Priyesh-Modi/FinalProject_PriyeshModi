@@ -100,3 +100,9 @@ def test_quote_laundering_is_flagged_but_not_rejected():
     r = Agent("x", "1", pages, Script(fake, laundered), k=3).ask("validators gpu speed")
     assert r["status"] == "QUOTES_FOUND"                       # KNOWN GAP: still passes
     assert any("few content words" in w for w in r["attempts"][-1]["check"]["claims"][0]["warnings"])
+
+
+def test_content_free_questions_never_reach_the_model():
+    for q in ("", "   ", "x", "?!?!", "\U0001F600"):
+        m = Script(); r = agent(m).ask(q)
+        assert r["status"] == "NO_CONTEXT" and m.prompts == [], q

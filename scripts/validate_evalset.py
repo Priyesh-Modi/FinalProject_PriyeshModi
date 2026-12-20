@@ -9,6 +9,7 @@ import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from pinned_docs.quotes import normalize
+from pinned_docs.runlog import log_run
 from pinned_docs.snapshot import load_snapshot
 
 ev, snap = sys.argv[1], sys.argv[2]
@@ -28,4 +29,5 @@ if len(set(ids)) != len(ids): bad.append(("-", "duplicate ids"))
 print(f"{len(items)} items: {sum(i['kind']=='answerable' for i in items)} answerable, "
       f"{sum(i['kind']=='trap' for i in items)} trap; violations: {len(bad)}")
 for b in bad: print("  VIOLATION", *b)
+log_run("scripts/validate_evalset.py " + " ".join(sys.argv[1:]), f"{len(items)} items; {len(bad)} violations")
 sys.exit(1 if bad else 0)

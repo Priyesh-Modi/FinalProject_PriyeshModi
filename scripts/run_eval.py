@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from pinned_docs.agent import Agent
+from pinned_docs.runlog import log_run
 from pinned_docs.models import ClaudeCLI, ModelError
 from pinned_docs.scoring import score_agent, score_baseline
 from pinned_docs.snapshot import load_snapshot
@@ -54,4 +55,6 @@ def main():
         got = [r for r in rows if m in r]
         if got: print(f"{m}: {sum(r[m]['score']['pass'] for r in got)}/{len(got)} pass (n={len(got)}, NOT a rate yet)")
     print("saved", out.relative_to(ROOT) / "results.json")
+    summ = "; ".join(f"{m} {sum(r[m]['score']['pass'] for r in rows if m in r)}/{sum(m in r for r in rows)} keyword" for m in ("agent", "baseline") if any(m in r for r in rows))
+    log_run("scripts/run_eval.py " + " ".join(sys.argv[1:]), f"{summ}; record `{(out / 'results.json').relative_to(ROOT)}`")
 if __name__ == "__main__": main()

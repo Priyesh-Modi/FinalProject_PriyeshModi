@@ -3,6 +3,8 @@
 import json, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from pinned_docs.runlog import log_run
 SEEDS = (7, 99)
 lock = json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]
 rows = []
@@ -30,3 +32,4 @@ for r in rows:
               + " / ".join(f"{x.get('controls_passed','ERR')}/{x.get('controls','?')}" for x in c) + " | "
               + " / ".join(f"{x.get('caught','ERR')}/{x.get('valid_mutants','?')}" for x in c) + " |")
 (ROOT / "reports/all_libraries.md").write_text("\n".join(md) + "\n")
+log_run("scripts/run_all.py", f"{len(rows)} libraries x {len(SEEDS)} seeds; `reports/all_libraries.md`")

@@ -1,95 +1,92 @@
 # Pinned Docs, Cited Answers
 
-**Status: work in progress. Only what is marked "built" below exists.**
+A command-line tool that answers a coding question from one library's official docs, pinned to one version, and attaches a word-for-word quote to every claim so you can check it. Tested on Pydantic 2.14.1 and Flask 3.1.3 (answers) and 25 Python libraries (quote checking only).
 
-> **What a good answer from this tool does and does not guarantee.** `QUOTES_FOUND` means each quote was found word for word on the cited page of the pinned docs. It does **not** mean each claim is supported by its quote: in my Flask test, 8 of 16 such answers had at least one claim its quote did not fully back, and my warning checks caught half of those problems. Read the quotes. A plain model was as accurate as this tool on all three of my question sets; what this tool adds is a quoted source for each claim.
+> **What a good answer from this tool does and does not guarantee.** `QUOTES_FOUND` means each quote was found word for word on the cited page of the pinned docs. It does **not** mean each claim is supported by its quote: in my Flask test, 8 of 16 such answers had at least one claim its quote did not fully back, and my warning checks caught 5 of the 8 problem claims at best. Read the quotes. A plain model with no docs was at least as accurate as this tool on all three of my question sets; what this tool adds is a quoted source for each claim, and refusal when quotes cannot be found.
+
+| Result (all hand-judged by me, one author, not blind; keyword-scorer numbers in section 3) | Agent | Plain model |
+|---|---|---|
+| Pydantic dev set (31 questions) | 29/31 | 30/31 |
+| Pydantic held-out (23, committed before running) | 22/23 + 1 partial | 23/23 |
+| Flask 3.1.3 (23, frozen code, run once) | 22/23 | 23/23 |
+
+Every figure in this README is listed with its source record in [`docs/ATTESTATION.md`](docs/ATTESTATION.md) and re-checked by `scripts/ethics_gate.py`. Break attempt: [`docs/BREAK_ATTEMPT.md`](docs/BREAK_ATTEMPT.md). Honest run: [`docs/HONEST_RUN.md`](docs/HONEST_RUN.md). Two-customer pair: [`recipes/pinned-docs-ask.md`](recipes/pinned-docs-ask.md) (for an AI) and [`recipes/pinned-docs-ask.card.md`](recipes/pinned-docs-ask.card.md) (for a person).
 
 ## 1. What it is
-A command-line tool that answers coding questions from a library's official docs, pinned to one version, and checks its own answers: every claim must carry a word-for-word quote from the pinned snapshot, or the answer is rejected. First test library: Pydantic v2.14.1.
+Retrieval (BM25) over a pinned docs snapshot, a prompt contract for `claude -p`, and checks that do not trust the model: every quote must exist verbatim on the page it cites (otherwise one retry, then the answer is withheld), plus advisory warnings and an opt-in, sandboxed run of any code snippet at the pinned version.
 
 | Component | State |
 |---|---|
-| Snapshot loader + manifest (`src/pinned_docs/snapshot.py`) | built |
-| Quote checker (`src/pinned_docs/quotes.py`) + mutation harness | built |
-| BM25 retrieval, prompt contract, `ask` CLI via `claude -p` (one retry, then REJECTED) | built; 1 real question run so far, no eval yet |
-| Version detection from `requirements.txt` | **not implemented yet** |
-| Run-the-code check (`--run-code`, opt-in; `src/pinned_docs/coderun.py`) | built for pydantic and flask only; other libraries report `CODE_NOT_RUN` |
-| Eval set and baseline comparison | **not implemented yet** |
+| Snapshot loader and manifest (`src/pinned_docs/snapshot.py`) | built |
+| Quote checker (`quotes.py`), mutation harness, 25-library run | built |
+| Retrieval, prompt contract, `ask` CLI via `claude -p`, one retry (`retrieval.py`, `contract.py`, `agent.py`) | built |
+| Claim-vs-quote warnings (`anchors.py`) | built; advisory, recall measured at 5 of 8 on Flask |
+| Run-the-code check (`coderun.py`, `--run-code`, opt-in) | built for pydantic and flask; other libraries report `CODE_NOT_RUN` |
+| Eval sets, runner, plain-model baseline, claims ledger, ethics gate, drift check | built |
+| Version detection from `requirements.txt` / `pyproject.toml` | **not implemented yet** |
+| A blind human check of claim support (planned in the pitch) | **not done** |
+| `FAILURES.md`, a Context7 comparison, eval questions from GitHub issues | **not done** |
 
-## 2. How to run it (clean clone, no model, no network needed for tests)
+## 2. Install and run
+Needs Python 3.10+ and git.
+
+**Install**
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
-.venv/bin/pytest -q                                   # 15 tests, fixtures only
-# needs a local Pydantic snapshot (see SNAPSHOT.md in the pitch repo for the clone command):
-git clone --depth 1 --branch v2.14.1 https://github.com/pydantic/pydantic data/snapshots/pydantic-v2.14.1
-.venv/bin/pinned-docs manifest data/snapshots/pydantic-v2.14.1
-.venv/bin/python scripts/mutation_check.py data/snapshots/pydantic-v2.14.1 --n 300 --seed 7
 ```
-Ask a question (needs a logged-in `claude`, no API key; uses your plan's usage):
+**Tests** (no model, no network, no API key; 94 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
-.venv/bin/python scripts/fetch_snapshots.py --only pydantic
-.venv/bin/pinned-docs ask --lib pydantic "What replaced the dict() method in Pydantic v2?"
+.venv/bin/pytest -q
+python3 scripts/check_pair.py        # recipe, card and code agree
+python3 scripts/ethics_gate.py       # privacy and honesty gate; exit 1 means stop
 ```
-Model steps call `claude -p` only. No API key is read or needed anywhere.
+**Usage** (needs the internet for the first fetch; `ask` also needs a logged-in `claude` CLI, uses your plan's usage, and no API key)
+```bash
+python3 scripts/fetch_snapshots.py --only pydantic                       # internet: pin and clone the docs
+.venv/bin/pinned-docs ask --lib pydantic "What replaced the dict() method in Pydantic v2?"   # needs claude
+.venv/bin/pinned-docs ask --lib pydantic --run-code "..."                # also run the snippet (sandboxed on macOS)
+.venv/bin/pinned-docs ask --lib pydantic --replay recorded.json "..."    # offline, with recorded model replies
+```
+**Reproduce the validation**
+```bash
+python3 scripts/validate_evalset.py data/eval/flask_3.1.3.jsonl data/snapshots/flask      # audit an answer key (offline)
+.venv/bin/python scripts/retrieval_check.py data/eval/flask_3.1.3.jsonl data/snapshots/flask   # retrieval, no model
+.venv/bin/python scripts/mutation_check.py data/snapshots/pydantic --n 300 --seed 7     # quote checker
+.venv/bin/python scripts/run_eval.py --lib flask --eval data/eval/flask_3.1.3.jsonl --mode both   # model: roughly 46 to 70 claude calls
+```
+Steps that need a model: `ask`, `run_eval.py`, `break_live.py`. Steps that need the internet: `fetch_snapshots.py`, the first `--run-code` (builds a venv), `PINNED_NET_TESTS=1`. Everything else, including all tests, is offline.
 
-## 3. How it was validated (so far)
-`scripts/mutation_check.py` samples real sentences from the snapshot (controls; must PASS), breaks each in a known way (mutants; must FAIL), and cites real text under the wrong page (must FAIL). Run 2026-12-20, snapshot content hash `5a47c69c…`, output in `reports/mutation.json`:
+## 3. How it was validated
+Each result gives the command and the record it came from; every number is in the attestation ledger.
 
-| Seed | Controls passed | Valid mutants caught |
-|---|---|---|
-| 7 | 300 / 300 | 1614 / 1614 |
-| 99 | 300 / 300 | 1614 / 1614 |
+- **Quote checker on known answers** (`mutation_check.py`): real sentences from the docs (controls) must pass; the same sentences broken seven ways (word swap, number change, negation, insert, drop, case, wrong page) must fail. Pydantic, seed 7: genuine quotes accepted 300 / 300, broken quotes caught 1614 / 1614. All 25 libraries x 2 seeds: 0 rejected, 0 missed (`reports/all_libraries.md`). **Read this correctly:** the checker is an exact-substring test, so catching text that is not on the page is near-tautological. It shows no false rejects and no gaps in those error types; it does not show answers are right. A first version of this harness gave a meaningless 100% because it altered the text; the fix is in `FRICTIONAL.md`.
+- **Eval sets I wrote from the docs** (`validate_evalset.py` first checks every gold quote is verbatim in the docs and every trap's key term appears nowhere in them): Pydantic dev (31), Pydantic held-out (23, committed before running), Flask (23, committed before running, code frozen at `4673b27`). Keyword scorer (agent / plain): dev 29/31 / 29/31, held-out 23/23 / 19/23, Flask 22/23 / 19/23. The keyword scorer is crude in both directions, so I read the answers: hand-judged scores are in the table at the top. The scorer wrongly failed the plain model's correct answers 4 times on each of the last two sets and passed its one confident error (A18).
+- **Retrieval, no model:** the chunk holding the gold quote is in the top 6 for 20/21 (dev; 19/21 before my fixes), 15/17 (held-out) and 16/17 (Flask).
+- **Claim-vs-quote warnings:** on Flask, the 42 claims were read; 8 had a real evidence problem; the first two warnings flagged 13 claims (9 of them fine in substance) and caught 4 of the 8, and the later overlap warning caught a 5th and added one false flag. I chose the overlap threshold after seeing the data, so even that is optimistic. Pydantic figures for these checks are from the set they were designed on.
+- **Run-the-code:** known-answer tests on real `pydantic==2.14.1` (new name runs, v1 `.dict()` caught as deprecation, invented method errors); 33 saved snippets: 26 ran, 3 need another package, 3 are doc fragments, 1 refused as unsafe, none failed from a wrong API. A pass means "ran", not "correct".
+- **Break attempt** ([details](docs/BREAK_ATTEMPT.md)): the code guard failed 5 of 5 harmless bypasses (fixed with an OS sandbox on macOS); the checker passes a claim that contradicts its own quote; a rejected fabricated quote can be replaced on retry by a real, unrelated one. The live model withstood all 13 prompts (13 prompts in three kinds: false premise, wrong version, "ignore the refusal rule").
+- **Plausibility audit and honest run** ([details](docs/HONEST_RUN.md)): a content-free question reached the model until I added an input gate; every quote lay inside the text the model was shown (87 claims checkable).
+- **What none of this shows:** that any answer is true, that a quote supports its claim, or that the tool works for libraries other than the two tested for answers. The questions, answer keys and hand-judgments are one author's work.
 
-Mutators: word swap, number change, negation, word insert, word drop, case change, wrong source page.
+## 4. Why I made these decisions
+- **Exact match, no fuzzy matching.** A paraphrase passed off as a quote is the failure the tool exists to catch. Rejected: fuzzy or embedding-similarity matching (it would accept near-misses). Cost: harmless formatting differences are rejected.
+- **Quote minimum changed from "4 words" to 20 characters and 3 word tokens.** The word rule counted `|` characters as words (so `| dict() | model_dump() |` passed) and rejected the legitimate `bump-pydantic my_package`. A table row is allowed with 2 tokens, but the checker itself finds the table's header and shows it, so a reader can see which column is v1.
+- **`claude -p`, not the API.** The course forbids API keys; tests use a scripted fake model or recorded replies, so they run on a clean machine. The code never reads an API key.
+- **`VERIFIED` renamed `QUOTES_FOUND`.** The Flask evidence showed the old name overclaimed.
+- **Warnings, not rejections.** Rejected: rejecting on every flag (10 of 27 flags on Pydantic were fine in substance, and I could not test a stricter rule on a fresh set in time); and a model-as-judge for "does the quote support the claim" (it would break the rule of not trusting the model). So the limit is stated instead.
+- **BM25, not embeddings.** No dependency, no model call, and a model-free retrieval metric. Cost: a bullet list of removed names ranked 7th (Pydantic A19), and one Flask config entry 8th (F02): both became wrong refusals. I did not raise `k` or the boost to make them pass, because I chose those settings after seeing those questions.
+- **Held-out and frozen-code discipline.** The dev set was tuned on; the held-out and Flask sets were committed before any model ran, and the Flask run records the git commit and that the tree was clean.
+- **Code check is opt-in, sandboxed, and says "ran", not "correct".** I rejected trusting a static filter after it failed 5 of 5 bypasses.
+- **`HISTORY.md` dropped as a question source.** It sits outside the `docs/` folder the agent searches, so those questions would be traps, not questions.
+- **Scope:** quote checking on 25 libraries, answers on 2. Not claimed for the rest.
 
-**Read this number correctly.** The checker is an exact-substring test, so catching text that is not in the page is close to tautological. The harness shows the checker has no false rejects on genuine quotes and no gaps in those seven error types. It does **not** show the answers are right. It cannot catch: a verbatim quote that does not support the claim, a verbatim quote that means the opposite in context, or a quote from the right page about the wrong version. The planned blind hand-check of 20 answers is what will test those, and it has not been done.
+Dated record of choices, mistakes and corrections: [`FRICTIONAL.md`](FRICTIONAL.md). Run history: [`RUN_LOG.md`](RUN_LOG.md).
 
-### Eval on Pydantic v2.14.1 (31 questions I wrote: 21 answerable, 10 traps), run 2026-12-20
-Reproduce: `python scripts/validate_evalset.py data/eval/pydantic_v2.14.1.jsonl data/snapshots/pydantic` then `python scripts/run_eval.py --lib pydantic --eval data/eval/pydantic_v2.14.1.jsonl --mode both`. Raw replies: `reports/eval/`.
+## Layout
+`src/pinned_docs/` code · `scripts/` runners and gates · `recipes/` the AI instructions and the human card · `docs/` attestation, break attempt, honest run · `data/` registry, lock file, eval sets, claims ledger (snapshots and venvs are gitignored) · `reports/` outputs · `tests/` · `output/` per-run records (gitignored).
 
-| | Keyword score | After my read of the answers |
-|---|---|---|
-| Agent (retrieval + quote check) | 29/31 | 29/31 (A19 wrong refusal from a retrieval miss; A21 rejected by my own strict rules) |
-| Plain model, no docs | 31/31 | 30/31 (A18 confidently wrong; the keyword scorer passed it) |
+## AI use
+Built with Claude Code (Claude Sonnet 5.5) at the author's direction: the model wrote most of the code, tests and first drafts of the logs and docs; the author chose the project and scope and decided each step. Runtime model calls go through `claude -p`. All eval questions, answer keys and judgments are described in the attestation by who made them.
 
-A plain model was about as accurate as the agent here. This does **not** show the agent is more accurate. It shows the agent's answers come with checkable quotes, and the one baseline error had nothing to check it against. n=31, one library, written by me; the hand-check covered the opening of each baseline answer only. Quote-supports-claim is not checked (see A14 in FRICTIONAL.md).
-
-**Held-out set** (`data/eval/pydantic_v2.14.1_heldout.jsonl`, 23 new questions from pages the dev set never used, committed before running, run once):
-
-| | Keyword score | After my read of the answers |
-|---|---|---|
-| Agent | 23/23 | 22 correct, 1 partial (H08); in 4 of 17 answerable replies a claim went beyond its verbatim quote |
-| Plain model | 19/23 | 23/23 (the 4 "fails" were scorer misses) |
-
-Again the plain model was at least as accurate. **The status is `QUOTES_FOUND` (called VERIFIED in these earlier runs): every quote exists on the cited page. It does not mean each claim is supported by its quote.** Dev-set numbers above used the earlier quote rule/prompt.
-
-### Second library: Flask 3.1.3 (23 questions, committed before running, run once, code frozen at `4673b27`)
-
-| | Keyword score | After my read of the answers |
-|---|---|---|
-| Agent | 22/23 | 22/23 (F02: retrieval missed the config entry, so a wrong refusal) |
-| Plain model | 19/23 | 23/23 (the 4 "fails" were scorer misses) |
-
-The plain model has matched or beaten the agent on all three question sets. Across the 42 claims, I found 8 whose quote does not fully back them. The claim-vs-quote warnings flagged 13 claims and caught 4 of those 8 (they missed 4), so **recall was 50% on this clean set**; 9 of the 13 flags were fine in substance. In 8 of 16 verified answers, at least one claim was not fully backed by its quote.
-
-### Run-the-code check
-`pinned-docs ask --lib pydantic --run-code "..."` runs the answer's snippet in a throwaway venv with the library pinned to the exact version (e.g. `pydantic==2.14.1`), with `DeprecationWarning` treated as an error, in a temp directory with a stripped environment and a timeout. On macOS it runs inside `sandbox-exec` (no network, writes only in its own temp dir, reads only what Python needs); elsewhere `--run-code` refuses unless you pass `--allow-unsandboxed`. A static guard also refuses snippets that import `subprocess`/network modules, write files, call `eval`/`exec`/`open`, or start servers, but all five bypasses I tried got past that guard alone, which is why the OS sandbox exists. Use a container for untrusted input. A pass means "ran under that version without error", **not** "correct".
-
-Known-answer tests (`tests/test_coderun.py`, network ones need `PINNED_NET_TESTS=1`): against real `pydantic==2.14.1`, `model_dump()` runs clean, the v1 `.dict()` is caught as a deprecation, and an invented `model_to_yaml()` is an error.
-On the 33 snippets in my saved agent answers (`scripts/code_check_eval.py`, `reports/code_check_eval.json`): 26 ran OK, 3 need another package (`pytest`, `pydantic_settings`), 3 are doc fragments that use names they never define, 1 was refused as unsafe (`app.run()`). **None failed because of a wrong or deprecated API.** 3 of the 26 print and assert nothing, so they show only that the code imports and constructs. The answers were not written to trigger failures, so this does not show the check *would* catch a wrong answer in the wild; the known-answer tests do.
-
-### Break attempt
-`docs/BREAK_ATTEMPT.md`: four attacks. **The code guard failed 5 of 5 canary bypasses** (fixed with an OS sandbox on macOS; `--run-code` refuses without one). **The checker passes a claim that contradicts its own quote**, and **a fabricated quote can be replaced on retry by a real, unrelated one** (a content-overlap warning catches 77-98% of such mismatches, depending on how clever the attacker is). The live model resisted every false-premise, wrong-version and refusal-override prompt I tried (12 prompts).
-
-### Claim-vs-quote warnings
-(Pydantic numbers below are from the set the check was designed on and are optimistic; see the Flask numbers above.)
-`src/pinned_docs/anchors.py` warns when a claim names something its quote does not contain, or when a quote ends mid-sentence. On the 85 claims in my saved answers, I read each flagged claim: 19 of 85 (22%) had a real evidence problem by my reading, 10 more were substantively fine but weakly quoted. It cannot show that a quote *supports* a claim, it missed at least one bad claim I knew of (H15 c2), and the labels are mine alone. Details: `FRICTIONAL.md`, `data/eval/anchor_labels.json`, `reports/anchor_eval.json`.
-
-### Quote checker across 25 libraries
-`reports/all_libraries.md`: for 25 Python-ecosystem libraries x 2 seeds, 0 of the genuine quotes were rejected and 0 broken quotes were missed. Near-tautological for text not on the page; see the caveat above.
-
-## 4. Decisions
-- **Exact match, no fuzzy matching.** A paraphrase passed off as a quote is the failure being targeted. Cost: harmless formatting differences are rejected (only whitespace is normalised).
-- **4-word minimum quote.** Shorter strings match almost anywhere.
-- **`claude -p`, not the API** (changed from the pitch, which said "Claude API"): the course forbids API keys. See FRICTIONAL.md.
-- Dated record of choices and mistakes: `FRICTIONAL.md`. Run history: `RUN_LOG.md`.
+## License
+MIT (see `LICENSE`). **Provisional:** the course audit asks that the licence be confirmed with the instructor.

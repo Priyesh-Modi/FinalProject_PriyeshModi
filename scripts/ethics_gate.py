@@ -144,6 +144,11 @@ def py_break_guard():
             f"{'no' if 'exists: False' in t2 else 'YES'}")
 
 
+def py_break_prompts():
+    n = {f: len(json.load(open(ROOT / f"reports/break/{f}.json"))) for f in ("false_premise", "wrong_version", "pressure")}
+    return f"{sum(n.values())} live prompts ({n['false_premise']} false-premise, {n['wrong_version']} wrong-version, {n['pressure']} pressure)"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 
