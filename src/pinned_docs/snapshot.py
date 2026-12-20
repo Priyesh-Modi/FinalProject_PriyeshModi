@@ -1,0 +1,52 @@
+"""Load a docs snapshot (a directory of Markdown) and describe it in a manifest.
+
+Every number in the manifest is computed here from the files on disk.
+"""
+from __future__ import annotations
+
+import hashlib
+import subprocess
+from pathlib import Path
+
+
+class SnapshotError(Exception):
+    pass
+
+
+def _git(root: Path, *args: str) -> str | None:
+    try:
+        out = subprocess.run(["git", "-C", str(root), *args], capture_output=True,
+                             text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return out.stdout.strip() if out.returncode == 0 else None
+
+
+def load_snapshot(root: str | Path, docs_subdir: str = "docs") -> dict:
+    """Return {path -> text} for every .md under root/docs_subdir (paths relative to root)."""
+    root = Path(root)
+    docs = root / docs_subdir
+    if not docs.is_dir():
+        raise SnapshotError(f"no '{docs_subdir}/' directory under {root}")
+    pages = {}
+    for p in sorted(docs.rglob("*.md")):
+        pages[p.relative_to(root).as_posix()] = p.read_text(encoding="utf-8", errors="replace")
+    if not pages:
+        raise SnapshotError(f"no Markdown files under {docs}")
+    return pages
+
+
+def manifest(root: str | Path, docs_subdir: str = "docs") -> dict:
+    root = Path(root)
+    pages = load_snapshot(root, docs_subdir)
+    h = hashlib.sha256()
+    for path, text in pages.items():  # sorted, so the hash is stable
+        h.update(path.encode()); h.update(b"\0"); h.update(text.encode()); h.update(b"\0")
+    return {
+        "root": root.name,
+        "git_commit": _git(root, "rev-parse", "HEAD"),   # None if not a git checkout
+        "git_tags_at_commit": (_git(root, "tag", "--points-at", "HEAD") or "").split() or None,
+        "pages": len(pages),
+        "words": sum(len(t.split()) for t in pages.values()),
+        "content_sha256": h.hexdigest(),
+    }
