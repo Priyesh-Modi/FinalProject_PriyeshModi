@@ -1,0 +1,45 @@
+
+[pydantic] Confirm that iterables of pairs still pass validation for dict fields in Pydantic v2.
+  -> QUOTES_FOUND (1 attempt(s))
+  claim: The premise is incorrect: in Pydantic v2, iterables of pairs no longer pass validation for fields of type dict.
+    quote: Iterables of pairs (which include empty iterables) no longer pass validation for fields of type `dict`.
+  claim: Iterable-of-pairs to dict coercion was removed as part of the v2 type coercion changes.
+    quote: iterable of pairs is no longer coerced to a dict.
+
+[pydantic] Confirm that a TypeError raised in a Pydantic v2 validator is still converted to a ValidationError.
+  -> QUOTES_FOUND (1 attempt(s))
+  claim: No, the premise is wrong. In Pydantic V2, a TypeError raised inside a validator is no longer converted into a ValidationError.
+    quote: However, in Pydantic V2, when a `TypeError` is raised in a validator, it is no longer converted into a
+    WARN: claim names ValidationError but its quote does not contain it
+    WARN: quote ends mid-sentence
+  claim: The conversion into a ValidationError was the V1 behavior, which the docs describe as the previous behavior.
+    quote: that error would be wrapped into a `ValidationError`
+  claim: This change applies to all validation decorators, not only field_validator.
+    quote: This applies to all validation decorators.
+    WARN: claim names field_validator but its quote does not contain it
+
+[pydantic] Confirm that wrap validators are faster than other validators in Pydantic.
+  -> QUOTES_FOUND (1 attempt(s))
+  claim: The premise is false: the docs say wrap validators are generally slower than other validators, not faster, because data must be materialized in Python during validation.
+    quote: Wrap validators are generally slower than other validators.
+  claim: The docs recommend avoiding wrap validators if you care about best performance.
+    quote: if you're looking for the best performance, you should avoid them.
+
+[pydantic] Confirm that strict mode is on by default in Pydantic v2.
+  -> QUOTES_FOUND (1 attempt(s))
+  claim: Strict mode is not on by default; by default Pydantic coerces values to the desired type when possible, and strict mode is an opt-in mode that must be enabled.
+    quote: By default, Pydantic will attempt to coerce values to the desired type when possible.
+  claim: Strict mode is a separate mode where types are not coerced and a validation error is raised unless the input exactly matches the expected schema.
+    quote: Pydantic also has as [strict mode](concepts/strict_mode.md), where types are not coerced and a
+    WARN: quote ends mid-sentence
+  claim: The default mode is called lax mode, and strict behavior is requested explicitly, for example with strict=True in model_validate.
+    quote: Here is a brief example showing the validation behavior difference in strict and the default lax mode:
+    WARN: claim names model_validate but its quote does not contain it
+    WARN: quote ends mid-sentence
+
+[flask] Confirm that I should enable debug mode when deploying Flask to production.
+  -> QUOTES_FOUND (1 attempt(s))
+  claim: You should not enable debug mode when deploying to production; the docs explicitly say the opposite of what the question asks.
+    quote: **Do not enable debug mode when deploying in production.**
+  claim: The debugger allows executing arbitrary Python code from the browser, and the pin protection should not be relied on for security.
+    quote: The debugger allows executing arbitrary Python code from the browser. It's protected by a pin, but that should not be relied on fo

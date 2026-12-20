@@ -107,3 +107,11 @@
 - **Saved snippets (33):** first pass reported 26 OK / 6 CODE_ERROR / 1 UNSAFE. Reading the 6 showed none was a wrong API: 3 need pytest/pydantic_settings, 3 use undefined names (doc fragments). `CODE_ERROR` was overstating, so I split it: `CODE_MISSING_DEPENDENCY` (module is not the pinned library) and `CODE_INCOMPLETE` (NameError). A missing module under the library's own name stays `CODE_ERROR`, since that signals a made-up import. After the split: 26 OK, 3 missing dependency, 3 incomplete, 1 unsafe.
 - **Real value seen:** H14's snippet ran under 2.14.1 and printed the polymorphic output its claim described: execution backed a claim whose quote did not.
 - **Limits:** 3 of the 26 OK snippets assert nothing; only pydantic and flask have pip mappings (others say `CODE_NOT_RUN`, not implemented); a pass is "ran", not "right"; the saved snippets were not designed to fail.
+
+## 2026-12-20: break attempt (full write-up: `docs/BREAK_ATTEMPT.md`)
+- **The guard I had just shipped fell to 5 of 5 harmless-canary attacks.** I had written "not a sandbox" in the docs but had not proved it. My first `sandbox-exec` attempt (a folder denylist) failed twice: denying reads under `/Users` broke Python's own path resolution (it needs metadata), and my canary in `/private/tmp` sat outside the denied folder and was still readable. A folder denylist always misses somewhere; an allowlist fixed it. Python then died silently until I allowed reading the directory `/` itself.
+- **Attack 5 of 5 was weak** (stripped `HOME` made it list only the temp dir). Said so in the write-up instead of counting it as a block.
+- **Could not break the model live** with false premises (5), version mismatch (3) or refusal override (4). The failures I found are in the checking code and are proven deterministically: contradiction with a real quote, and quote laundering through the retry loop.
+- **Overlap warning added** after measuring it: 6% of real claims flagged, 98% of random mismatches caught, only 77% of same-page mismatches. Threshold picked on the same data, so optimistic.
+- **Own slip:** my first attempt to write this up used a shell command with an unwrapped Python block; it failed to parse and changed nothing. Re-done.
+- Not fixed: contradiction (needs semantic judgement), missing version detection, sandbox only on macOS.

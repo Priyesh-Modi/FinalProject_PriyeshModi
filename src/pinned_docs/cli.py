@@ -8,7 +8,7 @@ from .quotes import check_answer
 from .snapshot import SnapshotError, load_snapshot, manifest
 
 
-def code_check(lib: dict, code: str, root, runner=None) -> dict:
+def code_check(lib: dict, code: str, root, runner=None, sandbox: str = "require") -> dict:
     """Run a snippet against the pinned version, or say plainly why it was not run."""
     from .coderun import pip_spec, run_snippet, venv_python
     spec = pip_spec(lib)
@@ -18,7 +18,7 @@ def code_check(lib: dict, code: str, root, runner=None) -> dict:
         py = venv_python(spec, root / "data" / "venvs")
     except Exception as e:  # network down, bad pin, no venv module
         return {"status": "CODE_NOT_RUN", "detail": f"could not build venv for {spec}: {e}", "stdout": "", "stderr": ""}
-    r = (runner or run_snippet)(code, py, lib_module=lib["pip"]); r["ran_against"] = spec
+    r = (runner or run_snippet)(code, py, lib_module=lib["pip"], sandbox=sandbox); r["ran_against"] = spec
     return r
 
 
@@ -36,7 +36,7 @@ def _ask(a) -> int:
     res = Agent(a.lib, lib["tag"], pages, model).ask(a.question)
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
     if a.run_code and (res.get("answer") or {}).get("code"):
-        res["code_check"] = code_check(lib, res["answer"]["code"], root)
+        res["code_check"] = code_check(lib, res["answer"]["code"], root, sandbox="auto" if a.allow_unsandboxed else "require")
     res["date"] = datetime.datetime.now().isoformat(timespec="seconds")
     out = root / "output/runs"; out.mkdir(parents=True, exist_ok=True)
     f = out / f"{res['date'].replace(':','')}-{a.lib}.json"; f.write_text(json.dumps(res, indent=2))
@@ -89,6 +89,8 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--model", help="model name passed to claude -p")
     q.add_argument("--run-code", action="store_true",
                    help="run the answer's snippet in a throwaway venv with the library pinned (guarded, NOT a sandbox)")
+    q.add_argument("--allow-unsandboxed", action="store_true",
+                   help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
     q.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
     try:

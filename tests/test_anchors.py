@@ -42,3 +42,18 @@ def test_truncated_quote_detection():
     assert truncated("moved to a separate package,")
     assert not truncated("Wrap validators are generally slower than other validators.")
     assert not truncated("| `dict()` | `model_dump()` |")
+
+
+def test_unrelated_real_quote_is_flagged_as_low_overlap():
+    from pinned_docs.anchors import overlap
+    assert overlap("Pydantic can validate models on a GPU for speed.", "Wrap validators are generally slower than other validators.") == 0.0
+    assert overlap("Wrap validators are slower than other validators.", "Wrap validators are generally slower than other validators.") == 1.0
+
+
+def test_low_overlap_warning_reaches_the_report_and_does_not_fail_the_answer():
+    from pinned_docs.quotes import check_answer
+    pages = {"d.md": "Wrap validators are generally slower than other validators in this library."}
+    ans = {"claims": [{"text": "Pydantic can validate models on a GPU for speed.",
+                       "quote": "Wrap validators are generally slower than other validators", "source": "d.md"}]}
+    rep = check_answer(ans, pages)
+    assert rep["ok"] and any("few content words" in w for w in rep["claims"][0]["warnings"])

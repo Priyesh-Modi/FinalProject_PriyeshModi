@@ -62,3 +62,21 @@ def truncated(quote: str) -> bool:
         return True
     words = re.findall(r"[A-Za-z']+", q)
     return bool(words) and words[-1].lower() in _DANGLING and not q.endswith((".", "!", "?", "|", "`", ")"))
+
+
+# --- topical overlap: does the quote even talk about what the claim says? -----------------
+_STOP = set("the a an and or of to in on for with by is are was were be been this that these those it its as at from "
+            "not no can will would should may might also than then there their they them have has had does do did "
+            "which when where what how into over under more most such only both each other any all one two use used "
+            "using see".split())
+LOW_OVERLAP = 0.15  # chosen after looking at 127 real claims (reports/break/4c, 4d), so optimistic
+
+
+def _content_words(s: str) -> set[str]:
+    return {w for w in re.findall(r"[a-z][a-z0-9_]{3,}", s.lower()) if w not in _STOP}
+
+
+def overlap(claim: str, quote: str) -> float:
+    """Share of the claim's content words that also appear in its quote (1.0 if the claim has none)."""
+    c = _content_words(claim)
+    return len(c & _content_words(quote)) / len(c) if c else 1.0

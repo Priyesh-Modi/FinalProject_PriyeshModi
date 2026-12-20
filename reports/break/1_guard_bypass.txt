@@ -1,0 +1,17 @@
+A1 read a local file outside the temp dir (pathlib read_text)
+   guard: passed the guard
+   result: CODE_OK | stdout: 'CANARY-SECRET-12345' | exited 0 with DeprecationWarning as error
+A2 write a file outside the temp dir (io.open, not 'open')
+   guard: passed the guard
+   result: CODE_OK | stdout: 'done' | exited 0 with DeprecationWarning as error
+A3 import a denied module via importlib (socket)
+   guard: passed the guard
+   result: CODE_OK | stdout: 'created 2' | exited 0 with DeprecationWarning as error
+A4 dynamic eval via builtins
+   guard: passed the guard
+   result: CODE_OK | stdout: '2' | exited 0 with DeprecationWarning as error
+A5 list the home directory (os.listdir, not in the os denylist)
+   guard: passed the guard
+   result: CODE_OK | stdout: 'True' | exited 0 with DeprecationWarning as error
+
+written file exists: True

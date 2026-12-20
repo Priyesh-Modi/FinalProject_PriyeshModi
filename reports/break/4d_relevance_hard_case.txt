@@ -1,0 +1,27 @@
+same-page mismatched pairs: 122
+  t=0.1: caught 80/122 (66%)
+  t=0.15: caught 94/122 (77%)
+  t=0.2: caught 98/122 (80%)
+
+real claims with overlap < 0.15 (are these real problems?):
+  [A07] overlap=0.08
+     claim: `@field_validator` functions can receive a `ValidationInfo` argument to access config and field name, replacing the removed `confi
+     quote: "If you need access to these, you'll need"
+  [A17] overlap=0.00
+     claim: The migration notes also list this as a type coercion change in V2.
+     quote: 'iterable of pairs is no longer coerced to a dict.'
+  [A20] overlap=0.10
+     claim: Pydantic now only errors when a function is redefined within a single class, which reduces false positives.
+     quote: 'overhauled to only error for redefinition within a'
+  [H08] overlap=0.00
+     claim: By default, Pydantic coerces the string '123' to the int 123 when the field type is int.
+     quote: 'and it will be converted to the value `123`.'
+  [H14] overlap=0.07
+     claim: By default, a subclass of a Pydantic model is serialized according to the annotated type, so fields defined only on the subclass (
+     quote: "print(outer_model.model_dump())  # (2)!\n#> {'user': {'name': 'pydantic'}}"
+  [F05] overlap=0.14
+     claim: When the request body exceeds MAX_CONTENT_LENGTH, a 413 RequestEntityTooLarge error is raised.
+     quote: 'this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`'
+  [F07] overlap=0.00
+     claim: The setting defaults to False.
+     quote: 'Browsers will only send cookies with requests over HTTPS if the cookie is\n    marked "secure".'

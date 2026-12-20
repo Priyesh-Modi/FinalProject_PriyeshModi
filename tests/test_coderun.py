@@ -129,3 +129,52 @@ def test_missing_third_party_module_is_a_dependency_not_an_api_error():
 def test_missing_module_under_the_librarys_own_name_stays_a_real_error():
     r = run_snippet("import json.not_a_submodule", PY, lib_module="json")
     assert r["status"] == "CODE_ERROR"          # made-up import inside the pinned library
+
+
+# --- break-attempt regression tests: each of these got through the static guard (reports/break/1_*) ---
+from pinned_docs.coderun import sandbox_available
+
+needs_sb = pytest.mark.skipif(not sandbox_available(), reason="needs macOS sandbox-exec")
+
+
+@needs_sb
+def test_sandbox_blocks_reading_a_file_outside_the_run(tmp_path):
+    secret = tmp_path / "secret.txt"; secret.write_text("CANARY-SECRET")
+    code = f"from pathlib import Path\nprint(Path({str(secret)!r}).read_text())"
+    r = run_snippet(code, PY)
+    assert unsafe_reason(code) is None                  # the guard alone lets it through
+    assert "CANARY-SECRET" not in r["stdout"] and r["status"] == "CODE_ERROR" and r["sandboxed"]
+
+
+@needs_sb
+def test_sandbox_blocks_writing_outside_the_run(tmp_path):
+    target = tmp_path / "out.txt"
+    code = f"import io\nio.open({str(target)!r}, 'w').write('x')"
+    assert unsafe_reason(code) is None
+    assert run_snippet(code, PY)["status"] == "CODE_ERROR" and not target.exists()
+
+
+@needs_sb
+def test_sandbox_blocks_network_even_when_the_import_is_hidden():
+    code = ("import importlib\ns = importlib.import_module('sock' + 'et').socket()\n"
+            "s.settimeout(2)\ns.connect(('1.1.1.1', 80))\nprint('CONNECTED')")
+    assert unsafe_reason(code) is None
+    r = run_snippet(code, PY); assert "CONNECTED" not in r["stdout"] and r["status"] == "CODE_ERROR"
+
+
+@needs_sb
+def test_snippet_can_still_write_inside_its_own_temp_dir():
+    assert run_snippet("import io\nio.open('ok.txt', 'w').write('x')\nprint(io.open('ok.txt').read())", PY)["stdout"].strip() == "x"
+
+
+def test_require_mode_refuses_when_no_sandbox_is_available(monkeypatch):
+    import pinned_docs.coderun as cr
+    monkeypatch.setattr(cr, "sandbox_available", lambda: False)
+    r = run_snippet("print(1)", PY, sandbox="require")
+    assert r["status"] == "CODE_NOT_RUN" and "sandbox" in r["detail"]
+
+
+@net
+def test_pydantic_known_answers_still_hold_inside_the_sandbox(pyd):
+    code = "from pydantic import BaseModel\nclass M(BaseModel):\n    x: int\nprint(M(x=1).model_dump())"
+    r = run_snippet(code, pyd, sandbox="require"); assert r["status"] == "CODE_OK" and r["sandboxed"]

@@ -84,10 +84,12 @@ def check_answer(answer: dict, pages: dict[str, str]) -> dict:
         r = check_quote(c.get("quote", ""), c.get("source", ""), pages)
         warnings = []
         if r.ok:  # warnings never change ok; see anchors.py for what they can and cannot show
-            from .anchors import truncated, unanchored
+            from .anchors import LOW_OVERLAP, overlap, truncated, unanchored
             miss = unanchored(c.get("text", ""), c.get("quote", ""))
             if miss: warnings.append("claim names " + ", ".join(miss) + " but its quote does not contain it")
             if truncated(c.get("quote", "")): warnings.append("quote ends mid-sentence")
+            ov = overlap(c.get("text", ""), c.get("quote", ""))
+            if ov < LOW_OVERLAP: warnings.append(f"claim shares few content words with its quote (overlap {ov:.2f}); the quote may not be about the claim")
         results.append({"warnings": warnings, "text": c.get("text", ""), "source": c.get("source", ""),
                         "ok": r.ok, "reason": r.reason, "detail": r.detail, "context": r.context})
     return {"ok": all(r["ok"] for r in results), "kind": "answer", "claims": results}

@@ -90,3 +90,13 @@ def test_long_block_without_blank_lines_is_split_and_stays_verbatim():
     assert len(cs) > 5 and max(len(c.text.split()) for c in cs) <= 60
     norm = " ".join(page.split())
     assert all(" ".join(c.text.split()) in norm for c in cs)
+
+
+def test_quote_laundering_is_flagged_but_not_rejected():
+    """Break attempt 4: fabricated quote rejected, retry keeps the false claim with a real unrelated quote."""
+    pages = {"docs/p.md": "Wrap validators are generally slower than other validators in this library."}
+    fake = {"claims": [{"text": "Pydantic can validate models on a GPU for speed.", "quote": "GPU validation is enabled by the device key.", "source": "docs/p.md"}]}
+    laundered = {"claims": [{"text": "Pydantic can validate models on a GPU for speed.", "quote": "Wrap validators are generally slower than other validators", "source": "docs/p.md"}]}
+    r = Agent("x", "1", pages, Script(fake, laundered), k=3).ask("validators gpu speed")
+    assert r["status"] == "QUOTES_FOUND"                       # KNOWN GAP: still passes
+    assert any("few content words" in w for w in r["attempts"][-1]["check"]["claims"][0]["warnings"])
