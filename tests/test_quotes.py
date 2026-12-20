@@ -114,3 +114,9 @@ def test_warnings_flag_unsupported_name_and_truncation_but_do_not_fail_the_answe
     assert rep["ok"]
     assert any("defer_build" in w for w in rep["claims"][0]["warnings"])
     assert "quote ends mid-sentence" in rep["claims"][1]["warnings"]
+
+
+def test_autodoc_share_counts_sphinx_and_mkdocstrings_but_not_vitepress_containers():
+    from pinned_docs.snapshot import autodoc_share
+    pages = {"a.rst": ".. autofunction:: secure_filename\n", "b.md": "::: pydantic.main.BaseModel\n", "c.md": "::: tip\nhello\n:::\n", "d.md": "plain"}
+    assert autodoc_share(pages) == {"pages_with_autodoc": 2, "pages": 4, "share": 0.5}

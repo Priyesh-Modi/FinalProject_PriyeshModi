@@ -1,0 +1,14 @@
+{
+ "declared": "2026-12-20, before scripts/retry_eval.py run; the 80 questions in data/eval/retry_eval.jsonl were drawn and the 16 traps audited first",
+ "question": "Does retrying a refusal once with 20 passages (instead of 6) recover questions the docs DO answer, without answering questions the docs do NOT?",
+ "design": "phase 1: real agent at k=6, no retry, on 64 benchmark questions (8 per library on 8 libraries not used in any earlier end-to-end test) + 16 traps. phase 2: the k=20 second pass on the REFUSED ones only.",
+ "adopt_as_default_iff": [
+  "(a) NO trap that was refused at k=6 is answered with quotes (QUOTES_FOUND) on the second pass",
+  "(b) at least 1 answerable question refused at k=6 is answered on the second pass",
+  "(c) by my reading, every newly answered question is answered in substance consistently with its key sentence (none contradicts the docs)"
+ ],
+ "inconclusive_if": "there are 0 answerable questions refused at k=6 (nothing to recover). Then the default stays off and the result is reported as inconclusive.",
+ "otherwise": "keep the retry off by default (it remains available as --retry-k) and report the result.",
+ "expected_before_running": "from the earlier spot check, wrong refusals were 3 of 32 (9%), so about 6 of 64 are expected; about 2 in 3 of them were within the top 20.",
+ "known_limits": "a small sample; one reader labels the newly answered; the questions are model-written; traps are hand-written and few (16)."
+}

@@ -21,6 +21,19 @@ def _versions(a) -> int:
     return 0
 
 
+def _print_onboard(r) -> None:
+    m = r["manifest"]
+    print(f"{'reusing' if r.get('reused') else 'registered'} {r['name']} at {r['tag']} (tag chosen: {r['tag_how']})")
+    print(f"  docs folder : {r['docs']}  ({r['files'] if r.get('files') is not None else 'n/a'} files; file types {r['suffixes']})")
+    if r.get("candidates"): print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
+    print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
+    if r.get("note"): print(f"  version     : {r['note']}")
+    ad = r.get("autodoc")
+    if ad and ad["share"] >= 0.10:
+        print(f"  NOTE: {ad['pages_with_autodoc']} of {ad['pages']} pages ({ad['share']:.0%}) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.")
+    print("  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)")
+
+
 def _add(a) -> int:
     import pathlib
     from .onboard import OnboardError, onboard
@@ -37,6 +50,9 @@ def _add(a) -> int:
     if r["candidates"]: print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
     print(f"  code check  : {'pip package ' + r['pip'] if r['pip'] else 'not available (no Python package found or --no-pypi); answers still work'}")
+    ad = r.get("autodoc")
+    if ad and ad["share"] >= 0.10:
+        print(f"  NOTE: {ad['pages_with_autodoc']} of {ad['pages']} pages ({ad['share']:.0%}) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.")
     if r["tag_how"] not in ("strict", "given"):
         print(f"  NOTE: tag scheme is '{r['tag_how']}' (a monorepo-style tag); check it is the right package, or pass --tag")
     print(f"  try         : .venv/bin/pinned-docs ask --lib {r['name']} \"your question\"")
@@ -66,7 +82,26 @@ def _ask(a) -> int:
     root = pathlib.Path(__file__).resolve().parents[2]
     lock = {l["name"]: l for l in json.load(open(root / "data/libraries.lock.json"))["libraries"]}
     if a.lib not in lock:
-        print(f"ERROR: unknown library {a.lib!r}; known: {', '.join(sorted(lock))}", file=sys.stderr); return 2
+        by_repo = [n for n, l in lock.items() if l.get("repo") == a.lib and "@" not in n]
+        from .onboard import OnboardError, auto_onboard, looks_like_repo
+        if by_repo and (not a.project or a.no_onboard): a.lib = by_repo[0]      # with --project, go through onboarding so it can pin YOUR version
+        elif a.no_onboard or not looks_like_repo(a.lib):
+            hint = "" if looks_like_repo(a.lib) else "; to onboard a new library give owner/repo or a git URL (a bare name cannot be mapped to a repository)"
+            print(f"ERROR: unknown library {a.lib!r}; registered: {', '.join(sorted(lock))}{hint}", file=sys.stderr); return 2
+        else:
+            print(f"{a.lib} is not registered: onboarding it first (downloads only its docs folder)...")
+            try:
+                r = auto_onboard(a.lib, root, project=a.project)
+            except OnboardError as e:
+                res = {"question": a.question, "lib": a.lib, "status": "ONBOARD_REFUSED", "reason": str(e), "retrieved": [], "attempts": [], "model": "not called",
+                       "date": datetime.datetime.now().isoformat(timespec="seconds")}
+                out = root / "output/runs"; out.mkdir(parents=True, exist_ok=True)
+                f = out / f"{res['date'].replace(':','')}-onboard-refused.json"; f.write_text(json.dumps(res, indent=2))
+                from .runlog import log_run
+                log_run(f"pinned-docs ask --lib {a.lib}", f"ONBOARD_REFUSED: {str(e)[:120]}; model not called; record `{f.relative_to(root)}`")
+                print(f"[ONBOARD_REFUSED] {a.lib}: nothing was registered and the model was not called.\n  {e}"); return 1
+            _print_onboard(r); a.lib = r["name"]
+            lock = {l["name"]: l for l in json.load(open(root / "data/libraries.lock.json"))["libraries"]}
     lib = lock[a.lib]
     vcheck = None
     if a.project:
@@ -87,7 +122,7 @@ def _ask(a) -> int:
             return 1
     pages = load_snapshot(root / "data/snapshots" / a.lib, lib["docs"], tuple(lib.get("suffixes", [".md", ".mdx", ".rst"])))
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
-    res = Agent(a.lib, lib["tag"], pages, model, k=a.k).ask(a.question)
+    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k).ask(a.question)
     res["version_check"] = vcheck or {"verdict": "NOT_CHECKED", "detail": "no --project given"}
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
     if a.run_code and (res.get("answer") or {}).get("code"):
@@ -100,6 +135,7 @@ def _ask(a) -> int:
     if a.json: print(json.dumps(res, indent=2))
     else:
         print(f"[{res['status']}] {a.lib} {lib['tag']}  (record: {f.relative_to(root)})")
+        if res.get("answered_on_second_pass"): print(f"(the first {res['first_pass']['k']} passages led to a refusal; this answer comes from a retry with {a.retry_k} passages: read the quotes closely)")
         if vcheck is None: print("version not checked: pass --project DIR to compare the docs' version with the one your project uses")
         else: print(f"version check: {vcheck['verdict']}: {vcheck['detail']}" + ("  (answering anyway)" if vcheck["blocks"] else ""))
         ans = res.get("answer") or {}
@@ -150,14 +186,16 @@ def main(argv: list[str] | None = None) -> int:
     vv.add_argument("project", help="a project folder with requirements.txt / pyproject.toml / package.json / go.mod / lockfiles")
     q = sub.add_parser("ask", help="answer a question from a pinned snapshot, with checked quotes")
     q.add_argument("question")
-    q.add_argument("--lib", required=True, help="name in data/libraries.lock.json")
+    q.add_argument("--lib", required=True, help="a registered name (data/libraries.lock.json), or owner/repo or a git URL to onboard it first")
     q.add_argument("--replay", help="recorded replies JSON (offline; no model)")
     q.add_argument("--model", help="model name passed to claude -p")
+    q.add_argument("--no-onboard", action="store_true", help="never download anything: --lib must already be registered")
     q.add_argument("--run-code", action="store_true",
                    help="run the answer's snippet in a throwaway venv with the library pinned (guarded, NOT a sandbox)")
     q.add_argument("--allow-unsandboxed", action="store_true",
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
     q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
+    q.add_argument("--retry-k", type=int, default=0, help="if the model refuses, retry once showing it this many passages (0 = off)")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")
     q.add_argument("--json", action="store_true")

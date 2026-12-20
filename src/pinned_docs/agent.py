@@ -6,7 +6,9 @@ Status values:
                 Flask had at least one claim its quote did not fully back); see `warnings`
                 on each claim and the README. Earlier saved runs call this status VERIFIED.
   REFUSED    the model said the docs don't cover it (a refusal is not itself verified:
-             nothing checks that the docs really are silent)
+             nothing checks that the docs really are silent). With refusal_retry_k set, a refusal is
+             retried ONCE with more passages before it is reported; if that second pass produces quotes
+             the status is QUOTES_FOUND and the record says `answered_on_second_pass`.
   REJECTED   the model's answer failed the checks twice; its claims are NOT shown as an answer
   NO_CONTEXT retrieval found nothing; the model is not called
   ERROR      the model could not be run
@@ -20,15 +22,31 @@ from .retrieval import BM25, chunk_pages, tokenize
 
 
 class Agent:
-    def __init__(self, lib: str, version: str, pages: dict, model, k: int = 6):
+    def __init__(self, lib: str, version: str, pages: dict, model, k: int = 6, refusal_retry_k: int = 0):
         self.lib, self.version, self.pages, self.model, self.k = lib, version, pages, model, k
+        self.refusal_retry_k = refusal_retry_k       # 0 = off
         self.index = BM25(chunk_pages(pages))
 
     def ask(self, question: str) -> dict:
+        first = self._ask_with(question, self.k)
+        if first["status"] != "REFUSED" or self.refusal_retry_k <= self.k or len(first["retrieved"]) < self.k:
+            return first        # not refused, retry off, or retrieval already returned everything it had
+        second = self.second_pass(question)
+        if second["status"] == "QUOTES_FOUND":
+            return {**second, "answered_on_second_pass": True,
+                    "first_pass": {"k": self.k, "status": "REFUSED", "refusal": (first.get("answer") or {}).get("refusal"),
+                                   "retrieved": first["retrieved"], "attempts": first["attempts"]}}
+        return {**first, "second_pass": {"k": self.refusal_retry_k, "status": second["status"]}}
+
+    def second_pass(self, question: str) -> dict:
+        """The same pipeline with refusal_retry_k passages. Public so an evaluation can run it on refusals only."""
+        return self._ask_with(question, self.refusal_retry_k)
+
+    def _ask_with(self, question: str, k: int) -> dict:
         if sum(len(t) >= 2 for t in tokenize(question)) < 2:   # "x", "?!", "" carry no question
             return {"question": question, "lib": self.lib, "version": self.version, "retrieved": [], "attempts": [],
                     "status": "NO_CONTEXT", "reason": "question has fewer than 2 word tokens; model not called"}
-        hits = self.index.search(question, self.k)
+        hits = self.index.search(question, k)
         rec = {"question": question, "lib": self.lib, "version": self.version,
                "retrieved": [{"source": c.source, "chunk": c.index, "score": round(s, 3)} for s, c in hits],
                "attempts": []}

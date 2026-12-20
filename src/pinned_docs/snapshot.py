@@ -5,6 +5,7 @@ Every number in the manifest is computed here from the files on disk.
 from __future__ import annotations
 
 import hashlib
+import re
 import subprocess
 from pathlib import Path
 
@@ -53,3 +54,13 @@ def manifest(root: str | Path, docs_subdir: str = "docs", suffixes: tuple = DOC_
         "words": sum(len(t.split()) for t in pages.values()),
         "content_sha256": h.hexdigest(),
     }
+
+
+# Sphinx autodoc / autosummary and mkdocstrings pull descriptions from source-code docstrings at build time, so the text
+# file holds only the directive. Pages with such directives are therefore missing the content they appear to document.
+_AUTODOC = re.compile(r"^\s*(?:\.\. +auto\w+::|:::\s+[A-Za-z_]\w*(?:\.\w+)+\s*$)", re.M)   # mkdocstrings names a dotted path; VitePress containers (::: tip) do not
+
+
+def autodoc_share(pages: dict[str, str]) -> dict:
+    n = sum(1 for t in pages.values() if _AUTODOC.search(t))
+    return {"pages_with_autodoc": n, "pages": len(pages), "share": round(n / max(1, len(pages)), 3)}

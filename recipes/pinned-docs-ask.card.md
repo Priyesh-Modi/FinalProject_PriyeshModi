@@ -12,6 +12,7 @@ Answer a coding question about one library, pinned to one version, from that ver
 
 ## What it cannot verify
 - That a quote **supports** its claim. On the Flask test set, 8 of 16 `QUOTES_FOUND` answers had a claim its quote did not fully back, and the warnings caught 5 of 8 problems at best.
+- That the docs text contains the API reference: libraries whose reference is written as Sphinx `autodoc` or mkdocstrings directives keep those descriptions in source-code docstrings, not in the text this tool reads. 14 of 41 registered libraries have such directives on 10%+ of their pages (`reports/autodoc_exposure.md`); `pinned-docs add` warns when it sees this.
 - That a claim does not **contradict** its quote (negation is invisible to text matching; proven in `docs/BREAK_ATTEMPT.md`).
 - That a `REFUSED` answer is right: the docs may cover the question and retrieval may have missed it (2 cases found).
 - That your installed version matches the pinned one, **unless** you pass `--project`: it then reads your dependency files (requirements, pyproject, lockfiles, package.json, go.mod, Cargo, Gemfile.lock) and stops on a real mismatch. A range such as `>=2,<3` says only that the pinned version is allowed, not what you have installed.
@@ -31,6 +32,9 @@ python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: 
 .venv/bin/pinned-docs add psf/requests                       # onboard ANY library with text docs in git; refuses with a reason if it cannot
 .venv/bin/pinned-docs add psf/requests --tag v2.28.0 --name requests@2.28.0 --docs docs --no-pypi --force   # options: pin a version, rename, name the docs folder, skip the PyPI lookup, replace an entry
 .venv/bin/pinned-docs versions ./my-project                   # which version of each registered library your project uses
+# ask accepts owner/repo too: it onboards the library first (pinning your version with --project); never a bare name
+.venv/bin/pinned-docs ask --lib pallets/werkzeug --project ./my-project --no-onboard "..."   # --no-onboard: never download, the library must already be registered
+.venv/bin/pinned-docs ask --lib django --retry-k 20 "..."   # if the model refuses, retry once with 20 passages
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."   # stops (VERSION_MISMATCH) if your version differs from the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project --allow-version-mismatch "..."   # answer anyway, with a warning
 .venv/bin/pinned-docs ask --lib django --k 10 "..."   # show the model 10 passages instead of 6 (more recall, longer prompt; effect on answer quality untested)
@@ -42,7 +46,7 @@ python3 scripts/check_pair.py                                 # recipe, card and
 ```
 
 ## What it produces
-A printed answer with one status. **Answer statuses:** `QUOTES_FOUND` (every quote found on its page; not "verified"), `REFUSED` (the model says the docs are silent; unchecked), `REJECTED` (failed the checks twice; claims withheld), `NO_CONTEXT` (empty or one-token question, or retrieval found nothing; model not called), `VERSION_MISMATCH` (your project's version differs from the pinned docs; model not called), `ERROR` (the model could not be run). **Code statuses (with `--run-code`):** `CODE_OK`, `CODE_ERROR`, `CODE_DEPRECATION`, `CODE_INCOMPLETE`, `CODE_MISSING_DEPENDENCY`, `CODE_TIMEOUT`, `CODE_UNSAFE`, `CODE_NOT_RUN`. Plus claims, quotes and warnings; `output/runs/<time>-<lib>.json` (everything the model was given and returned; gitignored); a row in `RUN_LOG.md`; for evals, `reports/eval/*/results.json`.
+A printed answer with one status. **Answer statuses:** `QUOTES_FOUND` (every quote found on its page; not "verified"), `REFUSED` (the model says the docs are silent; unchecked), `REJECTED` (failed the checks twice; claims withheld), `NO_CONTEXT` (empty or one-token question, or retrieval found nothing; model not called), `VERSION_MISMATCH` (your project's version differs from the pinned docs; model not called), `ONBOARD_REFUSED` (auto-onboarding could not find usable docs; nothing registered, model not called), `ERROR` (the model could not be run). **Code statuses (with `--run-code`):** `CODE_OK`, `CODE_ERROR`, `CODE_DEPRECATION`, `CODE_INCOMPLETE`, `CODE_MISSING_DEPENDENCY`, `CODE_TIMEOUT`, `CODE_UNSAFE`, `CODE_NOT_RUN`. Plus claims, quotes and warnings; `output/runs/<time>-<lib>.json` (everything the model was given and returned; gitignored); a row in `RUN_LOG.md`; for evals, `reports/eval/*/results.json`.
 
 ## Failure modes
 ### FM1. Drift
@@ -59,6 +63,9 @@ The checker passes "iterables of pairs still pass validation" next to a quote sa
 
 ### FM5. Wrong version, silently
 You are on a different release than the pinned docs and the tool does not know. **Catch:** pass `--project DIR` and the version gate compares your dependency files with the pinned docs (and tells you the `add` command to pin your version). Without `--project` the CLI prints "version not checked". A declared range (`>=2,<3`) cannot reveal your installed version, and lockfile formats it does not read (yarn, pnpm, Maven, Gradle) are invisible.
+
+### FM8. The API reference is not in the text
+Libraries documented with Sphinx autodoc or mkdocstrings (celery 62% of pages, rich 57%, werkzeug 47%, pydantic 37%, sqlalchemy 31%...) keep "what does this function do" in source-code docstrings. The page holds `.. autofunction:: secure_filename` and nothing else, so the tool honestly refuses (seen live on werkzeug), and my retrieval benchmark does not test these questions because its sampler skips directive-only paragraphs. **Catch:** onboarding prints the share of such pages; for those questions read the library's own docs.
 
 ### FM7. Onboarding registers the wrong docs
 `pinned-docs add` finds the docs folder and tag by heuristics. Found by reading the first run on 17 unseen libraries: a stale tag from an old naming scheme (svelte `v3` vs `svelte@5`), translated copies counted as pages (axios), and a sub-folder chosen over its siblings. All fixed, but another layout can fool it. **Catch:** it prints the folder, file types, counts and tag it chose and why; check them. It refuses (registers nothing) when the docs are missing, too small, or in an unsupported format.

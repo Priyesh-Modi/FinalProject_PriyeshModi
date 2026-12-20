@@ -106,3 +106,32 @@ def test_content_free_questions_never_reach_the_model():
     for q in ("", "   ", "x", "?!?!", "\U0001F600"):
         m = Script(); r = agent(m).ask(q)
         assert r["status"] == "NO_CONTEXT" and m.prompts == [], q
+
+
+def test_refusal_retry_off_by_default_so_a_refusal_stays_a_refusal():
+    m = Script({"refusal": "not covered"}); r = agent(m).ask("what replaced dict model_dump")
+    assert r["status"] == "REFUSED" and len(m.prompts) == 1
+
+
+def _many_pages():
+    return {f"docs/p{i}.md": f"# Page {i}\n\nThe widget number {i} supports the gadget option {i}. Use model_dump to export widget {i}.\n" for i in range(30)}
+
+
+def test_refusal_is_retried_once_with_more_passages_and_the_second_answer_is_used():
+    good = {"claims": [{"text": "widget 3 supports gadget option 3", "quote": "The widget number 3 supports the gadget option 3.", "source": "docs/p3.md"}]}
+    m = Script({"refusal": "not covered"}, good)
+    r = Agent("x", "1", _many_pages(), m, k=2, refusal_retry_k=10).ask("which widget supports the gadget option")
+    assert r["status"] == "QUOTES_FOUND" and r["answered_on_second_pass"] and r["first_pass"]["status"] == "REFUSED"
+    assert len(m.prompts) == 2 and m.prompts[1].count("--- [") > m.prompts[0].count("--- [")      # the second prompt really had more passages
+
+
+def test_a_second_refusal_is_final_and_a_second_pass_cannot_bypass_the_quote_check():
+    fake = {"claims": [{"text": "x", "quote": "This sentence is invented by the model entirely.", "source": "docs/p3.md"}]}
+    m = Script({"refusal": "no"}, fake, fake)
+    r = Agent("x", "1", _many_pages(), m, k=2, refusal_retry_k=10).ask("which widget supports the gadget option")
+    assert r["status"] == "REFUSED" and r["second_pass"]["status"] == "REJECTED"      # fabricated quote on the second pass is still rejected
+
+
+def test_no_retry_when_retrieval_already_returned_everything():
+    m = Script({"refusal": "no"}); r = Agent("x", "1", {"docs/a.md": "widget gadget option text here for testing purposes"}, m, k=6, refusal_retry_k=20).ask("widget gadget option")
+    assert r["status"] == "REFUSED" and len(m.prompts) == 1

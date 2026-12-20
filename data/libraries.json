@@ -275,6 +275,24 @@
    "suffixes": [
     ".adoc"
    ]
+  },
+  {
+   "name": "werkzeug",
+   "repo": "pallets/werkzeug",
+   "docs": "docs",
+   "tag": "3.1.9",
+   "suffixes": [
+    ".rst"
+   ]
+  },
+  {
+   "name": "werkzeug@2.3.8",
+   "repo": "pallets/werkzeug",
+   "docs": "docs",
+   "tag": "2.3.8",
+   "suffixes": [
+    ".rst"
+   ]
   }
  ]
 }

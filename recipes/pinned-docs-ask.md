@@ -18,7 +18,7 @@ Every number you report must come from a script output or a record file; otherwi
 Each gate has a failure path. A gate with no failure path is decoration; the advisory item below is not a gate and is labelled as such.
 
 **G0. Snapshot gate.** The library has a lock entry with `status` `ok`, and a manifest of at least 5 pages and 5,000 words.
-Failure path: status `suspect_small` or `error`, STOP. Do not ask questions against it; report the manifest numbers.
+Failure path: status `suspect_small` or `error`, STOP. Do not ask questions against it; report the manifest numbers. If `--lib` is an `owner/repo` or git URL that is not registered, `ask` first onboards it (downloading only its docs folder; with `--project` it pins the version the project uses, otherwise the latest release); if onboarding refuses, status `ONBOARD_REFUSED`: nothing is registered, the model is **not called**, report the reason. `--no-onboard` forbids any download.
 
 **G1. Version gate (only with `--project DIR`).** The version your project's dependency files give for this library is compared with the pinned docs' version.
 Failure path: status `VERSION_MISMATCH` (a different minor or major version, or a declared range that excludes the pinned version): the model is **not called**; print the detail and the `pinned-docs add ... --tag <your version> --name <lib>@<version>` command that pins the right docs. Proceeds with a warning only on `--allow-version-mismatch`. Without `--project` the version is **unchecked**: say so.
@@ -50,6 +50,8 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `.venv/bin/pinned-docs ask --lib <lib> --project <project-dir> [--allow-version-mismatch] "<question>"` | the pipeline with the version gate |
 | `.venv/bin/pinned-docs manifest <snapshot-dir> --docs-subdir <dir>` | page count, word count, content hash |
 | `.venv/bin/pinned-docs ask --lib <lib> "<question>"` | the full pipeline; writes `output/runs/*.json` and a `RUN_LOG.md` row |
+| `.venv/bin/pinned-docs ask --lib <owner/repo> "<question>"` | same, onboarding the library first if it is not registered (a bare name such as `django` is never guessed into a repo) |
+| `.venv/bin/pinned-docs ask --lib <lib> --retry-k 20 "<question>"` | if the model refuses, retries once showing 20 passages; a retried answer is reported as such |
 | `.venv/bin/pinned-docs ask --lib <lib> --replay <file> "<question>"` | same, with recorded model replies (offline) |
 | `.venv/bin/pinned-docs ask --lib <lib> --run-code --allow-unsandboxed "<question>"` | also run the snippet; the last flag only when no OS sandbox exists |
 | `.venv/bin/pinned-docs check-quotes <answer.json> --snapshot <dir> --docs-subdir <dir>` | quote check on a saved answer |
@@ -62,7 +64,7 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `python3 scripts/ethics_gate.py --log` | privacy and honesty gate |
 | `python3 scripts/check_pair.py` | recipe/card/code drift check |
 
-**No stored script exists** for: documentation that is not text files in a git repo (generated API docs such as rustdoc/Javadoc/typedoc, notebooks, AsciiDoc, websites); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
+**No stored script exists** for: documentation that is not text files in a git repo (docs generated from code such as rustdoc/Javadoc/typedoc, notebooks, websites; and the descriptions that Sphinx autodoc or mkdocstrings pull from source-code docstrings, which are not in the text); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
 
 ## 5. Workflow
 1. Read section 2 in order.
@@ -85,4 +87,4 @@ Run all before reporting results: `.venv/bin/pytest -q`; `python3 scripts/ethics
 Every run appends a row to `RUN_LOG.md`: `| <ISO time> | <command> | <status or counts>; record <path> |`. The scripts do this themselves (`--log` for the gate); if you ran something by hand, add the row and mark it `(manual)`. Every working session adds a dated `FRICTIONAL.md` entry with the five labelled rows: **Attempts**, **Friction and response**, **Human and AI contributions**, **Learning and uncertainty**, **Evidence** (commit hashes, file paths). Say what actually happened; a failed attempt counts. Never commit `output/`, `data/snapshots/`, `data/venvs/`, `.env`.
 
 ## 9. Stop conditions
-STOP and report when: any test or the ethics gate fails; a snapshot is `suspect_small`; `pinned-docs add` refuses a library (its docs are not text files in a git repo, or are too small); status `VERSION_MISMATCH` and the user has not pinned their version or allowed the mismatch; a model reply fails G2 or G3 twice; `--run-code` has no sandbox and the user has not allowed `--allow-unsandboxed`; a number you are about to print has no source file or script; you are asked to certify honesty or sign the attestation (a human signs it); a step needs a credential or API key (none is ever used: model calls go through `claude -p` only).
+STOP and report when: any test or the ethics gate fails; a snapshot is `suspect_small`; `pinned-docs add` or an auto-onboarding `ask` refuses a library (status `ONBOARD_REFUSED`: its docs are not text files in a git repo, or are too small); status `VERSION_MISMATCH` and the user has not pinned their version or allowed the mismatch; a model reply fails G2 or G3 twice; `--run-code` has no sandbox and the user has not allowed `--allow-unsandboxed`; a number you are about to print has no source file or script; you are asked to certify honesty or sign the attestation (a human signs it); a step needs a credential or API key (none is ever used: model calls go through `claude -p` only).

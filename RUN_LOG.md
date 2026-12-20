@@ -68,3 +68,9 @@
 | 2026-12-20T15:09:21 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 109 checks |
 | 2026-12-20T15:21:12 | `pinned-docs add spring-projects/spring-boot` | registered spring-boot v4.2.1: 191 pages, docs=documentation ['.adoc'] |
 | 2026-12-20T15:21:38 | `scripts/gen_questions.py --n 15 --only spring-boot --workers 1` | 1 libraries; 15 questions kept; `data/eval/auto/` |
+| 2026-12-20T15:23:46 | `ask --lib werkzeug` 'What does secure_filename do to a filename?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T152346-werkzeug.json` |
+| 2026-12-20T15:23:46 | `pinned-docs ask --lib werkzeug --project ...` | VERSION_MISMATCH (MAJOR_DIFF); model not called; record `output/runs/2026-12-20T152346-werkzeug.json` |
+| 2026-12-20T15:24:06 | `ask --lib werkzeug@2.3.8` 'What does secure_filename do to a filename?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T152406-werkzeug@2.3.8.json` |
+| 2026-12-20T15:24:23 | `scripts/autodoc_exposure.py` | 43 libraries; 18 with autodoc on 10%+ of pages; `reports/autodoc_exposure.md` |
+| 2026-12-20T15:24:34 | `scripts/autodoc_exposure.py` | 43 libraries; 16 with autodoc on 10%+ of pages; `reports/autodoc_exposure.md` |
+| 2026-12-20T15:24:52 | `scripts/autodoc_exposure.py` | 41 libraries; 14 with autodoc on 10%+ of pages; `reports/autodoc_exposure.md` |

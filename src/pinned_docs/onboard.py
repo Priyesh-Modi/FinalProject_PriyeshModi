@@ -17,7 +17,8 @@ import urllib.request
 from collections import Counter
 from pathlib import Path, PurePosixPath
 
-from .snapshot import DOC_SUFFIXES, SnapshotError, manifest
+from .snapshot import DOC_SUFFIXES, SnapshotError, autodoc_share, load_snapshot, manifest
+from .versions import detect, lookup
 
 STRICT_TAG = re.compile(r"^refs/tags/(?:v|rel_)?(\d+(?:[._]\d+)+)$")            # 1.2.3  v1.2.3  rel_2_1_10
 # monorepo-style: svelte@5.1.2  axum-v0.8.4  name-1.2.3 (the prefix must be the repo's own name to count)
@@ -228,4 +229,61 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
     lock = json.load(open(lock_path)) if lock_path.exists() else {"libraries": []}
     lock["libraries"] = [l for l in lock["libraries"] if l["name"] != name] + [{**entry, "status": "ok", "manifest": m}]
     lock_path.write_text(json.dumps(lock, indent=2))
-    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "manifest": m, **pick}
+    ad = autodoc_share(load_snapshot(dest, pick["docs"], tuple(pick["suffixes"])))
+    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "manifest": m, "autodoc": ad, **pick}
+
+
+def _padded(v: tuple) -> tuple:
+    return tuple(v) + (0,) * (3 - len(v)) if len(v) < 3 else tuple(v)
+
+
+def tag_for_version(refs: list[str], version: str, repo_name: str | None = None) -> str | None:
+    """The release tag whose version equals `version` (2.0 equals 2.0.0), among plain tags and tags prefixed with the repo's own name."""
+    m = re.search(r"\d+(?:\.\d+)*", version)
+    if not m: return None
+    want = _padded(_key(m.group(0)))
+    for ref in refs:
+        ref = ref[:-3] if ref.endswith("^{}") else ref
+        sm, pm = STRICT_TAG.match(ref), PREFIXED_TAG.match(ref)
+        if sm and _padded(_key(sm.group(1))) == want: return ref[len("refs/tags/"):]
+        if pm and repo_name and pm.group("prefix").lower() == repo_name.lower() and _padded(_key(pm.group("ver"))) == want:
+            return ref[len("refs/tags/"):]
+    return None
+
+
+def looks_like_repo(spec: str) -> bool:
+    """owner/repo, a git URL, or a local path. A bare name such as 'django' is NOT accepted: it cannot be mapped to a repository reliably."""
+    return bool(re.fullmatch(r"[\w.-]+/[\w.-]+", spec)) or "://" in spec or spec.startswith("git@") or os.path.exists(spec)
+
+
+def auto_onboard(spec: str, root: Path, project: str | Path | None = None, use_pypi: bool = True) -> dict:
+    """Onboard `spec` for an `ask`. Reuses an existing registration. With `project`, pins the release the project uses
+    (when its files give an exact version); with only a version range, or no project, uses the latest tag and says so."""
+    url = repo_url(spec)
+    base = url.rstrip("/").split("/")[-1].removesuffix(".git")
+    refs = list_refs(url)
+    latest, how = pick_tag(refs, base)
+    tag, name, note = latest, base.lower(), ""
+    if project:
+        found = lookup(detect(project), [base, spec])
+        if found and found["kind"] in ("resolved", "pinned"):
+            t = tag_for_version(refs, found["version"], base)
+            if t is None:
+                raise OnboardError(f"your project uses {base} {found['version']} ({found['source']}), but no release tag for that version was found "
+                                   f"(latest is {latest}); pass --tag yourself with `pinned-docs add`")
+            if t != latest: tag, name = t, f"{base}@{found['version']}".lower()
+            note = f"pinned to {t}, the version your project uses ({found['source']})"
+        elif found:
+            note = f"your project allows {found['version']!r}, which does not say which version you use; using the latest tag {latest}"
+        else:
+            note = f"{base} is not listed in your project's dependency files; using the latest tag {latest}"
+    reg_path = root / "data/libraries.json"
+    if reg_path.exists():
+        for l in json.load(open(reg_path))["libraries"]:
+            if l["name"] == name and l.get("tag") == tag:
+                lock = {x["name"]: x for x in json.load(open(root / "data/libraries.lock.json"))["libraries"]}
+                if name in lock and lock[name].get("status") == "ok":
+                    return {"name": name, "tag": tag, "reused": True, "note": note, "tag_how": how, "manifest": lock[name]["manifest"], "docs": l["docs"],
+                            "suffixes": l.get("suffixes", list(DOC_SUFFIXES)), "files": None, "candidates": [], "descended": [], "pip": l.get("pip")}
+    r = onboard(spec, root, name=name, tag=tag if tag != latest else None, use_pypi=use_pypi)
+    return {**r, "reused": False, "note": note}

@@ -754,6 +754,46 @@
         "words": 144828,
         "content_sha256": "919f867fd52c2b28ed6c7ab13054a5c725f7dacbd8fce79c8b9f2d1c155c20c6"
       }
+    },
+    {
+      "name": "werkzeug",
+      "repo": "pallets/werkzeug",
+      "docs": "docs",
+      "tag": "3.1.9",
+      "suffixes": [
+        ".rst"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "werkzeug",
+        "git_commit": "6604c3b8784ecc7cf5ac0b7412d916989b4c7d45",
+        "git_tags_at_commit": [
+          "3.1.9"
+        ],
+        "pages": 38,
+        "words": 16261,
+        "content_sha256": "44911854eb4fdd3c633ff7b23792deb74b8192c1409190c8d32f17122a8f603b"
+      }
+    },
+    {
+      "name": "werkzeug@2.3.8",
+      "repo": "pallets/werkzeug",
+      "docs": "docs",
+      "tag": "2.3.8",
+      "suffixes": [
+        ".rst"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "werkzeug@2.3.8",
+        "git_commit": "dc909431a6b399f341364233382aad73fb0ea56a",
+        "git_tags_at_commit": [
+          "2.3.8"
+        ],
+        "pages": 38,
+        "words": 15779,
+        "content_sha256": "d6d51567d6428a9c4f0e4a38d3c4de25a5811d69ceb582127b9691815393346d"
+      }
     }
   ]
 }
