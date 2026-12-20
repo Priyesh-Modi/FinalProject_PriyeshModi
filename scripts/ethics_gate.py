@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Ethics gate. If it fails, the run does not happen (exit code 1).
+
+(a) PRIVACY: no secret-shaped strings, home-directory paths, credentials files, downloaded snapshots or
+    oversized files tracked or about to be committed; .gitignore covers the private/generated paths; the
+    code never reads an API key.
+(b) HONESTY: every figure in data/claims_ledger.json is recomputed from its record and compared with the
+    stated value; the README/docs must still contain the numbers the ledger says they state; current docs
+    must not call an answer "verified"; the recipe/card pair must match the code (check_pair.py); the
+    attestation must not be signed by this tool.
+
+It never certifies honesty. It reports which checks passed. A human signs docs/ATTESTATION.md.
+
+usage: ethics_gate.py [--log]      (--log appends a row to RUN_LOG.md)
+"""
+import argparse, datetime, json, re, subprocess, sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+results = []   # (kind, name, status, detail)   status: PASS | FAIL | WARN
+
+
+def rec(kind, name, ok, detail="", warn=False):
+    results.append((kind, name, "WARN" if (not ok and warn) else ("PASS" if ok else "FAIL"), detail))
+
+
+def sh(*args):
+    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True).stdout
+
+
+# ---------------------------------------------------------------- (a) privacy
+SECRET = re.compile(r"sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bp]-[A-Za-z0-9-]{10,}|BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY")
+HOMEPATH = re.compile(r"/Users/[A-Za-z0-9._-]+|/home/[A-Za-z0-9._-]+|claude-501")
+KEYREAD = re.compile(r"environ\s*(?:\[|\.get\()\s*[\"'][A-Z0-9_]*API_KEY|getenv\(\s*[\"'][A-Z0-9_]*API_KEY")
+REQUIRED_IGNORES = ["data/snapshots/", "data/venvs/", "output/", ".env", ".venv/"]
+
+
+def privacy():
+    tracked = [f for f in sh("git", "ls-files").splitlines() if f]
+    untracked = [f for f in sh("git", "ls-files", "--others", "--exclude-standard").splitlines() if f]
+    staged = [f for f in sh("git", "diff", "--cached", "--name-only").splitlines() if f]
+    scan = sorted(set(tracked) | set(untracked) | set(staged))
+    rec("privacy", "files in scope (tracked + staged + untracked-not-ignored)", True, f"{len(scan)} files")
+    hits_secret, hits_path = [], []
+    for f in scan:
+        p = ROOT / f
+        if not p.is_file() or p.stat().st_size > 5_000_000: continue
+        try: t = p.read_text(errors="ignore")
+        except OSError: continue
+        if f == "scripts/ethics_gate.py": continue   # this file contains the patterns themselves
+        if SECRET.search(t): hits_secret.append(f)
+        if HOMEPATH.search(t): hits_path.append(f)
+    rec("privacy", "no secret-shaped strings", not hits_secret, ", ".join(hits_secret))
+    rec("privacy", "no home-directory or scratch paths", not hits_path, ", ".join(hits_path))
+    bad = [f for f in scan if re.search(r"(^|/)(\.env[^/]*|.*\.pem|.*\.key|id_rsa.*|credentials.*\.json)$", f)
+           or f.startswith(("data/snapshots/", "data/venvs/", "output/", ".venv/"))]
+    rec("privacy", "no credential files, snapshots, venvs or generated output in scope", not bad, ", ".join(bad[:5]))
+    big = [f for f in scan if (ROOT / f).is_file() and (ROOT / f).stat().st_size > 5_000_000]
+    rec("privacy", "no file over 5 MB in scope", not big, ", ".join(big))
+    gi = (ROOT / ".gitignore").read_text() if (ROOT / ".gitignore").exists() else ""
+    missing = [x for x in REQUIRED_IGNORES if x not in gi]
+    rec("privacy", ".gitignore covers private/generated paths", not missing, "missing: " + ", ".join(missing))
+    reads = []
+    for f in scan:
+        if f.startswith(("src/", "scripts/")) and f.endswith(".py") and f != "scripts/ethics_gate.py":
+            if KEYREAD.search((ROOT / f).read_text(errors="ignore")): reads.append(f)
+    rec("privacy", "code never reads an API key", not reads, ", ".join(reads))
+    names = [f for f in scan if re.search(r"transcript|conversation|chat[-_]?export", f, re.I)]
+    rec("privacy", "no transcript-like file names", not names, ", ".join(names))
+    rec("privacy", "working tree: nothing staged or untracked outside .gitignore beyond this commit",
+        not (untracked or staged), f"untracked={untracked[:4]} staged={staged[:4]}", warn=True)
+    authors = Counter(sh("git", "log", "--format=%an <%ae>").splitlines())
+    rec("privacy", "commit author identities (HUMAN DECISION: public repos show these)", False,
+        "; ".join(f"{a} x{n}" for a, n in authors.items()), warn=True)
+
+
+# ---------------------------------------------------------------- (b) honesty
+def jget(file, path):
+    o = json.load(open(ROOT / file))
+    for k in path.split("."):
+        o = o[int(k)] if isinstance(o, list) else o[k]
+    return o
+
+
+def py_all_libs():
+    rows = json.load(open(ROOT / "reports/all_libraries.json"))
+    runs = [v for r in rows for v in r["seeds"].values()]
+    return (f"{len(runs)} runs, {sum(v['controls'] - v['controls_passed'] for v in runs)} rejected controls, "
+            f"{sum(v['valid_mutants'] - v['caught'] for v in runs)} missed mutants")
+
+
+def _evals():
+    out = {}
+    for f in sorted((ROOT / "reports/eval").glob("*/results.json")):
+        d = json.load(open(f)); out.setdefault(d["meta"]["eval_file"], []).extend(d["rows"])
+    return out
+
+
+def py_eval(key, who):
+    rows = _evals()[key]
+    return f"{sum(r[who]['score']['pass'] for r in rows)}/{len(rows)}"
+
+
+def py_anchor(lib):
+    rows = [r for r in json.load(open(ROOT / "reports/anchor_eval.json")) if r["lib"] == lib]
+    return f"{len(rows)} claims, {sum(bool(r['missing']) for r in rows)} flagged"
+
+
+def py_labels():
+    L = json.load(open(ROOT / "data/eval/anchor_labels.json"))
+    n = len(L["labels"]["UNSUPPORTED"]) + len(L["labels"]["TRUNCATED"]) + len(L["truncation_check_extra_labels"]["matters"])
+    return f"{n} claims with a real evidence problem"
+
+
+def py_flask_claims():
+    d = json.load(open(next((ROOT / "reports/eval").glob("*flask/results.json"))))
+    n = w = 0
+    for r in d["rows"]:
+        a = r["agent"]["result"]
+        for k in (a["attempts"][-1].get("check", {}).get("claims", []) if a["status"] in ("QUOTES_FOUND", "VERIFIED") else []):
+            n += 1; w += bool(k.get("warnings"))
+    return f"{n} claims, {w} warned"
+
+
+def py_code():
+    c = Counter(x["status"] for x in json.load(open(ROOT / "reports/code_check_eval.json")))
+    return f"{sum(c.values())} snippets: " + ", ".join(f"{k}={c[k]}" for k in sorted(c))
+
+
+def py_tests():
+    py = ROOT / ".venv/bin/python"
+    out = subprocess.run([str(py if py.exists() else sys.executable), "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True).stdout
+    m = re.search(r"(\d+) tests? collected", out)
+    return f"{m.group(1)} tests collected" if m else "unknown"
+
+
+def py_break_guard():
+    t = (ROOT / "reports/break/1_guard_bypass.txt").read_text()
+    t2 = (ROOT / "reports/break/1b_guard_bypass_after_sandbox.txt").read_text()
+    return (f"{t.count('passed the guard')} of 5 passed the guard and ran before; "
+            f"{t2.count('leaked=False')} of 5 leaked nothing after the sandbox; canary file written after sandbox: "
+            f"{'no' if 'exists: False' in t2 else 'YES'}")
+
+
+PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
+
+
+def extract(e):
+    x = e["extract"]; t = x["type"]
+    if t == "json": return str(jget(x["file"], x["path"]))
+    if t == "json_fraction": return f"{jget(x['file'], x['num'])}/{jget(x['file'], x['den'])}"
+    if t == "regex":
+        m = re.search(x["pattern"], (ROOT / x["file"]).read_text())
+        return m.group(1) if m else "<no match>"
+    if t == "py":
+        a = x.get("args", [])
+        return PY[x["fn"]](*a)
+    if t == "doc_contains":   # human judgment: the stated number must be written in the named record
+        return e["expected"] if x["text"] in (ROOT / x["file"]).read_text() else f"<'{x['text']}' not found in {x['file']}>"
+    raise ValueError(t)
+
+
+def honesty():
+    led = json.load(open(ROOT / "data/claims_ledger.json"))["entries"]
+    for e in led:
+        try: got = extract(e)
+        except Exception as ex: got = f"<error: {type(ex).__name__}: {ex}>"
+        rec("honesty", f"ledger {e['id']} [{e['kind']}] {e['statement']}", got == e["expected"],
+            f"expected {e['expected']!r}, record gives {got!r}  (source: {e['source']})" if got != e["expected"] else f"{got}  (source: {e['source']})")
+        for m in e.get("mentioned_in", []):
+            txt = (ROOT / m["file"]).read_text() if (ROOT / m["file"]).exists() else ""
+            rec("honesty", f"  doc states ledger {e['id']}", m["text"] in txt, f"{m['file']} must contain {m['text']!r}")
+    bad = []
+    for f in ["README.md", "recipes/pinned-docs-ask.md", "recipes/pinned-docs-ask.card.md"]:
+        p = ROOT / f
+        if p.exists():
+            for i, line in enumerate(p.read_text().splitlines(), 1):
+                if "VERIFIED" in line and not re.search(r"QUOTES_FOUND|earlier|formerly|called|renamed|old", line, re.I):
+                    bad.append(f"{f}:{i}")
+    rec("honesty", "current docs never call an answer VERIFIED without the QUOTES_FOUND caveat", not bad, ", ".join(bad))
+    import check_pair
+    for name, ok, detail in check_pair.run():
+        rec("honesty", "pair: " + name, ok, detail)
+    att = ROOT / "docs/ATTESTATION.md"
+    if att.exists():
+        t = att.read_text()
+        rec("honesty", "attestation exists and is not signed by this tool", "Signed by: Claude" not in t and "Signed by: the assistant" not in t)
+        signed = re.search(r"Signed by:\s*(\S.*)", t)
+        rec("honesty", "attestation signed by a human", bool(signed and "________" not in signed.group(1)),
+            "UNSIGNED: the human author must sign docs/ATTESTATION.md", warn=True)
+    else:
+        rec("honesty", "attestation exists", False, "docs/ATTESTATION.md missing")
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--log", action="store_true"); ap.add_argument("--table", action="store_true", help="print the ledger as a markdown table and exit"); a = ap.parse_args()
+    if a.table:
+        print("| ID | Figure | Value | Label | Source record |\n|---|---|---|---|---|")
+        for e in json.load(open(ROOT / "data/claims_ledger.json"))["entries"]:
+            print(f"| {e['id']} | {e['statement']} | {e['expected']} | {e['kind']} | `{e['source']}` |")
+        return 0
+    privacy(); honesty()
+    for kind in ("privacy", "honesty"):
+        print(f"== {kind.upper()} gate")
+        for k, name, st, d in results:
+            if k == kind: print(f"  [{st}] {name}" + (f"\n         {d}" if d and st != "PASS" else (f"  -> {d}" if d else "")))
+    fails = [r for r in results if r[2] == "FAIL"]; warns = [r for r in results if r[2] == "WARN"]
+    verdict = "GATE FAILED: the run does not happen" if fails else "gate passed (checks only; this is not a certification of honesty)"
+    print(f"\n{len(results)} checks: {len(results) - len(fails) - len(warns)} PASS, {len(warns)} WARN, {len(fails)} FAIL -> {verdict}")
+    if a.log:
+        with open(ROOT / "RUN_LOG.md", "a") as f:
+            f.write(f"| {datetime.datetime.now().isoformat(timespec='seconds')} | `scripts/ethics_gate.py` | {len(fails)} FAIL, {len(warns)} WARN of {len(results)} checks |\n")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

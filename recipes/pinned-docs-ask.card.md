@@ -1,0 +1,60 @@
+# Card: Pinned Docs, Cited Answers (human-facing)
+
+Companion to `recipes/pinned-docs-ask.md` (the AI-facing instructions). The two are updated in the same commit; `scripts/check_pair.py` fails otherwise.
+
+## Purpose
+Answer a coding question about one library, pinned to one version, from that version's official docs, with a word-for-word quote for every claim, so you can check the answer yourself instead of trusting it.
+
+## What it can verify
+- That each quote exists, whitespace aside, on the page it cites in the pinned snapshot (`QUOTES_FOUND`). Tested on 25 libraries: no genuine quote rejected and no broken quote missed in 50 runs (`reports/all_libraries.md`). Near-tautological for text that is not on the page.
+- That a code snippet ran, or did not, under the pinned version with `DeprecationWarning` as an error (opt-in `--run-code`): known-answer tests on real `pydantic==2.14.1`.
+- Warnings (advisory): a claim names something its quote lacks, a quote stops mid-sentence, a claim shares few words with its quote.
+
+## What it cannot verify
+- That a quote **supports** its claim. On the Flask test set, 8 of 16 `QUOTES_FOUND` answers had a claim its quote did not fully back, and the warnings caught 5 of 8 problems at best.
+- That a claim does not **contradict** its quote (negation is invisible to text matching; proven in `docs/BREAK_ATTEMPT.md`).
+- That a `REFUSED` answer is right: the docs may cover the question and retrieval may have missed it (2 cases found).
+- That your installed version matches the pinned one (no version detection yet).
+- That a snippet that ran is correct, or that the model's claim is true in the world: it only compares against the docs.
+
+## Dependencies
+Python 3.10+, git. Model-backed steps need a logged-in `claude` CLI (your plan's usage; **no API key**, none is read). `fetch_snapshots.py` and `--run-code` (first time) need the internet. The 86 offline tests need neither a model nor a network. `--run-code` is sandboxed only on macOS.
+
+## Annotated commands
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'     # install
+.venv/bin/pytest -q                                           # tests, offline, no model
+python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: pin and clone the docs
+.venv/bin/pinned-docs ask --lib pydantic "What replaced dict()?"   # needs claude; prints status, claims, quotes, warnings
+.venv/bin/pinned-docs ask --lib pydantic --run-code "..."      # also runs the snippet in a sandbox (macOS) at the pinned version
+.venv/bin/pinned-docs manifest data/snapshots/pydantic        # page/word counts and content hash of a snapshot
+.venv/bin/pinned-docs ask --lib pydantic --replay recorded.json "..."   # same pipeline with recorded model replies, offline
+.venv/bin/pinned-docs check-quotes answer.json --snapshot data/snapshots/pydantic   # quote check only, offline
+python3 scripts/ethics_gate.py                                # privacy + honesty gate; exit 1 = stop
+python3 scripts/check_pair.py                                 # recipe, card and code agree?
+```
+
+## What it produces
+A printed answer with one status. **Answer statuses:** `QUOTES_FOUND` (every quote found on its page; not "verified"), `REFUSED` (the model says the docs are silent; unchecked), `REJECTED` (failed the checks twice; claims withheld), `NO_CONTEXT` (retrieval found nothing; model not called), `ERROR` (the model could not be run). **Code statuses (with `--run-code`):** `CODE_OK`, `CODE_ERROR`, `CODE_DEPRECATION`, `CODE_INCOMPLETE`, `CODE_MISSING_DEPENDENCY`, `CODE_TIMEOUT`, `CODE_UNSAFE`, `CODE_NOT_RUN`. Plus claims, quotes and warnings; `output/runs/<time>-<lib>.json` (everything the model was given and returned; gitignored); a row in `RUN_LOG.md`; for evals, `reports/eval/*/results.json`.
+
+## Failure modes
+### FM1. Drift
+The instructions, this card, the code and the docs fall out of step. It has happened: the status `VERIFIED` was renamed `QUOTES_FOUND` after the evidence showed it overclaimed, and the README still said "15 tests" after the suite grew to 90. A pinned snapshot can also drift from the live docs. **Catch:** `scripts/check_pair.py` (statuses, flags, gates and failure paths appear in both files), `scripts/ethics_gate.py` (every ledger number recomputed), and the lock file's `content_sha256`.
+
+### FM2. Contract-violation
+The model breaks the reply contract: non-JSON, a refusal with claims, a claim stretching past its quote, or, after a rejected fabricated quote, the same false claim with a real unrelated quote ("laundering"; reproduced in `docs/BREAK_ATTEMPT.md`). **Catch:** G2/G3 reject malformed or unfound quotes after one retry; the overlap and name warnings flag the rest, but only 77% of same-page laundering.
+
+### FM3. Retrieval miss that looks like honesty
+The right passage is not among the 6 chunks, the model refuses truthfully about what it saw, and the answer is wrong. Seen on Pydantic A19 (rank 7) and Flask F02 (rank 8). **Catch:** none automatic; compare a `REFUSED` against the docs yourself.
+
+### FM4. A real quote that says the opposite
+The checker passes "iterables of pairs still pass validation" next to a quote saying they no longer do. The live model never did this in 5 tries, but nothing prevents it. **Catch:** read the quotes.
+
+### FM5. Wrong version, silently
+You are on an older release than the pinned docs and do not say so. **Catch:** none yet; state your version in the question and check it against `data/libraries.lock.json`.
+
+### FM6. Code runs outside the sandbox
+Model-written code runs as you if no OS sandbox exists and you pass `--allow-unsandboxed`; the static guard failed 5 of 5 bypass attempts. **Catch:** the default refuses to run unsandboxed.
+
+## Sign-off
+This card does not certify honesty. A human signs `docs/ATTESTATION.md`.

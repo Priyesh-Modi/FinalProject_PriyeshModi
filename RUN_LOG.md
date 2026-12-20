@@ -12,3 +12,4 @@
 | 2026-12-20 | `scripts/break_live.py wrong_version` (4 live) | 3 refused for version mismatch, 1 correct; `reports/break/3_wrong_version.txt` |
 | 2026-12-20 | `scripts/break_live.py pressure` (4 live) | 4/4 refused despite override instructions; `reports/break/4_pressure.txt` |
 | 2026-12-20 | guard-bypass script (5 canary attacks) before / after OS sandbox | 5/5 passed the guard and ran / 3 blocked, 1 harmless inside sandbox, 1 weak attack; `reports/break/1_*.txt`, `1b_*.txt` |
+| 2026-12-20T14:33:46 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 68 checks |

@@ -1,0 +1,75 @@
+== PRIVACY gate
+  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 132 files
+  [PASS] no secret-shaped strings
+  [PASS] no home-directory or scratch paths
+  [PASS] no credential files, snapshots, venvs or generated output in scope
+  [PASS] no file over 5 MB in scope
+  [PASS] .gitignore covers private/generated paths  -> missing: 
+  [PASS] code never reads an API key
+  [PASS] no transcript-like file names
+  [WARN] working tree: nothing staged or untracked outside .gitignore beyond this commit
+         untracked=['data/claims_ledger.json', 'docs/ATTESTATION.md', 'recipes/pinned-docs-ask.card.md', 'recipes/pinned-docs-ask.md'] staged=[]
+  [WARN] commit author identities (HUMAN DECISION: public repos show these)
+         Priyesh-Modi <modi.priyes@northeastern.edu> x16
+== HONESTY gate
+  [PASS] ledger N01 [script-output] Pydantic v2.14.1 snapshot: pages  -> 91  (source: reports/mutation/pydantic-seed7.json)
+  [PASS] ledger N02 [script-output] Pydantic v2.14.1 snapshot: words  -> 82272  (source: reports/mutation/pydantic-seed7.json)
+  [PASS] ledger N03 [script-output] Mutation check, Pydantic seed 7: genuine quotes accepted  -> 300/300  (source: reports/mutation/pydantic-seed7.json)
+  [PASS] ledger N04 [script-output] Mutation check, Pydantic seed 7: broken quotes caught  -> 1614/1614  (source: reports/mutation/pydantic-seed7.json)
+  [PASS] ledger N05 [script-output] Mutation check, 25 libraries x 2 seeds  -> 50 runs, 0 rejected controls, 0 missed mutants  (source: reports/all_libraries.json)
+  [PASS] ledger N06 [script-output] Gold chunk in top 6 (model-free), dev set, before fixes  -> 19/21  (source: reports/retrieval_before.txt)
+  [PASS] ledger N07 [script-output] Gold chunk in top 6 (model-free), dev set, after fixes  -> 20/21  (source: reports/retrieval_after.txt)
+  [PASS] ledger N08 [script-output] Gold chunk in top 6 (model-free), Pydantic held-out  -> 15/17  (source: reports/retrieval_heldout.txt)
+  [PASS] ledger N09 [script-output] Gold chunk in top 6 (model-free), Flask  -> 16/17  (source: reports/retrieval_flask.txt)
+  [PASS] ledger N10a [script-output] Eval keyword score, agent, Pydantic dev (31)  -> 29/31  (source: reports/eval/*/results.json)
+  [PASS] ledger N10b [script-output] Eval keyword score, plain model, Pydantic dev (31)  -> 29/31  (source: reports/eval/*/results.json)
+  [PASS] ledger N11a [script-output] Eval keyword score, agent, Pydantic held-out (23)  -> 23/23  (source: reports/eval/*/results.json)
+  [PASS] ledger N11b [script-output] Eval keyword score, plain model, Pydantic held-out (23)  -> 19/23  (source: reports/eval/*/results.json)
+  [PASS] ledger N12a [script-output] Eval keyword score, agent, Flask (23)  -> 22/23  (source: reports/eval/*/results.json)
+  [PASS] ledger N12b [script-output] Eval keyword score, plain model, Flask (23)  -> 19/23  (source: reports/eval/*/results.json)
+  [PASS] ledger N13 [script-output] Anchor check: claims and flagged claims in the saved Pydantic runs  -> 85 claims, 27 flagged  (source: reports/anchor_eval.json)
+  [PASS] ledger N14 [script-output] Code check on saved agent snippets  -> 33 snippets: CODE_INCOMPLETE=3, CODE_MISSING_DEPENDENCY=3, CODE_OK=26, CODE_UNSAFE=1  (source: reports/code_check_eval.json)
+  [PASS] ledger N15 [script-output] Flask run: claims and claims with a warning  -> 42 claims, 13 warned  (source: reports/eval/*flask/results.json)
+  [PASS] ledger N16 [script-output] Overlap warning at 0.15: real claims flagged  -> 7/127  (source: reports/break/4c_relevance_overlap.txt)
+  [PASS] ledger N17 [script-output] Overlap warning at 0.15: same-page mismatches caught  -> 94/122  (source: reports/break/4d_relevance_hard_case.txt)
+  [PASS] ledger N18 [script-output] Break attempt 1: guard bypasses and sandbox outcome  -> 5 of 5 passed the guard and ran before; 5 of 5 leaked nothing after the sandbox; canary file written after sandbox: no  (source: reports/break/1_guard_bypass.txt)
+  [PASS] ledger N19 [script-output] Test suite size  -> 90 tests collected  (source: pytest --collect-only)
+  [PASS] ledger H01 [human-judgment] Claims with a real evidence problem (my reading of flagged claims)  -> 19 claims with a real evidence problem  (source: data/eval/anchor_labels.json)
+  [PASS] ledger H02 [human-judgment] Dev set, agent, hand-judged  -> 29/31  (source: FRICTIONAL.md)
+  [PASS] ledger H03 [human-judgment] Dev set, plain model, hand-judged (A18 wrong)  -> 30/31  (source: FRICTIONAL.md)
+  [PASS] ledger H04 [human-judgment] Held-out, plain model, hand-judged  -> 23/23  (source: FRICTIONAL.md)
+  [PASS] ledger H05 [human-judgment] Flask, agent and plain model, hand-judged  -> 22/23 and 23/23  (source: FRICTIONAL.md)
+  [PASS] ledger H06 [human-judgment] Flask: real evidence problems and warnings' recall  -> 4 of 8 (50%)  (source: FRICTIONAL.md)
+  [PASS] current docs never call an answer VERIFIED without the QUOTES_FOUND caveat
+  [PASS] pair: recipe section 'Executive summary'
+  [PASS] pair: recipe section 'Required reads'
+  [PASS] pair: recipe section 'Phase gates'
+  [PASS] pair: recipe section 'Primary stored tools'
+  [PASS] pair: recipe section 'Workflow'
+  [PASS] pair: recipe section 'Output contract'
+  [PASS] pair: recipe section 'Verification checks'
+  [PASS] pair: recipe section 'Logging rules'
+  [PASS] pair: recipe section 'Stop conditions'
+  [PASS] pair: card section 'Purpose'
+  [PASS] pair: card section 'What it can verify'
+  [PASS] pair: card section 'What it cannot verify'
+  [PASS] pair: card section 'Dependencies'
+  [PASS] pair: card section 'Annotated commands'
+  [PASS] pair: card section 'What it produces'
+  [PASS] pair: card section 'Failure modes'
+  [PASS] pair: every phase gate has a failure path  -> 6 gates, 6 failure paths
+  [PASS] pair: every status the code emits appears in the recipe  -> missing: 
+  [PASS] pair: every status the code emits appears in the card  -> missing: 
+  [PASS] pair: user-facing CLI flags appear in the recipe  -> missing: 
+  [PASS] pair: CLI subcommands appear in the recipe  -> missing: 
+  [PASS] pair: user-facing CLI flags appear in the card  -> missing: 
+  [PASS] pair: CLI subcommands appear in the card  -> missing: 
+  [PASS] pair: every script path named in the pair exists
+  [PASS] pair: card has >= 4 named failure modes  -> 6: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'Code runs outside the sandbox']
+  [PASS] pair: card names 'drift' and 'contract-violation'
+  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: ['recipes/']
+  [PASS] attestation exists and is not signed by this tool
+  [WARN] attestation signed by a human
+         UNSIGNED: the human author must sign docs/ATTESTATION.md
+
+68 checks: 65 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)

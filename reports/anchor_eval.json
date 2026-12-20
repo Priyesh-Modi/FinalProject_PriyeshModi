@@ -1,5 +1,6 @@
 [
  {
+  "lib": "pydantic",
   "id": "A01",
   "n": 1,
   "text": "In Pydantic V2, `model_dump()` replaced the V1 `dict()` method.",
@@ -13,6 +14,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A09",
   "n": 1,
   "text": "In Pydantic V2, a TypeError raised in a validator is no longer converted into a ValidationError.",
@@ -25,6 +27,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A09",
   "n": 2,
   "text": "In V1, a TypeError raised within a validator was wrapped into a ValidationError.",
@@ -35,6 +38,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A09",
   "n": 3,
   "text": "This behavior applies to all validation decorators.",
@@ -43,6 +47,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A14",
   "n": 1,
   "text": "Pydantic V2 uses the Rust regex crate for regular expressions, instead of Python's regex library used in V1.",
@@ -51,6 +56,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A14",
   "n": 2,
   "text": "In exchange for linear time searching of strings, the Rust regex crate drops look arounds and backreferences.",
@@ -59,6 +65,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A14",
   "n": 3,
   "text": "For the pattern constraint, Pydantic uses the Rust regex crate by default, and the engine can be changed with the regex_engine config value.",
@@ -71,6 +78,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A02",
   "n": 1,
   "text": "In Pydantic V2, the replacement for copy() is model_copy().",
@@ -82,6 +90,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A02",
   "n": 2,
   "text": "model_copy() returns a copy of the model, which is a shallow copy by default.",
@@ -94,6 +103,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A02",
   "n": 3,
   "text": "model_copy() accepts optional updates that are not validated.",
@@ -106,6 +116,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A03",
   "n": 1,
   "text": "In Pydantic V2, parse_obj() was replaced by model_validate().",
@@ -117,6 +128,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A03",
   "n": 2,
   "text": "model_validate is described as equivalent to V1's parse_obj.",
@@ -128,6 +140,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A04",
   "n": 1,
   "text": "The `.json()` method is deprecated in Pydantic V2, and its equivalent is `model_dump_json()`.",
@@ -144,6 +157,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A05",
   "n": 1,
   "text": "In Pydantic V2, `model_rebuild()` replaced `update_forward_refs()` from V1.",
@@ -157,6 +171,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A05",
   "n": 2,
   "text": "The migration table maps the V1 method `update_forward_refs()` to `model_rebuild()` in V2.",
@@ -170,6 +185,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A06",
   "n": 1,
   "text": "In Pydantic V2, the V1 method construct() was renamed to model_construct().",
@@ -181,6 +197,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A07",
   "n": 1,
   "text": "In Pydantic v2, the deprecated `@validator` decorator should be replaced with `@field_validator`.",
@@ -193,6 +210,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A07",
   "n": 2,
   "text": "Unlike `@validator`, `@field_validator` has no `each_item` argument; to validate items inside a container, annotate the type argument instead.",
@@ -208,6 +226,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A07",
   "n": 3,
   "text": "`@field_validator` functions can receive a `ValidationInfo` argument to access config and field name, replacing the removed `config` and `field` arguments.",
@@ -228,6 +247,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A08",
   "n": 1,
   "text": "No, @field_validator does not support the each_item keyword argument.",
@@ -239,18 +259,16 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A08",
   "n": 2,
   "text": "To validate items within a generic container, annotate the type argument instead, e.g. list[Annotated[int, Field(ge=0)]].",
   "quote": "validators you want to apply to items within a generic container should be added by annotating the type argument",
-  "anchors": [
-   "e.g"
-  ],
-  "missing": [
-   "e.g"
-  ]
+  "anchors": [],
+  "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A10",
   "n": 1,
   "text": "In Pydantic V2, the `@validate_arguments` decorator was renamed to `@validate_call`.",
@@ -264,6 +282,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A11",
   "n": 1,
   "text": "In Pydantic V2, BaseSettings moved from pydantic to the separate pydantic-settings package, as pydantic_settings.BaseSettings.",
@@ -280,6 +299,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A11",
   "n": 2,
   "text": "The migration table lists pydantic.BaseSettings as now being pydantic_settings.BaseSettings.",
@@ -293,6 +313,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A12",
   "n": 1,
   "text": "The Color and Payment Card Number types have moved to the separate pydantic-extra-types package.",
@@ -301,6 +322,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A12",
   "n": 2,
   "text": "The pydantic-extra-types package may be installed separately if needed.",
@@ -309,6 +331,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A13",
   "n": 1,
   "text": "TypeAdapter replaces parse_obj_as (and schema_of), which are now deprecated.",
@@ -323,6 +346,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A13",
   "n": 2,
   "text": "TypeAdapter creates an object with methods for validating, serializing, and producing JSON schemas for arbitrary types.",
@@ -335,6 +359,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A15",
   "n": 1,
   "text": "In Pydantic v2, a float is accepted for an int field only if its decimal part is zero.",
@@ -343,6 +368,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A15",
   "n": 2,
   "text": "A float with a fractional part, such as 10.2, is rejected with an int_from_float validation error.",
@@ -357,6 +383,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A15",
   "n": 3,
   "text": "The int_from_float error type is raised when a float value is provided for an int field.",
@@ -369,6 +396,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "A16",
   "n": 1,
   "text": "In Pydantic V1, AnyUrl inherited from str, and the other Url and Dsn types inherited from it.",
@@ -379,6 +407,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A16",
   "n": 2,
   "text": "In Pydantic V2 these types are no longer subclasses of str; they are built on new Url and MultiHostUrl classes using Annotated.",
@@ -389,6 +418,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A16",
   "n": 3,
   "text": "The docs say the str inheritance was removed in V2, so to use these types in APIs that expect str you must convert them with str(url).",
@@ -397,6 +427,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A17",
   "n": 1,
   "text": "No. In Pydantic V2, iterables of pairs no longer pass validation for fields of type dict.",
@@ -405,6 +436,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A17",
   "n": 2,
   "text": "The migration notes also list this as a type coercion change in V2.",
@@ -413,6 +445,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A18",
   "n": 1,
   "text": "In Pydantic V2, pydantic.utils.to_camel was replaced by pydantic.alias_generators.to_pascal.",
@@ -427,6 +460,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A20",
   "n": 1,
   "text": "The allow_reuse keyword argument is no longer necessary in Pydantic v2.",
@@ -437,6 +471,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A20",
   "n": 2,
   "text": "Pydantic now only errors when a function is redefined within a single class, which reduces false positives.",
@@ -445,6 +480,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "A20",
   "n": 3,
   "text": "In nearly all cases, if you used allow_reuse=True you can simply delete that keyword argument.",
@@ -457,6 +493,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H01",
   "n": 1,
   "text": "In general, prefer model_validate_json() over model_validate(json.loads(...)), because model_validate_json() performs the parsing and validation internally in one step rather than parsing JSON in Python, converting to a dict, then validating.",
@@ -471,6 +508,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H01",
   "n": 2,
   "text": "There are special cases, specifically when a 'before' or 'wrap' validator is used on a model, where the two-step model_validate(json.loads(...)) method may be faster.",
@@ -482,6 +520,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H01",
   "n": 3,
   "text": "The models documentation also describes model_validate_json() as generally considered faster for incoming JSON payloads than manually parsing the data into a dictionary.",
@@ -494,6 +533,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H02",
   "n": 1,
   "text": "FailFast can be applied to a collection type (list, tuple, set or dict) so that validation stops as soon as an item fails, instead of reporting all errors.",
@@ -506,6 +546,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H02",
   "n": 2,
   "text": "Using FailFast makes validation faster, at the cost of getting less information about the errors.",
@@ -518,6 +559,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H02",
   "n": 3,
   "text": "FailFast is available starting in Pydantic v2.8.",
@@ -529,6 +571,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H03",
   "n": 1,
   "text": "If you know the value is a list or tuple, use list or tuple rather than Sequence, because Sequence makes Pydantic do an isinstance check and try validating against several sequence types.",
@@ -537,6 +580,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H03",
   "n": 2,
   "text": "Using abstract container types like Sequence can lead to poor validation performance, and concrete container types avoid unnecessary checks.",
@@ -545,6 +589,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H03",
   "n": 3,
   "text": "Built-in types such as list are recommended over abstract ones, since list accepts most other iterables as input with better performance.",
@@ -553,6 +598,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H04",
   "n": 1,
   "text": "In Pydantic v2, the default union validation mode is 'smart', not 'left_to_right'.",
@@ -565,6 +611,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H04",
   "n": 2,
   "text": "Smart mode tries members in order but continues past the first match to look for a better match.",
@@ -573,6 +620,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H04",
   "n": 3,
   "text": "The old left-to-right behavior can be restored by setting union_mode='left_to_right' on a Field.",
@@ -584,6 +632,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H05",
   "n": 1,
   "text": "In left_to_right mode, each union member is tried in the order defined, and the first member that validates successfully is the one whose result is accepted.",
@@ -596,6 +645,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H05",
   "n": 2,
   "text": "For example, with `id: str | int` and left_to_right mode, the first member `str` is tried first, and if all members fail, the errors from all members are reported.",
@@ -612,6 +662,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H06",
   "n": 1,
   "text": "When validation fails against every member of a union, the resulting validation error includes the errors from all members of the union.",
@@ -620,6 +671,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H06",
   "n": 2,
   "text": "This can make the error messages quite verbose, since an error is produced for each case in the union.",
@@ -628,6 +680,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H06",
   "n": 3,
   "text": "Discriminated unions simplify this, because errors are only produced for the case with a matching discriminator value.",
@@ -636,6 +689,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H07",
   "n": 1,
   "text": "Using a discriminator lets pydantic validate a union more efficiently, because it picks which union member to validate against.",
@@ -644,6 +698,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H07",
   "n": 2,
   "text": "A discriminator also avoids a proliferation of errors when validation fails.",
@@ -652,6 +707,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H07",
   "n": 3,
   "text": "A discriminator makes the generated JSON schema implement the OpenAPI `discriminator` attribute.",
@@ -665,6 +721,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H08",
   "n": 1,
   "text": "By default, Pydantic coerces the string '123' to the int 123 when the field type is int.",
@@ -673,6 +730,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H08",
   "n": 2,
   "text": "Strict mode makes Pydantic raise an error instead of coercing when the data is not of the correct type. The excerpts do not show how to enable it, so no code is given.",
@@ -681,6 +739,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H09",
   "n": 1,
   "text": "Yes. Strict mode can be enabled on a per-validation-call basis, using the validation methods on Pydantic models and type adapters.",
@@ -689,6 +748,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H09",
   "n": 2,
   "text": "On a model, this is done by passing strict=True to model_validate().",
@@ -699,6 +759,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H09",
   "n": 3,
   "text": "The same strict=True parameter works with TypeAdapter validation methods.",
@@ -709,6 +770,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H10",
   "n": 1,
   "text": "Strict mode can be enabled on specific fields by setting the `strict` parameter of `Field()` to `True`.",
@@ -724,6 +786,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H10",
   "n": 2,
   "text": "Strict mode applies to such fields even when the validation methods are called in lax mode.",
@@ -732,6 +795,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H10",
   "n": 3,
   "text": "The strict constraint can also be applied using the annotated pattern, as `Annotated[int, Field(strict=True)]`.",
@@ -742,6 +806,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H11",
   "n": 1,
   "text": "By default, a TypeAdapter analyzes the type and creates its core schema when it is initialized.",
@@ -752,6 +817,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H11",
   "n": 2,
   "text": "If defer_build is set to True, the core schema build is deferred until it is first needed for validation or serialization.",
@@ -764,6 +830,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H11",
   "n": 3,
   "text": "With deferred building, you can manually trigger the build by calling the rebuild method on the TypeAdapter instance.",
@@ -776,6 +843,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H12",
   "n": 1,
   "text": "TypeAdapter lets you create an object with methods for validating, serializing, and producing JSON schemas for arbitrary types.",
@@ -786,6 +854,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H12",
   "n": 2,
   "text": "TypeAdapter can be used to parse data into a specified type, applying parsing logic to populate Pydantic models in an ad-hoc way, similar to BaseModel.model_validate but for arbitrary Pydantic-compatible types.",
@@ -804,6 +873,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H12",
   "n": 3,
   "text": "TypeAdapter is not meant to be used as a type annotation for fields of a BaseModel.",
@@ -818,6 +888,7 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H13",
   "n": 1,
   "text": "Pydantic allows models (and other types via type adapters) to be serialized in two modes: Python and JSON.",
@@ -826,6 +897,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H13",
   "n": 2,
   "text": "The Python mode output may contain non-JSON serializable data.",
@@ -834,6 +906,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H14",
   "n": 1,
   "text": "By default, a subclass of a Pydantic model is serialized according to the annotated type, so fields defined only on the subclass (like `password`) are left out of the output.",
@@ -846,20 +919,19 @@
   ]
  },
  {
+  "lib": "pydantic",
   "id": "H14",
   "n": 2,
   "text": "With polymorphic serialization enabled (e.g. `polymorphic_serialization=True` at runtime), the subclass's extra fields are included.",
   "quote": "print(outer_model.model_dump(polymorphic_serialization=True))  # (3)!\n#> {'user': {'name': 'pydantic', 'password': 'password'}}",
   "anchors": [
    "polymorphic_serialization=True",
-   "e.g",
    "polymorphic_serialization"
   ],
-  "missing": [
-   "e.g"
-  ]
+  "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H14",
   "n": 3,
   "text": "Polymorphic serialization is only supported for Pydantic models and Pydantic dataclasses, not standard library dataclasses.",
@@ -868,6 +940,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H15",
   "n": 1,
   "text": "A subclass's model config is merged with the parent's configuration, not replaced.",
@@ -876,6 +949,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H15",
   "n": 2,
   "text": "Keys set in the subclass override the parent's values, while keys the subclass does not set are inherited from the parent (here extra='allow' is kept and str_to_lower becomes True).",
@@ -886,6 +960,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H16",
   "n": 1,
   "text": "If you don't need to validate a value, annotate the field with `Any` and Pydantic will keep the value unchanged.",
@@ -896,6 +971,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H17",
   "n": 1,
   "text": "Wrap validators are generally slower than other validators.",
@@ -904,6 +980,7 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H17",
   "n": 2,
   "text": "They are slower because they require data to be materialized in Python during validation.",
@@ -912,10 +989,475 @@
   "missing": []
  },
  {
+  "lib": "pydantic",
   "id": "H17",
   "n": 3,
   "text": "If you want the best performance, you should avoid wrap validators.",
   "quote": "if you're looking for the best performance, you should avoid them.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F01",
+  "n": 1,
+  "text": "Use the --debug option with the flask run command to enable debug mode (and start the development server).",
+  "quote": "$ flask --app hello run --debug",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F01",
+  "n": 2,
+  "text": "Debug mode enables the interactive debugger and the reloader by default when using flask run.",
+  "quote": "In debug mode, the ``flask run`` command will enable the interactive debugger and the",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F01",
+  "n": 3,
+  "text": "The --debug option can also be passed to the top level flask command, which is equivalent.",
+  "quote": "The ``--debug`` option can also be passed to the top level ``flask`` command to enable",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F01",
+  "n": 4,
+  "text": "When starting the server from Python code, pass debug=True to Flask.run.",
+  "quote": "``debug=True`` can be passed to enable debug mode.",
+  "anchors": [
+   "Flask.run"
+  ],
+  "missing": [
+   "Flask.run"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F03",
+  "n": 1,
+  "text": "SECRET_KEY should be a long random bytes or str value, for example generated with the secrets module.",
+  "quote": "It should be a long random ``bytes`` or ``str``.",
+  "anchors": [
+   "SECRET_KEY"
+  ],
+  "missing": [
+   "SECRET_KEY"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F03",
+  "n": 2,
+  "text": "SECRET_KEY is used for securely signing the session cookie, and can also be used for other security related needs by extensions or your application.",
+  "quote": "A secret key that will be used for securely signing the session cookie",
+  "anchors": [
+   "SECRET_KEY"
+  ],
+  "missing": [
+   "SECRET_KEY"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F03",
+  "n": 3,
+  "text": "In production it should be changed to random bytes rather than a public default like 'dev', otherwise attackers could modify the session cookie or anything else that uses the secret key.",
+  "quote": "This should be changed to some random bytes in\nproduction.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F03",
+  "n": 4,
+  "text": "The secret key should not be revealed when posting questions or committing code.",
+  "quote": "**Do not reveal the secret key when posting questions or committing code.**",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F04",
+  "n": 1,
+  "text": "PERMANENT_SESSION_LIFETIME can be either a datetime.timedelta or an int (number of seconds).",
+  "quote": "Can either be a\n    :class:`datetime.timedelta` or an ``int``.",
+  "anchors": [
+   "datetime.timedelta",
+   "PERMANENT_SESSION_LIFETIME"
+  ],
+  "missing": [
+   "PERMANENT_SESSION_LIFETIME"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F04",
+  "n": 2,
+  "text": "The config value can be an integer or timedelta, while the Flask.permanent_session_lifetime attribute is always a timedelta.",
+  "quote": "The :data:`PERMANENT_SESSION_LIFETIME` config can be an integer or ``timedelta``.",
+  "anchors": [
+   "Flask.permanent_session_lifetime",
+   "permanent_session_lifetime"
+  ],
+  "missing": [
+   "Flask.permanent_session_lifetime",
+   "permanent_session_lifetime"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F05",
+  "n": 1,
+  "text": "When the request body exceeds MAX_CONTENT_LENGTH, a 413 RequestEntityTooLarge error is raised.",
+  "quote": "this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`",
+  "anchors": [
+   "MAX_CONTENT_LENGTH",
+   "RequestEntityTooLarge"
+  ],
+  "missing": [
+   "MAX_CONTENT_LENGTH"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F05",
+  "n": 2,
+  "text": "The limit can be set globally through the MAX_CONTENT_LENGTH config key, and Flask raises RequestEntityTooLarge if a larger file is transmitted.",
+  "quote": "If a larger file is transmitted, Flask will raise a",
+  "anchors": [
+   "MAX_CONTENT_LENGTH",
+   "RequestEntityTooLarge"
+  ],
+  "missing": [
+   "MAX_CONTENT_LENGTH",
+   "RequestEntityTooLarge"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F05",
+  "n": 3,
+  "text": "The limit can also be applied to a specific view by setting Request.max_content_length.",
+  "quote": "It can be set on a specific\n    :attr:`.Request.max_content_length` to apply the limit to that specific\n    view.",
+  "anchors": [
+   "Request.max_content_length",
+   "max_content_length"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F06",
+  "n": 1,
+  "text": "If there is no handler for an HTTPException-type exception, TRAP_HTTP_EXCEPTIONS makes Flask re-raise it so it is handled by the interactive debugger instead of being returned as a simple error response.",
+  "quote": "If there is no handler for an ``HTTPException``-type exception, re-raise it",
+  "anchors": [
+   "TRAP_HTTP_EXCEPTIONS"
+  ],
+  "missing": [
+   "TRAP_HTTP_EXCEPTIONS"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F06",
+  "n": 2,
+  "text": "The default value of TRAP_HTTP_EXCEPTIONS is False.",
+  "quote": "simple error response.\n\n    Default: ``False``",
+  "anchors": [
+   "TRAP_HTTP_EXCEPTIONS"
+  ],
+  "missing": [
+   "TRAP_HTTP_EXCEPTIONS"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F07",
+  "n": 1,
+  "text": "SESSION_COOKIE_SECURE marks the session cookie as 'secure', so browsers only send it with requests over HTTPS. For this to make sense, the application must be served over HTTPS.",
+  "quote": "The application must be served over HTTPS for this to make sense.",
+  "anchors": [
+   "SESSION_COOKIE_SECURE"
+  ],
+  "missing": [
+   "SESSION_COOKIE_SECURE"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F07",
+  "n": 2,
+  "text": "The setting defaults to False.",
+  "quote": "Browsers will only send cookies with requests over HTTPS if the cookie is\n    marked \"secure\".",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F08",
+  "n": 1,
+  "text": "When DEBUG is enabled and the server is started with flask run, an interactive debugger is shown for unhandled exceptions, and the server reloads when code changes.",
+  "quote": "When using ``flask run`` to start the development\n    server, an interactive debugger will be shown for unhandled exceptions, and the\n    server will be reloaded when code changes.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F08",
+  "n": 2,
+  "text": "Debug mode makes errors easier to see and debug, with the interactive debugger and reloader enabled by default.",
+  "quote": "In debug mode, the ``flask run`` command will enable the interactive debugger and the\nreloader by default, and make errors easier to see and debug.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F08",
+  "n": 3,
+  "text": "The DEBUG config value is set with the FLASK_DEBUG environment variable, and may not behave as expected if set in code.",
+  "quote": "This is set with the ``FLASK_DEBUG`` environment variable.\n    It may not behave as expected if set in code.",
+  "anchors": [
+   "FLASK_DEBUG"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F08",
+  "n": 4,
+  "text": "Debug mode must not be enabled in production.",
+  "quote": "**Do not enable debug mode when deploying in production.**",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F09",
+  "n": 1,
+  "text": "Use register_error_handler to register the handler function without the decorator; it can register the function later.",
+  "quote": "Or use\n:meth:`~flask.Flask.register_error_handler` to register the function later.",
+  "anchors": [
+   "register_error_handler"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F09",
+  "n": 2,
+  "text": "The docs show registering a handler for code 400 by calling app.register_error_handler(400, handle_bad_request).",
+  "quote": "app.register_error_handler(400, handle_bad_request)",
+  "anchors": [
+   "app.register_error_handler",
+   "register_error_handler",
+   "handle_bad_request"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F09",
+  "n": 3,
+  "text": "The handler must set the status code itself, since the response status is not set to the handler's code automatically.",
+  "quote": "Make\nsure to provide the appropriate HTTP status code when returning a response from\na handler.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F10",
+  "n": 1,
+  "text": "Yes. You can register a handler with an HTTPException subclass such as BadRequest via the errorhandler decorator, and HTTPException subclasses and their HTTP codes are interchangeable when registering handlers.",
+  "quote": "HTTPException` subclasses like\n:exc:`~werkzeug.exceptions.BadRequest` and their HTTP codes are interchangeable\nwhen registering handlers.",
+  "anchors": [
+   "BadRequest"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F10",
+  "n": 2,
+  "text": "register_error_handler can be used to register the function later instead of using the decorator.",
+  "quote": "Or use\n:meth:`~flask.Flask.register_error_handler` to register the function later.",
+  "anchors": [
+   "register_error_handler"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F10",
+  "n": 3,
+  "text": "Non-standard HTTP codes cannot be registered by code, so you define an HTTPException subclass with the code and register that class instead.",
+  "quote": "Non-standard HTTP codes cannot be registered by code because they are not known\nby Werkzeug.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F10",
+  "n": 4,
+  "text": "The handler's status code is not applied automatically, so you must set the status code when returning the response.",
+  "quote": "The status code of the response will not be set to the handler's code.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F11",
+  "n": 1,
+  "text": "Flask provides the `g` object for storing common data during a request or CLI command, within the application context.",
+  "quote": "The application context is a good place to store common data during a\nrequest or CLI command. Flask provides the :data:`g object <g>` for this\npurpose.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F11",
+  "n": 2,
+  "text": "`g` is a simple namespace object with the same lifetime as an application context.",
+  "quote": "It is a simple namespace object that has the same lifetime as\nan application context.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F11",
+  "n": 3,
+  "text": "Data on `g` is lost after the context ends, so it is not appropriate for storing data between requests; use the session or a database for that.",
+  "quote": "The data on ``g`` is lost\n    after the context ends, and it is not an appropriate place to store\n    data between requests.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F12",
+  "n": 1,
+  "text": "When a child blueprint is registered on a parent, the child's name is prefixed with the parent's name, so its create view's endpoint is 'parent.child.create' and you pass that to url_for.",
+  "quote": "The child blueprint will gain the parent's name as a prefix to its\nname, and child URLs will be prefixed with the parent's URL prefix.",
+  "anchors": [
+   "parent.child.create",
+   "url_for"
+  ],
+  "missing": [
+   "parent.child.create",
+   "url_for"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F12",
+  "n": 2,
+  "text": "The docs show url_for('parent.child.create') producing the URL /parent/child/create.",
+  "quote": "url_for('parent.child.create')\n    /parent/child/create",
+  "anchors": [
+   "parent.child.create",
+   "url_for"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F13",
+  "n": 1,
+  "text": "A child blueprint gains its parent's subdomain, and if the child has its own subdomain, that subdomain is used as a prefix.",
+  "quote": "In addition a child blueprint's will gain their parent's subdomain,\nwith their subdomain as prefix if present",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F14",
+  "n": 1,
+  "text": "Blueprint-specific before request functions registered with a parent blueprint will trigger for its child blueprints.",
+  "quote": "Blueprint-specific before request functions, etc. registered with the\nparent will trigger for the child.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F15",
+  "n": 1,
+  "text": "The Flask testing docs use the pytest framework to set up and run tests.",
+  "quote": "We will use the `pytest`_ framework to set up and run our tests.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F16",
+  "n": 1,
+  "text": "Call test_client() on your app object to get a test client; the docs wrap this in a pytest fixture.",
+  "quote": "def client(app):\n        return app.test_client()",
+  "anchors": [
+   "test_client"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F16",
+  "n": 2,
+  "text": "The test client makes requests to the application without running a live server.",
+  "quote": "The test client makes requests to the application without running a live\nserver.",
+  "anchors": [],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F16",
+  "n": 3,
+  "text": "The client has methods matching common HTTP request methods, such as client.get() and client.post().",
+  "quote": "The ``client`` has methods that match the common HTTP request methods,",
+  "anchors": [
+   "client.get",
+   "client.post",
+   "get",
+   "post"
+  ],
+  "missing": [
+   "client.get",
+   "client.post",
+   "get",
+   "post"
+  ]
+ },
+ {
+  "lib": "flask",
+  "id": "F17",
+  "n": 1,
+  "text": "The Flask.debug attribute maps to the DEBUG config key.",
+  "quote": "The :attr:`~flask.Flask.debug` attribute\n    maps to this config key.",
+  "anchors": [
+   "Flask.debug"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F17",
+  "n": 2,
+  "text": "The DEBUG config value is set with the FLASK_DEBUG environment variable, and it may not behave as expected if set in code.",
+  "quote": "This is set with the ``FLASK_DEBUG`` environment variable.\n    It may not behave as expected if set in code.",
+  "anchors": [
+   "FLASK_DEBUG"
+  ],
+  "missing": []
+ },
+ {
+  "lib": "flask",
+  "id": "F17",
+  "n": 3,
+  "text": "Setting DEBUG in config or code is strongly discouraged; the --debug option on the flask command is recommended instead.",
+  "quote": "While it is possible to set :data:`DEBUG` in your\nconfig or code, this is strongly discouraged.",
   "anchors": [],
   "missing": []
  }

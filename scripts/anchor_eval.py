@@ -7,11 +7,12 @@ sys.path.insert(0, str(ROOT / "src"))
 from pinned_docs.anchors import anchors, unanchored
 rows = []
 for f in sorted(glob.glob(str(ROOT / "reports/eval/*/results.json"))):
-    for r in json.load(open(f))["rows"]:
+    _d = json.load(open(f))
+    for r in _d["rows"]:
         a = r["agent"]["result"]
         if a["status"] not in ("QUOTES_FOUND", "VERIFIED"): continue
         for i, c in enumerate(a["answer"]["claims"]):
-            rows.append({"id": r["id"], "n": i + 1, "text": c["text"], "quote": c["quote"],
+            rows.append({"lib": _d["meta"]["lib"], "id": r["id"], "n": i + 1, "text": c["text"], "quote": c["quote"],
                          "anchors": anchors(c["text"]), "missing": unanchored(c["text"], c["quote"])})
 flag = [r for r in rows if r["missing"]]
 print(f"claims={len(rows)} with_anchors={sum(bool(r['anchors']) for r in rows)} flagged={len(flag)}")
