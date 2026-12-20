@@ -10,7 +10,8 @@
   {
    "name": "requests",
    "repo": "psf/requests",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "requests"
   },
   {
    "name": "flask",
@@ -21,7 +22,8 @@
   {
    "name": "click",
    "repo": "pallets/click",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "click"
   },
   {
    "name": "django",
@@ -29,7 +31,8 @@
    "docs": "docs",
    "suffixes": [
     ".txt"
-   ]
+   ],
+   "pip": "django"
   },
   {
    "name": "fastapi",
@@ -37,102 +40,122 @@
    "docs": "docs/en/docs",
    "examples": [
     "docs_src"
-   ]
+   ],
+   "pip": "fastapi"
   },
   {
    "name": "typer",
    "repo": "fastapi/typer",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "typer"
   },
   {
    "name": "pandas",
    "repo": "pandas-dev/pandas",
-   "docs": "doc/source"
+   "docs": "doc/source",
+   "pip": "pandas"
   },
   {
    "name": "numpy",
    "repo": "numpy/numpy",
-   "docs": "doc/source"
+   "docs": "doc/source",
+   "pip": "numpy"
   },
   {
    "name": "scipy",
    "repo": "scipy/scipy",
-   "docs": "doc/source"
+   "docs": "doc/source",
+   "pip": "scipy"
   },
   {
    "name": "scikit-learn",
    "repo": "scikit-learn/scikit-learn",
-   "docs": "doc"
+   "docs": "doc",
+   "pip": "scikit-learn"
   },
   {
    "name": "matplotlib",
    "repo": "matplotlib/matplotlib",
-   "docs": "doc"
+   "docs": "doc",
+   "pip": "matplotlib"
   },
   {
    "name": "sqlalchemy",
    "repo": "sqlalchemy/sqlalchemy",
-   "docs": "doc/build"
+   "docs": "doc/build",
+   "pip": "sqlalchemy"
   },
   {
    "name": "pytest",
    "repo": "pytest-dev/pytest",
-   "docs": "doc/en"
+   "docs": "doc/en",
+   "pip": "pytest"
   },
   {
    "name": "httpx",
    "repo": "encode/httpx",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "httpx"
   },
   {
    "name": "starlette",
    "repo": "encode/starlette",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "starlette"
   },
   {
    "name": "uvicorn",
    "repo": "encode/uvicorn",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "uvicorn"
   },
   {
    "name": "celery",
    "repo": "celery/celery",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "celery"
   },
   {
    "name": "black",
    "repo": "psf/black",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "black"
   },
   {
    "name": "attrs",
    "repo": "python-attrs/attrs",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "attrs"
   },
   {
    "name": "aiohttp",
    "repo": "aio-libs/aiohttp",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "aiohttp"
   },
   {
    "name": "sphinx",
    "repo": "sphinx-doc/sphinx",
-   "docs": "doc"
+   "docs": "doc",
+   "pip": "sphinx"
   },
   {
    "name": "rich",
    "repo": "Textualize/rich",
-   "docs": "docs/source"
+   "docs": "docs/source",
+   "pip": "rich"
   },
   {
    "name": "transformers",
    "repo": "huggingface/transformers",
-   "docs": "docs/source/en"
+   "docs": "docs/source/en",
+   "pip": "transformers"
   },
   {
    "name": "tornado",
    "repo": "tornadoweb/tornado",
-   "docs": "docs"
+   "docs": "docs",
+   "pip": "tornado"
   },
   {
    "name": "jinja",
@@ -141,7 +164,8 @@
    "tag": "3.1.6",
    "suffixes": [
     ".rst"
-   ]
+   ],
+   "pip": "jinja2"
   },
   {
    "name": "poetry",
@@ -150,7 +174,8 @@
    "tag": "2.5.3",
    "suffixes": [
     ".md"
-   ]
+   ],
+   "pip": "poetry"
   },
   {
    "name": "pip",
@@ -160,7 +185,8 @@
    "suffixes": [
     ".md",
     ".rst"
-   ]
+   ],
+   "pip": "pip"
   },
   {
    "name": "django-rest-framework",
@@ -169,7 +195,8 @@
    "tag": "3.18.3",
    "suffixes": [
     ".md"
-   ]
+   ],
+   "pip": "djangorestframework"
   },
   {
    "name": "fastify",
@@ -268,7 +295,8 @@
    "tag": "v2.0.1",
    "suffixes": [
     ".md"
-   ]
+   ],
+   "pip": "pydantic"
   },
   {
    "name": "spring-boot",
@@ -286,7 +314,8 @@
    "tag": "3.1.9",
    "suffixes": [
     ".rst"
-   ]
+   ],
+   "pip": "werkzeug"
   },
   {
    "name": "werkzeug@2.3.8",
@@ -295,7 +324,8 @@
    "tag": "2.3.8",
    "suffixes": [
     ".rst"
-   ]
+   ],
+   "pip": "werkzeug"
   }
  ]
 }

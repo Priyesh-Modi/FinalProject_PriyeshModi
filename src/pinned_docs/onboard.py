@@ -193,7 +193,8 @@ def choose_docs(files: list[str]) -> dict:
 def _pypi_name(names: list[str], version: str) -> tuple[str | None, str | None]:
     """(package name, None) if PyPI has one of `names` at `version`; (None, reason) otherwise. A failed lookup is reported
     as a failure, not as "no such package": they used to be confused."""
-    version = (re.search(r"\d+(?:\.\d+)*", version) or [version])[0]
+    from .coderun import pip_version
+    version = pip_version(version) or version
     uniq = list(dict.fromkeys(x.lower() for x in names)); failure = None
     for n in uniq:
         try:

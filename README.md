@@ -39,7 +39,7 @@ Retrieval (BM25) over a pinned docs snapshot, a prompt contract for `claude -p`,
 | Quote checker (`quotes.py`), mutation harness, 25-library run | built |
 | Retrieval, prompt contract, `ask` CLI via `claude -p`, one retry (`retrieval.py`, `contract.py`, `agent.py`) | built |
 | Claim-vs-quote warnings (`anchors.py`) | built; advisory, recall measured at 5 of 8 on Flask |
-| Run-the-code check (`coderun.py`, `--run-code`, opt-in) | built for pydantic and flask; other libraries report `CODE_NOT_RUN` |
+| Run-the-code check (`coderun.py`, `--run-code`, opt-in) | works for the 32 registered Python entries, 30 libraries plus 2 older-version copies (each has a PyPI package verified at the pinned version); the 11 non-Python ones (JavaScript, Go, Rust, Ruby, Java) report `CODE_NOT_RUN` |
 | Eval sets, runner, plain-model baseline, claims ledger, ethics gate, drift check | built |
 | Auto-onboarding of a new library (`pinned-docs add`, `onboard.py`), refuses with a reason | built; 17 unseen libraries tried |
 | Version detection and gate (`pinned-docs versions`, `ask --project`; `versions.py`) | built; reads Python, Node, Go, Rust and Ruby dependency files |
@@ -55,7 +55,7 @@ Needs Python 3.10+ and git.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
-**Tests** (no model, no network, no API key; 214 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
+**Tests** (no model, no network, no API key; 217 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
 .venv/bin/pytest -q
 python3 scripts/check_pair.py        # recipe, card and code agree

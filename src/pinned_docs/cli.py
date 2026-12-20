@@ -69,6 +69,8 @@ def _add(a) -> int:
 def code_status_line(cc: dict | None) -> str:
     """One line saying what happened to the snippet, including WHETHER IT RAN IN THE OS SANDBOX."""
     if not cc: return "NOT run-checked; use --run-code"
+    if cc.get("status") in ("CODE_UNSAFE", "CODE_NOT_RUN"): return f"{cc['status']}: {cc['detail']}. The snippet was NOT executed"
+    if cc.get("status") == "CODE_ERROR" and cc.get("detail", "").startswith("SyntaxError"): return f"{cc['status']}: {cc['detail']}. The snippet was not executed"
     box = "inside the OS sandbox" if cc.get("sandboxed") else "NOT sandboxed (only the static guard applied)"
     return (f"{cc['status']}: {cc['detail']}; ran against {cc.get('ran_against', '-')}, {box}. "
             "This shows it ran, not that it is correct")

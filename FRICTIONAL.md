@@ -490,3 +490,12 @@ What I did next: Added content_notes (changelog and contributor shares) to `add`
 What Claude or another person contributed: Claude chose the libraries, wrote predictions, code and readings; you chose to run more onboarding tests.
 What I understand now / still do not understand: A folder named docs/ is not evidence it is user documentation. I cannot tell from file names alone when a repository's real manual is a website; the honest output is a refusal or a warning, and my warning is a heuristic that already misses the case that motivated it.
 Evidence, commit, and next step: data/onboarding_candidates_2.json; data/onboarding_batch2_rule.json; reports/onboarding_results_2.md; data/eval/onboarding_batch2_labels.json; src/pinned_docs/snapshot.py (content_notes); docs/LIBRARY_AGNOSTIC.md section 23. Next: the submission items.
+
+
+Date (mark retrospective entries): 2026-12-20 (retrospective: original notes written at the time, these rows added later)
+What I tried and expected: Item #7: give `--run-code` a package mapping for the Python libraries, expecting a 15-minute lookup pass.
+What happened / what I found difficult or checked: The coverage was worse than I had told you (2 of 41, not "the ones registered before the certificate fix"). The pass itself verified 30 of 30 against PyPI. Running it live found two real defects the mapping alone did not: a `rel_2_1_10` tag became an invalid pip requirement, and the static guard refused every snippet for requests, httpx, aiohttp and uvicorn because the library under test was on its own deny list. A third, cosmetic: the status line claimed an unexecuted snippet had run.
+What I did next: Fixed all three with tests; wrote section 24; added ledger L52 and a gate extractor; updated the README line that said "built for pydantic and flask". Ran two live checks (requests, sqlalchemy), not the other 28.
+What Claude or another person contributed: Claude wrote the script, fixes and tests; you asked for it.
+What I understand now / still do not understand: I understated the problem to you when I first described it; a mapping count would have shown it. Not checked: whether snippets run correctly for the other libraries, or whether the guard is now too strict or too loose for them.
+Evidence, commit, and next step: scripts/remap_pip.py; reports/pip_remap.json; src/pinned_docs/coderun.py; docs/LIBRARY_AGNOSTIC.md section 24. Next: the submission items.

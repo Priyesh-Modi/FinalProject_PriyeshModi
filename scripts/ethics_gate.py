@@ -290,6 +290,10 @@ def py_nblive():
             f"a verified quote came from a notebook: {bool(re.search(r'[(][^)]*[.]ipynb[)]', t))}")
 
 
+def py_pipmapped():
+    return str(sum(1 for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"] if l.get("pip")))
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 

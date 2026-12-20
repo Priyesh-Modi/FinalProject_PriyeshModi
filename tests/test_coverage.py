@@ -61,3 +61,25 @@ def test_per_part_search_mixes_both_parts_and_is_a_noop_for_one_part():
     assert "s.md" in [c.source for _, c in pp._search(q, 3)]
     one = "How do I register a blueprint with the app"
     assert [c.source for _, c in base._search(one, 3)] == [c.source for _, c in pp._search(one, 3)]
+
+
+def test_library_under_test_may_be_imported_only_with_the_sandbox():
+    from pinned_docs.coderun import unsafe_reason
+    code = "import requests\nprint(1)"
+    assert unsafe_reason(code) == "imports requests"
+    assert unsafe_reason(code, frozenset({"requests"})) is None
+    assert unsafe_reason("import socket", frozenset({"requests"})) == "imports socket"      # others stay denied
+    assert unsafe_reason("from httpx import Client", frozenset({"httpx"})) is None
+
+
+def test_pip_version_from_tags():
+    from pinned_docs.coderun import pip_spec, pip_version
+    assert pip_version("v2.14.1") == "2.14.1" and pip_version("rel_2_1_10") == "2.1.10" and pip_version("3.1.3") == "3.1.3"
+    assert pip_spec({"pip": "sqlalchemy", "tag": "rel_2_1_10"}) == "sqlalchemy==2.1.10"
+    assert pip_spec({"tag": "1.0"}) is None
+
+
+def test_status_line_does_not_claim_an_unsafe_snippet_ran():
+    from pinned_docs.cli import code_status_line
+    line = code_status_line({"status": "CODE_UNSAFE", "detail": "not run: imports socket"})
+    assert "NOT executed" in line and "ran against" not in line

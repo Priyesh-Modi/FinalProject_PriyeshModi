@@ -34,7 +34,8 @@
         "pages": 15,
         "words": 11957,
         "content_sha256": "321bba0d668f7c6c46dc26b71f3b883d97ea30d8eef95807f049b2baa02bd449"
-      }
+      },
+      "pip": "requests"
     },
     {
       "name": "flask",
@@ -69,7 +70,8 @@
         "pages": 38,
         "words": 29597,
         "content_sha256": "2b212f519b659c6ab0674903b2a699a13b757626ef50d8a7119f80e242c52179"
-      }
+      },
+      "pip": "click"
     },
     {
       "name": "django",
@@ -89,7 +91,8 @@
         "pages": 682,
         "words": 773805,
         "content_sha256": "1f96d2fad9f0936b226b02dd3c8129010133227ee6f81b961012d96665cc1428"
-      }
+      },
+      "pip": "django"
     },
     {
       "name": "fastapi",
@@ -109,7 +112,8 @@
       },
       "examples": [
         "docs_src"
-      ]
+      ],
+      "pip": "fastapi"
     },
     {
       "name": "typer",
@@ -126,7 +130,8 @@
         "pages": 76,
         "words": 54996,
         "content_sha256": "9bb1af0dd5767f5adb70700f988ac2565b36b08c95263427ba06884d9e3108c7"
-      }
+      },
+      "pip": "typer"
     },
     {
       "name": "pandas",
@@ -143,7 +148,8 @@
         "pages": 218,
         "words": 459223,
         "content_sha256": "8643c43881de699e79e2a902cda5e5c848e0680138e0668e338e192f2451ca8d"
-      }
+      },
+      "pip": "pandas"
     },
     {
       "name": "numpy",
@@ -160,7 +166,8 @@
         "pages": 349,
         "words": 354795,
         "content_sha256": "f31580e45262b42c5bdb2fe6cf7d3c2d7cb22e44f52e5d7afd462bdf9c220a8c"
-      }
+      },
+      "pip": "numpy"
     },
     {
       "name": "scipy",
@@ -177,7 +184,8 @@
         "pages": 432,
         "words": 390534,
         "content_sha256": "0fa82893fe05575b24103205696628f62d6d32a5ad36745c9e2f2a40dbca22fc"
-      }
+      },
+      "pip": "scipy"
     },
     {
       "name": "scikit-learn",
@@ -194,7 +202,8 @@
         "pages": 135,
         "words": 330127,
         "content_sha256": "c9de38145a42f5814990bf714e74813f4f776bac6b18bdd06da1b6479a2a5b63"
-      }
+      },
+      "pip": "scikit-learn"
     },
     {
       "name": "matplotlib",
@@ -211,7 +220,8 @@
         "pages": 357,
         "words": 371208,
         "content_sha256": "aba5c9f655a28c79eb34da205f1e28398bdcc9ae3863cf8a95eb995f63fb20b6"
-      }
+      },
+      "pip": "matplotlib"
     },
     {
       "name": "sqlalchemy",
@@ -228,7 +238,8 @@
         "pages": 188,
         "words": 675812,
         "content_sha256": "4b60394c3772fdc0b8ab97afd6680c1aee4f618b7622fe794f4b59b7af1d1e8c"
-      }
+      },
+      "pip": "sqlalchemy"
     },
     {
       "name": "pytest",
@@ -245,7 +256,8 @@
         "pages": 260,
         "words": 259377,
         "content_sha256": "d5ddfc43fb47983a86c5964ca66dc92cdb24cdc1bd8c169ea313af9ad56e0759"
-      }
+      },
+      "pip": "pytest"
     },
     {
       "name": "httpx",
@@ -262,7 +274,8 @@
         "pages": 23,
         "words": 15886,
         "content_sha256": "63eb3448d7e7b0f4df18aacd39d558c19130d37ecbaef02c0144aa2a29dc3170"
-      }
+      },
+      "pip": "httpx"
     },
     {
       "name": "starlette",
@@ -279,7 +292,8 @@
         "pages": 24,
         "words": 18079,
         "content_sha256": "a80be840fb3b0f528be33ab2458fdadfde9c63354f928682eb515500c65d9b08"
-      }
+      },
+      "pip": "starlette"
     },
     {
       "name": "uvicorn",
@@ -296,7 +310,8 @@
         "pages": 14,
         "words": 12720,
         "content_sha256": "4b4273b86ce8b8134d688f2790281bce238b08cd0e1158a975a01894d1678d80"
-      }
+      },
+      "pip": "uvicorn"
     },
     {
       "name": "celery",
@@ -313,7 +328,8 @@
         "pages": 234,
         "words": 200984,
         "content_sha256": "98af4c5e6e51567428a0f3b99d303e63d99ca5a9b8e0957366bdd55f90740e33"
-      }
+      },
+      "pip": "celery"
     },
     {
       "name": "black",
@@ -330,7 +346,8 @@
         "pages": 28,
         "words": 24224,
         "content_sha256": "ab7ba8570d0899d5464d10ddcdb2497332e368d544fdd79297d40d7eaa2f07ef"
-      }
+      },
+      "pip": "black"
     },
     {
       "name": "attrs",
@@ -347,7 +364,8 @@
         "pages": 16,
         "words": 18341,
         "content_sha256": "4a5432891ad8389f1e9251bf695fd19016a89ec8c6b9553c4927732c706180fa"
-      }
+      },
+      "pip": "attrs"
     },
     {
       "name": "aiohttp",
@@ -364,7 +382,8 @@
         "pages": 39,
         "words": 58869,
         "content_sha256": "fbcb4a50d11f9a4126418e57fa5adef083468056f8a4f24a8ac5ee6a61a05796"
-      }
+      },
+      "pip": "aiohttp"
     },
     {
       "name": "sphinx",
@@ -381,7 +400,8 @@
         "pages": 155,
         "words": 171460,
         "content_sha256": "9246790a7a26b3b5a41c3f191c207a12482b1ba73f789933366d56bdcd75d267"
-      }
+      },
+      "pip": "sphinx"
     },
     {
       "name": "rich",
@@ -398,7 +418,8 @@
         "pages": 63,
         "words": 20276,
         "content_sha256": "eb4248cff878ee4fd747f96edb2035c84600d427a0d9bae03ca5d1d3684c5ea2"
-      }
+      },
+      "pip": "rich"
     },
     {
       "name": "transformers",
@@ -415,7 +436,8 @@
         "pages": 810,
         "words": 647816,
         "content_sha256": "a2a6cc3f7f33b0ef302289a83a1624be3562b40d507a9bc94491538dbfd19763"
-      }
+      },
+      "pip": "transformers"
     },
     {
       "name": "tornado",
@@ -432,7 +454,8 @@
         "pages": 118,
         "words": 41841,
         "content_sha256": "cf5eee16a10c6c3290aa722a6d3b460fc1365344685d0ade7982e5ca1ba53b60"
-      }
+      },
+      "pip": "tornado"
     },
     {
       "name": "jinja",
@@ -452,7 +475,8 @@
         "pages": 13,
         "words": 17621,
         "content_sha256": "cb61b332e910d6dde568af641b8f0fff6f2db443e3f19f83e47e845df1192909"
-      }
+      },
+      "pip": "jinja2"
     },
     {
       "name": "poetry",
@@ -472,7 +496,8 @@
         "pages": 16,
         "words": 33376,
         "content_sha256": "f7a57087032f5f11c00babed64844c670de16350a68479b7b15d39507073eb74"
-      }
+      },
+      "pip": "poetry"
     },
     {
       "name": "pip",
@@ -493,7 +518,8 @@
         "pages": 91,
         "words": 62917,
         "content_sha256": "b989f2976761b24b2c7766b6d4b9c0967c82a928ba9657d1bf506cf493c3a38d"
-      }
+      },
+      "pip": "pip"
     },
     {
       "name": "django-rest-framework",
@@ -513,7 +539,8 @@
         "pages": 69,
         "words": 108906,
         "content_sha256": "8cc2b4d2042811b249293713cb53300c939599ad200096c749c65186e8c38f66"
-      }
+      },
+      "pip": "djangorestframework"
     },
     {
       "name": "fastify",
@@ -736,7 +763,8 @@
         "pages": 86,
         "words": 59899,
         "content_sha256": "12a67c8f6af64464c235f5936c2f14349911efe901064d1a4a88a306dd7c2851"
-      }
+      },
+      "pip": "pydantic"
     },
     {
       "name": "spring-boot",
@@ -776,7 +804,8 @@
         "pages": 38,
         "words": 16261,
         "content_sha256": "44911854eb4fdd3c633ff7b23792deb74b8192c1409190c8d32f17122a8f603b"
-      }
+      },
+      "pip": "werkzeug"
     },
     {
       "name": "werkzeug@2.3.8",
@@ -796,7 +825,8 @@
         "pages": 38,
         "words": 15779,
         "content_sha256": "d6d51567d6428a9c4f0e4a38d3c4de25a5811d69ceb582127b9691815393346d"
-      }
+      },
+      "pip": "werkzeug"
     }
   ]
 }

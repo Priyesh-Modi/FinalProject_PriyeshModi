@@ -38,8 +38,8 @@ _DEPR = re.compile(r"(Deprecat\w*Warning|DeprecatedSince\d+)")
 MAX_OUT = 4000
 
 
-def unsafe_reason(code: str) -> str | None:
-    """Static guard. Returns why a snippet is refused, or None. A guard, not a sandbox."""
+def unsafe_reason(code: str, allow: frozenset = frozenset()) -> str | None:
+    """Static guard. Returns why a snippet is refused, or None. A guard, not a sandbox. `allow`: module names exempt from the module deny list."""
     try:
         tree = ast.parse(code)
     except SyntaxError as e:
@@ -47,8 +47,8 @@ def unsafe_reason(code: str) -> str | None:
     for n in ast.walk(tree):
         if isinstance(n, ast.Import):
             for a in n.names:
-                if a.name.split(".")[0] in DENY_MODULES: return f"imports {a.name}"
-        elif isinstance(n, ast.ImportFrom) and n.module and n.module.split(".")[0] in DENY_MODULES:
+                if a.name.split(".")[0] in DENY_MODULES - allow: return f"imports {a.name}"
+        elif isinstance(n, ast.ImportFrom) and n.module and n.module.split(".")[0] in DENY_MODULES - allow:
             return f"imports from {n.module}"
         elif isinstance(n, ast.Call):
             f = n.func
@@ -96,12 +96,14 @@ def venv_python(pip_spec: str, root: Path) -> Path:
 def run_snippet(code: str, python: str | Path, timeout: int = 30, lib_module: str | None = None,
                 sandbox: str = "auto") -> dict:
     """sandbox: "auto" (use the OS sandbox if present), "require" (refuse to run without one), "off"."""
-    why = unsafe_reason(code)
+    # The library under test may itself be on the module deny list (requests, httpx, aiohttp, uvicorn open connections). Importing it is allowed
+    # ONLY when the OS sandbox is active, because that sandbox denies all network; without it the static guard stays as strict as before.
+    use_sb = sandbox != "off" and sandbox_available()
+    why = unsafe_reason(code, frozenset({lib_module}) if (use_sb and lib_module) else frozenset())
     if why and why.startswith("SYNTAX:"):
         return {"status": "CODE_ERROR", "detail": "SyntaxError: " + why[7:], "stdout": "", "stderr": ""}
     if why:
         return {"status": "CODE_UNSAFE", "detail": f"not run: {why}", "stdout": "", "stderr": ""}
-    use_sb = sandbox != "off" and sandbox_available()
     if sandbox == "require" and not use_sb:
         return {"status": "CODE_NOT_RUN", "detail": "no OS sandbox available on this machine; pass --allow-unsandboxed to run with the static guard only",
                 "stdout": "", "stderr": "", "sandboxed": False}
@@ -135,6 +137,15 @@ def run_snippet(code: str, python: str | Path, timeout: int = 30, lib_module: st
     return {"status": st, "detail": last[:300], "stdout": out, "stderr": err, "sandboxed": use_sb}
 
 
+def pip_version(tag: str) -> str | None:
+    """The release number inside a tag: 'v2.14.1' -> '2.14.1', 'rel_2_1_10' -> '2.1.10'. None if there is none."""
+    m = re.fullmatch(r"rel_(\d+(?:_\d+)*)", tag)
+    if m: return m.group(1).replace("_", ".")
+    m = re.search(r"\d+(?:\.\d+)+", tag) or re.search(r"\d+", tag)
+    return m.group(0) if m else None
+
+
 def pip_spec(lib: dict) -> str | None:
-    """pip requirement for the pinned tag, or None when this library has no pip mapping yet."""
-    return f"{lib['pip']}=={lib['tag'].lstrip('v')}" if lib.get("pip") else None
+    """pip requirement for the pinned tag, or None when this library has no pip mapping yet (or the tag holds no version)."""
+    v = pip_version(lib["tag"]) if lib.get("pip") else None
+    return f"{lib['pip']}=={v}" if v else None

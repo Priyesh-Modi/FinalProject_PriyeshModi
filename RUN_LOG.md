@@ -171,3 +171,6 @@
 | 2026-12-20T17:54:42 | `pinned-docs add nodejs/node` | registered node v26.15.1: 158 pages, docs=doc ['.md'] |
 | 2026-12-20T17:54:45 | `pinned-docs add cli/cli` | registered cli v2.108.0: 28 pages, docs=docs ['.md'] |
 | 2026-12-20T17:54:45 | `scripts/onboard_batch.py` | 16 candidates: 11 registered, 5 refused, 0 error; `reports/onboarding_results_2.md` |
+| 2026-12-20T18:16:27 | `ask --lib requests` 'How do I set a timeout on a GET request? Show a runnable exa' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T181627-requests.json` |
+| 2026-12-20T18:17:11 | `ask --lib requests` 'How do I set a timeout on a GET request? Show a runnable exa' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T181711-requests.json` |
+| 2026-12-20T18:17:29 | `ask --lib sqlalchemy` 'How do I create an in-memory SQLite engine and run SELECT 1?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T181729-sqlalchemy.json` |

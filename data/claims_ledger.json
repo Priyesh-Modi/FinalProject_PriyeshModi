@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "214 tests collected",
+   "expected": "217 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "214 tests"
+     "text": "217 tests"
     }
    ]
   },
@@ -1344,6 +1344,23 @@
     {
      "file": "docs/LIBRARY_AGNOSTIC.md",
      "text": "5 refused"
+    }
+   ]
+  },
+  {
+   "id": "L52",
+   "statement": "Registry entries with a pip mapping (32 Python: 30 libraries plus 2 older-version copies)",
+   "expected": "32",
+   "kind": "script-output",
+   "source": "data/libraries.lock.json",
+   "extract": {
+    "type": "py",
+    "fn": "pipmapped"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "32 registered Python entries"
     }
    ]
   }
