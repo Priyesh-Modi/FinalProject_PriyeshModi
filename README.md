@@ -42,6 +42,19 @@ Mutators: word swap, number change, negation, word insert, word drop, case chang
 
 **Read this number correctly.** The checker is an exact-substring test, so catching text that is not in the page is close to tautological. The harness shows the checker has no false rejects on genuine quotes and no gaps in those seven error types. It does **not** show the answers are right. It cannot catch: a verbatim quote that does not support the claim, a verbatim quote that means the opposite in context, or a quote from the right page about the wrong version. The planned blind hand-check of 20 answers is what will test those, and it has not been done.
 
+### Eval on Pydantic v2.14.1 (31 questions I wrote: 21 answerable, 10 traps), run 2026-12-20
+Reproduce: `python scripts/validate_evalset.py data/eval/pydantic_v2.14.1.jsonl data/snapshots/pydantic` then `python scripts/run_eval.py --lib pydantic --eval data/eval/pydantic_v2.14.1.jsonl --mode both`. Raw replies: `reports/eval/`.
+
+| | Keyword score | After my read of the answers |
+|---|---|---|
+| Agent (retrieval + quote check) | 29/31 | 29/31 (A19 wrong refusal from a retrieval miss; A21 rejected by my own strict rules) |
+| Plain model, no docs | 31/31 | 30/31 (A18 confidently wrong; the keyword scorer passed it) |
+
+A plain model was about as accurate as the agent here. This does **not** show the agent is more accurate. It shows the agent's answers come with checkable quotes, and the one baseline error had nothing to check it against. n=31, one library, written by me; the hand-check covered the opening of each baseline answer only. Quote-supports-claim is not checked (see A14 in FRICTIONAL.md).
+
+### Quote checker across 25 libraries
+`reports/all_libraries.md`: for 25 Python-ecosystem libraries x 2 seeds, 0 of the genuine quotes were rejected and 0 broken quotes were missed. Near-tautological for text not on the page; see the caveat above.
+
 ## 4. Decisions
 - **Exact match, no fuzzy matching.** A paraphrase passed off as a quote is the failure being targeted. Cost: harmless formatting differences are rejected (only whitespace is normalised).
 - **4-word minimum quote.** Shorter strings match almost anywhere.

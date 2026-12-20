@@ -1,0 +1,62 @@
+{
+  "snapshot": {
+    "root": "tornado",
+    "git_commit": "c8cac7e553d5851192b08eb0f83ed3c2134a4aca",
+    "git_tags_at_commit": [
+      "v6.6.2"
+    ],
+    "pages": 118,
+    "words": 41841,
+    "content_sha256": "cf5eee16a10c6c3290aa722a6d3b460fc1365344685d0ade7982e5ca1ba53b60"
+  },
+  "seed": 7,
+  "controls": 255,
+  "controls_passed": 255,
+  "false_reject_rate": 0.0,
+  "mutators": {
+    "word_swap": {
+      "valid_mutants": 169,
+      "caught": 169,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 86
+    },
+    "number_change": {
+      "valid_mutants": 65,
+      "caught": 65,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 190
+    },
+    "negation": {
+      "valid_mutants": 167,
+      "caught": 167,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 88
+    },
+    "word_insert": {
+      "valid_mutants": 255,
+      "caught": 255,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "word_drop": {
+      "valid_mutants": 255,
+      "caught": 255,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "case_change": {
+      "valid_mutants": 247,
+      "caught": 247,
+      "excluded_still_verbatim": 8,
+      "not_applicable": 0
+    }
+  },
+  "wrong_source": {
+    "valid_mutants": 255,
+    "caught": 255
+  },
+  "misses": [],
+  "total_valid_mutants": 1413,
+  "total_caught": 1413,
+  "catch_rate": 1.0
+}

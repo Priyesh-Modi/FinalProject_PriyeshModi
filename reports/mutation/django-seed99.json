@@ -1,0 +1,62 @@
+{
+  "snapshot": {
+    "root": "django",
+    "git_commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+    "git_tags_at_commit": [
+      "6.1.4"
+    ],
+    "pages": 682,
+    "words": 773805,
+    "content_sha256": "1f96d2fad9f0936b226b02dd3c8129010133227ee6f81b961012d96665cc1428"
+  },
+  "seed": 99,
+  "controls": 300,
+  "controls_passed": 300,
+  "false_reject_rate": 0.0,
+  "mutators": {
+    "word_swap": {
+      "valid_mutants": 171,
+      "caught": 171,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 129
+    },
+    "number_change": {
+      "valid_mutants": 33,
+      "caught": 33,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 267
+    },
+    "negation": {
+      "valid_mutants": 166,
+      "caught": 166,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 134
+    },
+    "word_insert": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "word_drop": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "case_change": {
+      "valid_mutants": 298,
+      "caught": 298,
+      "excluded_still_verbatim": 2,
+      "not_applicable": 0
+    }
+  },
+  "wrong_source": {
+    "valid_mutants": 300,
+    "caught": 300
+  },
+  "misses": [],
+  "total_valid_mutants": 1568,
+  "total_caught": 1568,
+  "catch_rate": 1.0
+}

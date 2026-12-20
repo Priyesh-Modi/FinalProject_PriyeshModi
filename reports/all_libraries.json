@@ -1,0 +1,527 @@
+[
+  {
+    "name": "pydantic",
+    "tag": "v2.14.1",
+    "pages": 91,
+    "words": 82272,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1614,
+        "caught": 1614
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1614,
+        "caught": 1614
+      }
+    }
+  },
+  {
+    "name": "requests",
+    "tag": "v2.34.2",
+    "pages": 15,
+    "words": 11957,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 154,
+        "controls_passed": 154,
+        "valid_mutants": 799,
+        "caught": 799
+      },
+      "99": {
+        "controls": 154,
+        "controls_passed": 154,
+        "valid_mutants": 799,
+        "caught": 799
+      }
+    }
+  },
+  {
+    "name": "flask",
+    "tag": "3.1.3",
+    "pages": 76,
+    "words": 59754,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1626,
+        "caught": 1626
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1604,
+        "caught": 1604
+      }
+    }
+  },
+  {
+    "name": "click",
+    "tag": "8.5.1",
+    "pages": 38,
+    "words": 29597,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1606,
+        "caught": 1606
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1609,
+        "caught": 1609
+      }
+    }
+  },
+  {
+    "name": "django",
+    "tag": "6.1.4",
+    "pages": 682,
+    "words": 773805,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1565,
+        "caught": 1565
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1568,
+        "caught": 1568
+      }
+    }
+  },
+  {
+    "name": "fastapi",
+    "tag": "0.168.3",
+    "pages": 159,
+    "words": 172199,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1554,
+        "caught": 1554
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1561,
+        "caught": 1561
+      }
+    }
+  },
+  {
+    "name": "typer",
+    "tag": "0.29.5",
+    "pages": 76,
+    "words": 54996,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 165,
+        "controls_passed": 165,
+        "valid_mutants": 851,
+        "caught": 851
+      },
+      "99": {
+        "controls": 165,
+        "controls_passed": 165,
+        "valid_mutants": 852,
+        "caught": 852
+      }
+    }
+  },
+  {
+    "name": "pandas",
+    "tag": "v3.1.2",
+    "pages": 218,
+    "words": 459223,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1627,
+        "caught": 1627
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1640,
+        "caught": 1640
+      }
+    }
+  },
+  {
+    "name": "numpy",
+    "tag": "v2.5.5",
+    "pages": 349,
+    "words": 354795,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1650,
+        "caught": 1650
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1625,
+        "caught": 1625
+      }
+    }
+  },
+  {
+    "name": "scipy",
+    "tag": "v1.18.1",
+    "pages": 432,
+    "words": 390534,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1606,
+        "caught": 1606
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1623,
+        "caught": 1623
+      }
+    }
+  },
+  {
+    "name": "scikit-learn",
+    "tag": "1.10.0",
+    "pages": 135,
+    "words": 330127,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1610,
+        "caught": 1610
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1588,
+        "caught": 1588
+      }
+    }
+  },
+  {
+    "name": "matplotlib",
+    "tag": "v3.11.2",
+    "pages": 357,
+    "words": 371208,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1565,
+        "caught": 1565
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1593,
+        "caught": 1593
+      }
+    }
+  },
+  {
+    "name": "sqlalchemy",
+    "tag": "rel_2_1_10",
+    "pages": 188,
+    "words": 675812,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1619,
+        "caught": 1619
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1610,
+        "caught": 1610
+      }
+    }
+  },
+  {
+    "name": "pytest",
+    "tag": "9.2.0",
+    "pages": 260,
+    "words": 259377,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1565,
+        "caught": 1565
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1598,
+        "caught": 1598
+      }
+    }
+  },
+  {
+    "name": "httpx",
+    "tag": "0.29.0",
+    "pages": 23,
+    "words": 15886,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 85,
+        "controls_passed": 85,
+        "valid_mutants": 452,
+        "caught": 452
+      },
+      "99": {
+        "controls": 85,
+        "controls_passed": 85,
+        "valid_mutants": 452,
+        "caught": 452
+      }
+    }
+  },
+  {
+    "name": "starlette",
+    "tag": "1.11.2",
+    "pages": 24,
+    "words": 18079,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 145,
+        "controls_passed": 145,
+        "valid_mutants": 736,
+        "caught": 736
+      },
+      "99": {
+        "controls": 145,
+        "controls_passed": 145,
+        "valid_mutants": 735,
+        "caught": 735
+      }
+    }
+  },
+  {
+    "name": "uvicorn",
+    "tag": "0.58.0",
+    "pages": 14,
+    "words": 12720,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 125,
+        "controls_passed": 125,
+        "valid_mutants": 664,
+        "caught": 664
+      },
+      "99": {
+        "controls": 125,
+        "controls_passed": 125,
+        "valid_mutants": 663,
+        "caught": 663
+      }
+    }
+  },
+  {
+    "name": "celery",
+    "tag": "v5.7.0",
+    "pages": 234,
+    "words": 200984,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1604,
+        "caught": 1604
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1608,
+        "caught": 1608
+      }
+    }
+  },
+  {
+    "name": "black",
+    "tag": "26.12.0",
+    "pages": 28,
+    "words": 24224,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 260,
+        "controls_passed": 260,
+        "valid_mutants": 1405,
+        "caught": 1405
+      },
+      "99": {
+        "controls": 260,
+        "controls_passed": 260,
+        "valid_mutants": 1403,
+        "caught": 1403
+      }
+    }
+  },
+  {
+    "name": "attrs",
+    "tag": "26.1.0",
+    "pages": 16,
+    "words": 18341,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 94,
+        "controls_passed": 94,
+        "valid_mutants": 497,
+        "caught": 497
+      },
+      "99": {
+        "controls": 94,
+        "controls_passed": 94,
+        "valid_mutants": 496,
+        "caught": 496
+      }
+    }
+  },
+  {
+    "name": "aiohttp",
+    "tag": "v3.14.5",
+    "pages": 39,
+    "words": 58869,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1562,
+        "caught": 1562
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1571,
+        "caught": 1571
+      }
+    }
+  },
+  {
+    "name": "sphinx",
+    "tag": "v9.2.0",
+    "pages": 155,
+    "words": 171460,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1582,
+        "caught": 1582
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1616,
+        "caught": 1616
+      }
+    }
+  },
+  {
+    "name": "rich",
+    "tag": "v15.0.0",
+    "pages": 63,
+    "words": 20276,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 148,
+        "controls_passed": 148,
+        "valid_mutants": 820,
+        "caught": 820
+      },
+      "99": {
+        "controls": 148,
+        "controls_passed": 148,
+        "valid_mutants": 821,
+        "caught": 821
+      }
+    }
+  },
+  {
+    "name": "transformers",
+    "tag": "v5.27.1",
+    "pages": 810,
+    "words": 647816,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1462,
+        "caught": 1462
+      },
+      "99": {
+        "controls": 300,
+        "controls_passed": 300,
+        "valid_mutants": 1442,
+        "caught": 1442
+      }
+    }
+  },
+  {
+    "name": "tornado",
+    "tag": "v6.6.2",
+    "pages": 118,
+    "words": 41841,
+    "fetch_status": "ok",
+    "seeds": {
+      "7": {
+        "controls": 255,
+        "controls_passed": 255,
+        "valid_mutants": 1413,
+        "caught": 1413
+      },
+      "99": {
+        "controls": 255,
+        "controls_passed": 255,
+        "valid_mutants": 1408,
+        "caught": 1408
+      }
+    }
+  }
+]
