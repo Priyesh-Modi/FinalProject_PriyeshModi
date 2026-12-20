@@ -8,6 +8,29 @@ from .quotes import check_answer
 from .snapshot import SnapshotError, load_snapshot, manifest
 
 
+def _add(a) -> int:
+    import pathlib
+    from .onboard import OnboardError, onboard
+    root = pathlib.Path(__file__).resolve().parents[2]
+    try:
+        r = onboard(a.repo, root, name=a.name, tag=a.tag, docs=a.docs, suffixes=a.suffixes.split(",") if a.suffixes else None,
+                    use_pypi=not a.no_pypi, force=a.force)
+    except OnboardError as e:
+        print(f"REFUSED (nothing registered): {e}")
+        return 1
+    m = r["manifest"]
+    print(f"registered {r['name']} at {r['tag']} (tag chosen: {r['tag_how']})")
+    print(f"  docs folder : {r['docs']}  ({r['files'] if r['files'] is not None else 'n/a'} files; file types {r['suffixes']})")
+    if r["candidates"]: print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
+    print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
+    print(f"  code check  : {'pip package ' + r['pip'] if r['pip'] else 'not available (no Python package found or --no-pypi); answers still work'}")
+    if r["tag_how"] == "loose": print("  NOTE: the tag matched only a looser monorepo-style pattern; check it, or pass --tag")
+    print(f"  try         : .venv/bin/pinned-docs ask --lib {r['name']} \"your question\"")
+    from .runlog import log_run
+    log_run(f"pinned-docs add {a.repo}", f"registered {r['name']} {r['tag']}: {m['pages']} pages, docs={r['docs']} {r['suffixes']}")
+    return 0
+
+
 def code_check(lib: dict, code: str, root, runner=None, sandbox: str = "require") -> dict:
     """Run a snippet against the pinned version, or say plainly why it was not run."""
     from .coderun import pip_spec, run_snippet, venv_python
@@ -83,6 +106,12 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--snapshot", required=True)
     c.add_argument("--docs-subdir", default="docs")
     c.add_argument("--suffixes", default=".md,.mdx,.rst", help="comma-separated")
+    ad = sub.add_parser("add", help="onboard a library: find its latest stable tag and docs folder, fetch, check, register")
+    ad.add_argument("repo", help="owner/repo, a git URL, or a local path")
+    ad.add_argument("--name"); ad.add_argument("--tag"); ad.add_argument("--docs", help="docs folder inside the repo (skips detection)")
+    ad.add_argument("--suffixes", help="comma-separated, e.g. .md,.rst (skips detection of file types)")
+    ad.add_argument("--no-pypi", action="store_true", help="do not look the name up on PyPI (offline)")
+    ad.add_argument("--force", action="store_true", help="replace an existing registration of the same name")
     q = sub.add_parser("ask", help="answer a question from a pinned snapshot, with checked quotes")
     q.add_argument("question")
     q.add_argument("--lib", required=True, help="name in data/libraries.lock.json")
@@ -98,6 +127,8 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "manifest":
             print(json.dumps(manifest(a.snapshot, a.docs_subdir, tuple(a.suffixes.split(","))), indent=2))
             return 0
+        if a.cmd == "add":
+            return _add(a)
         if a.cmd == "ask":
             return _ask(a)
         pages = load_snapshot(a.snapshot, a.docs_subdir, tuple(a.suffixes.split(",")))

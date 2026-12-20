@@ -1,0 +1,197 @@
+"""Onboard a library automatically: resolve a stable tag, find its docs folder, sparse-clone, sanity-check, register.
+
+Scope, stated plainly: this works for a library whose docs are TEXT FILES (.md .mdx .rst .txt) in a git repo at a
+release tag. It does not read docs generated from code (rustdoc, Javadoc, typedoc), notebooks, AsciiDoc, or
+websites. When it cannot find usable docs it REFUSES with a reason and registers nothing; it never guesses.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import urllib.error
+import urllib.request
+from collections import Counter
+from pathlib import Path, PurePosixPath
+
+from .snapshot import DOC_SUFFIXES, SnapshotError, manifest
+
+STRICT_TAG = re.compile(r"^refs/tags/(?:v|rel_)?(\d+(?:[._]\d+)+)$")            # 1.2.3  v1.2.3  rel_2_1_10
+LOOSE_TAG = re.compile(r"^refs/tags/[A-Za-z][A-Za-z0-9_.-]*?[-_v@](\d+(?:[._]\d+)+)$")  # name-1.2.3 (monorepo style)
+DOCNAMES = {"docs", "doc", "documentation", "guide", "guides", "manual", "handbook", "reference", "content", "website", "site"}
+SKIP_PARTS = {"node_modules", "vendor", "third_party", "tests", "test", "__tests__", "examples", "example", "samples",
+              "fixtures", "i18n", "locales", "translations", ".github", "changelog", "changelogs", "blog", "_build",
+              "build", "dist", "_static", "_templates"}
+SKIP_FILES = {"changelog", "changes", "history", "news", "license", "licence", "contributing", "code_of_conduct",
+              "security", "authors", "notice", "readme"}
+LANG = re.compile(r"^[a-z]{2}([-_][A-Za-z]{2,4})?$")
+MIN_PAGES, MIN_WORDS = 5, 5000
+
+
+class OnboardError(Exception):
+    """A refusal with a human-readable reason. Nothing is registered when this is raised."""
+
+
+def repo_url(spec: str) -> str:
+    if os.path.exists(spec) or "://" in spec or spec.startswith("git@"):
+        return spec
+    m = re.fullmatch(r"([\w.-]+)/([\w.-]+?)(?:\.git)?", spec)
+    if not m:
+        raise OnboardError(f"cannot read repository spec {spec!r}; use owner/repo, a git URL, or a local path")
+    return f"https://github.com/{m.group(1)}/{m.group(2)}.git"
+
+
+def _git(*args: str, cwd=None, timeout=900) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout)
+
+
+def pick_tag(refs: list[str]) -> tuple[str, str]:
+    """Latest stable release tag. Returns (tag, how). Strict pattern first; a looser monorepo-style pattern only if
+    nothing strict exists, and then `how` says so, because that guess can pick the wrong package's tag."""
+    for pat, how in ((STRICT_TAG, "strict"), (LOOSE_TAG, "loose")):
+        best = None
+        for ref in refs:
+            ref = ref[:-3] if ref.endswith("^{}") else ref
+            m = pat.match(ref)
+            if m:
+                key = tuple(int(x) for x in re.split(r"[._]", m.group(1)))
+                if best is None or key > best[0]: best = (key, ref[len("refs/tags/"):])
+        if best: return best[1], how
+    raise OnboardError("no stable release tag found (looked for 1.2.3, v1.2.3, rel_1_2_3, name-1.2.3); pass --tag")
+
+
+def list_refs(url: str) -> list[str]:
+    r = _git("ls-remote", "--tags", url)
+    if r.returncode:
+        raise OnboardError(f"cannot read tags from {url}: {r.stderr.strip()[:160]}")
+    return [line.split("\t")[1] for line in r.stdout.splitlines() if "\t" in line]
+
+
+def list_files(url: str, tag: str) -> list[str]:
+    """Every path in the repo at `tag`, without downloading file contents (blobless, no checkout)."""
+    tmp = tempfile.mkdtemp(prefix="pd-tree-")
+    try:
+        r = _git("clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "--branch", tag, url, tmp)
+        if r.returncode:
+            raise OnboardError(f"cannot clone {url} at {tag}: {r.stderr.strip()[:160]}")
+        out = _git("ls-tree", "-r", "--name-only", "HEAD", cwd=tmp)
+        return out.stdout.splitlines()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _is_doc_file(p: str, suffixes) -> bool:
+    pp = PurePosixPath(p)
+    if pp.suffix.lower() not in suffixes: return False
+    if any(part.lower() in SKIP_PARTS for part in pp.parts[:-1]): return False
+    if pp.stem.lower() in SKIP_FILES: return False
+    return len(pp.parts) > 1
+
+
+def _drop_translations(files: list[str]) -> list[str]:
+    """If a directory holds >=3 language-code subfolders including 'en', keep only 'en' (translations would flood the corpus)."""
+    kids: dict[str, set[str]] = {}
+    for p in files:
+        parts = PurePosixPath(p).parts
+        for i in range(len(parts) - 1):
+            kids.setdefault("/".join(parts[:i]), set()).add(parts[i])
+    containers = {d for d, ks in kids.items() if len([k for k in ks if LANG.match(k)]) >= 3 and "en" in ks}
+    if not containers: return files
+    keep = []
+    for p in files:
+        parts = PurePosixPath(p).parts
+        bad = any("/".join(parts[:i]) in containers and LANG.match(parts[i]) and parts[i] != "en" for i in range(len(parts) - 1))
+        if not bad: keep.append(p)
+    return keep
+
+
+def choose_docs(files: list[str]) -> dict:
+    """Pick the docs folder and suffixes. Raises OnboardError (with the reason) if nothing credible is found."""
+    cand = _drop_translations([f for f in files if _is_doc_file(f, set(DOC_SUFFIXES) | {".txt"})])
+    count: Counter = Counter()
+    for p in cand:
+        parts = PurePosixPath(p).parts[:-1]
+        for i, part in enumerate(parts):
+            if part.lower() in DOCNAMES: count["/".join(parts[: i + 1])] += 1
+    if not count:  # no folder is called docs/doc/...: accept a top-level folder that is mostly documents
+        for p in cand: count[PurePosixPath(p).parts[0]] += 1
+        count = Counter({k: v for k, v in count.items() if v >= 10})
+    if not count:
+        raise OnboardError("no docs folder found (no docs/, doc/, documentation/ ... holding text files, and no top-level folder "
+                           "with 10+ documents). The docs may be generated from code, in another repository, or in an unsupported format.")
+    ranked = sorted(count.items(), key=lambda kv: (-kv[1], len(kv[0])))
+    top, steps = ranked[0][0], []
+    while True:   # descend into a child folder that holds >=80% of the files (doc -> doc/source, docs -> docs/en/docs)
+        under = [p for p in cand if p.startswith(top + "/")]
+        child = Counter(PurePosixPath(p).parts[len(PurePosixPath(top).parts)] for p in under if len(PurePosixPath(p).parts) > len(PurePosixPath(top).parts) + 1)
+        if not child: break
+        name, n = child.most_common(1)[0]
+        if n / max(1, len(under)) < 0.8: break
+        top = f"{top}/{name}"; steps.append(top)
+    files_in = [p for p in cand if p.startswith(top + "/")]
+    sfx = Counter(PurePosixPath(p).suffix.lower() for p in files_in)
+    total = sum(sfx.values())
+    chosen = [s for s, n in sfx.items() if n >= 5 and n / total >= 0.10 and (s != ".txt" or n / total >= 0.5)]
+    if not chosen:
+        raise OnboardError(f"found a docs-like folder {top!r} but no document type is common enough in it ({dict(sfx)})")
+    return {"docs": top, "suffixes": sorted(chosen), "files": len(files_in), "candidates": ranked[:3], "descended": steps,
+            "suffix_counts": dict(sfx)}
+
+
+def _pypi_name(names: list[str], version: str) -> str | None:
+    for n in dict.fromkeys(x.lower() for x in names):
+        try:
+            with urllib.request.urlopen(f"https://pypi.org/pypi/{n}/{version}/json", timeout=10) as r:
+                if r.status == 200: return n
+        except (urllib.error.URLError, OSError, ValueError):
+            continue
+    return None
+
+
+def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = None, docs: str | None = None,
+            suffixes: list[str] | None = None, use_pypi: bool = True, force: bool = False) -> dict:
+    """Detect, fetch, sanity-check, and register. Returns a summary dict; raises OnboardError to refuse."""
+    url = repo_url(spec)
+    name = (name or re.sub(r"\.git$", "", url.rstrip("/").split("/")[-1])).lower()
+    reg_path, lock_path = root / "data/libraries.json", root / "data/libraries.lock.json"
+    registry = json.load(open(reg_path)) if reg_path.exists() else {"libraries": []}
+    if any(l["name"] == name for l in registry["libraries"]) and not force:
+        raise OnboardError(f"{name!r} is already registered; use --name to register another version, or --force to replace it")
+    how = "given"
+    if not tag:
+        tag, how = pick_tag(list_refs(url))
+    if docs:
+        pick = {"docs": docs.strip("/"), "suffixes": suffixes or list(DOC_SUFFIXES), "files": None, "candidates": [], "descended": [],
+                "suffix_counts": {}}
+    else:
+        pick = choose_docs(list_files(url, tag))
+        if suffixes: pick["suffixes"] = suffixes
+    dest = root / "data/snapshots" / name
+    if dest.exists(): shutil.rmtree(dest)
+    try:
+        r = _git("clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", "--branch", tag, url, str(dest))
+        if r.returncode: raise OnboardError(f"clone failed: {r.stderr.strip()[:160]}")
+        r = _git("sparse-checkout", "set", pick["docs"], cwd=dest)
+        if r.returncode: raise OnboardError(f"sparse checkout failed: {r.stderr.strip()[:160]}")
+        try:
+            m = manifest(dest, pick["docs"], tuple(pick["suffixes"]))
+        except SnapshotError as e:
+            raise OnboardError(f"nothing readable at {pick['docs']!r} with {pick['suffixes']}: {e}")
+        if m["pages"] < MIN_PAGES or m["words"] < MIN_WORDS:
+            raise OnboardError(f"refused: {pick['docs']!r} holds only {m['pages']} pages / {m['words']} words "
+                               f"(minimum {MIN_PAGES} pages and {MIN_WORDS} words); too small to answer from")
+    except Exception:
+        shutil.rmtree(dest, ignore_errors=True); raise
+    pip = _pypi_name([name, url.rstrip("/").split("/")[-1].removesuffix(".git")], tag.lstrip("v")) if use_pypi else None
+    entry = {"name": name, "repo": spec, "docs": pick["docs"], "tag": tag}
+    if pick["suffixes"] != list(DOC_SUFFIXES): entry["suffixes"] = pick["suffixes"]
+    if pip: entry["pip"] = pip
+    registry["libraries"] = [l for l in registry["libraries"] if l["name"] != name] + [entry]
+    reg_path.write_text(json.dumps(registry, indent=1))
+    lock = json.load(open(lock_path)) if lock_path.exists() else {"libraries": []}
+    lock["libraries"] = [l for l in lock["libraries"] if l["name"] != name] + [{**entry, "status": "ok", "manifest": m}]
+    lock_path.write_text(json.dumps(lock, indent=2))
+    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "manifest": m, **pick}

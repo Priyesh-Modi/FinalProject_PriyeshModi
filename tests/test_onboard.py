@@ -1,0 +1,115 @@
+import json
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from pinned_docs.onboard import OnboardError, choose_docs, onboard, pick_tag
+
+WORDS = " ".join(f"word{i}" for i in range(700))   # one page ~ 700 words, so 8 pages clear the 5000-word floor
+
+
+def make_repo(tmp: Path, files: dict[str, str], tags=("v1.0.0",)) -> Path:
+    r = tmp / "repo"; r.mkdir()
+    g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a],
+                                  cwd=r, capture_output=True, text=True, check=True)
+    g("init", "-q", "-b", "main")
+    for p, t in files.items():
+        (r / p).parent.mkdir(parents=True, exist_ok=True); (r / p).write_text(t)
+    g("add", "-A"); g("commit", "-q", "-m", "x")
+    for t in tags: g("tag", t)
+    return r
+
+
+def pages(prefix: str, n: int, ext: str = ".md") -> dict[str, str]:
+    return {f"{prefix}/page{i}{ext}": f"# Page {i}\n\n{WORDS}\n" for i in range(n)}
+
+
+def root_of(tmp: Path) -> Path:
+    (tmp / "proj/data").mkdir(parents=True); return tmp / "proj"
+
+
+def test_plain_docs_folder_is_found(tmp_path):
+    repo = make_repo(tmp_path, {**pages("docs", 8), "src/main.py": "x", "README.md": "readme"})
+    r = onboard(str(repo), root_of(tmp_path), use_pypi=False)
+    assert r["docs"] == "docs" and r["suffixes"] == [".md"] and r["tag"] == "v1.0.0" and r["manifest"]["pages"] == 8
+
+
+def test_registration_writes_registry_and_lock(tmp_path):
+    repo = make_repo(tmp_path, pages("docs", 8)); root = root_of(tmp_path)
+    onboard(str(repo), root, name="mylib", use_pypi=False)
+    reg = json.load(open(root / "data/libraries.json"))["libraries"]; lock = json.load(open(root / "data/libraries.lock.json"))["libraries"]
+    assert reg[0]["name"] == "mylib" and lock[0]["status"] == "ok" and lock[0]["manifest"]["pages"] == 8
+
+
+def test_duplicate_name_is_refused_unless_forced(tmp_path):
+    repo = make_repo(tmp_path, pages("docs", 8)); root = root_of(tmp_path)
+    onboard(str(repo), root, name="x", use_pypi=False)
+    with pytest.raises(OnboardError, match="already registered"): onboard(str(repo), root, name="x", use_pypi=False)
+    assert onboard(str(repo), root, name="x", use_pypi=False, force=True)["name"] == "x"
+
+
+def test_translations_are_dropped_and_english_is_chosen(tmp_path):
+    files = {**pages("docs/en/docs", 8), **pages("docs/de/docs", 20), **pages("docs/fr/docs", 20), **pages("docs/es/docs", 20)}
+    r = choose_docs(list(files))
+    assert r["docs"] == "docs/en/docs"
+
+
+def test_descends_into_the_dominant_child_folder():
+    files = list(pages("doc/source", 40, ".rst")) + list(pages("doc/cheatsheet", 2, ".rst"))
+    r = choose_docs(files)
+    assert r["docs"] == "doc/source" and r["suffixes"] == [".rst"]
+
+
+def test_txt_is_accepted_only_when_it_dominates():
+    django_like = choose_docs(list(pages("docs", 30, ".txt")))
+    assert django_like["suffixes"] == [".txt"]
+    noisy = choose_docs(list(pages("docs", 30, ".md")) + ["docs/requirements.txt", "docs/robots.txt"])
+    assert noisy["suffixes"] == [".md"]
+
+
+def test_both_md_and_rst_are_kept_when_both_are_common():
+    r = choose_docs(list(pages("docs", 10, ".md")) + list(pages("docs/ref", 10, ".rst")))
+    assert r["suffixes"] == [".md", ".rst"]
+
+
+def test_changelog_and_license_pages_are_not_counted():
+    files = list(pages("docs", 6)) + ["docs/CHANGELOG.md", "docs/LICENSE.md"]
+    assert choose_docs(files)["files"] == 6
+
+
+def test_no_docs_folder_is_refused_with_a_reason(tmp_path):
+    repo = make_repo(tmp_path, {"src/main.rs": "fn main(){}", "README.md": "readme"})
+    root = root_of(tmp_path)
+    with pytest.raises(OnboardError, match="no docs folder found"): onboard(str(repo), root, use_pypi=False)
+    assert not (root / "data/libraries.json").exists()      # nothing registered
+
+
+def test_too_small_docs_are_refused_and_not_registered(tmp_path):
+    repo = make_repo(tmp_path, {f"docs/p{i}.md": "tiny page" for i in range(6)}); root = root_of(tmp_path)
+    with pytest.raises(OnboardError, match="too small"): onboard(str(repo), root, use_pypi=False)
+    assert not (root / "data/libraries.json").exists() and not (root / "data/snapshots/repo").exists()
+
+
+def test_unsupported_asciidoc_only_docs_are_refused(tmp_path):
+    repo = make_repo(tmp_path, pages("docs", 8, ".adoc"))
+    with pytest.raises(OnboardError, match="no docs folder found"): onboard(str(repo), root_of(tmp_path), use_pypi=False)
+
+
+def test_tag_choice_prefers_strict_and_ignores_monorepo_tags():
+    refs = ["refs/tags/v1.2.0", "refs/tags/v1.10.0", "refs/tags/core-v9.9.9", "refs/tags/v2.0.0rc1", "refs/tags/v1.10.0^{}"]
+    assert pick_tag(refs) == ("v1.10.0", "strict")
+
+
+def test_loose_tag_pattern_is_used_only_as_a_flagged_fallback():
+    assert pick_tag(["refs/tags/svelte-5.1.2", "refs/tags/svelte-4.0.0"]) == ("svelte-5.1.2", "loose")
+
+
+def test_no_tags_is_refused():
+    with pytest.raises(OnboardError, match="no stable release tag"): pick_tag(["refs/tags/nightly", "refs/tags/v1.0.0-rc1"])
+
+
+def test_explicit_docs_path_skips_detection(tmp_path):
+    repo = make_repo(tmp_path, pages("handbook/text", 8))
+    r = onboard(str(repo), root_of(tmp_path), docs="handbook/text", use_pypi=False)
+    assert r["docs"] == "handbook/text"
