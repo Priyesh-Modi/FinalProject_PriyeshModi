@@ -54,3 +54,8 @@
 - **Identifier boost:** a name in the question (`pydantic.Required`, `model_dump`, `dict()`) adds +6 per exact, case-sensitive occurrence in a chunk (max 2). **Chunk cap:** the real cause of A19's rank 177 was a 414-word "Removed" bullet list with no blank lines becoming one chunk that BM25 length-normalised into oblivion; blocks over 160 words now split at line breaks. Alone, the cap changed nothing (19/21); with the boost, A19 went 177 → 7.
 - **Not tuned further.** I did not raise k or the boost to make A19 pass: both are chosen after seeing these 21 questions, so any gain is already partly fitted. These 31 questions are now a development set; claims about the agent will use new held-out questions.
 - A19 would also still fail the quote rule (single-bullet evidence, see step 1), so it stays a documented limit.
+
+## 2026-12-20: step 3 — held-out eval set (committed BEFORE any model ran on it)
+- **HISTORY.md dropped as a question source.** The pitch said to take questions from it, but the agent's corpus is `docs/` and `HISTORY.md` sits at the repo root, outside it. A question whose answer is not in the corpus is a trap, not a real question. Held-out questions come from `docs/concepts/` pages the dev set never used (performance, strict_mode, type_adapter, unions, config, serialization). To use HISTORY.md I would have to add it to the snapshot, which changes the content hash.
+- 23 questions (17 answerable, 6 trap) in `data/eval/pydantic_v2.14.1_heldout.jsonl`; audit: 0 violations. Written by me; same single author and single library as the dev set.
+- The dev set (31) stays as a regression set; headline numbers will come from this set, run once.
