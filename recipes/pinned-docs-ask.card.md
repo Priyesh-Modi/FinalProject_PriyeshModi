@@ -33,6 +33,7 @@ python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: 
 .venv/bin/pinned-docs versions ./my-project                   # which version of each registered library your project uses
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."   # stops (VERSION_MISMATCH) if your version differs from the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project --allow-version-mismatch "..."   # answer anyway, with a warning
+.venv/bin/pinned-docs ask --lib django --k 10 "..."   # show the model 10 passages instead of 6 (more recall, longer prompt; effect on answer quality untested)
 .venv/bin/pinned-docs manifest data/snapshots/pydantic        # page/word counts and content hash of a snapshot
 .venv/bin/pinned-docs ask --lib pydantic --replay recorded.json "..."   # same pipeline with recorded model replies, offline
 .venv/bin/pinned-docs check-quotes answer.json --snapshot data/snapshots/pydantic   # quote check only, offline

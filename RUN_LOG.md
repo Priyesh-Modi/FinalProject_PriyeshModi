@@ -57,3 +57,6 @@
 | 2026-12-20T14:54:31 | `ask --lib pydantic@2.0.1` 'What replaced the dict() method in Pydantic v2?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T145431-pydantic@2.0.1.json` |
 | 2026-12-20T14:56:21 | `scripts/gen_questions.py --n 5 --only jinja --workers 1` | 1 libraries; 5 questions kept; `data/eval/auto/` |
 | 2026-12-20T14:58:26 | `scripts/gen_questions.py --n 15 --workers 3` | 39 libraries; 509 questions kept; `data/eval/auto/` |
+| 2026-12-20T14:59:32 | `scripts/retrieval_benchmark.py --variant baseline` | 39 libraries; macro hit@6 all=0.85 tuning=0.848 held_out=0.855; `reports/retrieval_benchmark_baseline.md` |
+| 2026-12-20T15:02:06 | `scripts/retrieval_benchmark.py --variant baseline` | 39 libraries; macro hit@6 all=0.85 tuning=0.848 held_out=0.855; `reports/retrieval_benchmark_baseline.md` |
+| 2026-12-20T15:02:12 | `scripts/retrieval_benchmark.py --variant headings_prior_stem` | 39 libraries; macro hit@6 all=0.853 tuning=0.865 held_out=0.83; `reports/retrieval_benchmark_headings_prior_stem.md` |

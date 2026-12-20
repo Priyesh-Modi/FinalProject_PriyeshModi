@@ -87,7 +87,7 @@ def _ask(a) -> int:
             return 1
     pages = load_snapshot(root / "data/snapshots" / a.lib, lib["docs"], tuple(lib.get("suffixes", [".md", ".mdx", ".rst"])))
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
-    res = Agent(a.lib, lib["tag"], pages, model).ask(a.question)
+    res = Agent(a.lib, lib["tag"], pages, model, k=a.k).ask(a.question)
     res["version_check"] = vcheck or {"verdict": "NOT_CHECKED", "detail": "no --project given"}
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
     if a.run_code and (res.get("answer") or {}).get("code"):
@@ -157,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="run the answer's snippet in a throwaway venv with the library pinned (guarded, NOT a sandbox)")
     q.add_argument("--allow-unsandboxed", action="store_true",
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
+    q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")
     q.add_argument("--json", action="store_true")

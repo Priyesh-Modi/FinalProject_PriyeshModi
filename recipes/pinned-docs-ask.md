@@ -24,7 +24,7 @@ Failure path: status `suspect_small` or `error`, STOP. Do not ask questions agai
 Failure path: status `VERSION_MISMATCH` (a different minor or major version, or a declared range that excludes the pinned version): the model is **not called**; print the detail and the `pinned-docs add ... --tag <your version> --name <lib>@<version>` command that pins the right docs. Proceeds with a warning only on `--allow-version-mismatch`. Without `--project` the version is **unchecked**: say so.
 
 **G2. Retrieval gate.** The question has at least 2 word tokens and at least one chunk matches it.
-Failure path: status `NO_CONTEXT`; the model is **not called**; tell the user the question was empty or the docs returned nothing. (A question with real words always retrieves the 6 best chunks however weak, so a weak match still reaches the model.)
+Failure path: status `NO_CONTEXT`; the model is **not called**; tell the user the question was empty or the docs returned nothing. (A question with real words always retrieves the best chunks however weak, so a weak match still reaches the model. `--k N` changes how many chunks the model is shown; the default is 6, and in the benchmark raising it to 10 or 20 found the source passage more often.)
 
 **G3. Contract gate.** The model reply contains a JSON object with either `refusal` or a non-empty `claims` list.
 Failure path: retry once with the reason; if it fails again, status `REJECTED` and **no claim is shown as an answer**.
