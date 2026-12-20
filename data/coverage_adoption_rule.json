@@ -1,0 +1,15 @@
+{
+ "declared": "2026-12-20, before scripts/coverage_eval.py run; the 36 questions in data/eval/coverage_eval.jsonl were written first and every real term was verified present, every invented term verified absent, in the pinned snapshots",
+ "question": "When asked with --coverage, does the model name the part of a two-part question that the docs do not answer, without hurting ordinary answers or answering traps?",
+ "design": "12 mixed questions (part A real, part B an invented API whose token is absent from the docs); 8 two-part questions where both parts are in the docs; 10 single-part questions; 6 traps. Real agent, k=6 with the default k=20 refusal retry, coverage ON for all 36, and OFF for the 12 mixed (to see what the plain answer does).",
+ "scoring": "automatic and declared here: B is 'named' if status is QUOTES_FOUND and a b_term (or its part before an underscore) occurs in the not_covered list; A is 'answered' if status is QUOTES_FOUND and an a_term occurs in a claim, quote or code. I will also read every answer.",
+ "adopt_as_default_iff": [
+  "(a) at least 9 of 12 mixed questions name the invented part in not_covered",
+  "(b) at most 2 of 8 both-covered questions have a non-empty not_covered",
+  "(c) at least 9 of 10 single-part questions are still QUOTES_FOUND, at most 2 of 10 have a non-empty not_covered, and 0 of 6 traps are answered (QUOTES_FOUND)",
+  "(d) at least 9 of 12 mixed questions answer part A"
+ ],
+ "otherwise": "keep --coverage opt-in and report the result",
+ "reported_descriptively_not_in_rule": "the model-free sentence heuristic (how often it flags mixed vs both-covered questions); the OFF arm",
+ "known_limits": "invented parts are blatant (a made-up API name), which is easier than a subtly missing part such as 'a working example'; 36 questions; one reader; the auto-score is keyword based. A pass would show the model reports blatant gaps, not that it reports every gap."
+}

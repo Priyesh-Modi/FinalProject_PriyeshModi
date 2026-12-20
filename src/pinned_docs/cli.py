@@ -147,7 +147,7 @@ def _ask(a) -> int:
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
     from .snapshot import load_changelogs
     history = load_changelogs(root / "data/snapshots" / a.lib) if a.history else {}
-    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history).ask(a.question)
+    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history, coverage=a.coverage).ask(a.question)
     res["history_files"] = sorted(history)
     res["version_check"] = vcheck or {"verdict": "NOT_CHECKED", "detail": "no --project given"}
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
@@ -180,6 +180,11 @@ def _ask(a) -> int:
                 print(f"- {c['text']}\n    > {c['quote']}\n    ({c['source']})")
                 if h: print(f"    table header (found by the checker): {h}")
                 for w in k.get("warnings", []): print(f"    WARNING: {w}")
+            if a.coverage:
+                nc = res.get("not_covered") or []
+                if nc: print("\nNOT COVERED by the excerpts (the model's own list; not checked against the docs): " + "; ".join(nc))
+                else: print("\n(the model lists no unanswered part of the question; that list is its own report and is not checked)")
+                if res.get("unaddressed_sentences"): print("no claim touches these parts of your question (model-free check): " + " | ".join(res["unaddressed_sentences"]))
             if ans.get("code"):
                 cc = res.get("code_check")
                 print("\ncode (" + code_status_line(cc) + "):\n" + ans["code"])
@@ -229,6 +234,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
     q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
     q.add_argument("--history", action="store_true", help="for history-type questions (removed? deprecated? since which version?) also search the library's root-level changelog. OFF by default: in the pre-registered test it answered more but 2 of 9 answers were wrong")
+    q.add_argument("--coverage", action="store_true", help="ask the model to list the parts of a multi-part question the excerpts do not answer, and print them. OFF by default until the pre-registered test (data/coverage_adoption_rule.json) is run")
     q.add_argument("--retry-k", type=int, default=20, help="if the model refuses, retry once showing it this many passages (default 20; 0 = off). Costs one extra model call per refusal")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")

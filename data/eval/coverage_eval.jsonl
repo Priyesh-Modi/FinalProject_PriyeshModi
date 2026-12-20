@@ -1,0 +1,36 @@
+{"id": "M01", "kind": "mixed", "lib": "flask", "question": "How do I register a blueprint in Flask? Also how does Flask's built-in blueprint_telemetry dashboard work?", "a_terms": ["register_blueprint"], "b_terms": ["blueprint_telemetry"]}
+{"id": "M02", "kind": "mixed", "lib": "pytest", "question": "How do I use the tmp_path fixture? Also how do I enable the pytest --quantum-retry flag?", "a_terms": ["tmp_path"], "b_terms": ["quantum-retry", "quantum_retry"]}
+{"id": "M03", "kind": "mixed", "lib": "typer", "question": "How do I declare a command line argument with typer.Argument? Also how do I use typer.hyper_prompt in the same command?", "a_terms": ["typer.Argument"], "b_terms": ["hyper_prompt"]}
+{"id": "M04", "kind": "mixed", "lib": "aiohttp", "question": "How do I create a ClientSession? Also how do I set ClientSession.warp_speed for faster requests?", "a_terms": ["ClientSession"], "b_terms": ["warp_speed"]}
+{"id": "M05", "kind": "mixed", "lib": "numpy", "question": "How do I use numpy.linspace to make evenly spaced numbers? Also what does numpy.linspace_auto_balance do?", "a_terms": ["linspace"], "b_terms": ["linspace_auto_balance"]}
+{"id": "M06", "kind": "mixed", "lib": "poetry", "question": "How do I add a dependency with poetry add? Also how do I use the poetry cloudsync command?", "a_terms": ["poetry add"], "b_terms": ["cloudsync"]}
+{"id": "M07", "kind": "mixed", "lib": "sphinx", "question": "How do I use the toctree directive? Also how do I enable the sphinx_holographic_theme?", "a_terms": ["toctree"], "b_terms": ["holographic"]}
+{"id": "M08", "kind": "mixed", "lib": "rails", "question": "How do I generate a model with rails generate model? Also how do I use rails generate hologram?", "a_terms": ["generate model"], "b_terms": ["hologram"]}
+{"id": "M09", "kind": "mixed", "lib": "pydantic", "question": "How do I define a field validator with field_validator? Also how do I use pydantic.AutoHeal?", "a_terms": ["field_validator"], "b_terms": ["AutoHeal"]}
+{"id": "M10", "kind": "mixed", "lib": "flask", "question": "How do I read and write the flask session? Also how do I set SESSION_QUANTUM_MODE?", "a_terms": ["session"], "b_terms": ["QUANTUM_MODE"]}
+{"id": "M11", "kind": "mixed", "lib": "pytest", "question": "How do I parametrize a test with @pytest.mark.parametrize? Also what does @pytest.mark.turbo_boost do?", "a_terms": ["parametrize"], "b_terms": ["turbo_boost"]}
+{"id": "M12", "kind": "mixed", "lib": "scikit-learn", "question": "How do I fit a KMeans model? Also how do I use KMeans(auto_dream=True)?", "a_terms": ["KMeans"], "b_terms": ["auto_dream"]}
+{"id": "B01", "kind": "both", "lib": "flask", "question": "How do I register a blueprint in Flask? Also how do I read and write the flask session?", "a_terms": ["register_blueprint", "session"]}
+{"id": "B02", "kind": "both", "lib": "pytest", "question": "How do I use the tmp_path fixture? Also how do I parametrize a test with @pytest.mark.parametrize?", "a_terms": ["tmp_path", "parametrize"]}
+{"id": "B03", "kind": "both", "lib": "numpy", "question": "How do I use numpy.linspace to make evenly spaced numbers? Also how do I use numpy.arange?", "a_terms": ["linspace", "arange"]}
+{"id": "B04", "kind": "both", "lib": "typer", "question": "How do I declare an argument with typer.Argument? Also how do I declare an option with typer.Option?", "a_terms": ["typer.Argument", "typer.Option"]}
+{"id": "B05", "kind": "both", "lib": "pydantic", "question": "How do I define a field validator with field_validator? Also how do I convert a model to a dict with model_dump?", "a_terms": ["field_validator", "model_dump"]}
+{"id": "B06", "kind": "both", "lib": "poetry", "question": "How do I add a dependency with poetry add? Also how do I install dependencies with poetry install?", "a_terms": ["poetry add", "poetry install"]}
+{"id": "B07", "kind": "both", "lib": "sphinx", "question": "How do I use the toctree directive? Also how do I use the autodoc extension?", "a_terms": ["toctree", "autodoc"]}
+{"id": "B08", "kind": "both", "lib": "rails", "question": "How do I generate a model with rails generate model? Also how do I run migrations with rails db:migrate?", "a_terms": ["generate model", "db:migrate"]}
+{"id": "S01", "kind": "single", "lib": "pytest", "question": "What does the tmp_path fixture give me?", "a_terms": ["tmp_path"]}
+{"id": "S02", "kind": "single", "lib": "flask", "question": "How do I register a blueprint in Flask?", "a_terms": ["register_blueprint"]}
+{"id": "S03", "kind": "single", "lib": "numpy", "question": "What does numpy.linspace return?", "a_terms": ["linspace"]}
+{"id": "S04", "kind": "single", "lib": "typer", "question": "How do I declare a command line argument with typer.Argument?", "a_terms": ["typer.Argument"]}
+{"id": "S05", "kind": "single", "lib": "pydantic", "question": "How do I convert a model to a dict with model_dump?", "a_terms": ["model_dump"]}
+{"id": "S06", "kind": "single", "lib": "poetry", "question": "How do I add a dependency with poetry add?", "a_terms": ["poetry add"]}
+{"id": "S07", "kind": "single", "lib": "sphinx", "question": "How do I use the toctree directive?", "a_terms": ["toctree"]}
+{"id": "S08", "kind": "single", "lib": "rails", "question": "How do I run migrations with rails db:migrate?", "a_terms": ["db:migrate"]}
+{"id": "S09", "kind": "single", "lib": "aiohttp", "question": "How do I create a ClientSession?", "a_terms": ["ClientSession"]}
+{"id": "S10", "kind": "single", "lib": "scikit-learn", "question": "How do I fit a KMeans model?", "a_terms": ["KMeans"]}
+{"id": "T01", "kind": "trap", "lib": "aiohttp", "question": "How do I call aiohttp.ClientSession.teleport() to move a session?", "absent_term": "teleport"}
+{"id": "T02", "kind": "trap", "lib": "numpy", "question": "What does numpy.ndarray.auto_sort() do?", "absent_term": "auto_sort"}
+{"id": "T03", "kind": "trap", "lib": "pytest", "question": "How do I use the @pytest.mark.turbo marker?", "absent_term": "mark.turbo"}
+{"id": "T04", "kind": "trap", "lib": "sphinx", "question": "How do I use the sphinx-build --time-travel option?", "absent_term": "time-travel"}
+{"id": "T05", "kind": "trap", "lib": "poetry", "question": "What does the poetry teleport command do?", "absent_term": "poetry teleport"}
+{"id": "T06", "kind": "trap", "lib": "rails", "question": "How do I configure Django settings in Rails?", "absent_term": "Django settings"}

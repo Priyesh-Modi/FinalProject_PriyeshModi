@@ -22,12 +22,17 @@ Excerpts:
 Question: {question}
 """
 
+# Added before "Excerpts:" only when coverage is on (the default text above is unchanged, so earlier runs stay reproducible).
+COVERAGE_RULE = """7. Add a field "not_covered": a list. If the question has several parts (an explanation, a code example, a version, a comparison, a second feature...) and the excerpts answer only some of them, list each part they do NOT answer as a short phrase in the question's own words, e.g. "request timeouts" or "a working code example". Write [] if every part is answered. Never write a claim for a part the excerpts do not answer.
+"""
+
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.M)
 
 
-def build_prompt(lib: str, version: str, question: str, hits) -> str:
+def build_prompt(lib: str, version: str, question: str, hits, coverage: bool = False) -> str:
+    template = CONTRACT.replace("\nExcerpts:\n", "\n" + COVERAGE_RULE + "\nExcerpts:\n", 1) if coverage else CONTRACT
     ex = "\n\n".join(f"--- [{c.source}]" + (f" (section: {c.heading})" if c.heading else "") + f" ---\n{c.text}" for _, c in hits)
-    return CONTRACT.format(lib=lib, version=version, excerpts=ex, question=question)
+    return template.format(lib=lib, version=version, excerpts=ex, question=question)
 
 
 def retry_prompt(prompt: str, previous: str, failures: list[str]) -> str:

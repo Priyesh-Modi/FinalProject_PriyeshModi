@@ -15,6 +15,7 @@ Status values:
 """
 from __future__ import annotations
 
+from .coverage import parse_not_covered, unaddressed_sentences
 from .contract import build_prompt, parse_answer, retry_prompt, sha
 from .models import ModelError
 from .quotes import check_answer
@@ -23,7 +24,8 @@ from .retrieval import BM25, chunk_pages, history_intent, tokenize
 
 class Agent:
     def __init__(self, lib: str, version: str, pages: dict, model, k: int = 6, refusal_retry_k: int = 0,
-                 history_pages: dict | None = None):
+                 history_pages: dict | None = None, coverage: bool = False):
+        self.coverage = coverage                     # ask the model to list question parts the excerpts do not answer
         self.lib, self.version, self.model, self.k = lib, version, model, k
         self.refusal_retry_k = refusal_retry_k       # 0 = off
         self.docs_pages = pages
@@ -64,7 +66,7 @@ class Agent:
         if len(hits) > n_docs: rec["history_passages"] = len(hits) - n_docs
         if not hits:
             return {**rec, "status": "NO_CONTEXT"}
-        prompt = build_prompt(self.lib, self.version, question, hits)
+        prompt = build_prompt(self.lib, self.version, question, hits, coverage=self.coverage)
         for attempt in range(2):
             try:
                 raw = self.model(prompt)
@@ -81,6 +83,10 @@ class Agent:
                                 ([rep["error"]] if rep.get("error") else [])
             rec["attempts"].append(a)
             if ans is not None and not a["failures"]:
-                return {**rec, "status": "REFUSED" if ans.get("refusal") else "QUOTES_FOUND", "answer": ans}
+                out = {**rec, "status": "REFUSED" if ans.get("refusal") else "QUOTES_FOUND", "answer": ans}
+                if self.coverage and out["status"] == "QUOTES_FOUND":
+                    out["not_covered"] = parse_not_covered(ans)
+                    out["unaddressed_sentences"] = unaddressed_sentences(question, ans)
+                return out
             prompt = retry_prompt(prompt, raw, a["failures"])
         return {**rec, "status": "REJECTED"}
