@@ -30,6 +30,8 @@ python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: 
 .venv/bin/pinned-docs ask --lib pydantic "What replaced dict()?"   # needs claude; prints status, claims, quotes, warnings
 .venv/bin/pinned-docs ask --lib pydantic --run-code "..."      # also runs the snippet in a sandbox (macOS) at the pinned version
 .venv/bin/pinned-docs add psf/requests                       # onboard ANY library with text docs in git; refuses with a reason if it cannot
+.venv/bin/pinned-docs add https://github.com/pallets/flask/tree/main/docs   # a GitHub folder link: the repo, and that docs folder (a branch means "latest release")
+.venv/bin/pinned-docs add https://attrs.readthedocs.io/en/25.1.0/          # a Read the Docs link: looks up the source repo, pins the link's version (en/3.1.x = newest 3.1 release)
 .venv/bin/pinned-docs add psf/requests --tag v2.28.0 --name requests@2.28.0 --docs docs --no-pypi --force   # options: pin a version, rename, name the docs folder, skip the PyPI lookup, replace an entry
 .venv/bin/pinned-docs versions ./my-project                   # which version of each registered library your project uses
 # ask accepts owner/repo too: it onboards the library first (pinning your version with --project); never a bare name
@@ -68,7 +70,7 @@ You are on a different release than the pinned docs and the tool does not know. 
 Libraries documented with Sphinx autodoc or mkdocstrings (celery 62% of pages, rich 57%, werkzeug 47%, pydantic 37%, sqlalchemy 31%...) keep "what does this function do" in source-code docstrings. The page holds `.. autofunction:: secure_filename` and nothing else, so the tool honestly refuses (seen live on werkzeug), and my retrieval benchmark does not test these questions because its sampler skips directive-only paragraphs. **Catch:** onboarding prints the share of such pages; for those questions read the library's own docs.
 
 ### FM7. Onboarding registers the wrong docs
-`pinned-docs add` finds the docs folder and tag by heuristics. Found by reading the first run on 17 unseen libraries: a stale tag from an old naming scheme (svelte `v3` vs `svelte@5`), translated copies counted as pages (axios), and a sub-folder chosen over its siblings. All fixed, but another layout can fool it. **Catch:** it prints the folder, file types, counts and tag it chose and why; check them. It refuses (registers nothing) when the docs are missing, too small, or in an unsupported format.
+`pinned-docs add` finds the docs folder and tag by heuristics (and translates GitHub and Read the Docs links into a repo, a release and a folder; a link to a branch such as `main` or to Read the Docs `latest` is not a release, so the latest release tag is used, and it says so; a custom-domain website cannot be translated at all). Found by reading the first run on 17 unseen libraries: a stale tag from an old naming scheme (svelte `v3` vs `svelte@5`), translated copies counted as pages (axios), and a sub-folder chosen over its siblings. All fixed, but another layout can fool it. **Catch:** it prints the folder, file types, counts and tag it chose and why; check them. It refuses (registers nothing) when the docs are missing, too small, or in an unsupported format.
 
 ### FM6. Code runs outside the sandbox
 Model-written code runs as you if no OS sandbox exists and you pass `--allow-unsandboxed`; the static guard failed 5 of 5 bypass attempts. **Catch:** the default refuses to run unsandboxed.

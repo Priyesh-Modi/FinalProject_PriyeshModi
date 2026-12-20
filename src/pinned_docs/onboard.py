@@ -17,6 +17,8 @@ import urllib.request
 from collections import Counter
 from pathlib import Path, PurePosixPath
 
+from .links import LinkError, resolve as resolve_link
+from .net import NetError, NotFound, get_json
 from .snapshot import DOC_SUFFIXES, SnapshotError, autodoc_share, load_snapshot, manifest
 from .versions import detect, lookup
 
@@ -87,7 +89,10 @@ def pick_tag(refs: list[str], repo_name: str | None = None) -> tuple[str, str]:
 def list_refs(url: str) -> list[str]:
     r = _git("ls-remote", "--tags", url)
     if r.returncode:
-        raise OnboardError(f"cannot read tags from {url}: {r.stderr.strip()[:160]}")
+        hint = ("" if not url.startswith("http") or url.endswith(".git") or "github.com" in url else
+                " If this is a documentation website rather than a git repository, give the project's GitHub repo (owner/repo), "
+                "a GitHub folder link, or a Read the Docs link instead: a website has no release tags to pin to.")
+        raise OnboardError(f"cannot read tags from {url}: {r.stderr.strip()[:160]}{hint}")
     return [line.split("\t")[1] for line in r.stdout.splitlines() if "\t" in line]
 
 
@@ -176,19 +181,52 @@ def choose_docs(files: list[str]) -> dict:
             "suffix_counts": dict(sfx)}
 
 
-def _pypi_name(names: list[str], version: str) -> str | None:
-    for n in dict.fromkeys(x.lower() for x in names):
+def _pypi_name(names: list[str], version: str) -> tuple[str | None, str | None]:
+    """(package name, None) if PyPI has one of `names` at `version`; (None, reason) otherwise. A failed lookup is reported
+    as a failure, not as "no such package": they used to be confused."""
+    version = (re.search(r"\d+(?:\.\d+)*", version) or [version])[0]
+    uniq = list(dict.fromkeys(x.lower() for x in names)); failure = None
+    for n in uniq:
         try:
-            with urllib.request.urlopen(f"https://pypi.org/pypi/{n}/{version}/json", timeout=10) as r:
-                if r.status == 200: return n
-        except (urllib.error.URLError, OSError, ValueError):
-            continue
+            get_json(f"https://pypi.org/pypi/{n}/{version}/json"); return n, None
+        except NotFound: continue
+        except NetError as e: failure = str(e)
+    return None, (f"the PyPI lookup failed ({failure})" if failure else f"no PyPI package named {' or '.join(uniq)} at version {version}")
+
+
+def tag_for_prefix(refs: list[str], prefix: str, repo_name: str | None = None) -> str | None:
+    """The newest release tag inside a series: prefix '3.1' selects 3.1.9 over 3.0.6 and 3.2.0."""
+    want = _key(prefix); best = None
+    for ref in refs:
+        ref = ref[:-3] if ref.endswith("^{}") else ref
+        sm, pm = STRICT_TAG.match(ref), PREFIXED_TAG.match(ref)
+        k = _key(sm.group(1)) if sm else (_key(pm.group("ver")) if pm and repo_name and pm.group("prefix").lower() == repo_name.lower() else None)
+        if k and k[: len(want)] == want and (best is None or k > best[0]): best = (k, ref[len("refs/tags/"):])
+    return best[1] if best else None
+
+
+def _tag_from_link(ln: dict, refs: list[str], base: str) -> str | None:
+    """The release a link asks for, or None if it asks for 'the latest'. Raises OnboardError if it names one that does not exist."""
+    if ln.get("tag"): return ln["tag"]
+    if ln.get("version"):
+        t = tag_for_version(refs, ln["version"], base)
+        if t is None: raise OnboardError(f"the link names version {ln['version']}, but {base} has no release tag for it")
+        return t
+    if ln.get("version_prefix"):
+        t = tag_for_prefix(refs, ln["version_prefix"], base)
+        if t is None: raise OnboardError(f"the link names the {ln['version_prefix']}.x series, but {base} has no release tag in it")
+        return t
     return None
 
 
 def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = None, docs: str | None = None,
             suffixes: list[str] | None = None, use_pypi: bool = True, force: bool = False) -> dict:
     """Detect, fetch, sanity-check, and register. Returns a summary dict; raises OnboardError to refuse."""
+    ln = None
+    try: ln = resolve_link(spec)
+    except LinkError as e: raise OnboardError(str(e))
+    if ln:
+        spec = ln["repo"]; docs = docs or ln.get("docs")
     url = repo_url(spec)
     name = (name or re.sub(r"\.git$", "", url.rstrip("/").split("/")[-1])).lower()
     reg_path, lock_path = root / "data/libraries.json", root / "data/libraries.lock.json"
@@ -197,7 +235,10 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
         raise OnboardError(f"{name!r} is already registered; use --name to register another version, or --force to replace it")
     how = "given"
     if not tag:
-        tag, how = pick_tag(list_refs(url), url.rstrip("/").split("/")[-1].removesuffix(".git"))
+        refs, base = list_refs(url), url.rstrip("/").split("/")[-1].removesuffix(".git")
+        tag = _tag_from_link(ln, refs, base) if ln else None
+        if tag: how = "from link"
+        else: tag, how = pick_tag(refs, base)
     if docs:
         pick = {"docs": docs.strip("/"), "suffixes": suffixes or list(DOC_SUFFIXES), "files": None, "candidates": [], "descended": [],
                 "suffix_counts": {}}
@@ -220,7 +261,7 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
                                f"(minimum {MIN_PAGES} pages and {MIN_WORDS} words); too small to answer from")
     except Exception:
         shutil.rmtree(dest, ignore_errors=True); raise
-    pip = _pypi_name([name, url.rstrip("/").split("/")[-1].removesuffix(".git")], tag.lstrip("v")) if use_pypi else None
+    pip, pip_note = _pypi_name([name.split("@")[0], url.rstrip("/").split("/")[-1].removesuffix(".git")], tag) if use_pypi else (None, "skipped (--no-pypi)")
     entry = {"name": name, "repo": spec, "docs": pick["docs"], "tag": tag}
     if pick["suffixes"] != list(DOC_SUFFIXES): entry["suffixes"] = pick["suffixes"]
     if pip: entry["pip"] = pip
@@ -230,7 +271,7 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
     lock["libraries"] = [l for l in lock["libraries"] if l["name"] != name] + [{**entry, "status": "ok", "manifest": m}]
     lock_path.write_text(json.dumps(lock, indent=2))
     ad = autodoc_share(load_snapshot(dest, pick["docs"], tuple(pick["suffixes"])))
-    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "manifest": m, "autodoc": ad, **pick}
+    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "pip_note": pip_note, "manifest": m, "autodoc": ad, "link": ln, **pick}
 
 
 def _padded(v: tuple) -> tuple:
@@ -257,14 +298,25 @@ def looks_like_repo(spec: str) -> bool:
 
 
 def auto_onboard(spec: str, root: Path, project: str | Path | None = None, use_pypi: bool = True) -> dict:
-    """Onboard `spec` for an `ask`. Reuses an existing registration. With `project`, pins the release the project uses
-    (when its files give an exact version); with only a version range, or no project, uses the latest tag and says so."""
+    """Onboard `spec` (owner/repo, a git URL, a GitHub folder link or a Read the Docs link) for an `ask`. Reuses an existing
+    registration. A release named by the link wins; otherwise with `project` it pins the release the project uses (when its
+    files give an exact version); with only a version range, or no project, it uses the latest tag and says so."""
+    ln, link_notes = None, []
+    try: ln = resolve_link(spec)
+    except LinkError as e: raise OnboardError(str(e))
+    if ln: spec = ln["repo"]; link_notes = list(ln["notes"])
     url = repo_url(spec)
     base = url.rstrip("/").split("/")[-1].removesuffix(".git")
     refs = list_refs(url)
     latest, how = pick_tag(refs, base)
     tag, name, note = latest, base.lower(), ""
-    if project:
+    linked = _tag_from_link(ln, refs, base) if ln else None
+    if linked:
+        tag = linked
+        ver = (re.search(r"\d+(?:\.\d+)*", linked) or [linked])[0]
+        if tag != latest: name = f"{base}@{ver}".lower()
+        note = "release chosen by the link"
+    elif project:
         found = lookup(detect(project), [base, spec])
         if found and found["kind"] in ("resolved", "pinned"):
             t = tag_for_version(refs, found["version"], base)
@@ -277,13 +329,15 @@ def auto_onboard(spec: str, root: Path, project: str | Path | None = None, use_p
             note = f"your project allows {found['version']!r}, which does not say which version you use; using the latest tag {latest}"
         else:
             note = f"{base} is not listed in your project's dependency files; using the latest tag {latest}"
+    docs_override = ln.get("docs") if ln else None
     reg_path = root / "data/libraries.json"
     if reg_path.exists():
         for l in json.load(open(reg_path))["libraries"]:
-            if l["name"] == name and l.get("tag") == tag:
+            if l["name"] == name and l.get("tag") == tag and (not docs_override or l["docs"] == docs_override):
                 lock = {x["name"]: x for x in json.load(open(root / "data/libraries.lock.json"))["libraries"]}
                 if name in lock and lock[name].get("status") == "ok":
                     return {"name": name, "tag": tag, "reused": True, "note": note, "tag_how": how, "manifest": lock[name]["manifest"], "docs": l["docs"],
-                            "suffixes": l.get("suffixes", list(DOC_SUFFIXES)), "files": None, "candidates": [], "descended": [], "pip": l.get("pip")}
-    r = onboard(spec, root, name=name, tag=tag if tag != latest else None, use_pypi=use_pypi)
-    return {**r, "reused": False, "note": note}
+                            "suffixes": l.get("suffixes", list(DOC_SUFFIXES)), "files": None, "candidates": [], "descended": [], "pip": l.get("pip"),
+                            "link": ln, "link_notes": link_notes}
+    r = onboard(spec, root, name=name, tag=tag if tag != latest else None, docs=docs_override, use_pypi=use_pypi)
+    return {**r, "link": ln, "reused": False, "note": note, "link_notes": link_notes}      # onboard() saw a plain owner/repo, so restore the link info

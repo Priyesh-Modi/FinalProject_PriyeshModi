@@ -27,6 +27,7 @@ def _print_onboard(r) -> None:
     print(f"  docs folder : {r['docs']}  ({r['files'] if r.get('files') is not None else 'n/a'} files; file types {r['suffixes']})")
     if r.get("candidates"): print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
+    if r.get("link"): print(f"  link        : {r['link']['via']}: " + "; ".join(r["link"]["notes"]))
     if r.get("note"): print(f"  version     : {r['note']}")
     ad = r.get("autodoc")
     if ad and ad["share"] >= 0.10:
@@ -49,11 +50,12 @@ def _add(a) -> int:
     print(f"  docs folder : {r['docs']}  ({r['files'] if r['files'] is not None else 'n/a'} files; file types {r['suffixes']})")
     if r["candidates"]: print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
-    print(f"  code check  : {'pip package ' + r['pip'] if r['pip'] else 'not available (no Python package found or --no-pypi); answers still work'}")
+    if r.get("link"): print(f"  link        : {r['link']['via']}: " + "; ".join(r["link"]["notes"]))
+    print(f"  code check  : {'pip package ' + r['pip'] if r['pip'] else 'not available (' + str(r.get('pip_note') or 'no Python package found') + '); answers still work'}")
     ad = r.get("autodoc")
     if ad and ad["share"] >= 0.10:
         print(f"  NOTE: {ad['pages_with_autodoc']} of {ad['pages']} pages ({ad['share']:.0%}) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.")
-    if r["tag_how"] not in ("strict", "given"):
+    if r["tag_how"] not in ("strict", "given", "from link"):
         print(f"  NOTE: tag scheme is '{r['tag_how']}' (a monorepo-style tag); check it is the right package, or pass --tag")
     print(f"  try         : .venv/bin/pinned-docs ask --lib {r['name']} \"your question\"")
     from .runlog import log_run

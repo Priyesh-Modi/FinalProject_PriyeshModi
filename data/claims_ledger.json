@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "147 tests collected",
+   "expected": "167 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "147 tests"
+     "text": "167 tests"
     }
    ]
   },
@@ -770,6 +770,23 @@
     {
      "file": "docs/LIBRARY_AGNOSTIC.md",
      "text": "5 supported, 3 weak"
+    }
+   ]
+  },
+  {
+   "id": "L21",
+   "statement": "Live check of six links through `add`: registered and refused",
+   "expected": "6 links: 4 registered, 2 refused",
+   "kind": "script-output",
+   "source": "reports/link_support_live.txt",
+   "extract": {
+    "type": "py",
+    "fn": "links"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "4 registered and 2 refused"
     }
    ]
   }

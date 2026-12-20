@@ -79,3 +79,7 @@
 | 2026-12-20 (afternoon) | inline check of 8 spring-boot questions + 2 traps through the agent (retrospective: run from a one-off script, not a repository script) | 8 answered (5 supported, 3 weak), 2/2 traps refused; `reports/spot_check_adoc.txt`, `data/eval/spotcheck_adoc_labels.json` |
 | 2026-12-20T15:58:02 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 120 checks |
 | 2026-12-20T15:58:03 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |
+| 2026-12-20T16:08:01 | `ask --lib cattrs` 'How do I convert an attrs class instance into a plain dict w' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T160801-cattrs.json` |
+| 2026-12-20 (afternoon) | `pinned-docs add <link> --force` x6 (retrospective: run with logging switched off so test registrations would not be logged as real ones; the registrations were then reverted, attrs and black restored and hash-checked) | 4 registered, 2 refused; `reports/link_support_live.txt` |
+| 2026-12-20T16:09:04 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 122 checks |
+| 2026-12-20T16:09:04 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |

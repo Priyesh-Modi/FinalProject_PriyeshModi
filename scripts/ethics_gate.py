@@ -240,6 +240,12 @@ def py_adoc_labels():
     return f"{c['SUPPORTED']} supported, {c['WEAK']} weak of {sum(c.values())}"
 
 
+def py_links():
+    t = (ROOT / "reports/link_support_live.txt").read_text()
+    reg = len(re.findall(r"^registered ", t, re.M)); ref = len(re.findall(r"^REFUSED", t, re.M))
+    return f"{reg + ref} links: {reg} registered, {ref} refused"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 

@@ -18,7 +18,7 @@ Every number you report must come from a script output or a record file; otherwi
 Each gate has a failure path. A gate with no failure path is decoration; the advisory item below is not a gate and is labelled as such.
 
 **G0. Snapshot gate.** The library has a lock entry with `status` `ok`, and a manifest of at least 5 pages and 5,000 words.
-Failure path: status `suspect_small` or `error`, STOP. Do not ask questions against it; report the manifest numbers. If `--lib` is an `owner/repo` or git URL that is not registered, `ask` first onboards it (downloading only its docs folder; with `--project` it pins the version the project uses, otherwise the latest release); if onboarding refuses, status `ONBOARD_REFUSED`: nothing is registered, the model is **not called**, report the reason. `--no-onboard` forbids any download.
+Failure path: status `suspect_small` or `error`, STOP. Do not ask questions against it; report the manifest numbers. If `--lib` is an `owner/repo`, a git URL, a GitHub folder or file link (`github.com/o/r/tree/<ref>/docs`) or a Read the Docs link (`<project>.readthedocs.io/en/<version>/`) that is not registered, `ask` first onboards it (downloading only its docs folder; with `--project` it pins the version the project uses, otherwise the latest release); if onboarding refuses, status `ONBOARD_REFUSED`: nothing is registered, the model is **not called**, report the reason. `--no-onboard` forbids any download.
 
 **G1. Version gate (only with `--project DIR`).** The version your project's dependency files give for this library is compared with the pinned docs' version.
 Failure path: status `VERSION_MISMATCH` (a different minor or major version, or a declared range that excludes the pinned version): the model is **not called**; print the detail and the `pinned-docs add ... --tag <your version> --name <lib>@<version>` command that pins the right docs. Proceeds with a warning only on `--allow-version-mismatch`. Without `--project` the version is **unchecked**: say so.
@@ -45,12 +45,12 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | Command (verbatim) | Does |
 |---|---|
 | `python3 scripts/fetch_snapshots.py --only <lib>` | pins and sparse-clones a library's docs; writes `data/libraries.lock.json` |
-| `.venv/bin/pinned-docs add <owner/repo or git URL> [--tag T] [--name N] [--docs D] [--suffixes S] [--no-pypi] [--force]` | onboards any library whose docs are text files in a git repo: finds the latest stable tag and the docs folder, fetches, sanity-checks, registers; **refuses with a reason** when it cannot |
+| `.venv/bin/pinned-docs add <owner/repo, git URL, GitHub folder link or Read the Docs link> [--tag T] [--name N] [--docs D] [--suffixes S] [--no-pypi] [--force]` | onboards any library whose docs are text files in a git repo: finds the latest stable tag and the docs folder, fetches, sanity-checks, registers; **refuses with a reason** when it cannot |
 | `.venv/bin/pinned-docs versions <project-dir>` | which version of each registered library the project uses vs the pinned docs |
 | `.venv/bin/pinned-docs ask --lib <lib> --project <project-dir> [--allow-version-mismatch] "<question>"` | the pipeline with the version gate |
 | `.venv/bin/pinned-docs manifest <snapshot-dir> --docs-subdir <dir>` | page count, word count, content hash |
 | `.venv/bin/pinned-docs ask --lib <lib> "<question>"` | the full pipeline; writes `output/runs/*.json` and a `RUN_LOG.md` row |
-| `.venv/bin/pinned-docs ask --lib <owner/repo> "<question>"` | same, onboarding the library first if it is not registered (a bare name such as `django` is never guessed into a repo) |
+| `.venv/bin/pinned-docs ask --lib <owner/repo> "<question>"` | same, onboarding the library first if it is not registered (a bare name such as `django` is never guessed into a repo, and a documentation website with no repository behind it is refused) |
 | `.venv/bin/pinned-docs ask --lib <lib> --retry-k 0 "<question>"` | `--retry-k` defaults to 20: if the model refuses, it retries once showing that many passages (one extra model call per refusal); `0` turns it off; a retried answer is reported as such |
 | `.venv/bin/pinned-docs ask --lib <lib> --replay <file> "<question>"` | same, with recorded model replies (offline) |
 | `.venv/bin/pinned-docs ask --lib <lib> --run-code --allow-unsandboxed "<question>"` | also run the snippet; the last flag only when no OS sandbox exists |
@@ -66,7 +66,7 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `python3 scripts/ethics_gate.py --log` | privacy and honesty gate |
 | `python3 scripts/check_pair.py` | recipe/card/code drift check |
 
-**No stored script exists** for: documentation that is not text files in a git repo (docs generated from code such as rustdoc/Javadoc/typedoc, notebooks, websites; and the descriptions that Sphinx autodoc or mkdocstrings pull from source-code docstrings, which are not in the text); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
+**No stored script exists** for: documentation that is not text files in a git repo, including documentation websites on a custom domain with no Read the Docs project behind them (docs generated from code such as rustdoc/Javadoc/typedoc, notebooks, websites; and the descriptions that Sphinx autodoc or mkdocstrings pull from source-code docstrings, which are not in the text); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
 
 ## 5. Workflow
 1. Read section 2 in order.

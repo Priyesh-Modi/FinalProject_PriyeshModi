@@ -18,6 +18,7 @@ Every figure in this README is listed with its source record in [`docs/ATTESTATI
 - **Retrieval across 39 libraries** (509 model-written questions, key = a verbatim docs sentence): the passage a question came from is in the 6 the model is shown for 0.85 of questions (macro average), 0.855 on 13 held-out libraries, and 0.662 on the harder questions with less vocabulary overlap. So about 1 question in 7 can get a wrong "the docs don't say". Indexing the largest set (5684 chunks) takes under a second.
 - **A retrieval variant that looked better on the tuning libraries did not generalise** (held-out 0.830 vs 0.855, not significant even on tuning), so it was not adopted. My adoption rule was committed before the test.
 - **End to end on 4 libraries not tuned on** (django, fastify, mdbook, tornado; 40 questions fixed in advance): 29 answered, 8 of 8 traps refused. I read every answer: none contradicted the docs; 18 fully supported, 11 with a claim beyond its quote, and 3 wrong refusals where the docs do state the answer.
+- **You can give a link, not only `owner/repo`:** a GitHub repo or folder link (`github.com/o/r/tree/main/docs`) or a Read the Docs link (`attrs.readthedocs.io/en/25.1.0/`, which looks up the source repo and pins that version). A documentation website on a custom domain (such as `docs.celeryq.dev`) is refused with a reason, because a website has no release tags to pin to.
 - **`ask --lib owner/repo` onboards by itself** (and with `--project` pins the version your project uses); a bare name is never guessed into a repository; `--no-onboard` forbids downloads.
 - **Retrying a refusal with 20 passages is now the default**, adopted under a rule I committed before the test: on 80 fresh questions it turned 6 of 8 wrong refusals into answers (62 of 64 answerable questions answered, up from 56) and answered none of 16 traps. It costs one extra model call per refusal, and 16 traps is a small sample.
 - **A blind spot:** libraries documented with Sphinx autodoc or mkdocstrings keep their API descriptions in source docstrings, not in the text this tool reads; 14 of 41 registered libraries have that on 10%+ of their pages. `add` warns about it, and the benchmark above does not test such questions.
@@ -49,7 +50,7 @@ Needs Python 3.10+ and git.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
-**Tests** (no model, no network, no API key; 147 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
+**Tests** (no model, no network, no API key; 167 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
 .venv/bin/pytest -q
 python3 scripts/check_pair.py        # recipe, card and code agree
@@ -60,6 +61,7 @@ python3 scripts/ethics_gate.py       # privacy and honesty gate; exit 1 means st
 python3 scripts/fetch_snapshots.py --only pydantic                       # internet: pin and clone the docs of a registered library
 .venv/bin/pinned-docs add psf/requests                                   # internet: onboard ANY text-docs library (refuses with a reason if it cannot)
 .venv/bin/pinned-docs ask --lib pallets/werkzeug "..."                    # internet + claude: onboards it first if needed, then answers (retries a refusal with 20 passages)
+.venv/bin/pinned-docs add https://attrs.readthedocs.io/en/25.1.0/        # internet: a Read the Docs link (or a GitHub folder link) works too
 .venv/bin/pinned-docs versions ./my-project                              # offline: which versions your project uses vs the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic "What replaced the dict() method in Pydantic v2?"   # needs claude
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."    # stops if your version differs from the pinned docs
@@ -103,6 +105,7 @@ Each result gives the command and the record it came from; every number is in th
 - **Code check is opt-in, sandboxed, and says "ran", not "correct".** I rejected trusting a static filter after it failed 5 of 5 bypasses.
 - **`HISTORY.md` dropped as a question source.** It sits outside the `docs/` folder the agent searches, so those questions would be traps, not questions.
 - **Onboarding refuses instead of guessing.** A wrong docs folder or tag is worse than none, because answers would silently come from the wrong text. Rejected: always falling back to the repo's README or to the largest folder. Cost: libraries with docs elsewhere (express) are turned away.
+- **Links are translated, websites are not crawled.** GitHub and Read the Docs links resolve to a git repo and a release; any other site is refused. Rejected: scraping documentation sites, because quotes would no longer be tied to a version and the page can change under them.
 - **Refusal retry adopted, by rule.** Showing the model 20 passages after a refusal, tested on 80 fresh questions under a rule committed first, recovered 6 of 8 wrong refusals and answered none of 16 traps. Rejected: raising the default to 10 or 20 passages for every question (untested effect on answer quality, longer prompts everywhere).
 - **Retrieval variant not adopted.** I tried 7 changes and chose by tuning-library score, but committed an adoption rule requiring the held-out libraries to agree; they did not, so the plain BM25 stays. The number of passages shown (`--k`, default 6) is left alone because its effect on answers is untested.
 - **Scope:** quote checking on 25 libraries; answers read on 6 libraries (pydantic, flask, django, fastify, mdbook, tornado); retrieval measured on 39. Not claimed for the rest.
