@@ -149,6 +149,58 @@ def py_break_prompts():
     return f"{sum(n.values())} live prompts ({n['false_premise']} false-premise, {n['wrong_version']} wrong-version, {n['pressure']} pressure)"
 
 
+def py_onboarding():
+    rows = json.load(open(ROOT / "reports/onboarding_results_first_run.json")); c = Counter(r["outcome"] for r in rows)
+    return f"{len(rows)} candidates: {c['registered']} registered, {c['refused']} refused, {c['error']} error"
+
+
+def py_predictions():
+    c = Counter(re.findall(r"Prediction held: (\w+)", (ROOT / "PREDICTIONS.md").read_text()))
+    return f"{sum(c.values())} predictions: held yes={c['yes']}, no={c['no']}, partly={c['partly']}"
+
+
+def py_questions():
+    s = json.load(open(ROOT / "reports/question_gen.json"))
+    return f"{len(s)} libraries, {sum(x['kept'] for x in s)} questions"
+
+
+def py_speed():
+    libs = json.load(open(ROOT / "reports/retrieval_benchmark_baseline.json"))["libraries"]
+    big = max(libs, key=lambda l: l["chunks"])
+    ok_b, ok_q = big["build_s"] < 1.0, max(l["ms_per_query"] for l in libs) < 20
+    return f"largest corpus {big['lib']} {big['chunks']} chunks: index build {'under 1s' if ok_b else 'OVER 1s'}; slowest query {'under 20 ms' if ok_q else 'OVER 20 ms'}"
+
+
+def py_spot():
+    d = json.load(open(ROOT / "reports/spot_check/results.json")); c = Counter((r["item"]["kind"], r["result"]["status"]) for rr in d.values() for r in rr)
+    return f"{sum(c.values())} questions: answerable QUOTES_FOUND={c[('answerable', 'QUOTES_FOUND')]}, answerable REFUSED={c[('answerable', 'REFUSED')]}, trap REFUSED={c[('trap', 'REFUSED')]}"
+
+
+def py_spot_labels():
+    c = Counter(v["label"] for v in json.load(open(ROOT / "data/eval/spotcheck_labels.json"))["labels"].values())
+    return f"{c['SUPPORTED']} supported, {c['WEAK']} weak, {c['WRONG_REFUSAL']} wrong refusal"
+
+
+def py_spot_warn():
+    lab = json.load(open(ROOT / "data/eval/spotcheck_labels.json"))["labels"]
+    d = json.load(open(ROOT / "reports/spot_check/results.json")); rows = {r["item"]["id"]: r for rr in d.values() for r in rr}
+    def warned(r):
+        chk = r["result"]["attempts"][-1].get("check", {}).get("claims", []) if r["result"]["attempts"] else []
+        return any(k.get("warnings") for k in chk)
+    weak = [i for i, v in lab.items() if v["label"] == "WEAK"]; sup = [i for i, v in lab.items() if v["label"] == "SUPPORTED"]
+    return f"{sum(warned(rows[i]) for i in weak)} of {len(weak)} weak answers warned; {sum(warned(rows[i]) for i in sup)} of {len(sup)} supported answers warned"
+
+
+def py_hit1020():
+    a = json.load(open(ROOT / "reports/retrieval_benchmark_baseline.json"))["summary"]["all"]
+    return f"{a['macro_hit@10']} and {a['macro_hit@20']}"
+
+
+def py_paired():
+    t = json.load(open(ROOT / "data/benchmark_selection.json"))["tuning_result"]["paired_questions"]
+    return f"{t['newly_found']} / {t['newly_lost']}"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 

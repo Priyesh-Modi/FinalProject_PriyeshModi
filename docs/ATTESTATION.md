@@ -21,6 +21,13 @@ Labels: **record** (a file in the repo or lock file), **script-output** (compute
 | Eval answer keys (gold quotes, `must_contain_any`, trap terms) | **your-input** | written by me from the docs; gold quotes and trap terms audited against the docs by `validate_evalset.py` |
 | Eval keyword scores | script-output | `scoring.py` over my keys; crude (a keyword can pass a wrong answer or miss a right one) |
 | Hand-judged scores and evidence-problem labels | **your-input** | my reading of the answers; one labeller, not blind |
+| Onboarding decisions: tag, docs folder, file types, page and word counts | script-output (heuristic) | `onboard.py`; the choice of docs folder can be wrong (3 defects found in the first run); the output prints it so a human can check |
+| Version check: detected version, verdict (`MATCH`, `MINOR_DIFF`, `VERSION_MISMATCH`...) | script-output | `versions.py` reading the project's own dependency files; a range reveals what is allowed, not what is installed |
+| Benchmark questions (`data/eval/auto/`) | **model-inference** | written by `claude -p` from doc passages; filtered by script (key sentence verbatim, no copied wording) |
+| Benchmark key (the sentence that answers a question) | model-inference, existence checked | the sentence is verified verbatim in the docs; that it *answers* the question is the model's judgment, unchecked |
+| Retrieval hit rates across 39 libraries | script-output | `retrieval_benchmark.py`; measures "is the source passage surfaced", not answer quality |
+| Spot-check labels (supported / weak / wrong refusal) | **your-input** | my reading, labelled by Claude on the author's behalf, one labeller, not blind; the author should re-read them |
+| Predictions about onboarding and whether they held | your-input | made by Claude before the run, outcomes marked by Claude (`PREDICTIONS.md`) |
 | "Is the claim true in the world", "does the quote support the claim" | **missing** | the project has no way to know either |
 | The user's installed library version | **missing** | no version detection exists |
 | Model identity and version behind `claude -p default` | **missing** | recorded as the string "claude -p default"; the actual model was not pinned or captured |
@@ -66,7 +73,7 @@ Figures not in the ledger are not reported as results. If a figure appears in th
 Open items the gate reports as warnings, which are human decisions: the commit author identity is recorded in every commit and would be public; the attestation is unsigned.
 
 ## 4. Not covered
-Claims about the real world (are the docs themselves right?), whether any answer is correct, anything about libraries beyond Pydantic 2.14.1 and Flask 3.1.3 for answers (the quote checker was run on 25), model behaviour on other days, and the honesty of the author, which is what the signature is for.
+Claims about the real world (are the docs themselves right?), whether any answer is correct, answer quality beyond Pydantic, Flask and the four spot-checked libraries (django, fastify, mdbook, tornado); the quote checker was run on 25 libraries and retrieval measured on 39, model behaviour on other days, and the honesty of the author, which is what the signature is for.
 
 ## 5. Signature
 I have read the figures above, checked the labels, and take responsibility for what this repository reports.

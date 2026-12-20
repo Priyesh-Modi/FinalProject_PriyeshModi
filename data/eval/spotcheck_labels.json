@@ -1,0 +1,135 @@
+{
+ "labeller": "human reading by Claude on the author's behalf, 2026-12-20; one labeller, not blind; the author has not independently re-read these",
+ "standard": "SUPPORTED = every claim's content is in its own quote. WEAK = the answer matches the key but at least one claim states something its quote does not contain. WRONG_REFUSAL = refused although the docs state the answer. No answer contradicted the docs.",
+ "traps": "all 8 refused; correct",
+ "labels": {
+  "django-15": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "django-09": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "django-11": {
+   "label": "WEAK",
+   "note": "FETCH_PEERS name and 'controlling on-demand loading' are not in their quotes"
+  },
+  "django-04": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "django-05": {
+   "label": "WEAK",
+   "note": "'so writes to default appear on replica' is an inference beyond its quote"
+  },
+  "django-10": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "django-14": {
+   "label": "WEAK",
+   "note": "'header and HTML nonces match' is not in its quote"
+  },
+  "django-03": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "fastify-07": {
+   "label": "WEAK",
+   "note": "quote cut before 'to type: string'; json-schema-to-ts not in quote"
+  },
+  "fastify-11": {
+   "label": "WEAK",
+   "note": "'content-encoding' header name cut off the quote"
+  },
+  "fastify-09": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "fastify-05": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "fastify-01": {
+   "label": "WEAK",
+   "note": "'written in node' cut off the quote"
+  },
+  "fastify-12": {
+   "label": "WEAK",
+   "note": "'actual data size received' beyond the quote"
+  },
+  "fastify-10": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "fastify-04": {
+   "label": "WRONG_REFUSAL",
+   "note": "key chunk ranked 11th; the docs do state the answer"
+  },
+  "mdbook-14": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "mdbook-01": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "mdbook-05": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "mdbook-12": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "mdbook-08": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "mdbook-15": {
+   "label": "WRONG_REFUSAL",
+   "note": "key chunk ranked 51st; the docs do state the answer"
+  },
+  "mdbook-11": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "mdbook-02": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "tornado-01": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "tornado-05": {
+   "label": "WEAK",
+   "note": "'generic protocol implementations' beyond its quote"
+  },
+  "tornado-13": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "tornado-12": {
+   "label": "WEAK",
+   "note": "run_in_executor named in a claim whose quote lacks it"
+  },
+  "tornado-03": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "tornado-09": {
+   "label": "WEAK",
+   "note": "quotes cut off mid-sentence; claims beyond them"
+  },
+  "tornado-04": {
+   "label": "WEAK",
+   "note": "'unlike RequestHandler.redirect' beyond its quote"
+  },
+  "tornado-02": {
+   "label": "WRONG_REFUSAL",
+   "note": "key chunk ranked 8th; the docs do state the answer"
+  }
+ }
+}

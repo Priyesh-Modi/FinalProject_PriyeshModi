@@ -60,3 +60,8 @@
 | 2026-12-20T14:59:32 | `scripts/retrieval_benchmark.py --variant baseline` | 39 libraries; macro hit@6 all=0.85 tuning=0.848 held_out=0.855; `reports/retrieval_benchmark_baseline.md` |
 | 2026-12-20T15:02:06 | `scripts/retrieval_benchmark.py --variant baseline` | 39 libraries; macro hit@6 all=0.85 tuning=0.848 held_out=0.855; `reports/retrieval_benchmark_baseline.md` |
 | 2026-12-20T15:02:12 | `scripts/retrieval_benchmark.py --variant headings_prior_stem` | 39 libraries; macro hit@6 all=0.853 tuning=0.865 held_out=0.83; `reports/retrieval_benchmark_headings_prior_stem.md` |
+| 2026-12-20T15:03:37 | `scripts/spot_check.py run` | 40 questions on 4 libraries; statuses {'QUOTES_FOUND': 29, 'REFUSED': 11}; `reports/spot_check/` |
+| 2026-12-20 (afternoon) | `scripts/retrieval_benchmark.py --variant <v> --tuning-only` for 8 variants (retrospective: run with logging switched off while choosing a variant; then re-run once under fair scoring) | macro hit@6 on tuning libraries: baseline 0.848 ... headings_prior_stem 0.865; `reports/retrieval_benchmark_*_tuning_only.json` |
+| 2026-12-20 (afternoon) | `scripts/validate_evalset.py` on the 4 trap files of the spot check (retrospective; logging off) | 3 clean; 1 violation (fastify trap "CACHES" is in the docs), replaced and re-checked clean |
+| 2026-12-20T15:08:54 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 107 checks |
+| 2026-12-20T15:09:01 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |

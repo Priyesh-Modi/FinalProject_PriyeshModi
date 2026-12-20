@@ -55,6 +55,10 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `.venv/bin/pinned-docs check-quotes <answer.json> --snapshot <dir> --docs-subdir <dir>` | quote check on a saved answer |
 | `python3 scripts/validate_evalset.py <eval.jsonl> <snapshot-dir>` | audits an eval set's answer key against the docs |
 | `python3 scripts/run_eval.py --lib <lib> --eval <eval.jsonl> --mode both` | runs agent and plain-model baseline |
+| `python3 scripts/onboard_batch.py` | runs `add` on the candidates in `data/onboarding_candidates.json` and records outcomes against predictions |
+| `python3 scripts/gen_questions.py --n 15` | model-written retrieval questions for every registered library (key = verbatim docs sentence) |
+| `.venv/bin/python scripts/retrieval_benchmark.py --variant <name>` | model-free retrieval benchmark across libraries; `--tuning-only` while choosing a variant |
+| `.venv/bin/python scripts/spot_check.py run` | the end-to-end spot check on django, fastify, mdbook and tornado |
 | `python3 scripts/ethics_gate.py --log` | privacy and honesty gate |
 | `python3 scripts/check_pair.py` | recipe/card/code drift check |
 

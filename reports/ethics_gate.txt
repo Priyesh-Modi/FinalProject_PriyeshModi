@@ -1,5 +1,5 @@
 == PRIVACY gate
-  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 140 files
+  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 229 files
   [PASS] no secret-shaped strings
   [PASS] no home-directory or scratch paths
   [PASS] no credential files, snapshots, venvs or generated output in scope
@@ -8,9 +8,9 @@
   [PASS] code never reads an API key
   [PASS] no transcript-like file names
   [WARN] working tree: nothing staged or untracked outside .gitignore beyond this commit
-         untracked=['LICENSE', 'docs/HONEST_RUN.md', 'reports/honest_run_terminal.txt', 'reports/plausibility_audit.txt'] staged=[]
+         untracked=['data/eval/spotcheck_labels.json', 'docs/LIBRARY_AGNOSTIC.md', 'reports/spot_check.stdout.txt', 'reports/spot_check/django.md'] staged=[]
   [WARN] commit author identities (HUMAN DECISION: public repos show these)
-         Priyesh-Modi <modi.priyes@northeastern.edu> x17
+         Priyesh-Modi <modi.priyes@northeastern.edu> x26
 == HONESTY gate
   [PASS] ledger N01 [script-output] Pydantic v2.14.1 snapshot: pages  -> 91  (source: reports/mutation/pydantic-seed7.json)
   [PASS] ledger N02 [script-output] Pydantic v2.14.1 snapshot: words  -> 82272  (source: reports/mutation/pydantic-seed7.json)
@@ -36,8 +36,8 @@
   [PASS] ledger N16 [script-output] Overlap warning at 0.15: real claims flagged  -> 7/127  (source: reports/break/4c_relevance_overlap.txt)
   [PASS] ledger N17 [script-output] Overlap warning at 0.15: same-page mismatches caught  -> 94/122  (source: reports/break/4d_relevance_hard_case.txt)
   [PASS] ledger N18 [script-output] Break attempt 1: guard bypasses and sandbox outcome  -> 5 of 5 passed the guard and ran before; 5 of 5 leaked nothing after the sandbox; canary file written after sandbox: no  (source: reports/break/1_guard_bypass.txt)
-  [PASS] ledger N19 [script-output] Test suite size  -> 94 tests collected  (source: pytest --collect-only)
-  [PASS]   doc states ledger N19  -> README.md must contain '94 tests'
+  [PASS] ledger N19 [script-output] Test suite size  -> 130 tests collected  (source: pytest --collect-only)
+  [PASS]   doc states ledger N19  -> README.md must contain '130 tests'
   [PASS] ledger H01 [human-judgment] Claims with a real evidence problem (my reading of flagged claims)  -> 19 claims with a real evidence problem  (source: data/eval/anchor_labels.json)
   [PASS] ledger H02 [human-judgment] Dev set, agent, hand-judged  -> 29/31  (source: FRICTIONAL.md)
   [PASS] ledger H03 [human-judgment] Dev set, plain model, hand-judged (A18 wrong)  -> 30/31  (source: FRICTIONAL.md)
@@ -49,6 +49,36 @@
   [PASS]   doc states ledger N20  -> docs/HONEST_RUN.md must contain '13 hostile prompts'
   [PASS] ledger H07 [human-judgment] Flask: verified answers with at least one claim its quote does not fully back  -> 8 of 16  (source: FRICTIONAL.md)
   [PASS]   doc states ledger H07  -> README.md must contain '8 of 16'
+  [PASS] ledger L01 [script-output] Onboarding of 17 unseen libraries, first run (before fixes)  -> 17 candidates: 14 registered, 3 refused, 0 error  (source: reports/onboarding_results_first_run.json)
+  [PASS]   doc states ledger L01  -> README.md must contain '14 of 17'
+  [PASS] ledger L02 [human-judgment] Onboarding predictions I made in advance, and whether they held  -> 17 predictions: held yes=13, no=3, partly=1  (source: PREDICTIONS.md)
+  [PASS]   doc states ledger L02  -> docs/LIBRARY_AGNOSTIC.md must contain '13 held'
+  [PASS] ledger L03 [script-output] Model-written retrieval questions kept  -> 39 libraries, 509 questions  (source: reports/question_gen.json)
+  [PASS]   doc states ledger L03  -> README.md must contain '509 model-written questions'
+  [PASS] ledger L04 [script-output] Retrieval: macro hit@6, all 39 libraries (baseline)  -> 0.85  (source: reports/retrieval_benchmark_baseline.json)
+  [PASS]   doc states ledger L04  -> README.md must contain '0.85'
+  [PASS] ledger L05 [script-output] Retrieval: macro hit@6, 13 held-out libraries (baseline)  -> 0.855  (source: reports/retrieval_benchmark_baseline.json)
+  [PASS]   doc states ledger L05  -> README.md must contain '0.855'
+  [PASS] ledger L06 [script-output] Retrieval: hit@6 on low-overlap (harder) questions, all libraries  -> 0.662  (source: reports/retrieval_benchmark_baseline.json)
+  [PASS]   doc states ledger L06  -> README.md must contain '0.662'
+  [PASS] ledger L07 [script-output] Retrieval: macro hit@10 and hit@20, all libraries (baseline)  -> 0.896 and 0.937  (source: reports/retrieval_benchmark_baseline.json)
+  [PASS]   doc states ledger L07  -> docs/LIBRARY_AGNOSTIC.md must contain '0.896'
+  [PASS] ledger L08 [script-output] Retrieval variant chosen on tuning libraries: held-out macro hit@6  -> 0.83  (source: reports/retrieval_benchmark_headings_prior_stem.json)
+  [PASS]   doc states ledger L08  -> README.md must contain '0.830'
+  [PASS] ledger L09 [script-output] Retrieval variant chosen on tuning libraries: held-out low-overlap hit@6  -> 0.585  (source: reports/retrieval_benchmark_headings_prior_stem.json)
+  [PASS]   doc states ledger L09  -> docs/LIBRARY_AGNOSTIC.md must contain '0.585'
+  [PASS] ledger L10 [script-output] Chosen variant vs baseline on tuning questions: newly found / newly lost  -> 20 / 13  (source: data/benchmark_selection.json)
+  [PASS]   doc states ledger L10  -> docs/LIBRARY_AGNOSTIC.md must contain '20 newly found'
+  [PASS] ledger L11 [script-output] Index build and query speed on the largest corpus  -> largest corpus django 5684 chunks: index build under 1s; slowest query under 20 ms  (source: reports/retrieval_benchmark_baseline.json)
+  [PASS]   doc states ledger L11  -> docs/LIBRARY_AGNOSTIC.md must contain '5684'
+  [PASS] ledger L12 [script-output] Spot check on 4 unseen libraries: agent statuses  -> 40 questions: answerable QUOTES_FOUND=29, answerable REFUSED=3, trap REFUSED=8  (source: reports/spot_check/results.json)
+  [PASS]   doc states ledger L12  -> README.md must contain '29 answered'
+  [PASS] ledger L13 [human-judgment] Spot check: my reading of the 32 answerable answers  -> 18 supported, 11 weak, 3 wrong refusal  (source: data/eval/spotcheck_labels.json)
+  [PASS]   doc states ledger L13  -> README.md must contain '18 fully supported'
+  [PASS]   doc states ledger L13  -> README.md must contain '11 with a claim beyond its quote'
+  [PASS]   doc states ledger L13  -> README.md must contain '3 wrong refusals'
+  [PASS] ledger L14 [script-output] Spot check: how often warnings fired on weak vs supported answers  -> 7 of 11 weak answers warned; 4 of 18 supported answers warned  (source: reports/spot_check/results.json + data/eval/spotcheck_labels.json)
+  [PASS]   doc states ledger L14  -> docs/LIBRARY_AGNOSTIC.md must contain '7 of 11'
   [PASS] current docs never call an answer VERIFIED without the QUOTES_FOUND caveat
   [PASS] pair: recipe section 'Executive summary'
   [PASS] pair: recipe section 'Required reads'
@@ -66,7 +96,7 @@
   [PASS] pair: card section 'Annotated commands'
   [PASS] pair: card section 'What it produces'
   [PASS] pair: card section 'Failure modes'
-  [PASS] pair: every phase gate has a failure path  -> 6 gates, 6 failure paths
+  [PASS] pair: every phase gate has a failure path  -> 7 gates, 7 failure paths
   [PASS] pair: every status the code emits appears in the recipe  -> missing: 
   [PASS] pair: every status the code emits appears in the card  -> missing: 
   [PASS] pair: user-facing CLI flags appear in the recipe  -> missing: 
@@ -74,11 +104,11 @@
   [PASS] pair: user-facing CLI flags appear in the card  -> missing: 
   [PASS] pair: CLI subcommands appear in the card  -> missing: 
   [PASS] pair: every script path named in the pair exists
-  [PASS] pair: card has >= 4 named failure modes  -> 6: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'Code runs outside the sandbox']
+  [PASS] pair: card has >= 4 named failure modes  -> 7: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'Onboarding registers the wrong docs', 'Code runs outside the sandbox']
   [PASS] pair: card names 'drift' and 'contract-violation'
   [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: ['recipes/pinned-docs-ask.card.md', 'recipes/pinned-docs-ask.md']
   [PASS] attestation exists and is not signed by this tool
   [WARN] attestation signed by a human
          UNSIGNED: the human author must sign docs/ATTESTATION.md
 
-77 checks: 74 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)
+107 checks: 104 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)

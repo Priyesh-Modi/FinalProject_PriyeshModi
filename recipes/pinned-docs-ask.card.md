@@ -15,7 +15,7 @@ Answer a coding question about one library, pinned to one version, from that ver
 - That a claim does not **contradict** its quote (negation is invisible to text matching; proven in `docs/BREAK_ATTEMPT.md`).
 - That a `REFUSED` answer is right: the docs may cover the question and retrieval may have missed it (2 cases found).
 - That your installed version matches the pinned one, **unless** you pass `--project`: it then reads your dependency files (requirements, pyproject, lockfiles, package.json, go.mod, Cargo, Gemfile.lock) and stops on a real mismatch. A range such as `>=2,<3` says only that the pinned version is allowed, not what you have installed.
-- That a library's docs are readable: onboarding works for text docs (.md .mdx .rst .txt) in a git repo; it refuses AsciiDoc, notebooks and docs generated from code.
+- That onboarding chose the right docs folder and tag: it is a heuristic, checked on 17 unseen libraries (14 registered, 3 refused, and three defects of its own found and fixed). It refuses AsciiDoc, notebooks and docs generated from code.
 - That a snippet that ran is correct, or that the model's claim is true in the world: it only compares against the docs.
 
 ## Dependencies
@@ -52,13 +52,16 @@ The instructions, this card, the code and the docs fall out of step. It has happ
 The model breaks the reply contract: non-JSON, a refusal with claims, a claim stretching past its quote, or, after a rejected fabricated quote, the same false claim with a real unrelated quote ("laundering"; reproduced in `docs/BREAK_ATTEMPT.md`). **Catch:** G2/G3 reject malformed or unfound quotes after one retry; the overlap and name warnings flag the rest, but only 77% of same-page laundering.
 
 ### FM3. Retrieval miss that looks like honesty
-The right passage is not among the 6 chunks, the model refuses truthfully about what it saw, and the answer is wrong. Seen on Pydantic A19 (rank 7) and Flask F02 (rank 8). **Catch:** none automatic; compare a `REFUSED` against the docs yourself.
+The right passage is not among the 6 chunks, the model refuses truthfully about what it saw, and the answer is wrong. Measured across 39 libraries: the source passage is outside the top 6 for about 15% of questions, and about 34% of the harder, less-worded-alike ones; in the end-to-end spot check 3 of 32 answerable questions were wrongly refused (key passage ranked 8th, 11th and 51st). **Catch:** none automatic; compare a `REFUSED` against the docs yourself, or retry with `--k 10`.
 
 ### FM4. A real quote that says the opposite
 The checker passes "iterables of pairs still pass validation" next to a quote saying they no longer do. The live model never did this in 5 tries, but nothing prevents it. **Catch:** read the quotes.
 
 ### FM5. Wrong version, silently
 You are on a different release than the pinned docs and the tool does not know. **Catch:** pass `--project DIR` and the version gate compares your dependency files with the pinned docs (and tells you the `add` command to pin your version). Without `--project` the CLI prints "version not checked". A declared range (`>=2,<3`) cannot reveal your installed version, and lockfile formats it does not read (yarn, pnpm, Maven, Gradle) are invisible.
+
+### FM7. Onboarding registers the wrong docs
+`pinned-docs add` finds the docs folder and tag by heuristics. Found by reading the first run on 17 unseen libraries: a stale tag from an old naming scheme (svelte `v3` vs `svelte@5`), translated copies counted as pages (axios), and a sub-folder chosen over its siblings. All fixed, but another layout can fool it. **Catch:** it prints the folder, file types, counts and tag it chose and why; check them. It refuses (registers nothing) when the docs are missing, too small, or in an unsupported format.
 
 ### FM6. Code runs outside the sandbox
 Model-written code runs as you if no OS sandbox exists and you pass `--allow-unsandboxed`; the static guard failed 5 of 5 bypass attempts. **Catch:** the default refuses to run unsandboxed.

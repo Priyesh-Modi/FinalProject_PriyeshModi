@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "94 tests collected",
+   "expected": "130 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "94 tests"
+     "text": "130 tests"
     }
    ]
   },
@@ -413,6 +413,257 @@
     {
      "file": "README.md",
      "text": "8 of 16"
+    }
+   ]
+  },
+  {
+   "id": "L01",
+   "statement": "Onboarding of 17 unseen libraries, first run (before fixes)",
+   "expected": "17 candidates: 14 registered, 3 refused, 0 error",
+   "kind": "script-output",
+   "source": "reports/onboarding_results_first_run.json",
+   "extract": {
+    "type": "py",
+    "fn": "onboarding"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "14 of 17"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "statement": "Onboarding predictions I made in advance, and whether they held",
+   "expected": "17 predictions: held yes=13, no=3, partly=1",
+   "kind": "human-judgment",
+   "source": "PREDICTIONS.md",
+   "extract": {
+    "type": "py",
+    "fn": "predictions"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "13 held"
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "statement": "Model-written retrieval questions kept",
+   "expected": "39 libraries, 509 questions",
+   "kind": "script-output",
+   "source": "reports/question_gen.json",
+   "extract": {
+    "type": "py",
+    "fn": "questions"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "509 model-written questions"
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "statement": "Retrieval: macro hit@6, all 39 libraries (baseline)",
+   "expected": "0.85",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_baseline.json",
+    "path": "summary.all.macro_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.85"
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "statement": "Retrieval: macro hit@6, 13 held-out libraries (baseline)",
+   "expected": "0.855",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_baseline.json",
+    "path": "summary.held_out.macro_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.855"
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "statement": "Retrieval: hit@6 on low-overlap (harder) questions, all libraries",
+   "expected": "0.662",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_baseline.json",
+    "path": "summary.all.low_overlap_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.662"
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "statement": "Retrieval: macro hit@10 and hit@20, all libraries (baseline)",
+   "expected": "0.896 and 0.937",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "py",
+    "fn": "hit1020"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0.896"
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "statement": "Retrieval variant chosen on tuning libraries: held-out macro hit@6",
+   "expected": "0.83",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_headings_prior_stem.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_headings_prior_stem.json",
+    "path": "summary.held_out.macro_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.830"
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "statement": "Retrieval variant chosen on tuning libraries: held-out low-overlap hit@6",
+   "expected": "0.585",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_headings_prior_stem.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_headings_prior_stem.json",
+    "path": "summary.held_out.low_overlap_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0.585"
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "statement": "Chosen variant vs baseline on tuning questions: newly found / newly lost",
+   "expected": "20 / 13",
+   "kind": "script-output",
+   "source": "data/benchmark_selection.json",
+   "extract": {
+    "type": "py",
+    "fn": "paired"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "20 newly found"
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "statement": "Index build and query speed on the largest corpus",
+   "expected": "largest corpus django 5684 chunks: index build under 1s; slowest query under 20 ms",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "py",
+    "fn": "speed"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5684"
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "statement": "Spot check on 4 unseen libraries: agent statuses",
+   "expected": "40 questions: answerable QUOTES_FOUND=29, answerable REFUSED=3, trap REFUSED=8",
+   "kind": "script-output",
+   "source": "reports/spot_check/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "spot"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "29 answered"
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "statement": "Spot check: my reading of the 32 answerable answers",
+   "expected": "18 supported, 11 weak, 3 wrong refusal",
+   "kind": "human-judgment",
+   "source": "data/eval/spotcheck_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "spot_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "18 fully supported"
+    },
+    {
+     "file": "README.md",
+     "text": "11 with a claim beyond its quote"
+    },
+    {
+     "file": "README.md",
+     "text": "3 wrong refusals"
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "statement": "Spot check: how often warnings fired on weak vs supported answers",
+   "expected": "7 of 11 weak answers warned; 4 of 18 supported answers warned",
+   "kind": "script-output",
+   "source": "reports/spot_check/results.json + data/eval/spotcheck_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "spot_warn"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "7 of 11"
     }
    ]
   }
