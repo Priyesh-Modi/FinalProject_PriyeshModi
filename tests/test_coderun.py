@@ -178,3 +178,12 @@ def test_require_mode_refuses_when_no_sandbox_is_available(monkeypatch):
 def test_pydantic_known_answers_still_hold_inside_the_sandbox(pyd):
     code = "from pydantic import BaseModel\nclass M(BaseModel):\n    x: int\nprint(M(x=1).model_dump())"
     r = run_snippet(code, pyd, sandbox="require"); assert r["status"] == "CODE_OK" and r["sandboxed"]
+
+
+def test_the_cli_line_always_says_whether_the_snippet_ran_in_the_sandbox():
+    from pinned_docs.cli import code_status_line
+    ok = {"status": "CODE_OK", "detail": "exited 0", "ran_against": "pydantic==2.14.1"}
+    assert "inside the OS sandbox" in code_status_line({**ok, "sandboxed": True})
+    assert "NOT sandboxed" in code_status_line({**ok, "sandboxed": False})
+    assert "NOT sandboxed" in code_status_line(ok)                    # unknown counts as not sandboxed: never claim safety by default
+    assert code_status_line(None).startswith("NOT run-checked")

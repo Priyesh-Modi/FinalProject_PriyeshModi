@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "167 tests collected",
+   "expected": "169 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "167 tests"
+     "text": "169 tests"
     }
    ]
   },

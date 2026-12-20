@@ -141,3 +141,10 @@ def test_second_pass_refuses_to_run_with_retry_off_instead_of_silently_finding_n
     import pytest
     with pytest.raises(ValueError, match="refusal_retry_k"):
         agent(Script()).second_pass("anything at all here")
+
+
+def test_cli_note_says_what_the_retry_did_when_it_did_not_help():
+    from pinned_docs.cli import second_pass_note
+    assert second_pass_note({"status": "REFUSED"}) == ""
+    assert "also refused" in second_pass_note({"second_pass": {"k": 20, "status": "REFUSED"}})
+    assert "could not be verified" in second_pass_note({"second_pass": {"k": 20, "status": "REJECTED"}})

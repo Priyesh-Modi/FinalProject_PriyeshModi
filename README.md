@@ -50,7 +50,7 @@ Needs Python 3.10+ and git.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
-**Tests** (no model, no network, no API key; 167 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
+**Tests** (no model, no network, no API key; 169 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
 .venv/bin/pytest -q
 python3 scripts/check_pair.py        # recipe, card and code agree

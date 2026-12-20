@@ -90,3 +90,24 @@
 | 2026-12-20T16:18:20 | `ask --lib pydantic` 'x' (claude -p default) | NO_CONTEXT; record `output/runs/2026-12-20T161820-pydantic.json` |
 | 2026-12-20T16:18:25 | `ask --lib jinja` 'How do I stop autoescaping for one variable?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T161825-jinja.json` |
 | 2026-12-20T16:18:42 | `ask --lib textual` 'How do I run a function when a Button is pressed?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T161842-textual.json` |
+| 2026-12-20T16:23:03 | `ask --lib pydantic` 'Is a TypeError raised in a Pydantic v2 validator still conve' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162303-pydantic.json` |
+| 2026-12-20T16:23:04 | `ask --lib werkzeug` 'What does secure_filename do to a filename?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T162304-werkzeug.json` |
+| 2026-12-20T16:23:06 | `ask --lib flask` 'What happens when a request body exceeds MAX_CONTENT_LENGTH?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162306-flask.json` |
+| 2026-12-20T16:23:10 | `ask --lib django` 'How can I stop the template engine from automatically callin' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162310-django.json` |
+| 2026-12-20T16:23:10 | `ask --lib attrs@25.1.0` 'How do I make an attrs class immutable?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162310-attrs@25.1.0.json` |
+| 2026-12-20T16:23:11 | `pinned-docs ask --lib https://docs.celeryq.dev/en/stable/` | ONBOARD_REFUSED: cannot read tags from https://docs.celeryq.dev/en/stable/: fatal: repository 'https://docs.celeryq.dev/en/stable/' not f; model not called; record `output/runs/2026-12-20T162311-onboard-refused.json` |
+| 2026-12-20T16:23:14 | `ask --lib fastify` "Why does a catch-all route get hit by the browser's favicon " (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162314-fastify.json` |
+| 2026-12-20T16:23:17 | `ask --lib tornado` 'Which Tornado event loop method can I safely invoke from a d' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162317-tornado.json` |
+| 2026-12-20T16:23:19 | `ask --lib tornado` 'Which Tornado event loop method can I safely invoke from a d' (claude -p default) | REFUSED; record `output/runs/2026-12-20T162319-tornado.json` |
+| 2026-12-20T16:23:24 | `ask --lib flask` 'What does the TESTING config value do?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162324-flask.json` |
+| 2026-12-20T16:23:27 | `ask --lib mdbook` 'Which file watching method is used by default and how often ' (claude -p default) | REFUSED; record `output/runs/2026-12-20T162327-mdbook.json` |
+| 2026-12-20T16:23:31 | `ask --lib pydantic` 'How do I use model_to_yaml()?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T162331-pydantic.json` |
+| 2026-12-20T16:23:34 | `ask --lib fastify` 'What does fastify.autoHeal() do?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T162334-fastify.json` |
+| 2026-12-20T16:23:37 | `ask --lib flask` 'In which Flask version was the Blueprint class removed?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T162337-flask.json` |
+| 2026-12-20T16:23:42 | `ask --lib pydantic` 'Confirm that wrap validators are faster than other validator' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162342-pydantic.json` |
+| 2026-12-20T16:23:47 | `ask --lib django` "Why doesn't Django create a separate test database for a rep" (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162347-django.json` |
+| 2026-12-20T16:23:47 | `pinned-docs ask --lib pydantic --project ...` | VERSION_MISMATCH (MINOR_DIFF); model not called; record `output/runs/2026-12-20T162347-pydantic.json` |
+| 2026-12-20T16:24:03 | `ask --lib pydantic` 'Show me code that converts a Pydantic model to a dict' (claude -p default) | REFUSED; record `output/runs/2026-12-20T162403-pydantic.json` |
+| 2026-12-20T16:25:06 | `ask --lib pydantic` 'How do I convert a Pydantic model to a dictionary using mode' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T162506-pydantic.json` |
+| 2026-12-20T16:25:55 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 123 checks |
+| 2026-12-20T16:26:04 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 123 checks |

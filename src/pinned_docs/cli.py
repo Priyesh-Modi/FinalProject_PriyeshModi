@@ -63,6 +63,26 @@ def _add(a) -> int:
     return 0
 
 
+def code_status_line(cc: dict | None) -> str:
+    """One line saying what happened to the snippet, including WHETHER IT RAN IN THE OS SANDBOX."""
+    if not cc: return "NOT run-checked; use --run-code"
+    box = "inside the OS sandbox" if cc.get("sandboxed") else "NOT sandboxed (only the static guard applied)"
+    return (f"{cc['status']}: {cc['detail']}; ran against {cc.get('ran_against', '-')}, {box}. "
+            "This shows it ran, not that it is correct")
+
+
+def second_pass_note(res: dict) -> str:
+    """What the automatic retry with more passages did, when it was tried and did not produce an answer."""
+    sp = res.get("second_pass")
+    if not sp: return ""
+    k = sp["k"]
+    if sp["status"] == "REFUSED": return f"(a retry with {k} passages also refused)"
+    if sp["status"] == "REJECTED":
+        return (f"(a retry with {k} passages produced an answer whose quotes could not be verified on the cited pages, so it was withheld; "
+                "try naming the specific method, option or term you expect, which helps the search)")
+    return f"(a retry with {k} passages ended with status {sp['status']})"
+
+
 def code_check(lib: dict, code: str, root, runner=None, sandbox: str = "require") -> dict:
     """Run a snippet against the pinned version, or say plainly why it was not run."""
     from .coderun import pip_spec, run_snippet, venv_python
@@ -154,10 +174,11 @@ def _ask(a) -> int:
                 for w in k.get("warnings", []): print(f"    WARNING: {w}")
             if ans.get("code"):
                 cc = res.get("code_check")
-                print("\ncode (" + (f"{cc['status']}: {cc['detail']}; ran against {cc.get('ran_against', '-')}. "
-                      "This shows it ran, not that it is correct" if cc else "NOT run-checked; use --run-code") + "):\n" + ans["code"])
+                print("\ncode (" + code_status_line(cc) + "):\n" + ans["code"])
                 if cc and cc.get("stdout"): print("output:\n" + cc["stdout"].rstrip())
-        elif res["status"] == "REFUSED": print(ans["refusal"])
+        elif res["status"] == "REFUSED":
+            print(ans["refusal"])
+            if second_pass_note(res): print(second_pass_note(res))
         elif res["status"] == "REJECTED":
             print("The model's answer failed the quote check twice, so it is not shown as an answer:")
             for x in res["attempts"][-1]["failures"]: print(" -", x)
