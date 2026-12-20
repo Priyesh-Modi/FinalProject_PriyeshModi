@@ -66,3 +66,5 @@
 | 2026-12-20T15:08:54 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 107 checks |
 | 2026-12-20T15:09:01 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |
 | 2026-12-20T15:09:21 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 109 checks |
+| 2026-12-20T15:21:12 | `pinned-docs add spring-projects/spring-boot` | registered spring-boot v4.2.1: 191 pages, docs=documentation ['.adoc'] |
+| 2026-12-20T15:21:38 | `scripts/gen_questions.py --n 15 --only spring-boot --workers 1` | 1 libraries; 15 questions kept; `data/eval/auto/` |

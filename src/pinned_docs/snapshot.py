@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 
-DOC_SUFFIXES = (".md", ".mdx", ".rst")  # .ipynb and generated API pages are NOT read
+DOC_SUFFIXES = (".md", ".mdx", ".rst", ".adoc", ".asciidoc")  # .ipynb and docs generated from code are NOT read
 
 
 class SnapshotError(Exception):

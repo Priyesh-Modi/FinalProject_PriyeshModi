@@ -19,7 +19,7 @@ from pinned_docs.runlog import log_run
 from pinned_docs.snapshot import load_snapshot
 
 SKIP_PAGE = re.compile(r"(?i)(change|history|release|whats?[-_]?new|news|licen[cs]e|credit|author|contribut|upgrade[-_]notes)")
-CODEY = re.compile(r"^\s*(\.\. |```|\||>>>|\$ |#|<|{|\[|import |from )")
+CODEY = re.compile(r"^\s*(\.\. |```|\||>>>|\$ |#|<|{|\[|import |from |include::|image::|----|====|\.\.\.\.|:[\w-]+:)")
 STOP = set("the a an and or of to in on for with by is are was were be been this that these those it its as at from not no can will would should may might also than then there their they them have has had does do did which when where what how into over under more most such only both each other any all one two use used using see you your i we".split())
 PROMPT = """You write test questions for a documentation search system.
 Below are {n} passages from the documentation of the software library "{lib}" (version {tag}). For EACH passage write ONE question that a developer who has not seen the passage might type into a search box, and whose answer is stated in that passage.

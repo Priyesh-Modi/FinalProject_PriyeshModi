@@ -91,9 +91,15 @@ def test_too_small_docs_are_refused_and_not_registered(tmp_path):
     assert not (root / "data/libraries.json").exists() and not (root / "data/snapshots/repo").exists()
 
 
-def test_unsupported_asciidoc_only_docs_are_refused(tmp_path):
+def test_asciidoc_docs_are_now_supported(tmp_path):
     repo = make_repo(tmp_path, pages("docs", 8, ".adoc"))
-    with pytest.raises(OnboardError, match="no docs folder found"): onboard(str(repo), root_of(tmp_path), use_pypi=False)   # fewer than 10: generic reason
+    r = onboard(str(repo), root_of(tmp_path), use_pypi=False)
+    assert r["suffixes"] == [".adoc"] and r["manifest"]["pages"] == 8
+
+
+def test_notebook_only_docs_are_still_refused(tmp_path):
+    repo = make_repo(tmp_path, pages("docs", 8, ".ipynb"))
+    with pytest.raises(OnboardError, match="no docs folder found"): onboard(str(repo), root_of(tmp_path), use_pypi=False)    # fewer than 10: generic reason
 
 
 def test_tag_choice_ignores_other_packages_tags():
@@ -143,9 +149,9 @@ def test_never_narrows_the_docs_to_a_tutorial_folder():
     assert choose_docs(files)["docs"] == "site/content"
 
 
-def test_asciidoc_docs_are_refused_with_the_true_reason(tmp_path):
-    files = list(pages("documentation/docs", 15, ".adoc")) + ["documentation/docs/stray.md"]
-    with pytest.raises(OnboardError, match=r"\.adoc.*not supported yet"): choose_docs(files)
+def test_notebook_dominated_docs_are_refused_with_the_true_reason(tmp_path):
+    files = list(pages("documentation/docs", 15, ".ipynb")) + ["documentation/docs/stray.md"]
+    with pytest.raises(OnboardError, match=r"\.ipynb.*not supported yet"): choose_docs(files)
 
 
 def test_explicit_docs_path_skips_detection(tmp_path):

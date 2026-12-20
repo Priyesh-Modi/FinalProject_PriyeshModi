@@ -31,7 +31,7 @@ SKIP_FILES = {"changelog", "changes", "history", "news", "license", "licence", "
 LANG = re.compile(r"^[a-z]{2}([-_][A-Za-z]{2,4})?$")
 MIN_PAGES, MIN_WORDS = 5, 5000
 PERIPHERAL = {"tutorial", "tutorials", "examples", "example", "blog", "playground", "demo", "demos", "community", "showcase", "faq"}
-UNSUPPORTED = {".adoc", ".asciidoc", ".ipynb", ".org", ".textile"}
+UNSUPPORTED = {".ipynb", ".org", ".textile"}
 
 
 class OnboardError(Exception):

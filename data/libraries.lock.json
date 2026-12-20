@@ -734,6 +734,26 @@
         "words": 59899,
         "content_sha256": "12a67c8f6af64464c235f5936c2f14349911efe901064d1a4a88a306dd7c2851"
       }
+    },
+    {
+      "name": "spring-boot",
+      "repo": "spring-projects/spring-boot",
+      "docs": "documentation",
+      "tag": "v4.2.1",
+      "suffixes": [
+        ".adoc"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "spring-boot",
+        "git_commit": "7d86639408f0a37eeb3fddb484b2dc393626a5c9",
+        "git_tags_at_commit": [
+          "v4.2.1"
+        ],
+        "pages": 191,
+        "words": 144828,
+        "content_sha256": "919f867fd52c2b28ed6c7ab13054a5c725f7dacbd8fce79c8b9f2d1c155c20c6"
+      }
     }
   ]
 }

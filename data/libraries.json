@@ -266,6 +266,15 @@
    "suffixes": [
     ".md"
    ]
+  },
+  {
+   "name": "spring-boot",
+   "repo": "spring-projects/spring-boot",
+   "docs": "documentation",
+   "tag": "v4.2.1",
+   "suffixes": [
+    ".adoc"
+   ]
   }
  ]
 }
