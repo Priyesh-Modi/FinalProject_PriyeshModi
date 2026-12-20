@@ -61,7 +61,17 @@ A plain model was about as accurate as the agent here. This does **not** show th
 
 Again the plain model was at least as accurate. **"VERIFIED" means every quote exists on the cited page. It does not mean each claim is supported by its quote.** Dev-set numbers above used the earlier quote rule/prompt.
 
+### Second library: Flask 3.1.3 (23 questions, committed before running, run once, code frozen at `4673b27`)
+
+| | Keyword score | After my read of the answers |
+|---|---|---|
+| Agent | 22/23 | 22/23 (F02: retrieval missed the config entry, so a wrong refusal) |
+| Plain model | 19/23 | 23/23 (the 4 "fails" were scorer misses) |
+
+The plain model has matched or beaten the agent on all three question sets. Across the 42 claims, I found 8 whose quote does not fully back them. The claim-vs-quote warnings flagged 13 claims and caught 4 of those 8 (they missed 4), so **recall was 50% on this clean set**; 9 of the 13 flags were fine in substance. In 8 of 16 verified answers, at least one claim was not fully backed by its quote.
+
 ### Claim-vs-quote warnings
+(Pydantic numbers below are from the set the check was designed on and are optimistic; see the Flask numbers above.)
 `src/pinned_docs/anchors.py` warns when a claim names something its quote does not contain, or when a quote ends mid-sentence. On the 85 claims in my saved answers, I read each flagged claim: 19 of 85 (22%) had a real evidence problem by my reading, 10 more were substantively fine but weakly quoted. It cannot show that a quote *supports* a claim, it missed at least one bad claim I knew of (H15 c2), and the labels are mine alone. Details: `FRICTIONAL.md`, `data/eval/anchor_labels.json`, `reports/anchor_eval.json`.
 
 ### Quote checker across 25 libraries

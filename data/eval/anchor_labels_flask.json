@@ -1,0 +1,33 @@
+{
+ "run": "reports/eval/20261220T140725-flask/results.json",
+ "code_commit": "4673b27",
+ "labeller": "human (me), by reading all 42 claims; sole labeller",
+ "warned_claims": {
+  "UNSUPPORTED": [
+   "F04 c2"
+  ],
+  "TRUNCATED": [
+   "F01 c2",
+   "F05 c2",
+   "F16 c3"
+  ],
+  "SUBJECT_ELIDED": [
+   "F01 c4",
+   "F03 c1",
+   "F03 c2",
+   "F04 c1",
+   "F05 c1",
+   "F06 c1",
+   "F06 c2",
+   "F07 c1",
+   "F12 c1"
+  ],
+  "FALSE_FLAG": []
+ },
+ "unwarned_real_problems_found_by_reading": {
+  "F03 c1": "'secrets module' not in quote; 'secrets' is plain prose so no anchor",
+  "F07 c2": "'defaults to False' not in quote; 'False' is excluded from anchors",
+  "F08 c3": "quote ends '...if set' before 'in code'; not on the dangling-word list",
+  "F17 c2": "same as F08 c3"
+ }
+}

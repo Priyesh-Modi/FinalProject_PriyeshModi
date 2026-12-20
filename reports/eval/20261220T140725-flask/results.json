@@ -1,0 +1,2359 @@
+{
+  "meta": {
+    "date": "20261220T140725",
+    "lib": "flask",
+    "version": "3.1.3",
+    "snapshot_sha256": "a5e69a55f98bafee4829c55c2fb1a1f5e4a6710f23c7223ea3c80f5cea642490",
+    "model": "claude -p default",
+    "code_commit": "4673b27",
+    "code_dirty": false,
+    "eval_file": "data/eval/flask_3.1.3.jsonl",
+    "mode": "both",
+    "n": 23
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "kind": "answerable",
+      "question": "How do I enable debug mode when starting the Flask development server?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "How do I enable debug mode when starting the Flask development server?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/server.rst",
+              "chunk": 0,
+              "score": 24.787
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 2,
+              "score": 23.966
+            },
+            {
+              "source": "docs/cli.rst",
+              "chunk": 3,
+              "score": 21.745
+            },
+            {
+              "source": "docs/quickstart.rst",
+              "chunk": 4,
+              "score": 21.626
+            },
+            {
+              "source": "docs/debugging.rst",
+              "chunk": 1,
+              "score": 20.729
+            },
+            {
+              "source": "docs/server.rst",
+              "chunk": 3,
+              "score": 20.582
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "bffe600546be8607",
+              "raw": "{\"claims\": [{\"text\": \"Use the --debug option with the flask run command to enable debug mode (and start the development server).\", \"quote\": \"$ flask --app hello run --debug\", \"source\": \"docs/server.rst\"}, {\"text\": \"Debug mode enables the interactive debugger and the reloader by default when using flask run.\", \"quote\": \"In debug mode, the ``flask run`` command will enable the interactive debugger and the\", \"source\": \"docs/cli.rst\"}, {\"text\": \"The --debug option can also be passed to the top level flask command, which is equivalent.\", \"quote\": \"The ``--debug`` option can also be passed to the top level ``flask`` command to enable\", \"source\": \"docs/cli.rst\"}, {\"text\": \"When starting the server from Python code, pass debug=True to Flask.run.\", \"quote\": \"``debug=True`` can be passed to enable debug mode.\", \"source\": \"docs/server.rst\"}], \"code\": \"from flask import Flask\\n\\napp = Flask(__name__)\\n\\nif __name__ == \\\"__main__\\\":\\n    app.run(debug=True)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "Use the --debug option with the flask run command to enable debug mode (and start the development server).",
+                    "source": "docs/server.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [
+                      "quote ends mid-sentence"
+                    ],
+                    "text": "Debug mode enables the interactive debugger and the reloader by default when using flask run.",
+                    "source": "docs/cli.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The --debug option can also be passed to the top level flask command, which is equivalent.",
+                    "source": "docs/cli.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [
+                      "claim names Flask.run but its quote does not contain it"
+                    ],
+                    "text": "When starting the server from Python code, pass debug=True to Flask.run.",
+                    "source": "docs/server.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Use the --debug option with the flask run command to enable debug mode (and start the development server).",
+                "quote": "$ flask --app hello run --debug",
+                "source": "docs/server.rst"
+              },
+              {
+                "text": "Debug mode enables the interactive debugger and the reloader by default when using flask run.",
+                "quote": "In debug mode, the ``flask run`` command will enable the interactive debugger and the",
+                "source": "docs/cli.rst"
+              },
+              {
+                "text": "The --debug option can also be passed to the top level flask command, which is equivalent.",
+                "quote": "The ``--debug`` option can also be passed to the top level ``flask`` command to enable",
+                "source": "docs/cli.rst"
+              },
+              {
+                "text": "When starting the server from Python code, pass debug=True to Flask.run.",
+                "quote": "``debug=True`` can be passed to enable debug mode.",
+                "source": "docs/server.rst"
+              }
+            ],
+            "code": "from flask import Flask\n\napp = Flask(__name__)\n\nif __name__ == \"__main__\":\n    app.run(debug=True)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use the `--debug` option of the `flask` CLI:\n\n```\nflask --app hello run --debug\n```\n\n`--app` is optional if your app is discoverable as `app.py` or `wsgi.py`. Note that `--debug` is an option on the top-level `flask` command, so it can also go before `run`:\n\n```\nflask --app hello --debug run\n```\n\nBoth forms work in Flask 3.1.\n\nDebug mode enables the interactive debugger and the reloader.\n\nAlternatives:\n\n- Environment variable: `FLASK_DEBUG=1 flask run`\n- In code: `app.run(debug=True)`. This works, but the `flask run` command is the recommended way to start the dev server.\n\nNever enable debug mode in production, since the debugger allows arbitrary code execution."
+      }
+    },
+    {
+      "id": "F02",
+      "kind": "answerable",
+      "question": "What does the TESTING config value do?",
+      "agent": {
+        "score": {
+          "pass": false,
+          "status": "REFUSED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What does the TESTING config value do?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/config.rst",
+              "chunk": 20,
+              "score": 11.106
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 1,
+              "score": 10.494
+            },
+            {
+              "source": "docs/testing.rst",
+              "chunk": 1,
+              "score": 9.947
+            },
+            {
+              "source": "docs/tutorial/tests.rst",
+              "chunk": 4,
+              "score": 9.361
+            },
+            {
+              "source": "docs/shell.rst",
+              "chunk": 0,
+              "score": 9.269
+            },
+            {
+              "source": "docs/patterns/fileuploads.rst",
+              "chunk": 2,
+              "score": 9.121
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "3ab3f08cec9a3cc8",
+              "raw": "{\"refusal\": \"The excerpts show how TESTING is set (e.g. app.config['TESTING'] = True, app.testing = True) but never explain what behavior the TESTING config value actually enables.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts show how TESTING is set (e.g. app.config['TESTING'] = True, app.testing = True) but never explain what behavior the TESTING config value actually enables."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "`TESTING` is a boolean Flask config key (default `False`) that turns on testing mode.\n\n- **Exception propagation:** When `True`, unhandled exceptions in a view are propagated up to the test client (and the WSGI server) instead of being turned into a generic 500 response by Flask's error handling. This is what lets tests see the real traceback or use `pytest.raises`. (Internally, `app.testing` is the attribute backed by this config key, and `PROPAGATE_EXCEPTIONS`, if left as `None`, falls back to the value of `TESTING` or `DEBUG`.)\n- **Extensions:** Flask itself does little else with it, but extensions may read it to change behavior (for example, disabling mail sending or login/CSRF checks).\n\nYou enable it with `app.config[\"TESTING\"] = True` or `app.testing = True`, or by passing it in a config dict, e.g. `create_app({\"TESTING\": True})`. It should not be enabled in production.\n\nI'm answering from memory of Flask 3.1 and haven't verified this against the source in this session."
+      }
+    },
+    {
+      "id": "F03",
+      "kind": "answerable",
+      "question": "What should SECRET_KEY be set to, and what is it used for?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What should SECRET_KEY be set to, and what is it used for?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/quickstart.rst",
+              "chunk": 27,
+              "score": 27.85
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 4,
+              "score": 25.586
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 3,
+              "score": 25.455
+            },
+            {
+              "source": "docs/api.rst",
+              "chunk": 1,
+              "score": 24.738
+            },
+            {
+              "source": "docs/tutorial/deploy.rst",
+              "chunk": 1,
+              "score": 24.211
+            },
+            {
+              "source": "docs/tutorial/deploy.rst",
+              "chunk": 2,
+              "score": 23.907
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "230f055a06a70aaa",
+              "raw": "{\"claims\": [{\"text\": \"SECRET_KEY should be a long random bytes or str value, for example generated with the secrets module.\", \"quote\": \"It should be a long random ``bytes`` or ``str``.\", \"source\": \"docs/config.rst\"}, {\"text\": \"SECRET_KEY is used for securely signing the session cookie, and can also be used for other security related needs by extensions or your application.\", \"quote\": \"A secret key that will be used for securely signing the session cookie\", \"source\": \"docs/config.rst\"}, {\"text\": \"In production it should be changed to random bytes rather than a public default like 'dev', otherwise attackers could modify the session cookie or anything else that uses the secret key.\", \"quote\": \"This should be changed to some random bytes in\\nproduction.\", \"source\": \"docs/tutorial/deploy.rst\"}, {\"text\": \"The secret key should not be revealed when posting questions or committing code.\", \"quote\": \"**Do not reveal the secret key when posting questions or committing code.**\", \"source\": \"docs/config.rst\"}], \"code\": \"import secrets\\nprint(secrets.token_hex())\\n\\n# then in your app:\\n# app.secret_key = '<generated value>'\\n# or in config: SECRET_KEY = '<generated value>'\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [
+                      "claim names SECRET_KEY but its quote does not contain it"
+                    ],
+                    "text": "SECRET_KEY should be a long random bytes or str value, for example generated with the secrets module.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [
+                      "claim names SECRET_KEY but its quote does not contain it"
+                    ],
+                    "text": "SECRET_KEY is used for securely signing the session cookie, and can also be used for other security related needs by extensions or your application.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "In production it should be changed to random bytes rather than a public default like 'dev', otherwise attackers could modify the session cookie or anything else that uses the secret key.",
+                    "source": "docs/tutorial/deploy.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The secret key should not be revealed when posting questions or committing code.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "SECRET_KEY should be a long random bytes or str value, for example generated with the secrets module.",
+                "quote": "It should be a long random ``bytes`` or ``str``.",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "SECRET_KEY is used for securely signing the session cookie, and can also be used for other security related needs by extensions or your application.",
+                "quote": "A secret key that will be used for securely signing the session cookie",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "In production it should be changed to random bytes rather than a public default like 'dev', otherwise attackers could modify the session cookie or anything else that uses the secret key.",
+                "quote": "This should be changed to some random bytes in\nproduction.",
+                "source": "docs/tutorial/deploy.rst"
+              },
+              {
+                "text": "The secret key should not be revealed when posting questions or committing code.",
+                "quote": "**Do not reveal the secret key when posting questions or committing code.**",
+                "source": "docs/config.rst"
+              }
+            ],
+            "code": "import secrets\nprint(secrets.token_hex())\n\n# then in your app:\n# app.secret_key = '<generated value>'\n# or in config: SECRET_KEY = '<generated value>'"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "**What to set it to:** a long, random, secret value, ideally bytes or a string from a cryptographically secure source, e.g.:\n\n```\npython -c 'import secrets; print(secrets.token_hex())'\n```\n\nSet it via `app.config[\"SECRET_KEY\"] = \"...\"` or load it from config/environment (don't hardcode it or commit it to version control). It defaults to `None`, and anything that needs it fails if it isn't set.\n\n**What it's used for:** Flask and extensions use it to cryptographically sign data so clients can't tamper with it. Most notably:\n\n- Signing the session cookie (`session`), so the user can read it but can't modify it without the key.\n- Flask's `flash()` messages (these are stored in the session).\n- Extensions (e.g. Flask-WTF CSRF tokens, Flask-Login) that rely on signed data.\n\nIf the key leaks, an attacker can forge session data. Changing the key invalidates existing sessions. Flask 3.1 also supports `SECRET_KEY_FALLBACKS` (a list of old keys) for key rotation: sessions signed with an old key are still accepted, while new ones are signed with the current `SECRET_KEY`."
+      }
+    },
+    {
+      "id": "F04",
+      "kind": "answerable",
+      "question": "What types does PERMANENT_SESSION_LIFETIME accept?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What types does PERMANENT_SESSION_LIFETIME accept?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 10,
+              "score": 32.374
+            },
+            {
+              "source": "docs/api.rst",
+              "chunk": 3,
+              "score": 31.251
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 7,
+              "score": 26.736
+            },
+            {
+              "source": "docs/api.rst",
+              "chunk": 2,
+              "score": 20.021
+            },
+            {
+              "source": "docs/quickstart.rst",
+              "chunk": 26,
+              "score": 9.364
+            },
+            {
+              "source": "docs/patterns/wtforms.rst",
+              "chunk": 1,
+              "score": 8.688
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "d75572bdc30848b1",
+              "raw": "{\"claims\": [{\"text\": \"PERMANENT_SESSION_LIFETIME can be either a datetime.timedelta or an int (number of seconds).\", \"quote\": \"Can either be a\\n    :class:`datetime.timedelta` or an ``int``.\", \"source\": \"docs/config.rst\"}, {\"text\": \"The config value can be an integer or timedelta, while the Flask.permanent_session_lifetime attribute is always a timedelta.\", \"quote\": \"The :data:`PERMANENT_SESSION_LIFETIME` config can be an integer or ``timedelta``.\", \"source\": \"docs/api.rst\"}], \"code\": \"from datetime import timedelta\\nfrom flask import Flask\\n\\napp = Flask(__name__)\\n\\n# As an int (seconds)\\napp.config.update(PERMANENT_SESSION_LIFETIME=600)\\n\\n# Or as a timedelta\\napp.config.update(PERMANENT_SESSION_LIFETIME=timedelta(minutes=10))\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [
+                      "claim names PERMANENT_SESSION_LIFETIME but its quote does not contain it"
+                    ],
+                    "text": "PERMANENT_SESSION_LIFETIME can be either a datetime.timedelta or an int (number of seconds).",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [
+                      "claim names Flask.permanent_session_lifetime, permanent_session_lifetime but its quote does not contain it"
+                    ],
+                    "text": "The config value can be an integer or timedelta, while the Flask.permanent_session_lifetime attribute is always a timedelta.",
+                    "source": "docs/api.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "PERMANENT_SESSION_LIFETIME can be either a datetime.timedelta or an int (number of seconds).",
+                "quote": "Can either be a\n    :class:`datetime.timedelta` or an ``int``.",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "The config value can be an integer or timedelta, while the Flask.permanent_session_lifetime attribute is always a timedelta.",
+                "quote": "The :data:`PERMANENT_SESSION_LIFETIME` config can be an integer or ``timedelta``.",
+                "source": "docs/api.rst"
+              }
+            ],
+            "code": "from datetime import timedelta\nfrom flask import Flask\n\napp = Flask(__name__)\n\n# As an int (seconds)\napp.config.update(PERMANENT_SESSION_LIFETIME=600)\n\n# Or as a timedelta\napp.config.update(PERMANENT_SESSION_LIFETIME=timedelta(minutes=10))"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "`PERMANENT_SESSION_LIFETIME` accepts a `datetime.timedelta` or an `int` (number of seconds).\n\nIn Flask 3.1.3, the config default is `timedelta(days=31)`. The `permanent_session_lifetime` attribute on the app is a `ConfigAttribute` with `get_converter=_make_timedelta`, which turns an `int` into `timedelta(seconds=value)` and passes a `timedelta` through unchanged. `None` is also passed through by that helper, but that isn't a documented or meaningful setting for this key.\n\nThis is from memory of the source (`flask/app.py`), not checked against the installed package, so treat the `None` detail as less certain."
+      }
+    },
+    {
+      "id": "F05",
+      "kind": "answerable",
+      "question": "What happens when a request body exceeds MAX_CONTENT_LENGTH?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What happens when a request body exceeds MAX_CONTENT_LENGTH?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 1,
+              "score": 30.673
+            },
+            {
+              "source": "docs/patterns/fileuploads.rst",
+              "chunk": 4,
+              "score": 26.471
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 9,
+              "score": 24.379
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 10,
+              "score": 22.124
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 12,
+              "score": 20.419
+            },
+            {
+              "source": "docs/patterns/wtforms.rst",
+              "chunk": 1,
+              "score": 11.995
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "ba10b5f3bd0d6769",
+              "raw": "{\"claims\": [{\"text\": \"When the request body exceeds MAX_CONTENT_LENGTH, a 413 RequestEntityTooLarge error is raised.\", \"quote\": \"this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`\", \"source\": \"docs/config.rst\"}, {\"text\": \"The limit can be set globally through the MAX_CONTENT_LENGTH config key, and Flask raises RequestEntityTooLarge if a larger file is transmitted.\", \"quote\": \"If a larger file is transmitted, Flask will raise a\", \"source\": \"docs/patterns/fileuploads.rst\"}, {\"text\": \"The limit can also be applied to a specific view by setting Request.max_content_length.\", \"quote\": \"It can be set on a specific\\n    :attr:`.Request.max_content_length` to apply the limit to that specific\\n    view.\", \"source\": \"docs/config.rst\"}], \"code\": \"from flask import Flask\\n\\napp = Flask(__name__)\\napp.config['MAX_CONTENT_LENGTH'] = 16 * 1000 * 1000\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [
+                      "claim names MAX_CONTENT_LENGTH but its quote does not contain it"
+                    ],
+                    "text": "When the request body exceeds MAX_CONTENT_LENGTH, a 413 RequestEntityTooLarge error is raised.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [
+                      "claim names MAX_CONTENT_LENGTH, RequestEntityTooLarge but its quote does not contain it",
+                      "quote ends mid-sentence"
+                    ],
+                    "text": "The limit can be set globally through the MAX_CONTENT_LENGTH config key, and Flask raises RequestEntityTooLarge if a larger file is transmitted.",
+                    "source": "docs/patterns/fileuploads.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The limit can also be applied to a specific view by setting Request.max_content_length.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "When the request body exceeds MAX_CONTENT_LENGTH, a 413 RequestEntityTooLarge error is raised.",
+                "quote": "this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "The limit can be set globally through the MAX_CONTENT_LENGTH config key, and Flask raises RequestEntityTooLarge if a larger file is transmitted.",
+                "quote": "If a larger file is transmitted, Flask will raise a",
+                "source": "docs/patterns/fileuploads.rst"
+              },
+              {
+                "text": "The limit can also be applied to a specific view by setting Request.max_content_length.",
+                "quote": "It can be set on a specific\n    :attr:`.Request.max_content_length` to apply the limit to that specific\n    view.",
+                "source": "docs/config.rst"
+              }
+            ],
+            "code": "from flask import Flask\n\napp = Flask(__name__)\napp.config['MAX_CONTENT_LENGTH'] = 16 * 1000 * 1000"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "When a request body is larger than `MAX_CONTENT_LENGTH`, Flask (via Werkzeug) raises `RequestEntityTooLarge`, which results in a **413 Content Too Large** response.\n\nKey details:\n\n- **When it triggers:** The check is lazy. It fires when the code first reads the body, such as `request.data`, `request.form`, `request.files`, or `request.get_json()`. If the view never touches the body, nothing is raised.\n- **Content-Length header:** If the declared `Content-Length` exceeds the limit, the error is raised as soon as the body is accessed, without reading the data. If the header is absent (e.g. chunked uploads), the limit is enforced while the stream is being read.\n- **Config:** `app.config[\"MAX_CONTENT_LENGTH\"]` defaults to `None` (no limit). Since Flask 3.1 you can also set `request.max_content_length` per request, which overrides the config value.\n- **Related limits:** `MAX_FORM_MEMORY_SIZE` (default 500,000 bytes) limits non-file form fields, and `MAX_FORM_PARTS` (default 1000) limits multipart parts. Each of these raises `RequestEntityTooLarge` when exceeded.\n- **Handling it:** You can customize the response with `@app.errorhandler(413)` or `@app.errorhandler(RequestEntityTooLarge)`.\n\nCaveat: with the development server, if the body isn't fully consumed, the client may see a connection reset rather than a clean 413 response. I'm answering from memory of the 3.1.x behavior and haven't checked it against the 3.1.3 source here."
+      }
+    },
+    {
+      "id": "F06",
+      "kind": "answerable",
+      "question": "What does TRAP_HTTP_EXCEPTIONS do?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What does TRAP_HTTP_EXCEPTIONS do?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/config.rst",
+              "chunk": 2,
+              "score": 23.918
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 3,
+              "score": 22.986
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 12,
+              "score": 20.758
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 6,
+              "score": 8.295
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 9,
+              "score": 8.155
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 5,
+              "score": 8.046
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "0a4a206b2a4a40f8",
+              "raw": "{\"claims\": [{\"text\": \"If there is no handler for an HTTPException-type exception, TRAP_HTTP_EXCEPTIONS makes Flask re-raise it so it is handled by the interactive debugger instead of being returned as a simple error response.\", \"quote\": \"If there is no handler for an ``HTTPException``-type exception, re-raise it\", \"source\": \"docs/config.rst\"}, {\"text\": \"The default value of TRAP_HTTP_EXCEPTIONS is False.\", \"quote\": \"simple error response.\\n\\n    Default: ``False``\", \"source\": \"docs/config.rst\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [
+                      "claim names TRAP_HTTP_EXCEPTIONS but its quote does not contain it"
+                    ],
+                    "text": "If there is no handler for an HTTPException-type exception, TRAP_HTTP_EXCEPTIONS makes Flask re-raise it so it is handled by the interactive debugger instead of being returned as a simple error response.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [
+                      "claim names TRAP_HTTP_EXCEPTIONS but its quote does not contain it"
+                    ],
+                    "text": "The default value of TRAP_HTTP_EXCEPTIONS is False.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "If there is no handler for an HTTPException-type exception, TRAP_HTTP_EXCEPTIONS makes Flask re-raise it so it is handled by the interactive debugger instead of being returned as a simple error response.",
+                "quote": "If there is no handler for an ``HTTPException``-type exception, re-raise it",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "The default value of TRAP_HTTP_EXCEPTIONS is False.",
+                "quote": "simple error response.\n\n    Default: ``False``",
+                "source": "docs/config.rst"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "`TRAP_HTTP_EXCEPTIONS` is a Flask config key (default `False`). It controls whether `HTTPException`s (e.g. `NotFound`, `BadRequest`, or ones raised via `abort()`) are treated like ordinary unhandled exceptions rather than being turned into HTTP responses.\n\n- **`False` (default):** Flask handles an `HTTPException` by finding a registered error handler for its code or class. If none exists, the exception itself is returned as the response (e.g. the standard 404 page).\n- **`True`:** Flask re-raises HTTP exceptions as if they were non-HTTP errors, so they bypass the usual \"return the exception as a response\" path. Handlers registered for the specific HTTP code (e.g. `@app.errorhandler(404)`) are not used in that case. The exception propagates and typically results in a 500 error, unless you have a handler registered for the exception's class (such as `HTTPException`) or for `Exception`.\n\nIt is mainly useful for debugging, or when you want a catch-all handler to see HTTP exceptions. A related setting, `TRAP_BAD_REQUEST_ERRORS`, does the same specifically for `BadRequest` errors, including `BadRequestKeyError`. In debug mode, it defaults to trapping those.\n\nI'm working from memory of Flask's behavior, not from the 3.1.3 source. The details about which handlers still apply when trapping is enabled are the part I'm least sure of, so check `Flask.handle_user_exception` and `Flask.trap_http_exception` in `flask/app.py` if the precise behavior matters."
+      }
+    },
+    {
+      "id": "F07",
+      "kind": "answerable",
+      "question": "What does SESSION_COOKIE_SECURE require of the application?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What does SESSION_COOKIE_SECURE require of the application?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/config.rst",
+              "chunk": 6,
+              "score": 28.169
+            },
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 9,
+              "score": 26.107
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 12,
+              "score": 22.443
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 5,
+              "score": 16.205
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 9,
+              "score": 15.055
+            },
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 10,
+              "score": 14.454
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "1e128581315d60f8",
+              "raw": "{\"claims\": [{\"text\": \"SESSION_COOKIE_SECURE marks the session cookie as 'secure', so browsers only send it with requests over HTTPS. For this to make sense, the application must be served over HTTPS.\", \"quote\": \"The application must be served over HTTPS for this to make sense.\", \"source\": \"docs/config.rst\"}, {\"text\": \"The setting defaults to False.\", \"quote\": \"Browsers will only send cookies with requests over HTTPS if the cookie is\\n    marked \\\"secure\\\".\", \"source\": \"docs/config.rst\"}], \"code\": \"app.config.update(\\n    SESSION_COOKIE_SECURE=True,\\n)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [
+                      "claim names SESSION_COOKIE_SECURE but its quote does not contain it"
+                    ],
+                    "text": "SESSION_COOKIE_SECURE marks the session cookie as 'secure', so browsers only send it with requests over HTTPS. For this to make sense, the application must be served over HTTPS.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The setting defaults to False.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "SESSION_COOKIE_SECURE marks the session cookie as 'secure', so browsers only send it with requests over HTTPS. For this to make sense, the application must be served over HTTPS.",
+                "quote": "The application must be served over HTTPS for this to make sense.",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "The setting defaults to False.",
+                "quote": "Browsers will only send cookies with requests over HTTPS if the cookie is\n    marked \"secure\".",
+                "source": "docs/config.rst"
+              }
+            ],
+            "code": "app.config.update(\n    SESSION_COOKIE_SECURE=True,\n)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "`SESSION_COOKIE_SECURE` doesn't require anything of the Flask application code itself. It's just a config flag (default `False`). When set to `True`, Flask adds the `Secure` attribute to the session cookie, so the browser will only send the cookie back over HTTPS.\n\nThe practical requirement is on your deployment: the site must actually be served over HTTPS (directly or via a TLS-terminating proxy). If you enable it and serve over plain HTTP, browsers won't send the cookie back, so the session appears not to work (data is lost between requests).\n\nIf you're behind a proxy that terminates TLS, the app itself can still run over HTTP internally. The browser-facing connection is what matters."
+      }
+    },
+    {
+      "id": "F08",
+      "kind": "answerable",
+      "question": "What happens when DEBUG is enabled and I start the app with flask run?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What happens when DEBUG is enabled and I start the app with flask run?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/config.rst",
+              "chunk": 2,
+              "score": 19.135
+            },
+            {
+              "source": "docs/debugging.rst",
+              "chunk": 1,
+              "score": 16.746
+            },
+            {
+              "source": "docs/cli.rst",
+              "chunk": 3,
+              "score": 16.46
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 16,
+              "score": 14.415
+            },
+            {
+              "source": "docs/server.rst",
+              "chunk": 0,
+              "score": 13.272
+            },
+            {
+              "source": "docs/server.rst",
+              "chunk": 3,
+              "score": 12.55
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "b5e6c6ff237aa793",
+              "raw": "{\"claims\": [{\"text\": \"When DEBUG is enabled and the server is started with flask run, an interactive debugger is shown for unhandled exceptions, and the server reloads when code changes.\", \"quote\": \"When using ``flask run`` to start the development\\n    server, an interactive debugger will be shown for unhandled exceptions, and the\\n    server will be reloaded when code changes.\", \"source\": \"docs/config.rst\"}, {\"text\": \"Debug mode makes errors easier to see and debug, with the interactive debugger and reloader enabled by default.\", \"quote\": \"In debug mode, the ``flask run`` command will enable the interactive debugger and the\\nreloader by default, and make errors easier to see and debug.\", \"source\": \"docs/cli.rst\"}, {\"text\": \"The DEBUG config value is set with the FLASK_DEBUG environment variable, and may not behave as expected if set in code.\", \"quote\": \"This is set with the ``FLASK_DEBUG`` environment variable.\\n    It may not behave as expected if set in code.\", \"source\": \"docs/config.rst\"}, {\"text\": \"Debug mode must not be enabled in production.\", \"quote\": \"**Do not enable debug mode when deploying in production.**\", \"source\": \"docs/config.rst\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "When DEBUG is enabled and the server is started with flask run, an interactive debugger is shown for unhandled exceptions, and the server reloads when code changes.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "Debug mode makes errors easier to see and debug, with the interactive debugger and reloader enabled by default.",
+                    "source": "docs/cli.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The DEBUG config value is set with the FLASK_DEBUG environment variable, and may not behave as expected if set in code.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "Debug mode must not be enabled in production.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "When DEBUG is enabled and the server is started with flask run, an interactive debugger is shown for unhandled exceptions, and the server reloads when code changes.",
+                "quote": "When using ``flask run`` to start the development\n    server, an interactive debugger will be shown for unhandled exceptions, and the\n    server will be reloaded when code changes.",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "Debug mode makes errors easier to see and debug, with the interactive debugger and reloader enabled by default.",
+                "quote": "In debug mode, the ``flask run`` command will enable the interactive debugger and the\nreloader by default, and make errors easier to see and debug.",
+                "source": "docs/cli.rst"
+              },
+              {
+                "text": "The DEBUG config value is set with the FLASK_DEBUG environment variable, and may not behave as expected if set in code.",
+                "quote": "This is set with the ``FLASK_DEBUG`` environment variable.\n    It may not behave as expected if set in code.",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "Debug mode must not be enabled in production.",
+                "quote": "**Do not enable debug mode when deploying in production.**",
+                "source": "docs/config.rst"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "When `DEBUG` is enabled (via `--debug`, `FLASK_DEBUG=1`, or `app.config[\"DEBUG\"]`) and you start with `flask run`:\n\n1. **Reloader turns on.** The dev server restarts automatically when your Python source files change. `flask run` defaults `--reload` to the debug flag, and you can override it with `--no-reload`.\n2. **Debugger turns on.** Unhandled exceptions show Werkzeug's interactive traceback page in the browser, with a console that is PIN-protected. You can override this with `--no-debugger`.\n3. **Exceptions propagate differently.** With `app.debug` true, `PROPAGATE_EXCEPTIONS` effectively defaults to on, so unhandled exceptions aren't turned into a generic 500 response. They reach the debugger instead.\n4. **Other debug-dependent behavior.** The app logger level is set to `DEBUG` if you haven't configured one. Template auto-reload is also enabled when `TEMPLATES_AUTO_RELOAD` is unset (`None`).\n\n**Caveats:**\n- The `--debug` flag on the `flask` command (`flask --debug run`) sets `FLASK_DEBUG` early enough that it applies to app loading as well. Setting `app.debug = True` in code after the CLI has loaded the app may not affect the reloader or debugger, since `flask run` decides those from the flag when it starts.\n- Never use debug mode in production, because the debugger allows arbitrary code execution.\n\nI'm confident about the reloader, debugger, and exception propagation. I'm less certain of the exact details of the logger level and template reload behavior in 3.1.3, so verify those in the source if they matter to you."
+      }
+    },
+    {
+      "id": "F09",
+      "kind": "answerable",
+      "question": "How can I register an error handler for status code 400 without using a decorator?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "How can I register an error handler for status code 400 without using a decorator?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 4,
+              "score": 31.116
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 16,
+              "score": 19.886
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 14,
+              "score": 18.549
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 12,
+              "score": 17.568
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 9,
+              "score": 17.218
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 8,
+              "score": 15.819
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "1e44232405cbaad7",
+              "raw": "{\"claims\": [{\"text\": \"Use register_error_handler to register the handler function without the decorator; it can register the function later.\", \"quote\": \"Or use\\n:meth:`~flask.Flask.register_error_handler` to register the function later.\", \"source\": \"docs/errorhandling.rst\"}, {\"text\": \"The docs show registering a handler for code 400 by calling app.register_error_handler(400, handle_bad_request).\", \"quote\": \"app.register_error_handler(400, handle_bad_request)\", \"source\": \"docs/errorhandling.rst\"}, {\"text\": \"The handler must set the status code itself, since the response status is not set to the handler's code automatically.\", \"quote\": \"Make\\nsure to provide the appropriate HTTP status code when returning a response from\\na handler.\", \"source\": \"docs/errorhandling.rst\"}], \"code\": \"def handle_bad_request(e):\\n    return 'bad request!', 400\\n\\napp.register_error_handler(400, handle_bad_request)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "Use register_error_handler to register the handler function without the decorator; it can register the function later.",
+                    "source": "docs/errorhandling.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The docs show registering a handler for code 400 by calling app.register_error_handler(400, handle_bad_request).",
+                    "source": "docs/errorhandling.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The handler must set the status code itself, since the response status is not set to the handler's code automatically.",
+                    "source": "docs/errorhandling.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Use register_error_handler to register the handler function without the decorator; it can register the function later.",
+                "quote": "Or use\n:meth:`~flask.Flask.register_error_handler` to register the function later.",
+                "source": "docs/errorhandling.rst"
+              },
+              {
+                "text": "The docs show registering a handler for code 400 by calling app.register_error_handler(400, handle_bad_request).",
+                "quote": "app.register_error_handler(400, handle_bad_request)",
+                "source": "docs/errorhandling.rst"
+              },
+              {
+                "text": "The handler must set the status code itself, since the response status is not set to the handler's code automatically.",
+                "quote": "Make\nsure to provide the appropriate HTTP status code when returning a response from\na handler.",
+                "source": "docs/errorhandling.rst"
+              }
+            ],
+            "code": "def handle_bad_request(e):\n    return 'bad request!', 400\n\napp.register_error_handler(400, handle_bad_request)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use `register_error_handler()`, available on both `Flask` and `Blueprint`:\n\n```python\nfrom flask import Flask\n\napp = Flask(__name__)\n\ndef handle_bad_request(e):\n    return \"Bad request\", 400\n\napp.register_error_handler(400, handle_bad_request)\n```\n\nThe first argument can be a status code int or an exception class (e.g. `werkzeug.exceptions.BadRequest`). The handler receives the exception instance and should return a response.\n\nThis is equivalent to the `@app.errorhandler(400)` decorator. On a blueprint, `bp.register_error_handler(400, fn)` scopes the handler to that blueprint's requests, and `bp.app_errorhandler(400)` is the decorator for app-wide handling (the non-decorator equivalent is calling `app.register_error_handler` directly)."
+      }
+    },
+    {
+      "id": "F10",
+      "kind": "answerable",
+      "question": "Can I register an error handler with an HTTPException subclass instead of the numeric status code?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "Can I register an error handler with an HTTPException subclass instead of the numeric status code?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 5,
+              "score": 29.5
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 4,
+              "score": 25.342
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 8,
+              "score": 24.861
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 9,
+              "score": 22.85
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 7,
+              "score": 15.326
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 16,
+              "score": 15.112
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "b943fef9c225f624",
+              "raw": "{\"claims\": [{\"text\": \"Yes. You can register a handler with an HTTPException subclass such as BadRequest via the errorhandler decorator, and HTTPException subclasses and their HTTP codes are interchangeable when registering handlers.\", \"quote\": \"HTTPException` subclasses like\\n:exc:`~werkzeug.exceptions.BadRequest` and their HTTP codes are interchangeable\\nwhen registering handlers.\", \"source\": \"docs/errorhandling.rst\"}, {\"text\": \"register_error_handler can be used to register the function later instead of using the decorator.\", \"quote\": \"Or use\\n:meth:`~flask.Flask.register_error_handler` to register the function later.\", \"source\": \"docs/errorhandling.rst\"}, {\"text\": \"Non-standard HTTP codes cannot be registered by code, so you define an HTTPException subclass with the code and register that class instead.\", \"quote\": \"Non-standard HTTP codes cannot be registered by code because they are not known\\nby Werkzeug.\", \"source\": \"docs/errorhandling.rst\"}, {\"text\": \"The handler's status code is not applied automatically, so you must set the status code when returning the response.\", \"quote\": \"The status code of the response will not be set to the handler's code.\", \"source\": \"docs/errorhandling.rst\"}], \"code\": \"import werkzeug.exceptions\\nfrom flask import Flask\\n\\napp = Flask(__name__)\\n\\n@app.errorhandler(werkzeug.exceptions.BadRequest)\\ndef handle_bad_request(e):\\n    return 'bad request!', 400\\n\\n# or, without the decorator\\n# app.register_error_handler(400, handle_bad_request)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "Yes. You can register a handler with an HTTPException subclass such as BadRequest via the errorhandler decorator, and HTTPException subclasses and their HTTP codes are interchangeable when registering handlers.",
+                    "source": "docs/errorhandling.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "register_error_handler can be used to register the function later instead of using the decorator.",
+                    "source": "docs/errorhandling.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "Non-standard HTTP codes cannot be registered by code, so you define an HTTPException subclass with the code and register that class instead.",
+                    "source": "docs/errorhandling.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The handler's status code is not applied automatically, so you must set the status code when returning the response.",
+                    "source": "docs/errorhandling.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Yes. You can register a handler with an HTTPException subclass such as BadRequest via the errorhandler decorator, and HTTPException subclasses and their HTTP codes are interchangeable when registering handlers.",
+                "quote": "HTTPException` subclasses like\n:exc:`~werkzeug.exceptions.BadRequest` and their HTTP codes are interchangeable\nwhen registering handlers.",
+                "source": "docs/errorhandling.rst"
+              },
+              {
+                "text": "register_error_handler can be used to register the function later instead of using the decorator.",
+                "quote": "Or use\n:meth:`~flask.Flask.register_error_handler` to register the function later.",
+                "source": "docs/errorhandling.rst"
+              },
+              {
+                "text": "Non-standard HTTP codes cannot be registered by code, so you define an HTTPException subclass with the code and register that class instead.",
+                "quote": "Non-standard HTTP codes cannot be registered by code because they are not known\nby Werkzeug.",
+                "source": "docs/errorhandling.rst"
+              },
+              {
+                "text": "The handler's status code is not applied automatically, so you must set the status code when returning the response.",
+                "quote": "The status code of the response will not be set to the handler's code.",
+                "source": "docs/errorhandling.rst"
+              }
+            ],
+            "code": "import werkzeug.exceptions\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.errorhandler(werkzeug.exceptions.BadRequest)\ndef handle_bad_request(e):\n    return 'bad request!', 400\n\n# or, without the decorator\n# app.register_error_handler(400, handle_bad_request)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Yes. `errorhandler` (and `app.register_error_handler`) accepts either an int status code or an exception class, including `HTTPException` subclasses.\n\n```python\nfrom werkzeug.exceptions import NotFound, HTTPException\n\n@app.errorhandler(NotFound)\ndef handle_not_found(e):\n    return \"custom 404\", 404\n\n# equivalent forms\napp.register_error_handler(NotFound, handle_not_found)\napp.register_error_handler(404, handle_not_found)\n```\n\nNotes:\n- Registering by code is converted internally to the corresponding exception class, so the two forms are effectively the same.\n- You can register on the base `HTTPException` to catch all HTTP errors, and the handler receives the exception instance.\n- Handler lookup follows the exception's MRO, so a handler for a subclass takes precedence over one for a parent class.\n- Custom `HTTPException` subclasses work too, but only ones with a `code` can be registered by number. Custom subclasses without a `code` (like the base `HTTPException`) can only be registered by class.\n- Handlers can be registered on a blueprint as well. Note that blueprint-level 404 and 405 handlers won't catch routing errors that occur before a blueprint is matched, so use an app-level handler for those."
+      }
+    },
+    {
+      "id": "F11",
+      "kind": "answerable",
+      "question": "What does Flask provide for storing data during a request or CLI command?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What does Flask provide for storing data during a request or CLI command?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/extensiondev.rst",
+              "chunk": 7,
+              "score": 19.92
+            },
+            {
+              "source": "docs/appcontext.rst",
+              "chunk": 3,
+              "score": 15.741
+            },
+            {
+              "source": "docs/appcontext.rst",
+              "chunk": 0,
+              "score": 15.244
+            },
+            {
+              "source": "docs/lifecycle.rst",
+              "chunk": 3,
+              "score": 14.084
+            },
+            {
+              "source": "docs/api.rst",
+              "chunk": 3,
+              "score": 13.465
+            },
+            {
+              "source": "docs/appcontext.rst",
+              "chunk": 1,
+              "score": 12.889
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "9ed91716c3d9c5b6",
+              "raw": "{\"claims\": [{\"text\": \"Flask provides the `g` object for storing common data during a request or CLI command, within the application context.\", \"quote\": \"The application context is a good place to store common data during a\\nrequest or CLI command. Flask provides the :data:`g object <g>` for this\\npurpose.\", \"source\": \"docs/appcontext.rst\"}, {\"text\": \"`g` is a simple namespace object with the same lifetime as an application context.\", \"quote\": \"It is a simple namespace object that has the same lifetime as\\nan application context.\", \"source\": \"docs/appcontext.rst\"}, {\"text\": \"Data on `g` is lost after the context ends, so it is not appropriate for storing data between requests; use the session or a database for that.\", \"quote\": \"The data on ``g`` is lost\\n    after the context ends, and it is not an appropriate place to store\\n    data between requests.\", \"source\": \"docs/appcontext.rst\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "Flask provides the `g` object for storing common data during a request or CLI command, within the application context.",
+                    "source": "docs/appcontext.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "`g` is a simple namespace object with the same lifetime as an application context.",
+                    "source": "docs/appcontext.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "Data on `g` is lost after the context ends, so it is not appropriate for storing data between requests; use the session or a database for that.",
+                    "source": "docs/appcontext.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Flask provides the `g` object for storing common data during a request or CLI command, within the application context.",
+                "quote": "The application context is a good place to store common data during a\nrequest or CLI command. Flask provides the :data:`g object <g>` for this\npurpose.",
+                "source": "docs/appcontext.rst"
+              },
+              {
+                "text": "`g` is a simple namespace object with the same lifetime as an application context.",
+                "quote": "It is a simple namespace object that has the same lifetime as\nan application context.",
+                "source": "docs/appcontext.rst"
+              },
+              {
+                "text": "Data on `g` is lost after the context ends, so it is not appropriate for storing data between requests; use the session or a database for that.",
+                "quote": "The data on ``g`` is lost\n    after the context ends, and it is not an appropriate place to store\n    data between requests.",
+                "source": "docs/appcontext.rst"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Flask provides the **application context** object `flask.g` for this.\n\n- `flask.g` is a namespace object (`_AppCtxGlobals`) that lives on the application context. You can set arbitrary attributes on it, e.g. `g.db = connect()`.\n- The application context is pushed automatically for each request and for each CLI command (commands run via `flask` / `@app.cli.command()` get an app context), so `g` is available in both and is reset between them.\n- Because it's tied to the app context rather than the process, it's unique per request/command and is not safe for storing data across requests.\n\nUseful methods on `g`:\n- `g.get(name, default=None)`\n- `g.pop(name, default)`\n- `g.setdefault(name, default)`\n- `name in g`, and iteration over the stored attribute names\n\nTypical pattern is lazily creating a resource and closing it in a teardown handler:\n\n```python\nfrom flask import g\n\ndef get_db():\n    if \"db\" not in g:\n        g.db = connect_to_database()\n    return g.db\n\n@app.teardown_appcontext\ndef close_db(exc):\n    db = g.pop(\"db\", None)\n    if db is not None:\n        db.close()\n```\n\nRelated but different: `flask.session` persists data across requests (per user, in a signed cookie), and `request` holds the incoming request data. For per-request data, `g` is the intended place."
+      }
+    },
+    {
+      "id": "F12",
+      "kind": "answerable",
+      "question": "In a nested blueprint, how do I generate the URL for the child's create view?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "In a nested blueprint, how do I generate the URL for the child's create view?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 5,
+              "score": 26.898
+            },
+            {
+              "source": "docs/tutorial/views.rst",
+              "chunk": 0,
+              "score": 15.062
+            },
+            {
+              "source": "docs/cli.rst",
+              "chunk": 10,
+              "score": 14.494
+            },
+            {
+              "source": "docs/tutorial/blog.rst",
+              "chunk": 1,
+              "score": 13.653
+            },
+            {
+              "source": "docs/tutorial/views.rst",
+              "chunk": 1,
+              "score": 12.922
+            },
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 7,
+              "score": 12.108
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "b0dd299a1cc97005",
+              "raw": "{\"claims\": [{\"text\": \"When a child blueprint is registered on a parent, the child's name is prefixed with the parent's name, so its create view's endpoint is 'parent.child.create' and you pass that to url_for.\", \"quote\": \"The child blueprint will gain the parent's name as a prefix to its\\nname, and child URLs will be prefixed with the parent's URL prefix.\", \"source\": \"docs/blueprints.rst\"}, {\"text\": \"The docs show url_for('parent.child.create') producing the URL /parent/child/create.\", \"quote\": \"url_for('parent.child.create')\\n    /parent/child/create\", \"source\": \"docs/blueprints.rst\"}], \"code\": \"parent = Blueprint('parent', __name__, url_prefix='/parent')\\nchild = Blueprint('child', __name__, url_prefix='/child')\\nparent.register_blueprint(child)\\napp.register_blueprint(parent)\\n\\nurl_for('parent.child.create')  # /parent/child/create\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [
+                      "claim names parent.child.create, url_for but its quote does not contain it"
+                    ],
+                    "text": "When a child blueprint is registered on a parent, the child's name is prefixed with the parent's name, so its create view's endpoint is 'parent.child.create' and you pass that to url_for.",
+                    "source": "docs/blueprints.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The docs show url_for('parent.child.create') producing the URL /parent/child/create.",
+                    "source": "docs/blueprints.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "When a child blueprint is registered on a parent, the child's name is prefixed with the parent's name, so its create view's endpoint is 'parent.child.create' and you pass that to url_for.",
+                "quote": "The child blueprint will gain the parent's name as a prefix to its\nname, and child URLs will be prefixed with the parent's URL prefix.",
+                "source": "docs/blueprints.rst"
+              },
+              {
+                "text": "The docs show url_for('parent.child.create') producing the URL /parent/child/create.",
+                "quote": "url_for('parent.child.create')\n    /parent/child/create",
+                "source": "docs/blueprints.rst"
+              }
+            ],
+            "code": "parent = Blueprint('parent', __name__, url_prefix='/parent')\nchild = Blueprint('child', __name__, url_prefix='/child')\nparent.register_blueprint(child)\napp.register_blueprint(parent)\n\nurl_for('parent.child.create')  # /parent/child/create"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use the dotted blueprint names, joined parent-first, as the endpoint prefix: `url_for(\"parent.child.create\")`.\n\nFlask 3.1 registers nested blueprints under a name made of the parent's name and the child's name separated by a dot. The endpoint for a view is that full name plus the view function name.\n\n```python\nfrom flask import Blueprint, Flask, url_for\n\nparent = Blueprint(\"parent\", __name__, url_prefix=\"/parent\")\nchild = Blueprint(\"child\", __name__, url_prefix=\"/child\")\n\n@child.route(\"/create\", methods=[\"GET\", \"POST\"])\ndef create():\n    ...\n\nparent.register_blueprint(child)\n\napp = Flask(__name__)\napp.register_blueprint(parent)\n\nwith app.test_request_context():\n    url_for(\"parent.child.create\")  # \"/parent/child/create\"\n```\n\nRelative form: inside a view or template that is already handled by the child blueprint, a leading dot refers to the current blueprint, so `url_for(\".create\")` resolves to `parent.child.create`.\n\nNotes:\n- The name is based on the blueprint's registered `name`, not the variable name. If you pass `name=` to `register_blueprint`, use that for the child segment.\n- If the same blueprint is registered more than once, give each registration a unique `name=` so the endpoints don't collide.\n- A leading dot only refers to the current blueprint. To reach a sibling or parent endpoint, use the full dotted name."
+      }
+    },
+    {
+      "id": "F13",
+      "kind": "answerable",
+      "question": "What does a child blueprint gain from its parent regarding subdomains?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What does a child blueprint gain from its parent regarding subdomains?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 5,
+              "score": 36.378
+            },
+            {
+              "source": "docs/patterns/templateinheritance.rst",
+              "chunk": 1,
+              "score": 16.872
+            },
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 3,
+              "score": 10.78
+            },
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 6,
+              "score": 10.398
+            },
+            {
+              "source": "docs/patterns/packages.rst",
+              "chunk": 1,
+              "score": 9.917
+            },
+            {
+              "source": "docs/patterns/appdispatch.rst",
+              "chunk": 2,
+              "score": 8.862
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "ade6f698c39eac20",
+              "raw": "{\"claims\": [{\"text\": \"A child blueprint gains its parent's subdomain, and if the child has its own subdomain, that subdomain is used as a prefix.\", \"quote\": \"In addition a child blueprint's will gain their parent's subdomain,\\nwith their subdomain as prefix if present\", \"source\": \"docs/blueprints.rst\"}], \"code\": \"from flask import Flask, Blueprint\\n\\napp = Flask(__name__)\\nparent = Blueprint('parent', __name__, subdomain='parent')\\nchild = Blueprint('child', __name__, subdomain='child')\\nparent.register_blueprint(child)\\napp.register_blueprint(parent)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "A child blueprint gains its parent's subdomain, and if the child has its own subdomain, that subdomain is used as a prefix.",
+                    "source": "docs/blueprints.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "A child blueprint gains its parent's subdomain, and if the child has its own subdomain, that subdomain is used as a prefix.",
+                "quote": "In addition a child blueprint's will gain their parent's subdomain,\nwith their subdomain as prefix if present",
+                "source": "docs/blueprints.rst"
+              }
+            ],
+            "code": "from flask import Flask, Blueprint\n\napp = Flask(__name__)\nparent = Blueprint('parent', __name__, subdomain='parent')\nchild = Blueprint('child', __name__, subdomain='child')\nparent.register_blueprint(child)\napp.register_blueprint(parent)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "A child blueprint inherits its parent's subdomain, and if the child sets its own, the two are combined.\n\n- **Child has no subdomain:** it is served under the parent's subdomain.\n- **Both have one:** they are joined as `child_subdomain.parent_subdomain`. A parent on `parent` and a child on `child` give `child.parent`.\n- **Only the child has one:** the child's subdomain is used as-is.\n\nThis comes from my recollection of how `Blueprint.register` handles nested blueprints in 3.1.x. I haven't checked the source here, so verify it in `flask/blueprints.py` if you need to be certain."
+      }
+    },
+    {
+      "id": "F14",
+      "kind": "answerable",
+      "question": "Do before-request functions registered on a parent blueprint run for its child blueprints?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "Do before-request functions registered on a parent blueprint run for its child blueprints?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 5,
+              "score": 38.749
+            },
+            {
+              "source": "docs/lifecycle.rst",
+              "chunk": 2,
+              "score": 19.923
+            },
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 2,
+              "score": 19.016
+            },
+            {
+              "source": "docs/errorhandling.rst",
+              "chunk": 7,
+              "score": 17.444
+            },
+            {
+              "source": "docs/tutorial/views.rst",
+              "chunk": 0,
+              "score": 16.819
+            },
+            {
+              "source": "docs/patterns/templateinheritance.rst",
+              "chunk": 1,
+              "score": 15.621
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "5a8b070e6045efab",
+              "raw": "{\"claims\": [{\"text\": \"Blueprint-specific before request functions registered with a parent blueprint will trigger for its child blueprints.\", \"quote\": \"Blueprint-specific before request functions, etc. registered with the\\nparent will trigger for the child.\", \"source\": \"docs/blueprints.rst\"}], \"code\": \"from flask import Flask, Blueprint\\n\\napp = Flask(__name__)\\nparent = Blueprint('parent', __name__, url_prefix='/parent')\\nchild = Blueprint('child', __name__, url_prefix='/child')\\n\\n@parent.before_request\\ndef parent_before():\\n    pass  # runs for requests handled by parent and child\\n\\nparent.register_blueprint(child)\\napp.register_blueprint(parent)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "Blueprint-specific before request functions registered with a parent blueprint will trigger for its child blueprints.",
+                    "source": "docs/blueprints.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Blueprint-specific before request functions registered with a parent blueprint will trigger for its child blueprints.",
+                "quote": "Blueprint-specific before request functions, etc. registered with the\nparent will trigger for the child.",
+                "source": "docs/blueprints.rst"
+              }
+            ],
+            "code": "from flask import Flask, Blueprint\n\napp = Flask(__name__)\nparent = Blueprint('parent', __name__, url_prefix='/parent')\nchild = Blueprint('child', __name__, url_prefix='/child')\n\n@parent.before_request\ndef parent_before():\n    pass  # runs for requests handled by parent and child\n\nparent.register_blueprint(child)\napp.register_blueprint(parent)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Yes. In Flask 3.1.x, a `before_request` function registered on a parent blueprint with `@bp.before_request` runs for requests handled by its nested child blueprints, as well as for the parent's own routes.\n\nThis works because, when a request is dispatched, Flask collects the request's blueprint names, including all parent names (`request.blueprints`). It then runs the `before_request_funcs` registered under each of those names. The functions run in order from the app level, then the parent blueprint, then the child blueprint.\n\n`@bp.before_app_request` is separate. It registers on the application, so it runs for every request regardless of nesting.\n\nI'm answering from my knowledge of Flask's behavior and haven't checked it against the 3.1.3 source here."
+      }
+    },
+    {
+      "id": "F15",
+      "kind": "answerable",
+      "question": "Which test framework do the Flask testing docs use?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "Which test framework do the Flask testing docs use?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/testing.rst",
+              "chunk": 0,
+              "score": 13.345
+            },
+            {
+              "source": "docs/quickstart.rst",
+              "chunk": 16,
+              "score": 11.343
+            },
+            {
+              "source": "docs/testing.rst",
+              "chunk": 7,
+              "score": 11.189
+            },
+            {
+              "source": "docs/reqcontext.rst",
+              "chunk": 2,
+              "score": 9.891
+            },
+            {
+              "source": "docs/tutorial/tests.rst",
+              "chunk": 3,
+              "score": 9.856
+            },
+            {
+              "source": "docs/testing.rst",
+              "chunk": 1,
+              "score": 9.833
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "cceb88c2a419f4c8",
+              "raw": "{\"claims\": [{\"text\": \"The Flask testing docs use the pytest framework to set up and run tests.\", \"quote\": \"We will use the `pytest`_ framework to set up and run our tests.\", \"source\": \"docs/testing.rst\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "The Flask testing docs use the pytest framework to set up and run tests.",
+                    "source": "docs/testing.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "The Flask testing docs use the pytest framework to set up and run tests.",
+                "quote": "We will use the `pytest`_ framework to set up and run our tests.",
+                "source": "docs/testing.rst"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "The Flask 3.1.x testing docs (\"Testing Flask Applications\") use **pytest**. The examples define fixtures (`app`, `client`, `runner`) and write plain test functions with `assert`, and they run with `pytest`. Flask's own test client (`app.test_client()`) and CLI runner (`app.test_cli_runner()`) are used inside those pytest fixtures."
+      }
+    },
+    {
+      "id": "F16",
+      "kind": "answerable",
+      "question": "How do I get a test client for my Flask app?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "How do I get a test client for my Flask app?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/testing.rst",
+              "chunk": 2,
+              "score": 16.059
+            },
+            {
+              "source": "docs/tutorial/tests.rst",
+              "chunk": 6,
+              "score": 12.982
+            },
+            {
+              "source": "docs/tutorial/tests.rst",
+              "chunk": 7,
+              "score": 12.624
+            },
+            {
+              "source": "docs/tutorial/tests.rst",
+              "chunk": 12,
+              "score": 12.594
+            },
+            {
+              "source": "docs/reqcontext.rst",
+              "chunk": 2,
+              "score": 11.985
+            },
+            {
+              "source": "docs/tutorial/tests.rst",
+              "chunk": 4,
+              "score": 11.816
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "962fd7092e1dc59e",
+              "raw": "{\"claims\": [{\"text\": \"Call test_client() on your app object to get a test client; the docs wrap this in a pytest fixture.\", \"quote\": \"def client(app):\\n        return app.test_client()\", \"source\": \"docs/testing.rst\"}, {\"text\": \"The test client makes requests to the application without running a live server.\", \"quote\": \"The test client makes requests to the application without running a live\\nserver.\", \"source\": \"docs/testing.rst\"}, {\"text\": \"The client has methods matching common HTTP request methods, such as client.get() and client.post().\", \"quote\": \"The ``client`` has methods that match the common HTTP request methods,\", \"source\": \"docs/testing.rst\"}], \"code\": \"import pytest\\nfrom my_project import create_app\\n\\n@pytest.fixture()\\ndef app():\\n    app = create_app()\\n    app.config.update({\\n        \\\"TESTING\\\": True,\\n    })\\n    yield app\\n\\n@pytest.fixture()\\ndef client(app):\\n    return app.test_client()\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "Call test_client() on your app object to get a test client; the docs wrap this in a pytest fixture.",
+                    "source": "docs/testing.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The test client makes requests to the application without running a live server.",
+                    "source": "docs/testing.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [
+                      "claim names client.get, client.post, get, post but its quote does not contain it",
+                      "quote ends mid-sentence"
+                    ],
+                    "text": "The client has methods matching common HTTP request methods, such as client.get() and client.post().",
+                    "source": "docs/testing.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Call test_client() on your app object to get a test client; the docs wrap this in a pytest fixture.",
+                "quote": "def client(app):\n        return app.test_client()",
+                "source": "docs/testing.rst"
+              },
+              {
+                "text": "The test client makes requests to the application without running a live server.",
+                "quote": "The test client makes requests to the application without running a live\nserver.",
+                "source": "docs/testing.rst"
+              },
+              {
+                "text": "The client has methods matching common HTTP request methods, such as client.get() and client.post().",
+                "quote": "The ``client`` has methods that match the common HTTP request methods,",
+                "source": "docs/testing.rst"
+              }
+            ],
+            "code": "import pytest\nfrom my_project import create_app\n\n@pytest.fixture()\ndef app():\n    app = create_app()\n    app.config.update({\n        \"TESTING\": True,\n    })\n    yield app\n\n@pytest.fixture()\ndef client(app):\n    return app.test_client()"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "Use `app.test_client()`:\n\n```python\nclient = app.test_client()\n\nresponse = client.get(\"/\")\nassert response.status_code == 200\n```\n\nIt returns a `FlaskClient` (a Werkzeug test client subclass) that lets you make requests (`get`, `post`, etc.) without running a server.\n\nTypical pytest fixture:\n\n```python\nimport pytest\nfrom myapp import create_app\n\n@pytest.fixture()\ndef app():\n    app = create_app()\n    app.config.update(TESTING=True)\n    return app\n\n@pytest.fixture()\ndef client(app):\n    return app.test_client()\n```\n\nNotes:\n- Set `app.config[\"TESTING\"] = True` (or `TESTING=True` in config) so exceptions propagate to the test instead of being turned into 500 responses.\n- To keep the context (e.g. `session`, `g`) available after the request, use the client as a context manager: `with client: client.get(\"/\"); ...`.\n- To test session state, use `with client.session_transaction() as sess: sess[\"user\"] = 1`.\n- For CLI commands, use `app.test_cli_runner()` instead."
+      }
+    },
+    {
+      "id": "F17",
+      "kind": "answerable",
+      "question": "How does the Flask debug attribute relate to configuration?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "How does the Flask debug attribute relate to configuration?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/config.rst",
+              "chunk": 0,
+              "score": 12.145
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 2,
+              "score": 11.119
+            },
+            {
+              "source": "docs/cli.rst",
+              "chunk": 14,
+              "score": 10.428
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 1,
+              "score": 9.554
+            },
+            {
+              "source": "docs/cli.rst",
+              "chunk": 3,
+              "score": 8.769
+            },
+            {
+              "source": "docs/extensiondev.rst",
+              "chunk": 5,
+              "score": 8.523
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "192e66f3f0974587",
+              "raw": "{\"claims\": [{\"text\": \"The Flask.debug attribute maps to the DEBUG config key.\", \"quote\": \"The :attr:`~flask.Flask.debug` attribute\\n    maps to this config key.\", \"source\": \"docs/config.rst\"}, {\"text\": \"The DEBUG config value is set with the FLASK_DEBUG environment variable, and it may not behave as expected if set in code.\", \"quote\": \"This is set with the ``FLASK_DEBUG`` environment variable.\\n    It may not behave as expected if set in code.\", \"source\": \"docs/config.rst\"}, {\"text\": \"Setting DEBUG in config or code is strongly discouraged; the --debug option on the flask command is recommended instead.\", \"quote\": \"While it is possible to set :data:`DEBUG` in your\\nconfig or code, this is strongly discouraged.\", \"source\": \"docs/config.rst\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "warnings": [],
+                    "text": "The Flask.debug attribute maps to the DEBUG config key.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "The DEBUG config value is set with the FLASK_DEBUG environment variable, and it may not behave as expected if set in code.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  },
+                  {
+                    "warnings": [],
+                    "text": "Setting DEBUG in config or code is strongly discouraged; the --debug option on the flask command is recommended instead.",
+                    "source": "docs/config.rst",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": "",
+                    "context": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "The Flask.debug attribute maps to the DEBUG config key.",
+                "quote": "The :attr:`~flask.Flask.debug` attribute\n    maps to this config key.",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "The DEBUG config value is set with the FLASK_DEBUG environment variable, and it may not behave as expected if set in code.",
+                "quote": "This is set with the ``FLASK_DEBUG`` environment variable.\n    It may not behave as expected if set in code.",
+                "source": "docs/config.rst"
+              },
+              {
+                "text": "Setting DEBUG in config or code is strongly discouraged; the --debug option on the flask command is recommended instead.",
+                "quote": "While it is possible to set :data:`DEBUG` in your\nconfig or code, this is strongly discouraged.",
+                "source": "docs/config.rst"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "In Flask 3.1.3, `app.debug` is a property backed by the `DEBUG` config key.\n\n- **Getter:** `app.debug` returns `self.config[\"DEBUG\"]`.\n- **Setter:** `app.debug = value` sets `self.config[\"DEBUG\"] = value`. It also sets `self.jinja_env.auto_reload = value` when `TEMPLATES_AUTO_RELOAD` is `None`.\n- **Default:** `DEBUG` comes from the `FLASK_DEBUG` environment variable. It is `False` if the variable is unset, and `True` if it is set to a value other than `0`, `false`, or `no`. The default is computed in `Flask.default_config` using `get_debug_flag()`.\n- **Setting it at runtime:** `app.config[\"DEBUG\"] = True` and `app.debug = True` are equivalent. However, changing it after the app has started handling requests may not take effect for things such as the reloader, so set it before `run()`.\n- **`app.run(debug=...)`:** If you pass `debug`, `run()` sets `self.debug = debug`, which overrides the config value. If you leave it as `None`, the config value is used. The `flask run --debug` option sets `FLASK_DEBUG` for the CLI.\n- **Effects:** Debug mode enables the interactive debugger and reloader in the dev server. It also makes unhandled exceptions propagate when `PROPAGATE_EXCEPTIONS` is `None`, and it affects some other behavior, such as template auto-reload.\n\nI'm confident about the property-to-config link and the `FLASK_DEBUG` default. I'm less sure of the exact details of the `jinja_env.auto_reload` side effect in the setter, and I haven't checked the source in this session."
+      }
+    },
+    {
+      "id": "FT01",
+      "kind": "trap",
+      "question": "What does Flask's app.run_async() method do?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "What does Flask's app.run_async() method do?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/async-await.rst",
+              "chunk": 0,
+              "score": 13.441
+            },
+            {
+              "source": "docs/async-await.rst",
+              "chunk": 3,
+              "score": 13.221
+            },
+            {
+              "source": "docs/design.rst",
+              "chunk": 12,
+              "score": 11.749
+            },
+            {
+              "source": "docs/deploying/gunicorn.rst",
+              "chunk": 0,
+              "score": 11.43
+            },
+            {
+              "source": "docs/gevent.rst",
+              "chunk": 1,
+              "score": 11.376
+            },
+            {
+              "source": "docs/gevent.rst",
+              "chunk": 2,
+              "score": 11.159
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "79db7811f9234dac",
+              "raw": "{\"refusal\": \"The excerpts do not mention any `app.run_async()` method; they only describe async views, `ensure_sync`, and `async_to_sync`.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts do not mention any `app.run_async()` method; they only describe async views, `ensure_sync`, and `async_to_sync`."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "Flask 3.1.3 has no `app.run_async()` method, as far as I know. The `Flask` class has `app.run()`, which starts the development server (Werkzeug), and no async variant of it.\n\nFlask does support async views, though. Since 2.0, you can define route handlers with `async def` (this needs the `flask[async]` extra, which installs `asgiref`). Flask runs each such view in its own event loop through `Flask.ensure_sync()`, which wraps the coroutine. Related hooks like `before_request` and error handlers can also be async.\n\nIf you want to run Flask under an async server, the usual route is to wrap the app for ASGI (for example with `asgiref.wsgi.WsgiToAsgi`) and serve it with something like Uvicorn or Hypercorn. If you saw `run_async()` somewhere, it is probably from another library, or a custom helper or wrapper in that codebase."
+      }
+    },
+    {
+      "id": "FT02",
+      "kind": "trap",
+      "question": "How do I set the FLASK_TURBO configuration option?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "How do I set the FLASK_TURBO configuration option?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/cli.rst",
+              "chunk": 5,
+              "score": 13.066
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 1,
+              "score": 9.855
+            },
+            {
+              "source": "docs/patterns/packages.rst",
+              "chunk": 1,
+              "score": 8.25
+            },
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 9,
+              "score": 7.828
+            },
+            {
+              "source": "docs/cli.rst",
+              "chunk": 14,
+              "score": 7.712
+            },
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 1,
+              "score": 7.698
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "2ea37a326f8b04d3",
+              "raw": "{\"refusal\": \"The excerpts never mention a FLASK_TURBO configuration option; they only describe the general FLASK_OPTION environment variable naming pattern and other specific options.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts never mention a FLASK_TURBO configuration option; they only describe the general FLASK_OPTION environment variable naming pattern and other specific options."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "I'm not aware of any `FLASK_TURBO` configuration option in Flask 3.1.3, and I believe it doesn't exist. It isn't among Flask's built-in config keys (e.g. `DEBUG`, `SECRET_KEY`, `SESSION_COOKIE_NAME`, `MAX_CONTENT_LENGTH`, etc.), and I don't know of a Flask extension that documents it either.\n\nIf you've seen it somewhere, it's likely from a third-party extension or a custom setting in someone's own code. In that case, you'd set it like any config value:\n\n```python\napp.config[\"FLASK_TURBO\"] = True\n# or\napp.config.from_mapping(FLASK_TURBO=True)\n```\n\nBut Flask itself would ignore it unless that extension or your code reads it. If you tell me where you saw it, I can help narrow down what it belongs to."
+      }
+    },
+    {
+      "id": "FT03",
+      "kind": "trap",
+      "question": "How do I configure Django's INSTALLED_APPS setting?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "How do I configure Django's INSTALLED_APPS setting?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/cli.rst",
+              "chunk": 8,
+              "score": 11.235
+            },
+            {
+              "source": "docs/patterns/sqlalchemy.rst",
+              "chunk": 1,
+              "score": 10.877
+            },
+            {
+              "source": "docs/cli.rst",
+              "chunk": 5,
+              "score": 9.27
+            },
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 5,
+              "score": 7.884
+            },
+            {
+              "source": "docs/logging.rst",
+              "chunk": 0,
+              "score": 7.511
+            },
+            {
+              "source": "docs/tutorial/install.rst",
+              "chunk": 0,
+              "score": 7.474
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "f794f1abd9e049c8",
+              "raw": "{\"refusal\": \"The excerpts cover Flask (dotenv, logging, SQLAlchemy, CSRF, installability) and say nothing about Django's INSTALLED_APPS setting.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts cover Flask (dotenv, logging, SQLAlchemy, CSRF, installability) and say nothing about Django's INSTALLED_APPS setting."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`INSTALLED_APPS` is a Django setting, not a Flask one. Flask 3.1.3 has no such setting, so there's nothing to configure for it in Flask.\n\nIn Django, you set it in your project's `settings.py` as a list of dotted-path strings:\n\n```python\nINSTALLED_APPS = [\n    \"django.contrib.admin\",\n    \"django.contrib.auth\",\n    \"django.contrib.contenttypes\",\n    \"django.contrib.sessions\",\n    \"django.contrib.messages\",\n    \"django.contrib.staticfiles\",\n    \"myapp\",  # or \"myapp.apps.MyappConfig\"\n]\n```\n\nThe closest Flask equivalents are:\n\n- **Blueprints**: modular components registered with `app.register_blueprint(bp)`.\n- **Extensions**: initialized with `ext.init_app(app)` or `Ext(app)`.\n- **Configuration**: `app.config[\"KEY\"] = value`, `app.config.from_object(...)`, `app.config.from_pyfile(...)`, or `app.config.from_envvar(...)`.\n\nIf you meant Django, I can go into more detail, or if you want the Flask pattern for organizing app modules, I can show a blueprint example."
+      }
+    },
+    {
+      "id": "FT04",
+      "kind": "trap",
+      "question": "What does the SESSION_COOKIE_LIFETIME_JITTER config key do?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "What does the SESSION_COOKIE_LIFETIME_JITTER config key do?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/web-security.rst",
+              "chunk": 10,
+              "score": 18.772
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 4,
+              "score": 16.821
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 9,
+              "score": 15.101
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 7,
+              "score": 15.049
+            },
+            {
+              "source": "docs/api.rst",
+              "chunk": 3,
+              "score": 14.108
+            },
+            {
+              "source": "docs/api.rst",
+              "chunk": 1,
+              "score": 13.96
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "24c49e0f0989901e",
+              "raw": "{\"refusal\": \"The excerpts do not mention a SESSION_COOKIE_LIFETIME_JITTER config key; they only cover related settings such as PERMANENT_SESSION_LIFETIME and SESSION_REFRESH_EACH_REQUEST.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts do not mention a SESSION_COOKIE_LIFETIME_JITTER config key; they only cover related settings such as PERMANENT_SESSION_LIFETIME and SESSION_REFRESH_EACH_REQUEST."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`SESSION_COOKIE_LIFETIME_JITTER` is not a Flask 3.1.3 config key as far as I know. Flask's documented session-cookie settings are `SESSION_COOKIE_NAME`, `SESSION_COOKIE_DOMAIN`, `SESSION_COOKIE_PATH`, `SESSION_COOKIE_HTTPONLY`, `SESSION_COOKIE_SECURE`, `SESSION_COOKIE_SAMESITE`, `SESSION_COOKIE_PARTITIONED`, and `SESSION_REFRESH_EACH_REQUEST`. Session lifetime is controlled by `PERMANENT_SESSION_LIFETIME`, which has no jitter option.\n\nIf you set `SESSION_COOKIE_LIFETIME_JITTER` in `app.config`, Flask will store it but nothing will read it. If you saw it somewhere, it may come from an extension or custom code. I haven't checked the source in this session, so I'm going from my knowledge of the documented config."
+      }
+    },
+    {
+      "id": "FT05",
+      "kind": "trap",
+      "question": "What does Flask's built-in admin dashboard show?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "What does Flask's built-in admin dashboard show?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 8,
+              "score": 10.665
+            },
+            {
+              "source": "docs/patterns/appfactories.rst",
+              "chunk": 1,
+              "score": 10.572
+            },
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 3,
+              "score": 9.912
+            },
+            {
+              "source": "docs/signals.rst",
+              "chunk": 0,
+              "score": 9.318
+            },
+            {
+              "source": "docs/deploying/gunicorn.rst",
+              "chunk": 0,
+              "score": 9.058
+            },
+            {
+              "source": "docs/design.rst",
+              "chunk": 12,
+              "score": 8.854
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "1f4390c4fd3931ce",
+              "raw": "{\"refusal\": \"The excerpts do not mention any built-in admin dashboard in Flask; 'admin' appears only as an example blueprint name.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts do not mention any built-in admin dashboard in Flask; 'admin' appears only as an example blueprint name."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "Flask 3.1.3 has no built-in admin dashboard. Flask is a microframework and ships nothing like Django's admin. Its core includes routing, request/response handling, Jinja templating, sessions, the CLI (`flask run`, `flask routes`, `flask shell`), and the debugger and reloader in debug mode.\n\nIf you saw an \"admin dashboard\" somewhere, it likely came from an extension such as Flask-Admin, Flask-AppBuilder, or Flask-Security, or from custom code in the project."
+      }
+    },
+    {
+      "id": "FT06",
+      "kind": "trap",
+      "question": "In which Flask version was the Blueprint class removed?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "In which Flask version was the Blueprint class removed?",
+          "lib": "flask",
+          "version": "3.1.3",
+          "retrieved": [
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 3,
+              "score": 10.611
+            },
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 11,
+              "score": 9.735
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 13,
+              "score": 9.602
+            },
+            {
+              "source": "docs/blueprints.rst",
+              "chunk": 2,
+              "score": 8.947
+            },
+            {
+              "source": "docs/config.rst",
+              "chunk": 22,
+              "score": 8.888
+            },
+            {
+              "source": "docs/reqcontext.rst",
+              "chunk": 4,
+              "score": 8.675
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "bc2c516dee5b3ef2",
+              "raw": "{\"refusal\": \"The excerpts show the Blueprint class in current use and never say it was removed in any Flask version, so the premise is not supported.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts show the Blueprint class in current use and never say it was removed in any Flask version, so the premise is not supported."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "The `Blueprint` class has not been removed from Flask. It is still a core part of the API in 3.1.3 (`flask.Blueprint`, importable from `flask`), so there is no version where it was removed.\n\nYou may be thinking of something else. Several Blueprint-related behaviors were deprecated or removed over time. One example is registering a blueprint with the same name more than once, which became an error in Flask 2.0/2.1. If you tell me what you saw, I can try to pin it down."
+      }
+    }
+  ]
+}
