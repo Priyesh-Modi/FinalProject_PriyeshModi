@@ -23,6 +23,9 @@ VARIANTS = {   # name -> (chunk_pages kwargs, BM25 kwargs)
     "headings_prior": ({"by_heading": True}, {"heading_weight": 2, "page_prior": 0.6}),
     "prior_only": ({}, {"page_prior": 0.6}),
     "heading_chunks_only": ({"by_heading": True}, {}),
+    "stem": ({}, {"stemming": True}),
+    "headings_stem": ({"by_heading": True}, {"heading_weight": 2, "stemming": True}),
+    "headings_prior_stem": ({"by_heading": True}, {"heading_weight": 2, "page_prior": 0.6, "stemming": True}),
 }
 KS = (6, 10, 20, 50)
 LOW_OVERLAP = 0.35
@@ -38,12 +41,19 @@ def run_lib(lib, variant):
     qt = 0.0
     for q in qs:
         g = normalize(q["gold_quote"])
-        gold = {(c.source, c.index) for c in chunks if c.source == q["gold_source"] and g in norm.setdefault((c.source, c.index), normalize(c.text))}
-        if not gold: unresolved += 1; continue
+        in_src = [c for c in chunks if c.source == q["gold_source"]]
+        full = {(c.source, c.index) for c in in_src if g in norm.setdefault((c.source, c.index), normalize(c.text))}
+        # a variant that splits sentences differently must not change which questions count: if no chunk holds the whole
+        # key sentence, a chunk holding either half of it is accepted; if still none, the question is a MISS, never dropped
+        h = len(g) // 2
+        gold = full or {(c.source, c.index) for c in in_src if g[:h] in norm.setdefault((c.source, c.index), normalize(c.text)) or g[h:] in norm[(c.source, c.index)]}
+        if not full: unresolved += 1
+        if not gold:
+            rows.append({"id": q["id"], "rank": None, "overlap": q["overlap"], "unresolved": True}); continue
         t1 = time.time(); ranked = [(c.source, c.index) for _, c in idx.search(q["question"], max(KS))]; qt += time.time() - t1
         rank = next((i + 1 for i, k in enumerate(ranked) if k in gold), None)
         rows.append({"id": q["id"], "rank": rank, "overlap": q["overlap"]})
-    return {"lib": lib["name"], "questions": len(qs), "scored": len(rows), "unresolved_key": unresolved, "chunks": len(chunks),
+    return {"lib": lib["name"], "questions": len(qs), "scored": len(rows), "key_not_whole_in_one_chunk": unresolved, "chunks": len(chunks),
             "pages": len(pages), "build_s": round(build, 2), "ms_per_query": round(1000 * qt / max(1, len(rows)), 1),
             **{f"hit@{k}": round(sum(r["rank"] is not None and r["rank"] <= k for r in rows) / max(1, len(rows)), 3) for k in KS},
             "mrr": round(sum(1 / r["rank"] for r in rows if r["rank"]) / max(1, len(rows)), 3),
@@ -54,11 +64,12 @@ def avg(rs, key): return round(statistics.mean(r[key] for r in rs), 3) if rs els
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--variant", default="baseline", choices=list(VARIANTS)); ap.add_argument("--only")
+    ap = argparse.ArgumentParser(); ap.add_argument("--variant", default="baseline", choices=list(VARIANTS)); ap.add_argument("--only"); ap.add_argument("--tuning-only", action="store_true", help="skip the held-out libraries (use while choosing a variant)")
     a = ap.parse_args()
     split = json.load(open(ROOT / "data/benchmark_split.json"))
     lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}
     names = [n for n in split["tuning"] + split["held_out"] if (ROOT / f"data/eval/auto/{n}.jsonl").exists() and (ROOT / f"data/eval/auto/{n}.jsonl").stat().st_size]
+    if a.tuning_only: names = [n for n in names if n in split["tuning"]]
     if a.only: names = [n for n in names if n in a.only.split(",")]
     res = []
     for n in names:
@@ -73,7 +84,7 @@ if __name__ == "__main__":
                        "low_overlap_hit@6": round(sum(x["rank"] is not None and x["rank"] <= 6 for x in allrows if x["overlap"] < LOW_OVERLAP) / max(1, sum(x["overlap"] < LOW_OVERLAP for x in allrows)), 3),
                        "low_overlap_n": sum(x["overlap"] < LOW_OVERLAP for x in allrows),
                        "worst_libs_hit@6": sorted([(r["hit@6"], r["lib"]) for r in sel])[:5]}
-    out = ROOT / f"reports/retrieval_benchmark_{a.variant}"
+    out = ROOT / f"reports/retrieval_benchmark_{a.variant}{'_tuning_only' if a.tuning_only else ''}"
     json.dump({"variant": a.variant, "summary": summ, "libraries": [{k: v for k, v in r.items() if k != "rows"} for r in res]}, open(str(out) + ".json", "w"), indent=1)
     md = [f"# Retrieval benchmark: variant `{a.variant}`\n", "| Library | Set | Scored | hit@6 | hit@10 | hit@20 | MRR | Chunks | Build s | ms/query |", "|---|---|---|---|---|---|---|---|---|---|"]
     md += [f"| {r['lib']} | {r['set']} | {r['scored']} | {r['hit@6']:.2f} | {r['hit@10']:.2f} | {r['hit@20']:.2f} | {r['mrr']:.2f} | {r['chunks']} | {r['build_s']} | {r['ms_per_query']} |" for r in res]

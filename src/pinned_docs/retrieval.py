@@ -26,12 +26,25 @@ class Chunk:
     heading: str = ""      # nearest section heading (only filled by by_heading chunking)
 
 
-def tokenize(s: str) -> list[str]:
+def stem(t: str) -> str:
+    """Very light suffix stripping (plurals, -ing, -ed) so 'arguments' matches 'argument'. Applied the same way to
+    documents and queries, which is what matters; it is not a real stemmer. Identifier-like tokens are left alone."""
+    if len(t) < 5 or not t.isalpha(): return t
+    if t.endswith("ies"): return t[:-3] + "y"
+    if t.endswith("sses"): return t[:-2]
+    if t.endswith("ing") and len(t) > 5: return t[:-3]
+    if t.endswith("ed") and len(t) > 5: return t[:-2]
+    if t.endswith("es") and len(t) > 5: return t[:-2]
+    if t.endswith("s") and not t.endswith("ss"): return t[:-1]
+    return t
+
+
+def tokenize(s: str, do_stem: bool = False) -> list[str]:
     out = []
     for t in _TOK.findall(s):
-        t = t.lower(); out.append(t)
+        t = t.lower(); out.append(stem(t) if do_stem else t)
         if "_" in t:  # model_dump -> also 'model', 'dump'
-            out.extend(p for p in t.split("_") if p)
+            out.extend(stem(p) if do_stem else p for p in t.split("_") if p)
     return out
 
 
@@ -102,11 +115,12 @@ LOW_VALUE_PAGE = re.compile(r"(?i)(^|/)(blog|news|changelog|changes|history|rele
 
 class BM25:
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75,
-                 identifier_boost: float = DEFAULT_IDENTIFIER_BOOST, heading_weight: int = 0, page_prior: float = 1.0):
-        self.chunks, self.k1, self.b, self.boost = chunks, k1, b, identifier_boost
+                 identifier_boost: float = DEFAULT_IDENTIFIER_BOOST, heading_weight: int = 0, page_prior: float = 1.0,
+                 stemming: bool = False):
+        self.chunks, self.k1, self.b, self.boost, self.stemming = chunks, k1, b, identifier_boost, stemming
         self.prior = [page_prior if (page_prior != 1.0 and LOW_VALUE_PAGE.search(c.source)) else 1.0 for c in chunks]
         # the page path is searchable too: 'migration' should favour docs/migration.md; heading_weight repeats the section heading
-        self.tf = [Counter(tokenize(c.source + " " + (c.heading + " ") * heading_weight + c.text)) for c in chunks]
+        self.tf = [Counter(tokenize(c.source + " " + (c.heading + " ") * heading_weight + c.text, stemming)) for c in chunks]
         self.len = [sum(t.values()) for t in self.tf]
         self.avg = (sum(self.len) / len(self.len)) if chunks else 0.0
         df = Counter(w for t in self.tf for w in t)
@@ -122,7 +136,7 @@ class BM25:
         return out
 
     def search(self, query: str, k: int = 6) -> list[tuple[float, Chunk]]:
-        q = [t for t in set(tokenize(query)) if t in self.idf]
+        q = [t for t in set(tokenize(query, self.stemming)) if t in self.idf]
         idents = self.identifiers(query) if self.boost else []
         scored = []
         for i, tf in enumerate(self.tf):
