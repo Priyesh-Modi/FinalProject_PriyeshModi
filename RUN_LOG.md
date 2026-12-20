@@ -144,3 +144,4 @@
 | 2026-12-20T17:08:23 | `scripts/ethics_gate.py` | 1 FAIL, 3 WARN of 139 checks |
 | 2026-12-20T17:08:33 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 139 checks |
 | 2026-12-20T17:08:39 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |
+| 2026-12-20T17:15:19 | `scripts/coverage_eval.py run` | 48 agent runs (coverage ON on 36 items, OFF on the mixed ones); raw `reports/coverage_eval_results.json`; scored by `score` |

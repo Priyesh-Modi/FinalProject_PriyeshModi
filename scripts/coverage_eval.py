@@ -133,6 +133,7 @@ def score():
     res["heuristic_flags_mixed"] = sum(bool(o["result"].get("unaddressed_sentences")) for o in mixed)
     res["heuristic_flags_both"] = sum(bool(o["result"].get("unaddressed_sentences")) for o in both)
     res["n"] = {"mixed": len(mixed), "both": len(both), "single": len(single)}
+    json.dump(res, open(ROOT / "reports/coverage_eval_scores.json", "w"), indent=1)
     print(json.dumps(res, indent=1)); return res
 
 

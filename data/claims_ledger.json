@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "199 tests collected",
+   "expected": "203 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "199 tests"
+     "text": "203 tests"
     }
    ]
   },
@@ -930,6 +930,78 @@
     {
      "file": "README.md",
      "text": "notebooks"
+    }
+   ]
+  },
+  {
+   "id": "L29",
+   "statement": "Coverage test: mixed questions where the model named the invented part (of 12)",
+   "expected": "12",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "a_names_invented_part"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "12 of 12"
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "statement": "Coverage test: both-covered two-part questions with a non-empty not_covered (of 8; rule allowed 2)",
+   "expected": "6",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "b_both_nonempty"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 of 8"
+    }
+   ]
+  },
+  {
+   "id": "L31",
+   "statement": "Coverage test: single-part questions with a non-empty not_covered (of 10; rule allowed 2)",
+   "expected": "5",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "c_single_nonempty"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 of 10"
+    }
+   ]
+  },
+  {
+   "id": "L32",
+   "statement": "Coverage test: traps answered with quotes (of 6)",
+   "expected": "0",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "c_traps_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0 of 6"
     }
    ]
   }

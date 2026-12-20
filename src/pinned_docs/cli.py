@@ -234,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
     q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
     q.add_argument("--history", action="store_true", help="for history-type questions (removed? deprecated? since which version?) also search the library's root-level changelog. OFF by default: in the pre-registered test it answered more but 2 of 9 answers were wrong")
-    q.add_argument("--coverage", action="store_true", help="ask the model to list the parts of a multi-part question the excerpts do not answer, and print them. OFF by default until the pre-registered test (data/coverage_adoption_rule.json) is run")
+    q.add_argument("--coverage", action="store_true", help="ask the model to list the parts of a multi-part question the excerpts do not answer, and print them. OFF by default: in the pre-registered test (data/coverage_adoption_rule.json) it often listed gaps on questions the docs fully answer")
     q.add_argument("--retry-k", type=int, default=20, help="if the model refuses, retry once showing it this many passages (default 20; 0 = off). Costs one extra model call per refusal")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")
