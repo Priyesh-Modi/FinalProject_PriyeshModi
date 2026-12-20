@@ -51,7 +51,7 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `.venv/bin/pinned-docs manifest <snapshot-dir> --docs-subdir <dir>` | page count, word count, content hash |
 | `.venv/bin/pinned-docs ask --lib <lib> "<question>"` | the full pipeline; writes `output/runs/*.json` and a `RUN_LOG.md` row |
 | `.venv/bin/pinned-docs ask --lib <owner/repo> "<question>"` | same, onboarding the library first if it is not registered (a bare name such as `django` is never guessed into a repo) |
-| `.venv/bin/pinned-docs ask --lib <lib> --retry-k 20 "<question>"` | if the model refuses, retries once showing 20 passages; a retried answer is reported as such |
+| `.venv/bin/pinned-docs ask --lib <lib> --retry-k 0 "<question>"` | `--retry-k` defaults to 20: if the model refuses, it retries once showing that many passages (one extra model call per refusal); `0` turns it off; a retried answer is reported as such |
 | `.venv/bin/pinned-docs ask --lib <lib> --replay <file> "<question>"` | same, with recorded model replies (offline) |
 | `.venv/bin/pinned-docs ask --lib <lib> --run-code --allow-unsandboxed "<question>"` | also run the snippet; the last flag only when no OS sandbox exists |
 | `.venv/bin/pinned-docs check-quotes <answer.json> --snapshot <dir> --docs-subdir <dir>` | quote check on a saved answer |
@@ -61,6 +61,8 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `python3 scripts/gen_questions.py --n 15` | model-written retrieval questions for every registered library (key = verbatim docs sentence) |
 | `.venv/bin/python scripts/retrieval_benchmark.py --variant <name>` | model-free retrieval benchmark across libraries; `--tuning-only` while choosing a variant |
 | `.venv/bin/python scripts/spot_check.py run` | the end-to-end spot check on django, fastify, mdbook and tornado |
+| `.venv/bin/python scripts/retry_eval.py run` and `... phase2` | the pre-registered refusal-retry test |
+| `.venv/bin/python scripts/autodoc_exposure.py` | what share of each library's pages are autodoc directives (content not in the text) |
 | `python3 scripts/ethics_gate.py --log` | privacy and honesty gate |
 | `python3 scripts/check_pair.py` | recipe/card/code drift check |
 

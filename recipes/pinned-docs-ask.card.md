@@ -34,7 +34,7 @@ python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: 
 .venv/bin/pinned-docs versions ./my-project                   # which version of each registered library your project uses
 # ask accepts owner/repo too: it onboards the library first (pinning your version with --project); never a bare name
 .venv/bin/pinned-docs ask --lib pallets/werkzeug --project ./my-project --no-onboard "..."   # --no-onboard: never download, the library must already be registered
-.venv/bin/pinned-docs ask --lib django --retry-k 20 "..."   # if the model refuses, retry once with 20 passages
+.venv/bin/pinned-docs ask --lib django --retry-k 0 "..."   # --retry-k defaults to 20: a refusal is retried once with 20 passages (one extra model call); 0 turns it off
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."   # stops (VERSION_MISMATCH) if your version differs from the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project --allow-version-mismatch "..."   # answer anyway, with a warning
 .venv/bin/pinned-docs ask --lib django --k 10 "..."   # show the model 10 passages instead of 6 (more recall, longer prompt; effect on answer quality untested)
@@ -56,7 +56,7 @@ The instructions, this card, the code and the docs fall out of step. It has happ
 The model breaks the reply contract: non-JSON, a refusal with claims, a claim stretching past its quote, or, after a rejected fabricated quote, the same false claim with a real unrelated quote ("laundering"; reproduced in `docs/BREAK_ATTEMPT.md`). **Catch:** G2/G3 reject malformed or unfound quotes after one retry; the overlap and name warnings flag the rest, but only 77% of same-page laundering.
 
 ### FM3. Retrieval miss that looks like honesty
-The right passage is not among the 6 chunks, the model refuses truthfully about what it saw, and the answer is wrong. Measured across 39 libraries: the source passage is outside the top 6 for about 15% of questions, and about 34% of the harder, less-worded-alike ones; in the end-to-end spot check 3 of 32 answerable questions were wrongly refused (key passage ranked 8th, 11th and 51st). **Catch:** none automatic; compare a `REFUSED` against the docs yourself, or retry with `--k 10`.
+The right passage is not among the 6 chunks, the model refuses truthfully about what it saw, and the answer is wrong. Measured across 39 libraries: the source passage is outside the top 6 for about 15% of questions, and about 34% of the harder, less-worded-alike ones; in the end-to-end spot check 3 of 32 answerable questions were wrongly refused (key passage ranked 8th, 11th and 51st). **Catch:** the refusal retry (default `--retry-k 20`) recovered 6 of 8 such cases in a pre-registered test, so a `REFUSED` has already been tried with 20 passages; still compare it against the docs yourself.
 
 ### FM4. A real quote that says the opposite
 The checker passes "iterables of pairs still pass validation" next to a quote saying they no longer do. The live model never did this in 5 tries, but nothing prevents it. **Catch:** read the quotes.

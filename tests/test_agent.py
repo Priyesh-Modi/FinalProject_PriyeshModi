@@ -135,3 +135,9 @@ def test_a_second_refusal_is_final_and_a_second_pass_cannot_bypass_the_quote_che
 def test_no_retry_when_retrieval_already_returned_everything():
     m = Script({"refusal": "no"}); r = Agent("x", "1", {"docs/a.md": "widget gadget option text here for testing purposes"}, m, k=6, refusal_retry_k=20).ask("widget gadget option")
     assert r["status"] == "REFUSED" and len(m.prompts) == 1
+
+
+def test_second_pass_refuses_to_run_with_retry_off_instead_of_silently_finding_nothing():
+    import pytest
+    with pytest.raises(ValueError, match="refusal_retry_k"):
+        agent(Script()).second_pass("anything at all here")

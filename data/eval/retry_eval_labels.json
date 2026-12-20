@@ -1,0 +1,36 @@
+{
+ "labeller": "Claude on the author's behalf, 2026-12-20; one labeller, not blind; the author has not re-read these",
+ "standard": "same as data/eval/spotcheck_labels.json; (c) of data/retry_adoption_rule.json asks only whether any newly answered question contradicts its key",
+ "second_pass_answers": {
+  "aiohttp-03": {
+   "label": "WEAK",
+   "note": "'then send the buffer as the request body with the writer's headers' is beyond its quote"
+  },
+  "aiohttp-05": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "rails-13": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "rails-08": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "rails-05": {
+   "label": "WEAK",
+   "note": "the method name `serialize` is not in its quote"
+  },
+  "rails-14": {
+   "label": "WEAK",
+   "note": "the run_initializers description goes beyond a one-line code quote"
+  }
+ },
+ "still_refused_answerable": {
+  "pytest-02": "docs state 'maintained by a team of volunteers'; refused at k=20",
+  "poetry-07": "docs recommend controlling the version; model said the excerpts never say why"
+ },
+ "traps": "16 of 16 refused at k=6 and again at k=20; correct",
+ "contradicts_docs": 0
+}

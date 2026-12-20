@@ -209,6 +209,37 @@ def py_calibration():
     return f"{n} yes/no predictions: mean confidence {sum(c for c, _ in pairs) / n:.2f}, share held {sum(y for _, y in pairs) / n:.2f}, Brier {sum((c - y) ** 2 for c, y in pairs) / n:.3f}"
 
 
+def py_retry():
+    d = json.load(open(ROOT / "reports/retry_eval_results.json")); rows = [r for rr in d.values() for r in rr]
+    ans = [r for r in rows if r["item"]["kind"] == "answerable"]; trp = [r for r in rows if r["item"]["kind"] == "trap"]
+    a6 = sum(r["first"]["status"] == "QUOTES_FOUND" for r in ans); ref = [r for r in ans if r["first"]["status"] == "REFUSED"]
+    rec = sum((r["second"] or {}).get("status") == "QUOTES_FOUND" for r in ref); still = len(ref) - rec
+    tr = [r for r in trp if r["first"]["status"] == "REFUSED"]; ta = sum((r["second"] or {}).get("status") == "QUOTES_FOUND" for r in tr)
+    return (f"{len(rows)} questions: answered at k=6 {a6}, answerable refused at k=6 {len(ref)}, traps refused at k=6 {len(tr)}; "
+            f"second pass: answerable recovered {rec}, still refused {still}, traps answered {ta}, traps still refused {len(tr) - ta}")
+
+
+def py_retry_labels():
+    d = json.load(open(ROOT / "data/eval/retry_eval_labels.json")); c = Counter(v["label"] for v in d["second_pass_answers"].values())
+    return f"{sum(c.values())} recovered answers: {c['SUPPORTED']} supported, {c['WEAK']} weak; {d['contradicts_docs']} contradict the docs"
+
+
+def py_autodoc():
+    rows = json.load(open(ROOT / "reports/autodoc_exposure.json")); hi = [r for r in rows if r["share"] >= 0.10]
+    return f"{len(hi)} of {len(rows)} libraries have autodoc directives on 10%+ of their pages"
+
+
+def py_adoc():
+    lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}["spring-boot"]
+    r = json.load(open(ROOT / "reports/adoc_retrieval.json"))["library"]
+    return f"spring-boot: {lock['manifest']['pages']} pages ({','.join(lock['suffixes'])}); retrieval hit@6 {r['hit@6']} on {r['questions']} questions"
+
+
+def py_adoc_labels():
+    c = Counter(v["label"] for v in json.load(open(ROOT / "data/eval/spotcheck_adoc_labels.json"))["labels"].values())
+    return f"{c['SUPPORTED']} supported, {c['WEAK']} weak of {sum(c.values())}"
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 

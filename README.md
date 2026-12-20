@@ -14,12 +14,15 @@ Every figure in this README is listed with its source record in [`docs/ATTESTATI
 
 ## Library coverage
 **"Any library" here means: documentation that is text files (`.md` `.mdx` `.rst` `.txt`) in a git repo at a release tag.** Details, evidence and limits: [`docs/LIBRARY_AGNOSTIC.md`](docs/LIBRARY_AGNOSTIC.md).
-- **Onboarding:** `pinned-docs add owner/repo` found usable docs for 14 of 17 libraries I had not touched, in five language ecosystems, and refused 3 with a reason (no docs folder, docs too small, AsciiDoc). Reading the results exposed three defects in it (silently picking an old tag scheme, translated copies counted as pages, a misleading refusal); all three are fixed and tested.
+- **Onboarding:** `pinned-docs add owner/repo` found usable docs for 14 of 17 libraries I had not touched, in five language ecosystems, and refused 3 with a reason (no docs folder, docs too small, AsciiDoc; AsciiDoc has since been added). Reading the results exposed three defects in it (silently picking an old tag scheme, translated copies counted as pages, a misleading refusal); all three are fixed and tested.
 - **Retrieval across 39 libraries** (509 model-written questions, key = a verbatim docs sentence): the passage a question came from is in the 6 the model is shown for 0.85 of questions (macro average), 0.855 on 13 held-out libraries, and 0.662 on the harder questions with less vocabulary overlap. So about 1 question in 7 can get a wrong "the docs don't say". Indexing the largest set (5684 chunks) takes under a second.
 - **A retrieval variant that looked better on the tuning libraries did not generalise** (held-out 0.830 vs 0.855, not significant even on tuning), so it was not adopted. My adoption rule was committed before the test.
 - **End to end on 4 libraries not tuned on** (django, fastify, mdbook, tornado; 40 questions fixed in advance): 29 answered, 8 of 8 traps refused. I read every answer: none contradicted the docs; 18 fully supported, 11 with a claim beyond its quote, and 3 wrong refusals where the docs do state the answer.
+- **`ask --lib owner/repo` onboards by itself** (and with `--project` pins the version your project uses); a bare name is never guessed into a repository; `--no-onboard` forbids downloads.
+- **Retrying a refusal with 20 passages is now the default**, adopted under a rule I committed before the test: on 80 fresh questions it turned 6 of 8 wrong refusals into answers (62 of 64 answerable questions answered, up from 56) and answered none of 16 traps. It costs one extra model call per refusal, and 16 traps is a small sample.
+- **A blind spot:** libraries documented with Sphinx autodoc or mkdocstrings keep their API descriptions in source docstrings, not in the text this tool reads; 14 of 41 registered libraries have that on 10%+ of their pages. `add` warns about it, and the benchmark above does not test such questions.
 - **Version check:** with `--project DIR` it reads your dependency files and stops (`VERSION_MISMATCH`) if the pinned docs are a different minor or major version, and prints the command to pin yours.
-- **Not covered:** docs generated from code (rustdoc, Javadoc), notebooks, AsciiDoc, websites; the code check outside Python; real users' questions; and answer quality beyond the samples above, judged by one reader.
+- **Not covered:** docs generated from code (rustdoc, Javadoc), notebooks, websites, and API descriptions that live in source docstrings; the code check outside Python; real users' questions; and answer quality beyond the samples above, judged by one reader.
 
 ## 1. What it is
 Retrieval (BM25) over a pinned docs snapshot, a prompt contract for `claude -p`, and checks that do not trust the model: every quote must exist verbatim on the page it cites (otherwise one retry, then the answer is withheld), plus advisory warnings and an opt-in, sandboxed run of any code snippet at the pinned version.
@@ -34,6 +37,7 @@ Retrieval (BM25) over a pinned docs snapshot, a prompt contract for `claude -p`,
 | Eval sets, runner, plain-model baseline, claims ledger, ethics gate, drift check | built |
 | Auto-onboarding of a new library (`pinned-docs add`, `onboard.py`), refuses with a reason | built; 17 unseen libraries tried |
 | Version detection and gate (`pinned-docs versions`, `ask --project`; `versions.py`) | built; reads Python, Node, Go, Rust and Ruby dependency files |
+| Auto-onboarding in `ask`, AsciiDoc, refusal retry with 20 passages (`onboard.py`, `agent.py`) | built; retry adopted by a pre-registered rule |
 | Retrieval benchmark across 39 libraries, spot check on 4 | built |
 | A blind human check of claim support (planned in the pitch) | **not done** |
 | `FAILURES.md`, a Context7 comparison, eval questions from GitHub issues | **not done** |
@@ -45,7 +49,7 @@ Needs Python 3.10+ and git.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
-**Tests** (no model, no network, no API key; 130 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
+**Tests** (no model, no network, no API key; 147 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
 .venv/bin/pytest -q
 python3 scripts/check_pair.py        # recipe, card and code agree
@@ -55,6 +59,7 @@ python3 scripts/ethics_gate.py       # privacy and honesty gate; exit 1 means st
 ```bash
 python3 scripts/fetch_snapshots.py --only pydantic                       # internet: pin and clone the docs of a registered library
 .venv/bin/pinned-docs add psf/requests                                   # internet: onboard ANY text-docs library (refuses with a reason if it cannot)
+.venv/bin/pinned-docs ask --lib pallets/werkzeug "..."                    # internet + claude: onboards it first if needed, then answers (retries a refusal with 20 passages)
 .venv/bin/pinned-docs versions ./my-project                              # offline: which versions your project uses vs the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic "What replaced the dict() method in Pydantic v2?"   # needs claude
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."    # stops if your version differs from the pinned docs
@@ -66,6 +71,7 @@ python3 scripts/fetch_snapshots.py --only pydantic                       # inter
 .venv/bin/python scripts/retrieval_benchmark.py --variant baseline                       # offline: retrieval across 39 libraries (questions are in data/eval/auto/)
 .venv/bin/python scripts/gen_questions.py --n 15                         # model: regenerate those questions (~39 claude calls)
 .venv/bin/python scripts/spot_check.py run                               # model: the 40-question end-to-end spot check
+.venv/bin/python scripts/retry_eval.py run && .venv/bin/python scripts/retry_eval.py phase2   # model: the pre-registered refusal-retry test (80 questions)
 python3 scripts/validate_evalset.py data/eval/flask_3.1.3.jsonl data/snapshots/flask      # audit an answer key (offline)
 .venv/bin/python scripts/retrieval_check.py data/eval/flask_3.1.3.jsonl data/snapshots/flask   # retrieval, no model
 .venv/bin/python scripts/mutation_check.py data/snapshots/pydantic --n 300 --seed 7     # quote checker
@@ -97,6 +103,7 @@ Each result gives the command and the record it came from; every number is in th
 - **Code check is opt-in, sandboxed, and says "ran", not "correct".** I rejected trusting a static filter after it failed 5 of 5 bypasses.
 - **`HISTORY.md` dropped as a question source.** It sits outside the `docs/` folder the agent searches, so those questions would be traps, not questions.
 - **Onboarding refuses instead of guessing.** A wrong docs folder or tag is worse than none, because answers would silently come from the wrong text. Rejected: always falling back to the repo's README or to the largest folder. Cost: libraries with docs elsewhere (express) are turned away.
+- **Refusal retry adopted, by rule.** Showing the model 20 passages after a refusal, tested on 80 fresh questions under a rule committed first, recovered 6 of 8 wrong refusals and answered none of 16 traps. Rejected: raising the default to 10 or 20 passages for every question (untested effect on answer quality, longer prompts everywhere).
 - **Retrieval variant not adopted.** I tried 7 changes and chose by tuning-library score, but committed an adoption rule requiring the held-out libraries to agree; they did not, so the plain BM25 stays. The number of passages shown (`--k`, default 6) is left alone because its effect on answers is untested.
 - **Scope:** quote checking on 25 libraries; answers read on 6 libraries (pydantic, flask, django, fastify, mdbook, tornado); retrieval measured on 39. Not claimed for the rest.
 

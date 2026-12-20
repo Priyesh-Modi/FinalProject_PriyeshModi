@@ -195,7 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--allow-unsandboxed", action="store_true",
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
     q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
-    q.add_argument("--retry-k", type=int, default=0, help="if the model refuses, retry once showing it this many passages (0 = off)")
+    q.add_argument("--retry-k", type=int, default=20, help="if the model refuses, retry once showing it this many passages (default 20; 0 = off). Costs one extra model call per refusal")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")
     q.add_argument("--json", action="store_true")

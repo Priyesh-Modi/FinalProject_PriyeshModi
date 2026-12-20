@@ -43,7 +43,7 @@ def select(n):
 
 def run_lib(lib, items, lock):
     L = lock[lib]
-    ag = Agent(lib, L["tag"], load_snapshot(ROOT / "data/snapshots" / lib, L["docs"], tuple(L.get("suffixes", [".md", ".mdx", ".rst", ".adoc", ".asciidoc"]))), ClaudeCLI(), k=6)
+    ag = Agent(lib, L["tag"], load_snapshot(ROOT / "data/snapshots" / lib, L["docs"], tuple(L.get("suffixes", [".md", ".mdx", ".rst", ".adoc", ".asciidoc"]))), ClaudeCLI(), k=6, refusal_retry_k=20)
     out = []
     for it in items:
         first = ag.ask(it["question"]); rec = {"item": it, "first": first, "second": None}
@@ -72,8 +72,22 @@ def sheet(allr):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["select", "run"]); ap.add_argument("--n", type=int, default=8); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["select", "run", "phase2"]); ap.add_argument("--n", type=int, default=8); a = ap.parse_args()
     if a.mode == "select": select(a.n); sys.exit()
+    if a.mode == "phase2":     # re-run ONLY the k=20 pass on the refusals saved by an earlier phase 1 (phase 1 is not repeated)
+        saved = json.load(open(ROOT / "reports/retry_eval_results.json")); lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}
+        def redo(lib):
+            L = lock[lib]; ag = Agent(lib, L["tag"], load_snapshot(ROOT / "data/snapshots" / lib, L["docs"], tuple(L.get("suffixes", [".md", ".mdx", ".rst", ".adoc", ".asciidoc"]))), ClaudeCLI(), k=6, refusal_retry_k=20)
+            for r in saved[lib]:
+                if r["first"]["status"] == "REFUSED" and len(r["first"]["retrieved"]) >= 6:
+                    r["second"] = ag.second_pass(r["item"]["question"]); print(lib, r["item"]["id"], "REFUSED ->", r["second"]["status"], flush=True)
+                else: r["second"] = None
+            return lib
+        with ThreadPoolExecutor(4) as ex: list(ex.map(redo, LIBS))
+        json.dump(saved, open(ROOT / "reports/retry_eval_results.json", "w"), indent=1); sheet(saved)
+        from collections import Counter
+        c = Counter((r["item"]["kind"], r["first"]["status"], (r["second"] or {}).get("status", "-")) for rows in saved.values() for r in rows)
+        log_run("scripts/retry_eval.py phase2", f"k=20 second pass on the refusals saved by phase 1; (kind, k=6, k=20) counts {dict(c)}; `reports/retry_eval.md`"); sys.exit()
     items = [json.loads(l) for l in open(SET)]
     lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}
     by = {lib: [i for i in items if i["lib"] == lib] for lib in LIBS}

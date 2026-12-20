@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "130 tests collected",
+   "expected": "147 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "130 tests"
+     "text": "147 tests"
     }
    ]
   },
@@ -681,6 +681,95 @@
     {
      "file": "docs/LIBRARY_AGNOSTIC.md",
      "text": "Brier 0.120"
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "statement": "Refusal retry test (pre-registered): outcomes at k=6 and on the k=20 second pass",
+   "expected": "80 questions: answered at k=6 56, answerable refused at k=6 8, traps refused at k=6 16; second pass: answerable recovered 6, still refused 2, traps answered 0, traps still refused 16",
+   "kind": "script-output",
+   "source": "reports/retry_eval_results.json",
+   "extract": {
+    "type": "py",
+    "fn": "retry"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "62 of 64"
+    },
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 of the 8"
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "statement": "Retry test: my reading of the 6 recovered answers",
+   "expected": "6 recovered answers: 3 supported, 3 weak; 0 contradict the docs",
+   "kind": "human-judgment",
+   "source": "data/eval/retry_eval_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "retry_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "3 fully supported"
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "statement": "Autodoc exposure: libraries with autodoc directives on 10%+ of pages",
+   "expected": "14 of 41 libraries have autodoc directives on 10%+ of their pages",
+   "kind": "script-output",
+   "source": "reports/autodoc_exposure.json",
+   "extract": {
+    "type": "py",
+    "fn": "autodoc"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "14 of 41"
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "statement": "AsciiDoc: spring-boot onboarded and retrieval measured (exploratory)",
+   "expected": "spring-boot: 191 pages (.adoc); retrieval hit@6 0.933 on 15 questions",
+   "kind": "script-output",
+   "source": "data/libraries.lock.json + reports/adoc_retrieval.json",
+   "extract": {
+    "type": "py",
+    "fn": "adoc"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0.933"
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "statement": "AsciiDoc: my reading of 8 answers (exploratory)",
+   "expected": "5 supported, 3 weak of 8",
+   "kind": "human-judgment",
+   "source": "data/eval/spotcheck_adoc_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "adoc_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 supported, 3 weak"
     }
    ]
   }

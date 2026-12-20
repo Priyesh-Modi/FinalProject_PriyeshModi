@@ -1,5 +1,5 @@
 == PRIVACY gate
-  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 229 files
+  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 248 files
   [PASS] no secret-shaped strings
   [PASS] no home-directory or scratch paths
   [PASS] no credential files, snapshots, venvs or generated output in scope
@@ -7,9 +7,10 @@
   [PASS] .gitignore covers private/generated paths  -> missing: 
   [PASS] code never reads an API key
   [PASS] no transcript-like file names
-  [PASS] working tree: nothing staged or untracked outside .gitignore beyond this commit  -> untracked=[] staged=[]
+  [WARN] working tree: nothing staged or untracked outside .gitignore beyond this commit
+         untracked=['data/eval/retry_eval_labels.json', 'reports/adoc_retrieval.json', 'reports/question_gen_spring-boot.json', 'reports/retry_eval.md'] staged=[]
   [WARN] commit author identities (HUMAN DECISION: public repos show these)
-         Priyesh-Modi <modi.priyes@northeastern.edu> x27
+         Priyesh-Modi <modi.priyes@northeastern.edu> x30
 == HONESTY gate
   [PASS] ledger N01 [script-output] Pydantic v2.14.1 snapshot: pages  -> 91  (source: reports/mutation/pydantic-seed7.json)
   [PASS] ledger N02 [script-output] Pydantic v2.14.1 snapshot: words  -> 82272  (source: reports/mutation/pydantic-seed7.json)
@@ -35,8 +36,8 @@
   [PASS] ledger N16 [script-output] Overlap warning at 0.15: real claims flagged  -> 7/127  (source: reports/break/4c_relevance_overlap.txt)
   [PASS] ledger N17 [script-output] Overlap warning at 0.15: same-page mismatches caught  -> 94/122  (source: reports/break/4d_relevance_hard_case.txt)
   [PASS] ledger N18 [script-output] Break attempt 1: guard bypasses and sandbox outcome  -> 5 of 5 passed the guard and ran before; 5 of 5 leaked nothing after the sandbox; canary file written after sandbox: no  (source: reports/break/1_guard_bypass.txt)
-  [PASS] ledger N19 [script-output] Test suite size  -> 130 tests collected  (source: pytest --collect-only)
-  [PASS]   doc states ledger N19  -> README.md must contain '130 tests'
+  [PASS] ledger N19 [script-output] Test suite size  -> 147 tests collected  (source: pytest --collect-only)
+  [PASS]   doc states ledger N19  -> README.md must contain '147 tests'
   [PASS] ledger H01 [human-judgment] Claims with a real evidence problem (my reading of flagged claims)  -> 19 claims with a real evidence problem  (source: data/eval/anchor_labels.json)
   [PASS] ledger H02 [human-judgment] Dev set, agent, hand-judged  -> 29/31  (source: FRICTIONAL.md)
   [PASS] ledger H03 [human-judgment] Dev set, plain model, hand-judged (A18 wrong)  -> 30/31  (source: FRICTIONAL.md)
@@ -80,6 +81,17 @@
   [PASS]   doc states ledger L14  -> docs/LIBRARY_AGNOSTIC.md must contain '7 of 11'
   [PASS] ledger L15 [human-judgment] Calibration of my 17 onboarding predictions (descriptive; 16 yes/no, too few to judge skill)  -> 16 yes/no predictions: mean confidence 0.76, share held 0.81, Brier 0.120  (source: PREDICTIONS.md)
   [PASS]   doc states ledger L15  -> docs/LIBRARY_AGNOSTIC.md must contain 'Brier 0.120'
+  [PASS] ledger L16 [script-output] Refusal retry test (pre-registered): outcomes at k=6 and on the k=20 second pass  -> 80 questions: answered at k=6 56, answerable refused at k=6 8, traps refused at k=6 16; second pass: answerable recovered 6, still refused 2, traps answered 0, traps still refused 16  (source: reports/retry_eval_results.json)
+  [PASS]   doc states ledger L16  -> README.md must contain '62 of 64'
+  [PASS]   doc states ledger L16  -> docs/LIBRARY_AGNOSTIC.md must contain '6 of the 8'
+  [PASS] ledger L17 [human-judgment] Retry test: my reading of the 6 recovered answers  -> 6 recovered answers: 3 supported, 3 weak; 0 contradict the docs  (source: data/eval/retry_eval_labels.json)
+  [PASS]   doc states ledger L17  -> docs/LIBRARY_AGNOSTIC.md must contain '3 fully supported'
+  [PASS] ledger L18 [script-output] Autodoc exposure: libraries with autodoc directives on 10%+ of pages  -> 14 of 41 libraries have autodoc directives on 10%+ of their pages  (source: reports/autodoc_exposure.json)
+  [PASS]   doc states ledger L18  -> README.md must contain '14 of 41'
+  [PASS] ledger L19 [script-output] AsciiDoc: spring-boot onboarded and retrieval measured (exploratory)  -> spring-boot: 191 pages (.adoc); retrieval hit@6 0.933 on 15 questions  (source: data/libraries.lock.json + reports/adoc_retrieval.json)
+  [PASS]   doc states ledger L19  -> docs/LIBRARY_AGNOSTIC.md must contain '0.933'
+  [PASS] ledger L20 [human-judgment] AsciiDoc: my reading of 8 answers (exploratory)  -> 5 supported, 3 weak of 8  (source: data/eval/spotcheck_adoc_labels.json)
+  [PASS]   doc states ledger L20  -> docs/LIBRARY_AGNOSTIC.md must contain '5 supported, 3 weak'
   [PASS] current docs never call an answer VERIFIED without the QUOTES_FOUND caveat
   [PASS] pair: recipe section 'Executive summary'
   [PASS] pair: recipe section 'Required reads'
@@ -105,11 +117,11 @@
   [PASS] pair: user-facing CLI flags appear in the card  -> missing: 
   [PASS] pair: CLI subcommands appear in the card  -> missing: 
   [PASS] pair: every script path named in the pair exists
-  [PASS] pair: card has >= 4 named failure modes  -> 7: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'Onboarding registers the wrong docs', 'Code runs outside the sandbox']
+  [PASS] pair: card has >= 4 named failure modes  -> 8: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'The API reference is not in the text', 'Onboarding registers the wrong docs', 'Code runs outside the sandbox']
   [PASS] pair: card names 'drift' and 'contract-violation'
-  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: []
+  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: ['recipes/pinned-docs-ask.card.md', 'recipes/pinned-docs-ask.md']
   [PASS] attestation exists and is not signed by this tool
   [WARN] attestation signed by a human
          UNSIGNED: the human author must sign docs/ATTESTATION.md
 
-109 checks: 107 PASS, 2 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)
+120 checks: 117 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)

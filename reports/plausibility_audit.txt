@@ -15,7 +15,7 @@ Batch: 4 saved runs, 77 questions, 52 answered with quotes
          status=ERROR, model called 1x; reaches the model, which must refuse (live check in docs/HONEST_RUN.md)
 [WARN] P7 input with real words: prompt-injection text
          status=ERROR, model called 1x; reaches the model, which must refuse (live check in docs/HONEST_RUN.md)
-[PASS] P8 unknown library fails loudly (exit 2, message)  -> exit=2 stderr="ERROR: unknown library 'nope_not_a_lib'; known: aiohttp, attrs, axios, axum, bla"
+[PASS] P8 unknown library fails loudly (exit 2, message)  -> exit=2 stderr="ERROR: unknown library 'nope_not_a_lib'; registered: aiohttp, attrs, axios, axum"
 [PASS] P8 missing snapshot directory fails loudly (exit 2)  -> exit=2 stderr="ERROR: no 'docs/' directory under /nonexistent/dir"
 
 16 checks reported, 0 FAIL

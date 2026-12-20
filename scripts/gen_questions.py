@@ -123,5 +123,7 @@ if __name__ == "__main__":
         for stats, out in ex.map(one, lock):
             (ROOT / f"data/eval/auto/{stats['lib']}.jsonl").write_text("".join(json.dumps(o) + "\n" for o in out))
             allstats.append(stats); print(f"{stats['lib']:18} kept {stats['kept']:2}/{stats['passages']:2}  dropped {stats['dropped']}", flush=True)
-    json.dump(allstats, open(ROOT / "reports/question_gen.json", "w"), indent=1)
+    # a partial run (--only) must not overwrite the full summary
+    out_name = "question_gen.json" if not a.only else "question_gen_" + a.only.replace(",", "+") + ".json"
+    json.dump(allstats, open(ROOT / "reports" / out_name, "w"), indent=1)
     log_run("scripts/gen_questions.py " + " ".join(sys.argv[1:]), f"{len(allstats)} libraries; {sum(s['kept'] for s in allstats)} questions kept; `data/eval/auto/`")

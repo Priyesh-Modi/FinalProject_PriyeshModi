@@ -74,3 +74,8 @@
 | 2026-12-20T15:24:23 | `scripts/autodoc_exposure.py` | 43 libraries; 18 with autodoc on 10%+ of pages; `reports/autodoc_exposure.md` |
 | 2026-12-20T15:24:34 | `scripts/autodoc_exposure.py` | 43 libraries; 16 with autodoc on 10%+ of pages; `reports/autodoc_exposure.md` |
 | 2026-12-20T15:24:52 | `scripts/autodoc_exposure.py` | 41 libraries; 14 with autodoc on 10%+ of pages; `reports/autodoc_exposure.md` |
+| 2026-12-20T15:27:24 | `scripts/retry_eval.py run` | 80 questions; (kind, k=6 status, k=20 status) counts {('answerable', 'QUOTES_FOUND', '-'): 56, ('answerable', 'REFUSED', 'NO_CONTEXT'): 8, ('trap', 'REFUSED', 'NO_CONTEXT'): 16}; `reports/retry_eval.md` |
+| 2026-12-20T15:55:31 | `scripts/retry_eval.py phase2` | k=20 second pass on the refusals saved by phase 1; (kind, k=6, k=20) counts {('answerable', 'QUOTES_FOUND', '-'): 56, ('answerable', 'REFUSED', 'QUOTES_FOUND'): 6, ('trap', 'REFUSED', 'REFUSED'): 16, ('answerable', 'REFUSED', 'REFUSED'): 2}; `reports/retry_eval.md` |
+| 2026-12-20 (afternoon) | inline check of 8 spring-boot questions + 2 traps through the agent (retrospective: run from a one-off script, not a repository script) | 8 answered (5 supported, 3 weak), 2/2 traps refused; `reports/spot_check_adoc.txt`, `data/eval/spotcheck_adoc_labels.json` |
+| 2026-12-20T15:58:02 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 120 checks |
+| 2026-12-20T15:58:03 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |

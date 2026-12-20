@@ -40,6 +40,8 @@ class Agent:
 
     def second_pass(self, question: str) -> dict:
         """The same pipeline with refusal_retry_k passages. Public so an evaluation can run it on refusals only."""
+        if self.refusal_retry_k <= self.k:
+            raise ValueError(f"second_pass needs refusal_retry_k > k (got {self.refusal_retry_k} and {self.k}); a silent empty retrieval would look like a result")
         return self._ask_with(question, self.refusal_retry_k)
 
     def _ask_with(self, question: str, k: int) -> dict:

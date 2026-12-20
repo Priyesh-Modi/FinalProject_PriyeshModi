@@ -28,6 +28,11 @@ Labels: **record** (a file in the repo or lock file), **script-output** (compute
 | Retrieval hit rates across 39 libraries | script-output | `retrieval_benchmark.py`; measures "is the source passage surfaced", not answer quality |
 | Spot-check labels (supported / weak / wrong refusal) | **your-input** | my reading, labelled by Claude on the author's behalf, one labeller, not blind; the author should re-read them |
 | Predictions about onboarding and whether they held | your-input | made by Claude before the run, outcomes marked by Claude (`PREDICTIONS.md`) |
+| Auto-onboarding choices (tag pinned to your project's version, or the latest) | script-output (heuristic) | `onboard.py`, `versions.py`; printed before the answer so a human can check; a version range cannot reveal what is installed |
+| `answered_on_second_pass` and the first pass's refusal | script-output | `agent.py`; the retried answer passes the same quote check as any other |
+| Refusal-retry test outcomes (80 questions) | script-output | `scripts/retry_eval.py`, `reports/retry_eval_results.json`; questions are model-written, the rule was committed first |
+| My reading of the 6 recovered answers | **your-input** | Claude's reading on the author's behalf, not blind, not re-read by the author |
+| Autodoc exposure per library | script-output | `snapshot.autodoc_share`: pages with Sphinx autodoc or mkdocstrings directives; says nothing about whether a question hits one |
 | "Is the claim true in the world", "does the quote support the claim" | **missing** | the project has no way to know either |
 | The user's installed library version | **missing** | no version detection exists |
 | Model identity and version behind `claude -p default` | **missing** | recorded as the string "claude -p default"; the actual model was not pinned or captured |
