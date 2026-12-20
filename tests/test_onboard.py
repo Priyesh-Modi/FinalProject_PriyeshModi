@@ -97,11 +97,6 @@ def test_asciidoc_docs_are_now_supported(tmp_path):
     assert r["suffixes"] == [".adoc"] and r["manifest"]["pages"] == 8
 
 
-def test_notebook_only_docs_are_still_refused(tmp_path):
-    repo = make_repo(tmp_path, pages("docs", 8, ".ipynb"))
-    with pytest.raises(OnboardError, match="no docs folder found"): onboard(str(repo), root_of(tmp_path), use_pypi=False)    # fewer than 10: generic reason
-
-
 def test_tag_choice_ignores_other_packages_tags():
     refs = ["refs/tags/v1.2.0", "refs/tags/v1.10.0", "refs/tags/core-v9.9.9", "refs/tags/v2.0.0rc1", "refs/tags/v1.10.0^{}"]
     assert pick_tag(refs, "pydantic") == ("v1.10.0", "strict")          # core-v9.9.9 is another package
@@ -147,11 +142,6 @@ def test_a_folder_of_only_language_dirs_is_not_emptied():
 def test_never_narrows_the_docs_to_a_tutorial_folder():
     files = list(pages("site/content/tutorial", 90)) + list(pages("site/content/docs", 6))
     assert choose_docs(files)["docs"] == "site/content"
-
-
-def test_notebook_dominated_docs_are_refused_with_the_true_reason(tmp_path):
-    files = list(pages("documentation/docs", 15, ".ipynb")) + ["documentation/docs/stray.md"]
-    with pytest.raises(OnboardError, match=r"\.ipynb.*not supported yet"): choose_docs(files)
 
 
 def test_explicit_docs_path_skips_detection(tmp_path):

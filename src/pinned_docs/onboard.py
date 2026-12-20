@@ -1,8 +1,8 @@
 """Onboard a library automatically: resolve a stable tag, find its docs folder, sparse-clone, sanity-check, register.
 
-Scope, stated plainly: this works for a library whose docs are TEXT FILES (.md .mdx .rst .txt) in a git repo at a
-release tag. It does not read docs generated from code (rustdoc, Javadoc, typedoc), notebooks, AsciiDoc, or
-websites. When it cannot find usable docs it REFUSES with a reason and registers nothing; it never guesses.
+Scope, stated plainly: this works for a library whose docs are TEXT FILES (.md .mdx .rst .adoc .txt) or Jupyter
+notebooks (.ipynb: cell sources only, outputs ignored) in a git repo at a release tag. It does not read docs generated
+from code (rustdoc, Javadoc, typedoc) or websites. When it cannot find usable docs it REFUSES with a reason and registers nothing; it never guesses.
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ LANG = re.compile(r"^[a-z]{2}([-_][A-Za-z]{2,4})?$")
 MIN_PAGES, MIN_WORDS = 5, 5000
 MAX_DOCS_DEPTH = 3   # deepest registered docs folder is axum/src/docs (3); react's compiler/packages/.../docs/passes (5) was an internal folder
 PERIPHERAL = {"tutorial", "tutorials", "examples", "example", "blog", "playground", "demo", "demos", "community", "showcase", "faq"}
-UNSUPPORTED = {".ipynb", ".org", ".textile"}
+UNSUPPORTED = {".org", ".textile"}
 
 
 class OnboardError(Exception):
@@ -145,7 +145,7 @@ def _drop_translations(files: list[str]) -> list[str]:
 
 def choose_docs(files: list[str]) -> dict:
     """Pick the docs folder and suffixes. Raises OnboardError (with the reason) if nothing credible is found."""
-    cand = _drop_translations([f for f in files if _is_doc_file(f, set(DOC_SUFFIXES) | {".txt"})])
+    cand = _drop_translations([f for f in files if _is_doc_file(f, set(DOC_SUFFIXES) | {".txt", ".ipynb"})])
     count: Counter = Counter()
     for p in cand:
         parts = PurePosixPath(p).parts[:-1]

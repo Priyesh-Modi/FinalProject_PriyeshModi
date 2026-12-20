@@ -13,10 +13,11 @@ Answer a coding question about one library, pinned to one version, from that ver
 ## What it cannot verify
 - That a quote **supports** its claim. On the Flask test set, 8 of 16 `QUOTES_FOUND` answers had a claim its quote did not fully back, and the warnings caught 5 of 8 problems at best.
 - That the docs text contains the API reference: libraries whose reference is written as Sphinx `autodoc` or mkdocstrings directives keep those descriptions in source-code docstrings, not in the text this tool reads. 14 of 41 registered libraries have such directives on 10%+ of their pages (`reports/autodoc_exposure.md`); `pinned-docs add` warns when it sees this.
+- That a notebook quote matches the raw `.ipynb` file byte for byte: quotes from notebooks are checked against the converted cell text (markdown as written, code as code, outputs ignored), which is what a reader sees in the cell, not the escaped JSON.
 - That a claim does not **contradict** its quote (negation is invisible to text matching; proven in `docs/BREAK_ATTEMPT.md`).
 - That a `REFUSED` answer is right: the docs may cover the question and retrieval may have missed it (2 cases found).
 - That your installed version matches the pinned one, **unless** you pass `--project`: it then reads your dependency files (requirements, pyproject, lockfiles, package.json, go.mod, Cargo, Gemfile.lock) and stops on a real mismatch. A range such as `>=2,<3` says only that the pinned version is allowed, not what you have installed.
-- That onboarding chose the right docs folder and tag: it is a heuristic, checked on 17 unseen libraries (14 registered, 3 refused, and three defects of its own found and fixed). It refuses AsciiDoc, notebooks and docs generated from code.
+- That onboarding chose the right docs folder and tag: it is a heuristic, checked on 17 unseen libraries (14 registered, 3 refused, and three defects of its own found and fixed). It refuses docs generated from code and sites with no repository behind them.
 - That a snippet that ran is correct, or that the model's claim is true in the world: it only compares against the docs.
 
 ## Dependencies

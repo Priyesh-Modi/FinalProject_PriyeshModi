@@ -1,0 +1,18 @@
+# TensorFlow tf.contrib question, after notebooks became readable (captured output of the real run, 2026-12-20)
+$ pinned-docs ask --lib tensorflow/docs --ref HEAD "Can I still use tf.contrib in TensorFlow 2.x? When was it removed, and how should developers migrate code that depends on it?"
+tensorflow/docs is not registered: onboarding it first (downloads only its docs folder)...
+registered docs at master@815da2d (pinned to a COMMIT, not a release)
+  docs folder : site/en  (277 files; file types ['.ipynb', '.md'])
+  considered  : [('site', 277), ('site/en/guide', 67), ('site/en/r1/guide', 34)]; descended via ['site/en']
+  snapshot    : 285 pages, 515116 words, sha256 37484f5db340...
+  version     : docs pinned to commit 815da2d of 'master' (2026-12-17): a snapshot, NOT a release
+[QUOTES_FOUND] docs master@815da2d
+docs source: a SNAPSHOT of 'master' at commit 815da2d (2026-12-17), NOT a release: it may differ from the version you use
+- No, tf.contrib is not available in TF2; unmodified TF1.x code can run against TF2 binaries via compat.v1 except for contrib.
+    > You can still run unmodified TF1.x code ([except for contrib]    (site/en/guide/migrate/migrate_tf2.md)
+- The tf.contrib module has been sunsetted and several of its submodules were integrated into the core TF2 API.
+    > The `tf.contrib` module has been sunsetted and several of its submodules have been integrated into the core TF2 API.    (site/en/guide/migrate/migrate_tf2.md)
+- The remaining contrib submodules were spun off into other projects such as TF IO and TF Addons.    (site/en/guide/migrate/migrate_tf2.md)
+- Code using tf.contrib cannot be fixed just by switching to compat.v1; it may require an additional library or a package in tensorflow/addons.
+    > some changes can not be worked around by switching to `compat.v1`.    (site/en/guide/migrate/upgrade.ipynb)
+- Slim code (packaged as tf.contrib.layers) may be converted to v1.layers first, then to Keras.

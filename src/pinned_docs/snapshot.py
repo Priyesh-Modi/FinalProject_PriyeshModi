@@ -5,12 +5,15 @@ Every number in the manifest is computed here from the files on disk.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import subprocess
 from pathlib import Path
 
 
-DOC_SUFFIXES = (".md", ".mdx", ".rst", ".adoc", ".asciidoc")  # .ipynb and docs generated from code are NOT read
+DOC_SUFFIXES = (".md", ".mdx", ".rst", ".adoc", ".asciidoc")  # the DEFAULT; docs generated from code are not read
+NOTEBOOK_SUFFIX = ".ipynb"        # read only when a library is registered with it (onboarding does that when notebooks make up the docs)
+MAX_NOTEBOOK_BYTES = 20_000_000   # bigger ones are almost all embedded output
 
 
 class SnapshotError(Exception):
@@ -26,6 +29,29 @@ def _git(root: Path, *args: str) -> str | None:
     return out.stdout.strip() if out.returncode == 0 else None
 
 
+def ipynb_to_text(raw: str) -> str | None:
+    """A Jupyter notebook as text: markdown cells as written, code cells as fenced code blocks, in order. OUTPUTS ARE IGNORED
+    (results, not documentation; they can be huge or embedded images). A quote is therefore verified against this cell-source
+    text, not against the raw JSON bytes (where newlines and quotes are escaped). None if the file is not a readable notebook."""
+    try: nb = json.loads(raw)
+    except (json.JSONDecodeError, RecursionError): return None
+    if not isinstance(nb, dict): return None
+    cells = nb.get("cells")
+    if cells is None and isinstance(nb.get("worksheets"), list) and nb["worksheets"]:      # nbformat 3
+        cells = nb["worksheets"][0].get("cells")
+    if not isinstance(cells, list): return None
+    meta = nb.get("metadata") or {}
+    lang = ((meta.get("kernelspec") or {}).get("language") or (meta.get("language_info") or {}).get("name") or "python")
+    parts = []
+    for c in cells:
+        if not isinstance(c, dict): continue
+        src = c.get("source", c.get("input", ""))
+        text = "".join(src) if isinstance(src, list) else str(src)
+        if not text.strip(): continue
+        parts.append(f"```{lang}\n{text.rstrip()}\n```" if c.get("cell_type") == "code" else text.strip("\n"))
+    return "\n\n".join(parts) + "\n" if parts else None
+
+
 def load_snapshot(root: str | Path, docs_subdir: str = "docs", suffixes: tuple = DOC_SUFFIXES) -> dict:
     """Return {path -> text} for every .md under root/docs_subdir (paths relative to root)."""
     root = Path(root)
@@ -34,7 +60,13 @@ def load_snapshot(root: str | Path, docs_subdir: str = "docs", suffixes: tuple =
         raise SnapshotError(f"no '{docs_subdir}/' directory under {root}")
     pages = {}
     for p in sorted(q for q in docs.rglob("*") if q.is_file() and q.suffix in suffixes):
-        pages[p.relative_to(root).as_posix()] = p.read_text(encoding="utf-8", errors="replace")
+        if p.suffix == NOTEBOOK_SUFFIX:
+            if p.stat().st_size > MAX_NOTEBOOK_BYTES: continue
+            text = ipynb_to_text(p.read_text(encoding="utf-8", errors="replace"))
+            if text is None: continue                      # not a readable notebook
+        else:
+            text = p.read_text(encoding="utf-8", errors="replace")
+        pages[p.relative_to(root).as_posix()] = text
     if not pages:
         raise SnapshotError(f"no .md/.mdx/.rst files under {docs}")
     return pages

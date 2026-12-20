@@ -139,3 +139,8 @@
 | 2026-12-20T16:57:16 | `ask --lib fastapi` 'Does FastAPI provide a built-in @app.rate_limit() decorator ' (claude -p default) | REFUSED; record `output/runs/2026-12-20T165716-fastapi.json` |
 | 2026-12-20T16:57:24 | `ask --lib pytorch` 'How do I implement a custom training loop in PyTorch with mi' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T165724-pytorch.json` |
 | 2026-12-20T16:59:08 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 135 checks |
+| 2026-12-20T17:06:41 | `ask --lib docs` 'Can I still use tf.contrib in TensorFlow 2.x? When was it re' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T170641-docs.json` |
+| 2026-12-20T17:06:55 | `scripts/notebook_audit.py docs` | 185 notebooks, 0 unreadable; 48906 source lines checked, 0 missing; 64 output lines checked, 0 leaked into the text |
+| 2026-12-20T17:08:23 | `scripts/ethics_gate.py` | 1 FAIL, 3 WARN of 139 checks |
+| 2026-12-20T17:08:33 | `scripts/ethics_gate.py` | 0 FAIL, 3 WARN of 139 checks |
+| 2026-12-20T17:08:39 | `scripts/plausibility_audit.py` | 0 FAIL; output `reports/plausibility_audit.txt` |

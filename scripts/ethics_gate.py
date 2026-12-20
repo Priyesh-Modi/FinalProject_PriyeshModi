@@ -277,6 +277,19 @@ def py_userq2():
     return f"10 questions: QUOTES_FOUND={c['QUOTES_FOUND']}, REFUSED={c['REFUSED']}, ONBOARD_REFUSED={c['ONBOARD_REFUSED']}"
 
 
+def py_nbaudit():
+    r = json.load(open(ROOT / "reports/notebook_audit.json"))
+    return (f"{r['notebooks']} notebooks, {r['unreadable']} unreadable; {r['source_lines_checked']} source lines checked, {r['source_lines_missing_from_text']} missing; "
+            f"{r['output_lines_checked']} output lines checked, {r['output_lines_found_in_text']} leaked into the text")
+
+
+def py_nblive():
+    t = (ROOT / "reports/notebook_live.txt").read_text()
+    types = re.search(r"file types (\[[^\]]*\])", t)
+    return (f"answered: {'[QUOTES_FOUND]' in t}; file types read: {types.group(1) if types else 'none found'}; "
+            f"a verified quote came from a notebook: {bool(re.search(r'[(][^)]*[.]ipynb[)]', t))}")
+
+
 PY = {k[3:]: v for k, v in globals().items() if k.startswith("py_")}
 
 

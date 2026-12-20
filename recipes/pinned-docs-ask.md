@@ -29,7 +29,7 @@ Failure path: status `NO_CONTEXT`; the model is **not called**; tell the user th
 **G3. Contract gate.** The model reply contains a JSON object with either `refusal` or a non-empty `claims` list.
 Failure path: retry once with the reason; if it fails again, status `REJECTED` and **no claim is shown as an answer**.
 
-**G4. Quote gate.** Every claim's `quote` appears verbatim (whitespace-normalised only) on its cited `source` page, is at least 20 characters with 3 word tokens (a table row needs 2 tokens and a header the checker can find).
+**G4. Quote gate.** Every claim's `quote` appears verbatim (whitespace-normalised only) on its cited `source` page (for a Jupyter notebook, "the page" is its converted cell text: markdown cells as written, code cells as code, outputs ignored; not the raw JSON), is at least 20 characters with 3 word tokens (a table row needs 2 tokens and a header the checker can find).
 Failure path: retry once with the checker's verdict; if any quote still fails, status `REJECTED`.
 
 **G5. Code gate (only with `--run-code`).** A guarded, sandboxed run of the snippet against the pinned version, with `DeprecationWarning` as an error.
@@ -68,7 +68,7 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `python3 scripts/ethics_gate.py --log` | privacy and honesty gate |
 | `python3 scripts/check_pair.py` | recipe/card/code drift check |
 
-**No stored script exists** for: tying a commit-pinned snapshot to a version (the version gate reports `UNPINNED_COMMIT` and compares nothing); documentation that is not text files in a git repo, including documentation websites on a custom domain with no Read the Docs project behind them (docs generated from code such as rustdoc/Javadoc/typedoc, notebooks, websites; and the descriptions that Sphinx autodoc or mkdocstrings pull from source-code docstrings, which are not in the text); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
+**No stored script exists** for: tying a commit-pinned snapshot to a version (the version gate reports `UNPINNED_COMMIT` and compares nothing); documentation that is not text files in a git repo, including documentation websites on a custom domain with no Read the Docs project behind them (docs generated from code such as rustdoc/Javadoc/typedoc, websites; and the descriptions that Sphinx autodoc or mkdocstrings pull from source-code docstrings, which are not in the text); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
 
 ## 5. Workflow
 1. Read section 2 in order.

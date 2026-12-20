@@ -1,5 +1,5 @@
 == PRIVACY gate
-  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 265 files
+  [PASS] files in scope (tracked + staged + untracked-not-ignored)  -> 269 files
   [PASS] no secret-shaped strings
   [PASS] no home-directory or scratch paths
   [PASS] no credential files, snapshots, venvs or generated output in scope
@@ -8,9 +8,9 @@
   [PASS] code never reads an API key
   [PASS] no transcript-like file names
   [WARN] working tree: nothing staged or untracked outside .gitignore beyond this commit
-         untracked=['reports/user_questions_run_2.txt'] staged=[]
+         untracked=['reports/notebook_audit.json', 'reports/notebook_live.txt', 'scripts/notebook_audit.py', 'tests/test_notebooks.py'] staged=[]
   [WARN] commit author identities (HUMAN DECISION: public repos show these)
-         Priyesh-Modi <modi.priyes@northeastern.edu> x38
+         Priyesh-Modi <modi.priyes@northeastern.edu> x39
 == HONESTY gate
   [PASS] ledger N01 [script-output] Pydantic v2.14.1 snapshot: pages  -> 91  (source: reports/mutation/pydantic-seed7.json)
   [PASS] ledger N02 [script-output] Pydantic v2.14.1 snapshot: words  -> 82272  (source: reports/mutation/pydantic-seed7.json)
@@ -36,8 +36,8 @@
   [PASS] ledger N16 [script-output] Overlap warning at 0.15: real claims flagged  -> 7/127  (source: reports/break/4c_relevance_overlap.txt)
   [PASS] ledger N17 [script-output] Overlap warning at 0.15: same-page mismatches caught  -> 94/122  (source: reports/break/4d_relevance_hard_case.txt)
   [PASS] ledger N18 [script-output] Break attempt 1: guard bypasses and sandbox outcome  -> 5 of 5 passed the guard and ran before; 5 of 5 leaked nothing after the sandbox; canary file written after sandbox: no  (source: reports/break/1_guard_bypass.txt)
-  [PASS] ledger N19 [script-output] Test suite size  -> 185 tests collected  (source: pytest --collect-only)
-  [PASS]   doc states ledger N19  -> README.md must contain '185 tests'
+  [PASS] ledger N19 [script-output] Test suite size  -> 199 tests collected  (source: pytest --collect-only)
+  [PASS]   doc states ledger N19  -> README.md must contain '199 tests'
   [PASS] ledger H01 [human-judgment] Claims with a real evidence problem (my reading of flagged claims)  -> 19 claims with a real evidence problem  (source: data/eval/anchor_labels.json)
   [PASS] ledger H02 [human-judgment] Dev set, agent, hand-judged  -> 29/31  (source: FRICTIONAL.md)
   [PASS] ledger H03 [human-judgment] Dev set, plain model, hand-judged (A18 wrong)  -> 30/31  (source: FRICTIONAL.md)
@@ -106,6 +106,10 @@
   [PASS] ledger L26 [script-output] The author's second 10 questions: statuses  -> 10 questions: QUOTES_FOUND=7, REFUSED=2, ONBOARD_REFUSED=1  (source: reports/user_questions_run_2.txt)
   [PASS]   doc states ledger L26  -> docs/LIBRARY_AGNOSTIC.md must contain '7 answered, 2 refused, 1 refused at onboarding'
   [PASS] ledger H11 [human-judgment] The author's second 10 questions: my reading  -> 5 correct, 3 partly answered, 2 not answerable  (source: docs/LIBRARY_AGNOSTIC.md)
+  [PASS] ledger L27 [script-output] Notebook conversion audited on TensorFlow's real notebooks against the raw JSON  -> 185 notebooks, 0 unreadable; 48906 source lines checked, 0 missing; 64 output lines checked, 0 leaked into the text  (source: reports/notebook_audit.json)
+  [PASS]   doc states ledger L27  -> docs/LIBRARY_AGNOSTIC.md must contain '48,906 source lines'
+  [PASS] ledger L28 [script-output] TensorFlow tf.contrib question after notebooks became readable  -> answered: True; file types read: ['.ipynb', '.md']; a verified quote came from a notebook: True  (source: reports/notebook_live.txt)
+  [PASS]   doc states ledger L28  -> README.md must contain 'notebooks'
   [PASS] current docs never call an answer VERIFIED without the QUOTES_FOUND caveat
   [PASS] no current doc says version detection does not exist (it was built; the break-attempt record keeps its dated wording)
   [PASS] pair: recipe section 'Executive summary'
@@ -134,9 +138,9 @@
   [PASS] pair: every script path named in the pair exists
   [PASS] pair: card has >= 4 named failure modes  -> 9: ['Drift', 'Contract-violation', 'Retrieval miss that looks like honesty', 'A real quote that says the opposite', 'Wrong version, silently', 'The API reference is not in the text', 'A changelog quote and a version number', 'Onboarding registers the wrong docs', 'Code runs outside the sandbox']
   [PASS] pair: card names 'drift' and 'contract-violation'
-  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: []
+  [PASS] pair: recipe and card changed together (no half-update pending)  -> uncommitted: ['recipes/pinned-docs-ask.card.md', 'recipes/pinned-docs-ask.md']
   [PASS] attestation exists and is not signed by this tool
   [WARN] attestation signed by a human
          UNSIGNED: the human author must sign docs/ATTESTATION.md
 
-135 checks: 132 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)
+139 checks: 136 PASS, 3 WARN, 0 FAIL -> gate passed (checks only; this is not a certification of honesty)

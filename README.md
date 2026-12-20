@@ -22,10 +22,11 @@ Every figure in this README is listed with its source record in [`docs/ATTESTATI
 - **`ask --lib owner/repo` onboards by itself** (and with `--project` pins the version your project uses); a bare name is never guessed into a repository; `--no-onboard` forbids downloads.
 - **Retrying a refusal with 20 passages is now the default**, adopted under a rule I committed before the test: on 80 fresh questions it turned 6 of 8 wrong refusals into answers (62 of 64 answerable questions answered, up from 56) and answered none of 16 traps. It costs one extra model call per refusal, and 16 traps is a small sample.
 - **Changelogs (opt-in, `--history`):** "when was X removed?" questions live in a changelog that is often outside the docs folder (Flask's `CHANGES.rst`, Pydantic's `HISTORY.md`; 24 of 41 registered libraries have a root-level changelog file). With `--history` the tool also searches it. In a pre-registered test it answered 9 of 13 such questions against 4 without it, and answered none of 6 traps, **but 2 of the 9 answers were wrong**, so by the rule I committed first it stays opt-in. A widened detector fixed 5 misses in an exploratory re-run; confirming it needs a new test.
+- **Jupyter notebooks are read** (`.ipynb`): markdown cells as written, code cells as code, outputs ignored. TensorFlow's guides, which were refused before because 185 of 284 files are notebooks, now onboard and answer your `tf.contrib` question. A quote from a notebook is checked against that converted cell text, not the raw JSON.
 - **Docs-only repositories (`--ref main`):** a website's source with no release tags (react.dev, tailwindcss.com) can be pinned to a branch's current commit. Every answer then says it is a snapshot, not a release, and the version check compares nothing. Both of my React and Tailwind questions were answered this way.
 - **A blind spot:** libraries documented with Sphinx autodoc or mkdocstrings keep their API descriptions in source docstrings, not in the text this tool reads; 14 of 41 registered libraries have that on 10%+ of their pages. `add` warns about it, and the benchmark above does not test such questions.
 - **Version check:** with `--project DIR` it reads your dependency files and stops (`VERSION_MISMATCH`) if the pinned docs are a different minor or major version, and prints the command to pin yours.
-- **Not covered:** docs generated from code (rustdoc, Javadoc), notebooks, websites other than docs-only repositories, and API descriptions that live in source docstrings; the code check outside Python; real users' questions; and answer quality beyond the samples above, judged by one reader.
+- **Not covered:** docs generated from code (rustdoc, Javadoc), websites other than docs-only repositories, and API descriptions that live in source docstrings; the code check outside Python; real users' questions; and answer quality beyond the samples above, judged by one reader.
 
 ## 1. What it is
 Retrieval (BM25) over a pinned docs snapshot, a prompt contract for `claude -p`, and checks that do not trust the model: every quote must exist verbatim on the page it cites (otherwise one retry, then the answer is withheld), plus advisory warnings and an opt-in, sandboxed run of any code snippet at the pinned version.
@@ -52,7 +53,7 @@ Needs Python 3.10+ and git.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
-**Tests** (no model, no network, no API key; 185 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
+**Tests** (no model, no network, no API key; 199 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
 .venv/bin/pytest -q
 python3 scripts/check_pair.py        # recipe, card and code agree

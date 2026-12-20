@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "185 tests collected",
+   "expected": "199 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "185 tests"
+     "text": "199 tests"
     }
    ]
   },
@@ -898,6 +898,40 @@
     "file": "docs/LIBRARY_AGNOSTIC.md",
     "text": "5 correct, 3 partly answered, 2 not answerable"
    }
+  },
+  {
+   "id": "L27",
+   "statement": "Notebook conversion audited on TensorFlow's real notebooks against the raw JSON",
+   "expected": "185 notebooks, 0 unreadable; 48906 source lines checked, 0 missing; 64 output lines checked, 0 leaked into the text",
+   "kind": "script-output",
+   "source": "reports/notebook_audit.json",
+   "extract": {
+    "type": "py",
+    "fn": "nbaudit"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "48,906 source lines"
+    }
+   ]
+  },
+  {
+   "id": "L28",
+   "statement": "TensorFlow tf.contrib question after notebooks became readable",
+   "expected": "answered: True; file types read: ['.ipynb', '.md']; a verified quote came from a notebook: True",
+   "kind": "script-output",
+   "source": "reports/notebook_live.txt",
+   "extract": {
+    "type": "py",
+    "fn": "nblive"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "notebooks"
+    }
+   ]
   }
  ]
 }
