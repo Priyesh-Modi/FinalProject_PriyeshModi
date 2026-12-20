@@ -83,7 +83,7 @@ def avg(rs, key): return round(statistics.mean(r[key] for r in rs), 3) if rs els
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--variant", default="baseline", choices=list(VARIANTS)); ap.add_argument("--only"); ap.add_argument("--perturb", action="store_true", help="evaluate only questions containing a long word people usually type short (or the reverse), rewritten that way"); ap.add_argument("--tuning-only", action="store_true", help="skip the held-out libraries (use while choosing a variant)")
+    ap = argparse.ArgumentParser(); ap.add_argument("--variant", default="baseline", choices=list(VARIANTS)); ap.add_argument("--only"); ap.add_argument("--tag", default="", help="suffix for the report file names (so a partial run never overwrites a full one)"); ap.add_argument("--perturb", action="store_true", help="evaluate only questions containing a long word people usually type short (or the reverse), rewritten that way"); ap.add_argument("--tuning-only", action="store_true", help="skip the held-out libraries (use while choosing a variant)")
     a = ap.parse_args()
     split = json.load(open(ROOT / "data/benchmark_split.json"))
     lock = {l["name"]: l for l in json.load(open(ROOT / "data/libraries.lock.json"))["libraries"]}
@@ -103,7 +103,7 @@ if __name__ == "__main__":
                        "low_overlap_hit@6": round(sum(x["rank"] is not None and x["rank"] <= 6 for x in allrows if x["overlap"] < LOW_OVERLAP) / max(1, sum(x["overlap"] < LOW_OVERLAP for x in allrows)), 3),
                        "low_overlap_n": sum(x["overlap"] < LOW_OVERLAP for x in allrows),
                        "worst_libs_hit@6": sorted([(r["hit@6"], r["lib"]) for r in sel])[:5]}
-    out = ROOT / f"reports/retrieval_benchmark_{a.variant}{'_perturbed' if a.perturb else ''}{'_tuning_only' if a.tuning_only else ''}"
+    out = ROOT / f"reports/retrieval_benchmark_{a.variant}{'_perturbed' if a.perturb else ''}{'_tuning_only' if a.tuning_only else ''}{a.tag}"
     json.dump({"variant": a.variant, "summary": summ, "libraries": [{k: v for k, v in r.items() if k != "rows"} for r in res]}, open(str(out) + ".json", "w"), indent=1)
     md = [f"# Retrieval benchmark: variant `{a.variant}`\n", "| Library | Set | Scored | hit@6 | hit@10 | hit@20 | MRR | Chunks | Build s | ms/query |", "|---|---|---|---|---|---|---|---|---|---|"]
     md += [f"| {r['lib']} | {r['set']} | {r['scored']} | {r['hit@6']:.2f} | {r['hit@10']:.2f} | {r['hit@20']:.2f} | {r['mrr']:.2f} | {r['chunks']} | {r['build_s']} | {r['ms_per_query']} |" for r in res]

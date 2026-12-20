@@ -1,0 +1,35 @@
+{
+ "baseline_standard": {
+  "macro6": 0.855,
+  "low6": 0.66,
+  "n": 171,
+  "hits": 144,
+  "ms": 1.96
+ },
+ "prefix4_standard": {
+  "macro6": 0.857,
+  "low6": 0.717,
+  "n": 171,
+  "hits": 144,
+  "ms": 5.24
+ },
+ "baseline_perturbed": {
+  "macro6": 0.756,
+  "low6": 0.8,
+  "n": 29,
+  "hits": 24,
+  "ms": 2.31
+ },
+ "prefix4_perturbed": {
+  "macro6": 0.776,
+  "low6": 0.6,
+  "n": 29,
+  "hits": 24,
+  "ms": 5.25
+ },
+ "a_macro_not_below_baseline_by_0.005": true,
+ "b_low_overlap_not_below_baseline": true,
+ "c_perturbed_hits_higher_by_2": false,
+ "d_query_time_at_most_3x": true,
+ "adopted": false
+}

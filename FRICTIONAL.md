@@ -455,3 +455,11 @@ What I did next: Kept `--coverage` opt-in per my rule, documented it in the reci
 What Claude or another person contributed: Claude wrote the code, the questions, the rule and the reading of the false alarms; you chose the gap to fix first.
 What I understand now / still do not understand: "Not in the excerpts" and "not in the docs" are different statements and one flag cannot make both. I do not know whether subtle gaps (a missing timeout in a code sample) are caught: the test used blatant invented names.
 Evidence, commit, and next step: src/pinned_docs/coverage.py; scripts/coverage_eval.py; data/coverage_adoption_rule.json; reports/coverage_eval_scores.json; docs/LIBRARY_AGNOSTIC.md section 18. Next: a prompt that separates "excerpts lack it" from "asked for more", or retrieval per question part.
+
+Date (mark retrospective entries): 2026-12-20 (retrospective: original notes written at the time, these rows added later)
+What I tried and expected: Fix the vocabulary gap (async/asynchronous) with prefix matching in the search. I expected a gain on abbreviation questions.
+What happened / what I found difficult or checked: Real gain on the tuning libraries (low-overlap hit@6 0.66 to 0.76), none on held-out (144 of 171 both ways), and on the automatically abbreviated questions 24 of 29 with and without it. The pre-registered condition (c) failed, so it is not adopted. The baseline already coped with abbreviations; the real remaining gap is synonyms, which prefixes cannot fix.
+What I did next: Left `prefix_min` in the code, off and not exposed on the CLI; wrote section 19, ledger L33-L35 and `scripts/prefix_verdict.py`. Removed a sentence I had written about your SQLAlchemy question because I had not tested it.
+What Claude or another person contributed: Claude wrote the code, the rule and the perturbation set; you chose to attempt the fix.
+What I understand now / still do not understand: A tuning-set gain that vanishes on held-out libraries happened twice (stemming, prefixes); I should expect that of any search tweak tuned on the same libraries. Not understood: how to bridge real synonyms without a model.
+Evidence, commit, and next step: src/pinned_docs/retrieval.py (prefix_min); scripts/retrieval_benchmark.py --perturb; data/prefix_adoption_rule.json; reports/prefix_verdict.json. Next: #2 (code files outside the docs folder).

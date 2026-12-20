@@ -1,0 +1,296 @@
+{
+ "variant": "baseline",
+ "summary": {
+  "all": {
+   "libraries": 13,
+   "questions": 171,
+   "macro_hit@6": 0.855,
+   "macro_hit@10": 0.916,
+   "macro_hit@20": 0.942,
+   "macro_hit@50": 0.964,
+   "macro_mrr": 0.68,
+   "micro_hit@6": 0.842,
+   "low_overlap_hit@6": 0.66,
+   "low_overlap_n": 53,
+   "worst_libs_hit@6": [
+    [
+     0.667,
+     "pytest"
+    ],
+    [
+     0.692,
+     "tornado"
+    ],
+    [
+     0.733,
+     "mdbook"
+    ],
+    [
+     0.786,
+     "aiohttp"
+    ],
+    [
+     0.8,
+     "django"
+    ]
+   ]
+  },
+  "tuning": {
+   "libraries": 0,
+   "questions": 0,
+   "macro_hit@6": null,
+   "macro_hit@10": null,
+   "macro_hit@20": null,
+   "macro_hit@50": null,
+   "macro_mrr": null,
+   "micro_hit@6": 0.0,
+   "low_overlap_hit@6": 0.0,
+   "low_overlap_n": 0,
+   "worst_libs_hit@6": []
+  },
+  "held_out": {
+   "libraries": 13,
+   "questions": 171,
+   "macro_hit@6": 0.855,
+   "macro_hit@10": 0.916,
+   "macro_hit@20": 0.942,
+   "macro_hit@50": 0.964,
+   "macro_mrr": 0.68,
+   "micro_hit@6": 0.842,
+   "low_overlap_hit@6": 0.66,
+   "low_overlap_n": 53,
+   "worst_libs_hit@6": [
+    [
+     0.667,
+     "pytest"
+    ],
+    [
+     0.692,
+     "tornado"
+    ],
+    [
+     0.733,
+     "mdbook"
+    ],
+    [
+     0.786,
+     "aiohttp"
+    ],
+    [
+     0.8,
+     "django"
+    ]
+   ]
+  }
+ },
+ "libraries": [
+  {
+   "lib": "aiohttp",
+   "questions": 14,
+   "scored": 14,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 417,
+   "pages": 39,
+   "build_s": 0.02,
+   "ms_per_query": 0.6,
+   "hit@6": 0.786,
+   "hit@10": 0.786,
+   "hit@20": 0.929,
+   "hit@50": 1.0,
+   "mrr": 0.547,
+   "set": "held_out"
+  },
+  {
+   "lib": "axum",
+   "questions": 7,
+   "scored": 7,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 83,
+   "pages": 21,
+   "build_s": 0.0,
+   "ms_per_query": 0.1,
+   "hit@6": 1.0,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "hit@50": 1.0,
+   "mrr": 0.833,
+   "set": "held_out"
+  },
+  {
+   "lib": "django",
+   "questions": 15,
+   "scored": 15,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 5684,
+   "pages": 682,
+   "build_s": 0.26,
+   "ms_per_query": 9.8,
+   "hit@6": 0.8,
+   "hit@10": 0.867,
+   "hit@20": 0.933,
+   "hit@50": 1.0,
+   "mrr": 0.559,
+   "set": "held_out"
+  },
+  {
+   "lib": "fastify",
+   "questions": 14,
+   "scored": 14,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 583,
+   "pages": 42,
+   "build_s": 0.03,
+   "ms_per_query": 0.9,
+   "hit@6": 0.929,
+   "hit@10": 0.929,
+   "hit@20": 1.0,
+   "hit@50": 1.0,
+   "mrr": 0.899,
+   "set": "held_out"
+  },
+  {
+   "lib": "mdbook",
+   "questions": 15,
+   "scored": 15,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 131,
+   "pages": 35,
+   "build_s": 0.0,
+   "ms_per_query": 0.2,
+   "hit@6": 0.733,
+   "hit@10": 0.8,
+   "hit@20": 0.867,
+   "hit@50": 0.933,
+   "mrr": 0.6,
+   "set": "held_out"
+  },
+  {
+   "lib": "numpy",
+   "questions": 15,
+   "scored": 15,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 2750,
+   "pages": 349,
+   "build_s": 0.12,
+   "ms_per_query": 4.3,
+   "hit@6": 0.933,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "hit@50": 1.0,
+   "mrr": 0.768,
+   "set": "held_out"
+  },
+  {
+   "lib": "poetry",
+   "questions": 13,
+   "scored": 13,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 240,
+   "pages": 16,
+   "build_s": 0.01,
+   "ms_per_query": 0.4,
+   "hit@6": 0.846,
+   "hit@10": 0.923,
+   "hit@20": 0.923,
+   "hit@50": 1.0,
+   "mrr": 0.702,
+   "set": "held_out"
+  },
+  {
+   "lib": "pytest",
+   "questions": 15,
+   "scored": 15,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 1891,
+   "pages": 260,
+   "build_s": 0.1,
+   "ms_per_query": 2.4,
+   "hit@6": 0.667,
+   "hit@10": 0.733,
+   "hit@20": 0.733,
+   "hit@50": 0.733,
+   "mrr": 0.497,
+   "set": "held_out"
+  },
+  {
+   "lib": "scikit-learn",
+   "questions": 15,
+   "scored": 15,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 2460,
+   "pages": 135,
+   "build_s": 0.12,
+   "ms_per_query": 4.0,
+   "hit@6": 0.867,
+   "hit@10": 0.933,
+   "hit@20": 0.933,
+   "hit@50": 0.933,
+   "mrr": 0.564,
+   "set": "held_out"
+  },
+  {
+   "lib": "sphinx",
+   "questions": 15,
+   "scored": 15,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 1301,
+   "pages": 155,
+   "build_s": 0.06,
+   "ms_per_query": 1.7,
+   "hit@6": 0.933,
+   "hit@10": 0.933,
+   "hit@20": 0.933,
+   "hit@50": 0.933,
+   "mrr": 0.752,
+   "set": "held_out"
+  },
+  {
+   "lib": "tornado",
+   "questions": 13,
+   "scored": 13,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 384,
+   "pages": 118,
+   "build_s": 0.01,
+   "ms_per_query": 0.5,
+   "hit@6": 0.692,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "hit@50": 1.0,
+   "mrr": 0.632,
+   "set": "held_out"
+  },
+  {
+   "lib": "typer",
+   "questions": 15,
+   "scored": 15,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 420,
+   "pages": 76,
+   "build_s": 0.02,
+   "ms_per_query": 0.5,
+   "hit@6": 0.933,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "hit@50": 1.0,
+   "mrr": 0.719,
+   "set": "held_out"
+  },
+  {
+   "lib": "uvicorn",
+   "questions": 5,
+   "scored": 5,
+   "key_not_whole_in_one_chunk": 0,
+   "chunks": 97,
+   "pages": 14,
+   "build_s": 0.0,
+   "ms_per_query": 0.1,
+   "hit@6": 1.0,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "hit@50": 1.0,
+   "mrr": 0.767,
+   "set": "held_out"
+  }
+ ]
+}

@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "203 tests collected",
+   "expected": "204 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "203 tests"
+     "text": "204 tests"
     }
    ]
   },
@@ -1002,6 +1002,60 @@
     {
      "file": "docs/LIBRARY_AGNOSTIC.md",
      "text": "0 of 6"
+    }
+   ]
+  },
+  {
+   "id": "L33",
+   "statement": "Prefix matching, held-out: perturbed-question hits, baseline (of 29)",
+   "expected": "24",
+   "kind": "script-output",
+   "source": "reports/prefix_verdict.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/prefix_verdict.json",
+    "path": "baseline_perturbed.hits"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "24 of 29"
+    }
+   ]
+  },
+  {
+   "id": "L34",
+   "statement": "Prefix matching, held-out: perturbed-question hits, prefix4 (of 29)",
+   "expected": "24",
+   "kind": "script-output",
+   "source": "reports/prefix_verdict.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/prefix_verdict.json",
+    "path": "prefix4_perturbed.hits"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "24 of 29"
+    }
+   ]
+  },
+  {
+   "id": "L35",
+   "statement": "Prefix matching adopted by the pre-registered rule",
+   "expected": "False",
+   "kind": "script-output",
+   "source": "reports/prefix_verdict.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/prefix_verdict.json",
+    "path": "adopted"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "not adopted"
     }
    ]
   }
