@@ -17,7 +17,7 @@ Every number you report must come from a script output or a record file; otherwi
 ## 3. Phase gates
 Each gate has a failure path. A gate with no failure path is decoration; the advisory item below is not a gate and is labelled as such.
 
-**G0. Snapshot gate.** The library has a lock entry with `status` `ok`, and a manifest of at least 5 pages and 5,000 words.
+**G0. Snapshot gate.** The library has a lock entry with `status` `ok`, and a manifest of at least 5 pages and 5,000 words. When `add` registers a library it also prints a NOTE if at least 30% of the folder's words are changelog pages or at least 40% of its pages look like contributor documentation (advisory: it caught node but missed cli/cli in the second onboarding batch).
 Failure path: status `suspect_small` or `error`, STOP. Do not ask questions against it; report the manifest numbers. If `--lib` is an `owner/repo`, a git URL, a GitHub folder or file link (`github.com/o/r/tree/<ref>/docs`) or a Read the Docs link (`<project>.readthedocs.io/en/<version>/`) that is not registered, `ask` first onboards it (downloading only its docs folder; with `--project` it pins the version the project uses, otherwise the latest release); if onboarding refuses, status `ONBOARD_REFUSED`: nothing is registered, the model is **not called**, report the reason. `--no-onboard` forbids any download.
 
 **G1. Version gate (only with `--project DIR`).** The version your project's dependency files give for this library is compared with the pinned docs' version.

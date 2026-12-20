@@ -1,0 +1,19 @@
+{
+ "reader": "Claude (one reader; judged after the run, not blind)",
+ "scored": {
+  "astral-sh/ruff": "correct", "astral-sh/uv": "correct", "tiangolo/sqlmodel": "correct", "scrapy/scrapy": "correct", "networkx/networkx": "correct",
+  "mkdocs/mkdocs": "correct", "pre-commit/pre-commit.com": "correct", "expressjs/express": "correct", "gin-gonic/gin": "correct", "tokio-rs/tokio": "correct",
+  "huggingface/datasets": "correct", "sympy/sympy": "correct",
+  "pydantic/pydantic-settings": "miss",
+  "docker/compose": "miss",
+  "nodejs/node": "miss",
+  "cli/cli": "miss"
+ },
+ "miss_causes": {
+  "pydantic/pydantic-settings": "refused, rightly: its docs/ holds one Markdown file. My prediction was wrong. Harmless.",
+  "docker/compose": "registered docs/reference, 46 pages of CLI reference (10,056 words): real documentation but only the reference; I had predicted a refusal. Harmless but narrow.",
+  "nodejs/node": "registered `doc` instead of `doc/api`: 57% of its 1.56M words are changelog pages and 76k are contributing guides; the API docs (599k words) are included but diluted. Cause: doc/api is not 90% of doc, so no descent.",
+  "cli/cli": "registered docs/, which is contributor and maintainer material (install from source, triage, release process, project layout), not how to use gh. The user manual is on a website. The dangerous kind: it looks like docs and is not."
+ },
+ "post_hoc": "content_notes() (warn when >=30% of the words are changelogs or >=40% of pages look like contributor docs) was written AFTER seeing these results; it fires on node but NOT on cli/cli (28 pages, 11 contributor-looking = 39%, just under the threshold); I did not tune the threshold to catch it. It also fires on 12 older libraries for the changelog share (e.g. matplotlib 65%, SQLAlchemy 63%), which is accurate but common."
+}

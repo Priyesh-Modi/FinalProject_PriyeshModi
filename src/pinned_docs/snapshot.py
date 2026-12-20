@@ -182,3 +182,21 @@ def include_context(pages: dict, examples: dict, words_before: int = 60) -> dict
             buf += line.split()
             buf = buf[-words_before:]
     return {k: " ".join(v) for k, v in ctx.items()}
+
+
+# ---- what is in a registered docs folder besides documentation of the library's use (found after the second onboarding batch) ----
+_CHANGELOG_PATH = re.compile(r"(?i)(^|/)(changelogs?|changes|history|release[-_ ]?notes?|releases?|news)([-_./]|$)")
+_CONTRIBUTOR_PATH = re.compile(r"(?i)contribut|triage|release[-_ ]process|releasing|project[-_]layout|working[-_]with[-_]us|maintainer|governance|license[-_]compliance|testing|building|developer|command[-_]development|\bsource\b|install[-_]source")
+
+
+def content_notes(pages: dict[str, str]) -> list[str]:
+    """Plain-language warnings when much of a docs folder is not about USING the library. Advisory only."""
+    notes = []; words = {k: len(t.split()) for k, t in pages.items()}; total = max(1, sum(words.values()))
+    ch = sum(w for k, w in words.items() if _CHANGELOG_PATH.search(k))
+    if ch / total >= 0.30:
+        notes.append(f"{ch / total:.0%} of the words are changelog or release-note pages: they can crowd out the real documentation, and a version found there is a historical fact, not what the pinned version does")
+    rest = [k for k in pages if not _CHANGELOG_PATH.search(k)]
+    ct = [k for k in rest if _CONTRIBUTOR_PATH.search(k.rsplit("/", 1)[-1]) or "/contributing/" in k]
+    if rest and len(ct) / len(rest) >= 0.40:
+        notes.append(f"{len(ct)} of {len(rest)} pages ({len(ct) / len(rest):.0%}) look like contributor or maintainer documentation (e.g. {', '.join(sorted(k.rsplit('/', 1)[-1] for k in ct)[:3])}): the library's user documentation may live somewhere else, such as a website repository")
+    return notes

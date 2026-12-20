@@ -159,3 +159,15 @@
 | 2026-12-20T17:40:50 | `scripts/examples_eval.py run` | 32 agent runs on fastapi (variant 'context' ON for the 12 test questions and 6 traps, OFF for the 12 test questions); raw `reports/examples_eval_results.json` |
 | 2026-12-20T17:51:10 | `scripts/per_part_eval.py run` | 44 agent runs (coverage ON): 16 two-part questions with per_part OFF and ON, 12 mixed with per_part ON; raw `reports/per_part_results.json` |
 | 2026-12-20T17:51:55 | `scripts/history_eval2.py run` | 18 questions; (kind, OFF, ON) {('answerable', 'REFUSED', 'QUOTES_FOUND'): 11, ('trap', '-', 'REFUSED'): 6, ('answerable', 'QUOTES_FOUND', 'QUOTES_FOUND'): 1}; `reports/history_eval_fresh.md` |
+| 2026-12-20T17:54:16 | `pinned-docs add astral-sh/ruff` | registered ruff 0.17.8: 16 pages, docs=docs ['.md'] |
+| 2026-12-20T17:54:18 | `pinned-docs add astral-sh/uv` | registered uv 0.14.0: 81 pages, docs=docs ['.md'] |
+| 2026-12-20T17:54:21 | `pinned-docs add tiangolo/sqlmodel` | registered sqlmodel 0.0.51: 65 pages, docs=docs ['.md'] |
+| 2026-12-20T17:54:23 | `pinned-docs add scrapy/scrapy` | registered scrapy 2.20.0: 60 pages, docs=docs ['.rst'] |
+| 2026-12-20T17:54:25 | `pinned-docs add networkx/networkx` | registered networkx networkx-3.7: 175 pages, docs=doc ['.rst'] |
+| 2026-12-20T17:54:28 | `pinned-docs add mkdocs/mkdocs` | registered mkdocs 1.6.1: 19 pages, docs=docs ['.md'] |
+| 2026-12-20T17:54:33 | `pinned-docs add huggingface/datasets` | registered datasets 5.2.0: 58 pages, docs=docs/source ['.mdx'] |
+| 2026-12-20T17:54:36 | `pinned-docs add sympy/sympy` | registered sympy 1.14.0: 292 pages, docs=doc/src ['.rst'] |
+| 2026-12-20T17:54:39 | `pinned-docs add docker/compose` | registered compose v5.8.1: 46 pages, docs=docs/reference ['.md'] |
+| 2026-12-20T17:54:42 | `pinned-docs add nodejs/node` | registered node v26.15.1: 158 pages, docs=doc ['.md'] |
+| 2026-12-20T17:54:45 | `pinned-docs add cli/cli` | registered cli v2.108.0: 28 pages, docs=docs ['.md'] |
+| 2026-12-20T17:54:45 | `scripts/onboard_batch.py` | 16 candidates: 11 registered, 5 refused, 0 error; `reports/onboarding_results_2.md` |

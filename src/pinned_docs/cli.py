@@ -29,6 +29,7 @@ def _print_onboard(r) -> None:
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
     if r.get("link"): print(f"  link        : {r['link']['via']}: " + "; ".join(r["link"]["notes"]))
     if r.get("note"): print(f"  version     : {r['note']}")
+    for note in r.get("content_notes") or []: print(f"  NOTE: {note}")
     ad = r.get("autodoc")
     if ad and ad["share"] >= 0.10:
         print(f"  NOTE: {ad['pages_with_autodoc']} of {ad['pages']} pages ({ad['share']:.0%}) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.")
@@ -53,6 +54,7 @@ def _add(a) -> int:
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
     if r.get("link"): print(f"  link        : {r['link']['via']}: " + "; ".join(r["link"]["notes"]))
     print(f"  code check  : {'pip package ' + r['pip'] if r['pip'] else 'not available (' + str(r.get('pip_note') or 'no Python package found') + '); answers still work'}")
+    for note in r.get("content_notes") or []: print(f"  NOTE: {note}")
     ad = r.get("autodoc")
     if ad and ad["share"] >= 0.10:
         print(f"  NOTE: {ad['pages_with_autodoc']} of {ad['pages']} pages ({ad['share']:.0%}) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.")

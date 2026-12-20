@@ -19,7 +19,7 @@ from pathlib import Path, PurePosixPath
 
 from .links import LinkError, resolve as resolve_link
 from .net import NetError, NotFound, get_json
-from .snapshot import DOC_SUFFIXES, SnapshotError, autodoc_share, load_snapshot, manifest
+from .snapshot import DOC_SUFFIXES, SnapshotError, autodoc_share, content_notes, load_snapshot, manifest
 from .versions import detect, lookup
 
 STRICT_TAG = re.compile(r"^refs/tags/(?:v|rel_)?(\d+(?:[._]\d+)+)$")            # 1.2.3  v1.2.3  rel_2_1_10
@@ -296,8 +296,9 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
     lock = json.load(open(lock_path)) if lock_path.exists() else {"libraries": []}
     lock["libraries"] = [l for l in lock["libraries"] if l["name"] != name] + [{**entry, "status": "ok", "manifest": m}]
     lock_path.write_text(json.dumps(lock, indent=2))
-    ad = autodoc_share(load_snapshot(dest, pick["docs"], tuple(pick["suffixes"])))
-    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "pip_note": pip_note, "manifest": m, "autodoc": ad, "link": ln, **commit_info, **pick}
+    loaded = load_snapshot(dest, pick["docs"], tuple(pick["suffixes"]))
+    ad = autodoc_share(loaded)
+    return {"content_notes": content_notes(loaded), "name": name, "tag": tag, "tag_how": how, "pip": pip, "pip_note": pip_note, "manifest": m, "autodoc": ad, "link": ln, **commit_info, **pick}
 
 
 def _padded(v: tuple) -> tuple:

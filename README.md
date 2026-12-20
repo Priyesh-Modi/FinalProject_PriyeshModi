@@ -14,7 +14,7 @@ Every figure in this README is listed with its source record in [`docs/ATTESTATI
 
 ## Library coverage
 **"Any library" here means: documentation that is text files (`.md` `.mdx` `.rst` `.txt`) in a git repo at a release tag.** Details, evidence and limits: [`docs/LIBRARY_AGNOSTIC.md`](docs/LIBRARY_AGNOSTIC.md).
-- **Onboarding:** `pinned-docs add owner/repo` found usable docs for 14 of 17 libraries I had not touched, in five language ecosystems, and refused 3 with a reason (no docs folder, docs too small, AsciiDoc; AsciiDoc has since been added). Reading the results exposed three defects in it (silently picking an old tag scheme, translated copies counted as pages, a misleading refusal); all three are fixed and tested.
+- **Onboarding:** `pinned-docs add owner/repo` found usable docs for 14 of 17 libraries I had not touched, in five language ecosystems, and refused 3 with a reason (no docs folder, docs too small, AsciiDoc; AsciiDoc has since been added). Reading the results exposed three defects in it (silently picking an old tag scheme, translated copies counted as pages, a misleading refusal); all three are fixed and tested. A second batch of 16 fresh libraries scored 12 of 16 against my committed predictions: it refused 4 of 5 empty-docs cases correctly, but registered `cli/cli`'s contributor docs as if they were its manual, and `nodejs/node`'s `doc` folder (57% changelogs). Onboarding now warns about changelog-heavy or contributor-heavy folders; the warning catches node but not cli/cli.
 - **Retrieval across 39 libraries** (509 model-written questions, key = a verbatim docs sentence): the passage a question came from is in the 6 the model is shown for 0.85 of questions (macro average), 0.855 on 13 held-out libraries, and 0.662 on the harder questions with less vocabulary overlap. So about 1 question in 7 can get a wrong "the docs don't say". Indexing the largest set (5684 chunks) takes under a second.
 - **A retrieval variant that looked better on the tuning libraries did not generalise** (held-out 0.830 vs 0.855, not significant even on tuning), so it was not adopted. My adoption rule was committed before the test.
 - **End to end on 4 libraries not tuned on** (django, fastify, mdbook, tornado; 40 questions fixed in advance): 29 answered, 8 of 8 traps refused. I read every answer: none contradicted the docs; 18 fully supported, 11 with a claim beyond its quote, and 3 wrong refusals where the docs do state the answer.
@@ -55,7 +55,7 @@ Needs Python 3.10+ and git.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
-**Tests** (no model, no network, no API key; 210 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
+**Tests** (no model, no network, no API key; 214 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
 .venv/bin/pytest -q
 python3 scripts/check_pair.py        # recipe, card and code agree

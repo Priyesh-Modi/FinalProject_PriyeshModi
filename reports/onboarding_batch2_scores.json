@@ -1,0 +1,8 @@
+{
+ "n": 16,
+ "correct": 12,
+ "registered": 11,
+ "refused": 5,
+ "errors": 0,
+ "predicted_registered_and_registered": 9
+}
