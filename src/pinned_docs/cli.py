@@ -31,7 +31,10 @@ def _ask(a) -> int:
         print(f"[{res['status']}] {a.lib} {lib['tag']}  (record: {f.relative_to(root)})")
         ans = res.get("answer") or {}
         if res["status"] == "VERIFIED":
-            for c in ans["claims"]: print(f"- {c['text']}\n    > {c['quote']}\n    ({c['source']})")
+            ctx = [c.get("context", "") for c in res["attempts"][-1]["check"]["claims"]]
+            for c, h in zip(ans["claims"], ctx):
+                print(f"- {c['text']}\n    > {c['quote']}\n    ({c['source']})")
+                if h: print(f"    table header (found by the checker): {h}")
             if ans.get("code"): print("\ncode (NOT yet run-checked):\n" + ans["code"])
         elif res["status"] == "REFUSED": print(ans["refusal"])
         elif res["status"] == "REJECTED":

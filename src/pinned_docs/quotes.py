@@ -10,9 +10,12 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-MIN_QUOTE_WORDS = 4  # shorter "quotes" match almost anywhere and prove nothing
+MIN_QUOTE_CHARS = 20   # shorter "quotes" match almost anywhere and prove nothing
+MIN_QUOTE_TOKENS = 3   # real word tokens; punctuation such as '|' does not count
+MIN_TABLE_TOKENS = 2   # a table row can be terse: `dict()` | `model_dump()`
 
 _WS = re.compile(r"\s+")
+_TOKEN = re.compile(r"[A-Za-z0-9_]+")
 
 
 def normalize(s: str) -> str:
@@ -22,19 +25,42 @@ def normalize(s: str) -> str:
 @dataclass(frozen=True)
 class QuoteResult:
     ok: bool
-    reason: str  # PASS | EMPTY | TOO_SHORT | SOURCE_MISSING | NOT_FOUND | FOUND_ELSEWHERE
+    reason: str  # PASS | EMPTY | TOO_SHORT | SOURCE_MISSING | NOT_FOUND | FOUND_ELSEWHERE | TABLE_NO_HEADER
     detail: str = ""
+    context: str = ""  # for a table-row quote: the table's header row, found by this code, not the model
+
+
+def table_header(quote_norm: str, page_text: str) -> str | None:
+    """Header row of the Markdown table containing the quoted row, or None if there is none."""
+    lines = page_text.splitlines()
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("|") and quote_norm in normalize(line):
+            top = i
+            while top > 0 and lines[top - 1].lstrip().startswith("|"):
+                top -= 1
+            # a real table: a header row above the quoted row, then a separator row like | --- | --- |
+            if top < i and re.fullmatch(r"[\s|:\-]+", lines[top + 1]):
+                return normalize(lines[top])
+            return None
+    return None
 
 
 def check_quote(quote: str, source: str, pages: dict[str, str]) -> QuoteResult:
     q = normalize(quote or "")
     if not q:
         return QuoteResult(False, "EMPTY")
-    if len(q.split()) < MIN_QUOTE_WORDS:
-        return QuoteResult(False, "TOO_SHORT", f"{len(q.split())} words < {MIN_QUOTE_WORDS}")
+    is_row = q.startswith("|")
+    n_tok = len(_TOKEN.findall(q))
+    if len(q) < MIN_QUOTE_CHARS and not is_row or n_tok < (MIN_TABLE_TOKENS if is_row else MIN_QUOTE_TOKENS):
+        return QuoteResult(False, "TOO_SHORT", f"{len(q)} chars, {n_tok} word tokens")
     if source not in pages:
         return QuoteResult(False, "SOURCE_MISSING", source)
     if q in normalize(pages[source]):
+        if is_row:
+            h = table_header(q, pages[source])
+            if h is None:
+                return QuoteResult(False, "TABLE_NO_HEADER", "table row with no header row found")
+            return QuoteResult(True, "PASS", context=h)
         return QuoteResult(True, "PASS")
     others = [p for p, t in pages.items() if p != source and q in normalize(t)]
     if others:  # real text, wrong citation
@@ -57,5 +83,5 @@ def check_answer(answer: dict, pages: dict[str, str]) -> dict:
     for c in claims:
         r = check_quote(c.get("quote", ""), c.get("source", ""), pages)
         results.append({"text": c.get("text", ""), "source": c.get("source", ""),
-                        "ok": r.ok, "reason": r.reason, "detail": r.detail})
+                        "ok": r.ok, "reason": r.reason, "detail": r.detail, "context": r.context})
     return {"ok": all(r["ok"] for r in results), "kind": "answer", "claims": results}

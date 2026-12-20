@@ -12,7 +12,7 @@ Rules:
 1. Reply with one JSON object and nothing else.
 2. If the excerpts do not contain the answer, reply {{"refusal": "<one sentence: what is missing>"}}. Do not use outside knowledge. Refusing is correct when the excerpts are silent.
 3. Otherwise reply {{"claims": [{{"text": "<your claim>", "quote": "<exact text copied from one excerpt>", "source": "<that excerpt's path>"}}], "code": "<one runnable Python snippet>" or null}}
-4. Every claim needs its own quote: copied character-for-character from the excerpt, at least 4 words, not paraphrased, not edited. A program will check each quote against the docs, and any quote that is not found rejects your whole answer.
+4. Every claim needs its own quote: copied character-for-character from the excerpt, at least 20 characters, not paraphrased, not edited. A table row (starting with |) is a valid quote; the program finds the table header itself. A program will check each quote against the docs, and any quote that is not found rejects your whole answer.
 5. "source" must be the path shown in the excerpt header.
 6. Include "code" only if the docs show or clearly imply it. Never invent API names.
 
@@ -37,14 +37,15 @@ def retry_prompt(prompt: str, previous: str, failures: list[str]) -> str:
 
 
 def parse_answer(raw: str) -> dict | None:
+    """First JSON object in the reply (models sometimes add text or a second object)."""
     s = _FENCE.sub("", raw.strip()).strip()
+    i = s.find("{")
+    if i < 0:
+        return None
     try:
-        obj = json.loads(s)
+        obj, _ = json.JSONDecoder().raw_decode(s[i:])
     except json.JSONDecodeError:
-        i, j = s.find("{"), s.rfind("}")
-        if i < 0 or j <= i: return None
-        try: obj = json.loads(s[i:j + 1])
-        except json.JSONDecodeError: return None
+        return None
     return obj if isinstance(obj, dict) else None
 
 

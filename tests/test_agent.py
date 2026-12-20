@@ -78,3 +78,7 @@ def test_no_context_does_not_call_the_model():
 
 def test_model_failure_is_an_error_not_an_answer():
     assert agent(Script(ModelError("boom"))).ask("dict model_dump")["status"] == "ERROR"
+
+
+def test_reply_with_two_json_objects_uses_the_first():
+    assert parse_answer(json.dumps(GOOD) + "\n\nAlso: " + json.dumps(FAKE)) == GOOD

@@ -41,3 +41,10 @@
 - **The 4-word minimum is wrong in both directions:** it let `| dict() | model_dump() |` through (pipes count as words) and rejected a legitimate short command. My own gold quote for A21 (`pip install bump-pydantic`, 3 words) breaks the rule. Not changed yet; needs a decision.
 - **Honest headline so far:** on 31 questions a plain model is about as accurate as the agent (30 vs 29). I have no evidence the agent is more accurate. What it adds is checkability (quoted source, rejection of unverifiable answers) and one case where the baseline was confidently wrong. n=31, written by me, one library: a signal, not a rate.
 - **Unchecked:** whether each agent claim is supported by its quote (A14 and A09 showed it can fail). I read the claims on the questions above, not all 31.
+
+## 2026-12-20: step 1 of 2 — quote rule
+- **Changed:** minimum is now 20 characters and 3 alphanumeric tokens (punctuation no longer counts), replacing "4 words". A table-row quote (starts with `|`) needs 2 tokens, and the checker finds the table's header row itself and returns it as `context`; no header (row-like line outside a table) = `TABLE_NO_HEADER`, rejected. The CLI prints the header under the quote. Real check: the A01 row now returns `| Pydantic V1 | Pydantic V2 |`.
+- Also: the parser takes the first JSON object in a reply (A21's second failure was a reply with two objects).
+- 43 tests pass. Mutation check on Pydantic after the change: 300/300 controls and 1614/1614 mutants on seeds 7 and 99.
+- **Side effect, not resolved:** A19's real evidence is the bullet `* pydantic.Required` (2 tokens), which the new rule rejects. Its context is the heading "Removed in Pydantic V2", which the checker does not look up for bullets the way it does for tables. So A19 cannot get a verified answer right now. Options: treat list items like table rows (code finds the nearest heading), or leave it as a known limit.
+- The prompt text changed (contract rule 4), so earlier eval results were produced under the old rule and prompt. They are not comparable to reruns without saying so.
