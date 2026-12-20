@@ -23,6 +23,7 @@ class Chunk:
     source: str
     index: int
     text: str
+    heading: str = ""      # nearest section heading (only filled by by_heading chunking)
 
 
 def tokenize(s: str) -> list[str]:
@@ -50,7 +51,40 @@ def _blocks(text: str, words: int) -> list[str]:
     return out
 
 
-def chunk_pages(pages: dict[str, str], words: int = CHUNK_WORDS) -> list[Chunk]:
+_MD_HEAD = re.compile(r"^\s{0,3}#{1,6}\s+(.*\S)\s*$")
+_RST_RULE = re.compile(r"^([=\-~^\"'`#*+])\1{2,}\s*$")
+
+
+def _sections(text: str) -> list[tuple[str, str]]:
+    """Split a page into (heading, body lines) at Markdown '#' headings and RST/Django underlined headings.
+    The heading line (and its underline) stays in the section body, so every chunk is still a verbatim slice."""
+    lines = text.split("\n"); starts = []
+    for i, l in enumerate(lines):
+        m = _MD_HEAD.match(l)
+        if m: starts.append((i, m.group(1)))
+        elif i + 1 < len(lines) and l.strip() and not _RST_RULE.match(l) and _RST_RULE.match(lines[i + 1]) and len(lines[i + 1].strip()) >= 3:
+            starts.append((i, l.strip()))
+    if not starts or starts[0][0] > 0: starts.insert(0, (0, ""))
+    out = []
+    for (a, h), nxt in zip(starts, starts[1:] + [(len(lines), "")]):
+        out.append((h, "\n".join(lines[a:nxt[0]])))
+    return out
+
+
+def chunk_pages(pages: dict[str, str], words: int = CHUNK_WORDS, by_heading: bool = False) -> list[Chunk]:
+    if by_heading:
+        chunks = []
+        for src, text in pages.items():
+            i = 0
+            for head, body in _sections(text):
+                cur, n = [], 0
+                for p in _blocks(body, words):
+                    w = len(p.split())
+                    if cur and n + w > words:
+                        chunks.append(Chunk(src, i, "\n\n".join(cur), head)); i += 1; cur, n = [], 0
+                    cur.append(p); n += w
+                if cur and any(x.strip() for x in cur): chunks.append(Chunk(src, i, "\n\n".join(cur), head)); i += 1
+        return chunks
     chunks = []
     for src, text in pages.items():
         cur, n, i = [], 0, 0
@@ -63,12 +97,16 @@ def chunk_pages(pages: dict[str, str], words: int = CHUNK_WORDS) -> list[Chunk]:
     return chunks
 
 
+LOW_VALUE_PAGE = re.compile(r"(?i)(^|/)(blog|news|changelog|changes|history|releases?|whats?[-_]?new|upgrade[-_]?notes?)([-_./]|$)")
+
+
 class BM25:
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75,
-                 identifier_boost: float = DEFAULT_IDENTIFIER_BOOST):
+                 identifier_boost: float = DEFAULT_IDENTIFIER_BOOST, heading_weight: int = 0, page_prior: float = 1.0):
         self.chunks, self.k1, self.b, self.boost = chunks, k1, b, identifier_boost
-        # the page path is searchable too: 'migration' should favour docs/migration.md
-        self.tf = [Counter(tokenize(c.source + " " + c.text)) for c in chunks]
+        self.prior = [page_prior if (page_prior != 1.0 and LOW_VALUE_PAGE.search(c.source)) else 1.0 for c in chunks]
+        # the page path is searchable too: 'migration' should favour docs/migration.md; heading_weight repeats the section heading
+        self.tf = [Counter(tokenize(c.source + " " + (c.heading + " ") * heading_weight + c.text)) for c in chunks]
         self.len = [sum(t.values()) for t in self.tf]
         self.avg = (sum(self.len) / len(self.len)) if chunks else 0.0
         df = Counter(w for t in self.tf for w in t)
@@ -96,6 +134,7 @@ class BM25:
             if idents:  # exact, case-sensitive occurrence of a name from the question
                 text = self.chunks[i].text
                 s += self.boost * min(2, sum(1 for x in idents if x in text))
+            s *= self.prior[i]
             if s > 0: scored.append((s, self.chunks[i]))
         scored.sort(key=lambda x: -x[0])
         return scored[:k]

@@ -55,3 +55,4 @@
 | 2026-12-20T14:54:20 | `pinned-docs ask --lib pydantic --project ...` | VERSION_MISMATCH (MINOR_DIFF); model not called; record `output/runs/2026-12-20T145420-pydantic.json` |
 | 2026-12-20T14:54:27 | `pinned-docs add pydantic/pydantic` | registered pydantic@2.0.1 v2.0.1: 86 pages, docs=docs ['.md'] |
 | 2026-12-20T14:54:31 | `ask --lib pydantic@2.0.1` 'What replaced the dict() method in Pydantic v2?' (claude -p default) | REFUSED; record `output/runs/2026-12-20T145431-pydantic@2.0.1.json` |
+| 2026-12-20T14:56:21 | `scripts/gen_questions.py --n 5 --only jinja --workers 1` | 1 libraries; 5 questions kept; `data/eval/auto/` |
