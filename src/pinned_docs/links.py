@@ -61,7 +61,8 @@ def _github(m, refs_fn) -> dict:
     if kind == "tag":
         out["tag"] = ref; out["notes"].append(f"the link points at release tag {ref}, so that release is used")
     else:
-        out["notes"].append(f"the link points at branch '{ref}', which is not a release; the latest release tag is used instead")
+        out["branch"] = ref
+        out["notes"].append(f"the link points at branch '{ref}', which is not a release; the latest release tag is used instead (if the repository has no releases, the docs are pinned to that branch's current commit and labelled as a snapshot)")
     if path:
         if m["kind"] == "blob": path = path[:-1]            # a file link: its folder
         if path:

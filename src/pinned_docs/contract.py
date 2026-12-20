@@ -26,7 +26,7 @@ _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.M)
 
 
 def build_prompt(lib: str, version: str, question: str, hits) -> str:
-    ex = "\n\n".join(f"--- [{c.source}] ---\n{c.text}" for _, c in hits)
+    ex = "\n\n".join(f"--- [{c.source}]" + (f" (section: {c.heading})" if c.heading else "") + f" ---\n{c.text}" for _, c in hits)
     return CONTRACT.format(lib=lib, version=version, excerpts=ex, question=question)
 
 

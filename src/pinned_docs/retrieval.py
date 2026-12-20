@@ -152,3 +152,12 @@ class BM25:
             if s > 0: scored.append((s, self.chunks[i]))
         scored.sort(key=lambda x: -x[0])
         return scored[:k]
+
+
+_HISTORY = re.compile(r"\b(remov\w*|deprecat\w*|renam\w*|replac\w*|introduc\w*|added in|since (?:which |what )?version|changelog|release notes?|history|when was|which version|what version|"
+                      r"what changed|chang\w* (?:in|since|between|from)|since v?\d|no longer|still (?:available|supported|works?)|latest version|upgrad\w*|migrat\w*|breaking)\b", re.I)
+
+
+def history_intent(question: str) -> bool:
+    """Does the question ask about change over time (removed, deprecated, since which version...)? Then the changelog is searched too."""
+    return bool(_HISTORY.search(question))

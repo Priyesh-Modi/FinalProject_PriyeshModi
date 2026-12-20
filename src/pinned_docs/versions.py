@@ -215,6 +215,10 @@ def library_names(lib: dict) -> list[str]:
 def version_check(lib: dict, project: str | Path) -> dict:
     """What the project uses vs what the docs are pinned to. Includes the command that would pin the right version."""
     found = lookup(detect(project), library_names(lib))
+    if lib.get("pinned_to") == "commit":
+        return {"verdict": "UNPINNED_COMMIT", "blocks": False, "found": found, "pinned": lib["tag"],
+                "detail": f"these docs are a snapshot of '{lib.get('ref')}' at commit {str(lib.get('commit'))[:7]} ({str(lib.get('commit_date'))[:10]}), not a release, so your version "
+                          f"{found['version'] if found else '(not listed)'} cannot be compared with them"}
     vc = compare(found, lib["tag"])
     vc["pinned"] = lib["tag"]; vc["found"] = found
     if vc["verdict"] in ("MINOR_DIFF", "MAJOR_DIFF") and found:

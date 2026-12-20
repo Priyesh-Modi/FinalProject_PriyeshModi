@@ -18,18 +18,23 @@ from __future__ import annotations
 from .contract import build_prompt, parse_answer, retry_prompt, sha
 from .models import ModelError
 from .quotes import check_answer
-from .retrieval import BM25, chunk_pages, tokenize
+from .retrieval import BM25, chunk_pages, history_intent, tokenize
 
 
 class Agent:
-    def __init__(self, lib: str, version: str, pages: dict, model, k: int = 6, refusal_retry_k: int = 0):
-        self.lib, self.version, self.pages, self.model, self.k = lib, version, pages, model, k
+    def __init__(self, lib: str, version: str, pages: dict, model, k: int = 6, refusal_retry_k: int = 0,
+                 history_pages: dict | None = None):
+        self.lib, self.version, self.model, self.k = lib, version, model, k
         self.refusal_retry_k = refusal_retry_k       # 0 = off
+        self.docs_pages = pages
+        self.history_pages = history_pages or {}     # root-level changelogs: a SEPARATE index, searched only for history-type questions
+        self.pages = {**pages, **self.history_pages}  # what a quote may be verified against
         self.index = BM25(chunk_pages(pages))
+        self.history_index = BM25(chunk_pages(self.history_pages, by_heading=True)) if self.history_pages else None
 
     def ask(self, question: str) -> dict:
         first = self._ask_with(question, self.k)
-        if first["status"] != "REFUSED" or self.refusal_retry_k <= self.k or len(first["retrieved"]) < self.k:
+        if first["status"] != "REFUSED" or self.refusal_retry_k <= self.k or sum(1 for r in first["retrieved"] if not r.get("history")) < self.k:
             return first        # not refused, retry off, or retrieval already returned everything it had
         second = self.second_pass(question)
         if second["status"] == "QUOTES_FOUND":
@@ -49,9 +54,14 @@ class Agent:
             return {"question": question, "lib": self.lib, "version": self.version, "retrieved": [], "attempts": [],
                     "status": "NO_CONTEXT", "reason": "question has fewer than 2 word tokens; model not called"}
         hits = self.index.search(question, k)
+        n_docs = len(hits)
+        if self.history_index is not None and history_intent(question):
+            hits = hits + self.history_index.search(question, max(3, k // 2))
         rec = {"question": question, "lib": self.lib, "version": self.version,
-               "retrieved": [{"source": c.source, "chunk": c.index, "score": round(s, 3)} for s, c in hits],
+               "retrieved": [{"source": c.source, "chunk": c.index, "score": round(s, 3), **({"history": True} if i >= n_docs else {})}
+                             for i, (s, c) in enumerate(hits)],
                "attempts": []}
+        if len(hits) > n_docs: rec["history_passages"] = len(hits) - n_docs
         if not hits:
             return {**rec, "status": "NO_CONTEXT"}
         prompt = build_prompt(self.lib, self.version, question, hits)

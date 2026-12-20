@@ -1,0 +1,13 @@
+{
+ "declared": "2026-12-20, before scripts/history_eval.py run; 13 answerable questions (key = a verbatim sentence from a root-level changelog) and 6 traps drawn and audited first",
+ "question": "Does searching the root-level changelog make 'when was X removed/deprecated' questions answerable, without making the tool answer things that never happened?",
+ "design": "real agent with the retry on (default), two arms on the 13 answerable questions: changelog OFF (as before) vs ON; the 6 traps run with the changelog ON.",
+ "keys_also_in_docs_folder": [],
+ "adopt_changelog_search_as_default_iff": [
+  "(a) the ON arm answers (QUOTES_FOUND) at least 8 of the 13 answerable questions AND at least twice as many as the OFF arm",
+  "(b) none of the 6 traps is answered with quotes on the ON arm",
+  "(c) by my reading no ON answer contradicts its key sentence (an ON answer may be weakly quoted, but must not state the opposite or a wrong version)"
+ ],
+ "otherwise": "keep it as an opt-in (--history would be required) and report the result",
+ "known_limits": "13 questions on 6 libraries; model-written answers read by one reader; the keys were chosen by me from changelogs I had read, so the questions are known to be answerable; versions in a claim may come from a section title that a quote does not contain"
+}

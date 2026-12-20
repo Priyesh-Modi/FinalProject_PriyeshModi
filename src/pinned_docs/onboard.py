@@ -84,7 +84,8 @@ def pick_tag(refs: list[str], repo_name: str | None = None) -> tuple[str, str]:
         (k, tag), how = max(cands, key=lambda x: x[0][0])
         return tag, how
     if other: return other[1], "other-prefix-unverified"
-    raise OnboardError("no stable release tag found (looked for 1.2.3, v1.2.3, rel_1_2_3, <repo>-1.2.3, <repo>@1.2.3); pass --tag")
+    raise OnboardError("no stable release tag found (looked for 1.2.3, v1.2.3, rel_1_2_3, <repo>-1.2.3, <repo>@1.2.3); pass --tag, or, for a docs-only repository "
+                       "with no releases, --ref <branch> to pin the docs to that branch's current commit (a dated snapshot, NOT a release)")
 
 
 def list_refs(url: str) -> list[str]:
@@ -97,11 +98,11 @@ def list_refs(url: str) -> list[str]:
     return [line.split("\t")[1] for line in r.stdout.splitlines() if "\t" in line]
 
 
-def list_files(url: str, tag: str) -> list[str]:
-    """Every path in the repo at `tag`, without downloading file contents (blobless, no checkout)."""
+def list_files(url: str, tag: str | None) -> list[str]:
+    """Every path in the repo at `tag` (None = the default branch), without downloading file contents (blobless, no checkout)."""
     tmp = tempfile.mkdtemp(prefix="pd-tree-")
     try:
-        r = _git("clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", "--branch", tag, url, tmp)
+        r = _git("clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", *(["--branch", tag] if tag else []), url, tmp)
         if r.returncode:
             raise OnboardError(f"cannot clone {url} at {tag}: {r.stderr.strip()[:160]}")
         out = _git("ls-tree", "-r", "--name-only", "HEAD", cwd=tmp)
@@ -225,8 +226,10 @@ def _tag_from_link(ln: dict, refs: list[str], base: str) -> str | None:
 
 
 def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = None, docs: str | None = None,
-            suffixes: list[str] | None = None, use_pypi: bool = True, force: bool = False) -> dict:
-    """Detect, fetch, sanity-check, and register. Returns a summary dict; raises OnboardError to refuse."""
+            suffixes: list[str] | None = None, use_pypi: bool = True, force: bool = False, ref: str | None = None) -> dict:
+    """Detect, fetch, sanity-check, and register. Returns a summary dict; raises OnboardError to refuse.
+    `ref` pins the docs to the CURRENT COMMIT of a branch ("HEAD" = the default branch) for repositories with no release tags
+    (docs-only repos such as a website's source). That is a dated snapshot, not a release, and is recorded and labelled as one."""
     ln = None
     try: ln = resolve_link(spec)
     except LinkError as e: raise OnboardError(str(e))
@@ -239,22 +242,36 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
     if any(l["name"] == name for l in registry["libraries"]) and not force:
         raise OnboardError(f"{name!r} is already registered; use --name to register another version, or --force to replace it")
     how = "given"
-    if not tag:
+    if ref and tag: raise OnboardError("--ref (pin to a commit) and --tag (pin to a release) cannot be combined")
+    if ref: how = "commit"
+    elif not tag:
         refs, base = list_refs(url), url.rstrip("/").split("/")[-1].removesuffix(".git")
         tag = _tag_from_link(ln, refs, base) if ln else None
         if tag: how = "from link"
-        else: tag, how = pick_tag(refs, base)
+        else:
+            try: tag, how = pick_tag(refs, base)
+            except OnboardError:
+                if ln and ln.get("branch"): ref, how = ln["branch"], "commit (from link)"      # the link itself names a branch of a release-less repo
+                else: raise
+    checkout = (None if ref in (None, "HEAD", "default") else ref) if ref else tag
     if docs:
         pick = {"docs": docs.strip("/"), "suffixes": suffixes or list(DOC_SUFFIXES), "files": None, "candidates": [], "descended": [],
                 "suffix_counts": {}}
     else:
-        pick = choose_docs(list_files(url, tag))
+        pick = choose_docs(list_files(url, checkout))
         if suffixes: pick["suffixes"] = suffixes
     dest = root / "data/snapshots" / name
     if dest.exists(): shutil.rmtree(dest)
     try:
-        r = _git("clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", "--branch", tag, url, str(dest))
+        r = _git("clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", *(["--branch", checkout] if checkout else []), url, str(dest))
         if r.returncode: raise OnboardError(f"clone failed: {r.stderr.strip()[:160]}")
+        commit_info = {}
+        if ref:
+            sha = _git("rev-parse", "HEAD", cwd=dest).stdout.strip()
+            when = _git("log", "-1", "--format=%cI", cwd=dest).stdout.strip()
+            label = checkout or _git("rev-parse", "--abbrev-ref", "HEAD", cwd=dest).stdout.strip()
+            tag = f"{label}@{sha[:7]}"
+            commit_info = {"pinned_to": "commit", "ref": label, "commit": sha, "commit_date": when}
         r = _git("sparse-checkout", "set", pick["docs"], cwd=dest)
         if r.returncode: raise OnboardError(f"sparse checkout failed: {r.stderr.strip()[:160]}")
         try:
@@ -266,8 +283,9 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
                                f"(minimum {MIN_PAGES} pages and {MIN_WORDS} words); too small to answer from")
     except Exception:
         shutil.rmtree(dest, ignore_errors=True); raise
-    pip, pip_note = _pypi_name([name.split("@")[0], url.rstrip("/").split("/")[-1].removesuffix(".git")], tag) if use_pypi else (None, "skipped (--no-pypi)")
-    entry = {"name": name, "repo": spec, "docs": pick["docs"], "tag": tag}
+    if ref: pip, pip_note = None, "docs are pinned to a commit, not a release, so there is no package version to match"
+    else: pip, pip_note = _pypi_name([name.split("@")[0], url.rstrip("/").split("/")[-1].removesuffix(".git")], tag) if use_pypi else (None, "skipped (--no-pypi)")
+    entry = {"name": name, "repo": spec, "docs": pick["docs"], "tag": tag, **commit_info}
     if pick["suffixes"] != list(DOC_SUFFIXES): entry["suffixes"] = pick["suffixes"]
     if pip: entry["pip"] = pip
     registry["libraries"] = [l for l in registry["libraries"] if l["name"] != name] + [entry]
@@ -276,7 +294,7 @@ def onboard(spec: str, root: Path, name: str | None = None, tag: str | None = No
     lock["libraries"] = [l for l in lock["libraries"] if l["name"] != name] + [{**entry, "status": "ok", "manifest": m}]
     lock_path.write_text(json.dumps(lock, indent=2))
     ad = autodoc_share(load_snapshot(dest, pick["docs"], tuple(pick["suffixes"])))
-    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "pip_note": pip_note, "manifest": m, "autodoc": ad, "link": ln, **pick}
+    return {"name": name, "tag": tag, "tag_how": how, "pip": pip, "pip_note": pip_note, "manifest": m, "autodoc": ad, "link": ln, **commit_info, **pick}
 
 
 def _padded(v: tuple) -> tuple:
@@ -302,7 +320,7 @@ def looks_like_repo(spec: str) -> bool:
     return bool(re.fullmatch(r"[\w.-]+/[\w.-]+", spec)) or "://" in spec or spec.startswith("git@") or os.path.exists(spec)
 
 
-def auto_onboard(spec: str, root: Path, project: str | Path | None = None, use_pypi: bool = True) -> dict:
+def auto_onboard(spec: str, root: Path, project: str | Path | None = None, use_pypi: bool = True, ref: str | None = None) -> dict:
     """Onboard `spec` (owner/repo, a git URL, a GitHub folder link or a Read the Docs link) for an `ask`. Reuses an existing
     registration. A release named by the link wins; otherwise with `project` it pins the release the project uses (when its
     files give an exact version); with only a version range, or no project, it uses the latest tag and says so."""
@@ -312,8 +330,26 @@ def auto_onboard(spec: str, root: Path, project: str | Path | None = None, use_p
     if ln: spec = ln["repo"]; link_notes = list(ln["notes"])
     url = repo_url(spec)
     base = url.rstrip("/").split("/")[-1].removesuffix(".git")
+    if ref:                       # docs-only repository, pinned to a branch's current commit; reused until `add --force` refreshes it
+        reg_path = root / "data/libraries.json"
+        if reg_path.exists():
+            for l in json.load(open(reg_path))["libraries"]:
+                if l["name"] == base.lower() and l.get("pinned_to") == "commit" and l.get("ref") == (ref if ref not in ("HEAD", "default") else l.get("ref")):
+                    lock = {x["name"]: x for x in json.load(open(root / "data/libraries.lock.json"))["libraries"]}
+                    if base.lower() in lock and lock[base.lower()].get("status") == "ok":
+                        return {"name": base.lower(), "tag": l["tag"], "reused": True, "note": "reusing the earlier snapshot; `pinned-docs add ... --ref ... --force` takes a fresh one",
+                                "tag_how": "commit", "manifest": lock[base.lower()]["manifest"], "docs": l["docs"], "suffixes": l.get("suffixes", list(DOC_SUFFIXES)),
+                                "files": None, "candidates": [], "descended": [], "pip": None, "link": ln, "link_notes": link_notes,
+                                "pinned_to": "commit", "ref": l.get("ref"), "commit": l.get("commit"), "commit_date": l.get("commit_date")}
+        r = onboard(spec, root, name=base.lower(), docs=ln.get("docs") if ln else None, use_pypi=False, ref=ref)
+        return {**r, "link": ln, "reused": False, "note": f"docs pinned to commit {r['commit'][:7]} of '{r['ref']}' ({r['commit_date'][:10]}): a snapshot, NOT a release", "link_notes": link_notes}
     refs = list_refs(url)
-    latest, how = pick_tag(refs, base)
+    try: latest, how = pick_tag(refs, base)
+    except OnboardError:
+        if ln and ln.get("branch"):       # the link names a branch of a repository with no releases
+            r = onboard(spec, root, name=base.lower(), docs=ln.get("docs"), use_pypi=False, ref=ln["branch"])
+            return {**r, "link": ln, "reused": False, "note": f"the repository has no release tags, so the docs are pinned to commit {r['commit'][:7]} of '{r['ref']}' ({r['commit_date'][:10]}): a snapshot, NOT a release", "link_notes": link_notes}
+        raise
     tag, name, note = latest, base.lower(), ""
     linked = _tag_from_link(ln, refs, base) if ln else None
     if linked:

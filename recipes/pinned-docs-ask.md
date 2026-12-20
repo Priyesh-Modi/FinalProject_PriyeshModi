@@ -23,7 +23,7 @@ Failure path: status `suspect_small` or `error`, STOP. Do not ask questions agai
 **G1. Version gate (only with `--project DIR`).** The version your project's dependency files give for this library is compared with the pinned docs' version.
 Failure path: status `VERSION_MISMATCH` (a different minor or major version, or a declared range that excludes the pinned version): the model is **not called**; print the detail and the `pinned-docs add ... --tag <your version> --name <lib>@<version>` command that pins the right docs. Proceeds with a warning only on `--allow-version-mismatch`. Without `--project` the version is **unchecked**: say so.
 
-**G2. Retrieval gate.** The question has at least 2 word tokens and at least one chunk matches it.
+**G2. Retrieval gate.** The question has at least 2 word tokens and at least one chunk matches it. For a history-type question (removed, deprecated, since which version, still available...) the model is also shown passages from the library's root-level changelog (`CHANGES`, `HISTORY`, `CHANGELOG`...) when one exists outside the docs folder; `--no-history` turns that off. Quotes from the changelog are verified like any other, and the section title (the version) is shown to the model but is not quotable text.
 Failure path: status `NO_CONTEXT`; the model is **not called**; tell the user the question was empty or the docs returned nothing. (A question with real words always retrieves the best chunks however weak, so a weak match still reaches the model. `--k N` changes how many chunks the model is shown; the default is 6, and in the benchmark raising it to 10 or 20 found the source passage more often.)
 
 **G3. Contract gate.** The model reply contains a JSON object with either `refusal` or a non-empty `claims` list.
@@ -51,6 +51,8 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `.venv/bin/pinned-docs manifest <snapshot-dir> --docs-subdir <dir>` | page count, word count, content hash |
 | `.venv/bin/pinned-docs ask --lib <lib> "<question>"` | the full pipeline; writes `output/runs/*.json` and a `RUN_LOG.md` row |
 | `.venv/bin/pinned-docs ask --lib <owner/repo> "<question>"` | same, onboarding the library first if it is not registered (a bare name such as `django` is never guessed into a repo, and a documentation website with no repository behind it is refused) |
+| `.venv/bin/pinned-docs ask --lib <owner/repo> --ref main "<question>"` | for a docs-only repository with no release tags (a website's source): pins the docs to that branch's CURRENT COMMIT and says so on every answer; a dated snapshot, never a release |
+| `.venv/bin/pinned-docs ask --lib <lib> --no-history "<question>"` | do not search the changelog for history-type questions |
 | `.venv/bin/pinned-docs ask --lib <lib> --retry-k 0 "<question>"` | `--retry-k` defaults to 20: if the model refuses, it retries once showing that many passages (one extra model call per refusal); `0` turns it off; a retried answer is reported as such |
 | `.venv/bin/pinned-docs ask --lib <lib> --replay <file> "<question>"` | same, with recorded model replies (offline) |
 | `.venv/bin/pinned-docs ask --lib <lib> --run-code --allow-unsandboxed "<question>"` | also run the snippet; the last flag only when no OS sandbox exists |
@@ -66,7 +68,7 @@ Failure path: exit code 1 means the run does not happen: fix the listed failures
 | `python3 scripts/ethics_gate.py --log` | privacy and honesty gate |
 | `python3 scripts/check_pair.py` | recipe/card/code drift check |
 
-**No stored script exists** for: documentation that is not text files in a git repo, including documentation websites on a custom domain with no Read the Docs project behind them (docs generated from code such as rustdoc/Javadoc/typedoc, notebooks, websites; and the descriptions that Sphinx autodoc or mkdocstrings pull from source-code docstrings, which are not in the text); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
+**No stored script exists** for: tying a commit-pinned snapshot to a version (the version gate reports `UNPINNED_COMMIT` and compares nothing); documentation that is not text files in a git repo, including documentation websites on a custom domain with no Read the Docs project behind them (docs generated from code such as rustdoc/Javadoc/typedoc, notebooks, websites; and the descriptions that Sphinx autodoc or mkdocstrings pull from source-code docstrings, which are not in the text); the code check for non-Python libraries; reading `yarn.lock`, `pnpm-lock.yaml`, `pom.xml`, `build.gradle`; a blind human check of claim support; `FAILURES.md`. Say "not implemented yet" if asked.
 
 ## 5. Workflow
 1. Read section 2 in order.

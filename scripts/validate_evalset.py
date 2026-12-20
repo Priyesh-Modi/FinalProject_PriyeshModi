@@ -3,18 +3,20 @@
   answerable: gold_quote must be a verbatim substring of gold_source (so the key is real)
   trap:       absent_term must appear nowhere in the snapshot (so refusing is the right answer)
 Exits non-zero on any violation.
-usage: validate_evalset.py EVAL.jsonl SNAPSHOT_DIR [--docs-subdir docs]
+usage: validate_evalset.py EVAL.jsonl SNAPSHOT_DIR [--docs-subdir docs] [--changelog]
 """
 import json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from pinned_docs.quotes import normalize
 from pinned_docs.runlog import log_run
-from pinned_docs.snapshot import load_snapshot
+from pinned_docs.snapshot import load_changelogs, load_snapshot
 
 ev, snap = sys.argv[1], sys.argv[2]
 sub = sys.argv[sys.argv.index("--docs-subdir") + 1] if "--docs-subdir" in sys.argv else "docs"
-pages = load_snapshot(snap, sub); norm = {p: normalize(t) for p, t in pages.items()}
+pages = load_snapshot(snap, sub)
+if "--changelog" in sys.argv: pages = {**pages, **load_changelogs(snap)}     # keys and traps are checked against docs AND the root-level changelog
+norm = {p: normalize(t) for p, t in pages.items()}
 items = [json.loads(l) for l in open(ev) if l.strip()]
 bad = []
 for it in items:

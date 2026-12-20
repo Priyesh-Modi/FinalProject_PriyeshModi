@@ -23,7 +23,7 @@ def _versions(a) -> int:
 
 def _print_onboard(r) -> None:
     m = r["manifest"]
-    print(f"{'reusing' if r.get('reused') else 'registered'} {r['name']} at {r['tag']} (tag chosen: {r['tag_how']})")
+    print(f"{'reusing' if r.get('reused') else 'registered'} {r['name']} at {r['tag']} (" + ("pinned to a COMMIT, not a release" if r.get("pinned_to") == "commit" else f"tag chosen: {r['tag_how']}") + ")")
     print(f"  docs folder : {r['docs']}  ({r['files'] if r.get('files') is not None else 'n/a'} files; file types {r['suffixes']})")
     if r.get("candidates"): print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
@@ -41,12 +41,13 @@ def _add(a) -> int:
     root = pathlib.Path(__file__).resolve().parents[2]
     try:
         r = onboard(a.repo, root, name=a.name, tag=a.tag, docs=a.docs, suffixes=a.suffixes.split(",") if a.suffixes else None,
-                    use_pypi=not a.no_pypi, force=a.force)
+                    use_pypi=not a.no_pypi, force=a.force, ref=a.ref)
     except OnboardError as e:
         print(f"REFUSED (nothing registered): {e}")
         return 1
     m = r["manifest"]
-    print(f"registered {r['name']} at {r['tag']} (tag chosen: {r['tag_how']})")
+    print(f"registered {r['name']} at {r['tag']} (" + ("pinned to a COMMIT, not a release" if r.get("pinned_to") == "commit" else f"tag chosen: {r['tag_how']}") + ")")
+    if r.get("pinned_to") == "commit": print(f"  SNAPSHOT    : branch '{r['ref']}', commit {r['commit'][:7]}, committed {r['commit_date'][:10]}. Docs may have moved on; version-specific claims cannot be tied to a release.")
     print(f"  docs folder : {r['docs']}  ({r['files'] if r['files'] is not None else 'n/a'} files; file types {r['suffixes']})")
     if r["candidates"]: print(f"  considered  : {r['candidates']}" + (f"; descended via {r['descended']}" if r["descended"] else ""))
     print(f"  snapshot    : {m['pages']} pages, {m['words']} words, sha256 {m['content_sha256'][:12]}...")
@@ -113,7 +114,7 @@ def _ask(a) -> int:
         else:
             print(f"{a.lib} is not registered: onboarding it first (downloads only its docs folder)...")
             try:
-                r = auto_onboard(a.lib, root, project=a.project)
+                r = auto_onboard(a.lib, root, project=a.project, ref=a.ref)
             except OnboardError as e:
                 res = {"question": a.question, "lib": a.lib, "status": "ONBOARD_REFUSED", "reason": str(e), "retrieved": [], "attempts": [], "model": "not called",
                        "date": datetime.datetime.now().isoformat(timespec="seconds")}
@@ -144,7 +145,10 @@ def _ask(a) -> int:
             return 1
     pages = load_snapshot(root / "data/snapshots" / a.lib, lib["docs"], tuple(lib.get("suffixes", [".md", ".mdx", ".rst"])))
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
-    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k).ask(a.question)
+    from .snapshot import load_changelogs
+    history = {} if a.no_history else load_changelogs(root / "data/snapshots" / a.lib)
+    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history).ask(a.question)
+    res["history_files"] = sorted(history)
     res["version_check"] = vcheck or {"verdict": "NOT_CHECKED", "detail": "no --project given"}
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
     if a.run_code and (res.get("answer") or {}).get("code"):
@@ -157,7 +161,11 @@ def _ask(a) -> int:
     if a.json: print(json.dumps(res, indent=2))
     else:
         print(f"[{res['status']}] {a.lib} {lib['tag']}  (record: {f.relative_to(root)})")
+        if res.get("history_passages"):
+            print(f"(history-type question: {res['history_passages']} passage(s) from the changelog {', '.join(res.get('history_files', []))} were searched too; a version number in a claim may come from the section title shown to the model, which a quote does not contain)")
         if res.get("answered_on_second_pass"): print(f"(the first {res['first_pass']['k']} passages led to a refusal; this answer comes from a retry with {a.retry_k} passages: read the quotes closely)")
+        if lib.get("pinned_to") == "commit":
+            print(f"docs source: a SNAPSHOT of '{lib.get('ref')}' at commit {str(lib.get('commit'))[:7]} ({str(lib.get('commit_date'))[:10]}), NOT a release: it may differ from the version you use")
         if vcheck is None: print("version not checked: pass --project DIR to compare the docs' version with the one your project uses")
         else: print(f"version check: {vcheck['verdict']}: {vcheck['detail']}" + ("  (answering anyway)" if vcheck["blocks"] else ""))
         ans = res.get("answer") or {}
@@ -205,6 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     ad.add_argument("--suffixes", help="comma-separated, e.g. .md,.rst (skips detection of file types)")
     ad.add_argument("--no-pypi", action="store_true", help="do not look the name up on PyPI (offline)")
     ad.add_argument("--force", action="store_true", help="replace an existing registration of the same name")
+    ad.add_argument("--ref", help="for a docs-only repository with no release tags: pin the docs to this branch's CURRENT COMMIT (HEAD = default branch). A dated snapshot, not a release")
     vv = sub.add_parser("versions", help="show which version of each registered library a project uses, vs the pinned docs")
     vv.add_argument("project", help="a project folder with requirements.txt / pyproject.toml / package.json / go.mod / lockfiles")
     q = sub.add_parser("ask", help="answer a question from a pinned snapshot, with checked quotes")
@@ -212,12 +221,14 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--lib", required=True, help="a registered name (data/libraries.lock.json), or owner/repo or a git URL to onboard it first")
     q.add_argument("--replay", help="recorded replies JSON (offline; no model)")
     q.add_argument("--model", help="model name passed to claude -p")
+    q.add_argument("--ref", help="with an owner/repo that has no release tags: pin the docs to this branch's current commit (a snapshot, not a release)")
     q.add_argument("--no-onboard", action="store_true", help="never download anything: --lib must already be registered")
     q.add_argument("--run-code", action="store_true",
                    help="run the answer's snippet in a throwaway venv with the library pinned (guarded, NOT a sandbox)")
     q.add_argument("--allow-unsandboxed", action="store_true",
                    help="with --run-code: run even when no OS sandbox exists (static guard only; the guard was bypassed in testing)")
     q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
+    q.add_argument("--no-history", action="store_true", help="do not search the library's root-level changelog for history-type questions")
     q.add_argument("--retry-k", type=int, default=20, help="if the model refuses, retry once showing it this many passages (default 20; 0 = off). Costs one extra model call per refusal")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")

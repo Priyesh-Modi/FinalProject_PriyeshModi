@@ -64,3 +64,22 @@ _AUTODOC = re.compile(r"^\s*(?:\.\. +auto\w+::|:::\s+[A-Za-z_]\w*(?:\.\w+)+\s*$)
 def autodoc_share(pages: dict[str, str]) -> dict:
     n = sum(1 for t in pages.values() if _AUTODOC.search(t))
     return {"pages_with_autodoc": n, "pages": len(pages), "share": round(n / max(1, len(pages)), 3)}
+
+
+# Changelogs usually sit at the repository root, OUTSIDE the docs folder (Flask's docs/changes.rst is a one-line include of
+# ../CHANGES.rst; Pydantic keeps HISTORY.md at the root). Questions like "when was X removed?" are answered there, so they
+# are loaded separately: they never enter the main index, so the main corpus and its content hash are unchanged.
+_CHANGELOG = re.compile(r"^(CHANGES|CHANGELOG|CHANGE_LOG|HISTORY|NEWS|RELEASES?|RELEASE[-_]NOTES|WHATS?[-_]?NEW|UPGRAD\w*)(\.[A-Za-z]+)?$", re.I)
+MIN_CHANGELOG_WORDS = 100        # shorter files are pointers (SQLAlchemy's CHANGES.rst is 29 words)
+
+
+def load_changelogs(root: str | Path, max_bytes: int = 5_000_000) -> dict:
+    """{filename: text} for root-level changelog-like files with real content. Keys are root-relative, like page keys."""
+    root = Path(root); out = {}
+    if not root.is_dir(): return out
+    for f in sorted(root.iterdir()):
+        if not f.is_file() or not _CHANGELOG.match(f.name) or f.suffix.lower() not in (".md", ".rst", ".txt", ""): continue
+        if f.stat().st_size > max_bytes: continue
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if len(text.split()) >= MIN_CHANGELOG_WORDS: out[f.name] = text
+    return out

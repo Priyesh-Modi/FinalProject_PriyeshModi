@@ -39,6 +39,8 @@ python3 scripts/fetch_snapshots.py --only pydantic            # needs internet: 
 .venv/bin/pinned-docs ask --lib django --retry-k 0 "..."   # --retry-k defaults to 20: a refusal is retried once with 20 passages (one extra model call); 0 turns it off
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."   # stops (VERSION_MISMATCH) if your version differs from the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project --allow-version-mismatch "..."   # answer anyway, with a warning
+.venv/bin/pinned-docs ask --lib reactjs/react.dev --ref main "..."   # a docs-only repo with no releases: pinned to the CURRENT COMMIT of main, labelled a snapshot, never a version
+.venv/bin/pinned-docs ask --lib flask --no-history "..."   # skip the changelog for "when was X removed?" questions (it is searched by default)
 .venv/bin/pinned-docs ask --lib django --k 10 "..."   # show the model 10 passages instead of 6 (more recall, longer prompt; effect on answer quality untested)
 .venv/bin/pinned-docs manifest data/snapshots/pydantic        # page/word counts and content hash of a snapshot
 .venv/bin/pinned-docs ask --lib pydantic --replay recorded.json "..."   # same pipeline with recorded model replies, offline
@@ -68,6 +70,9 @@ You are on a different release than the pinned docs and the tool does not know. 
 
 ### FM8. The API reference is not in the text
 Libraries documented with Sphinx autodoc or mkdocstrings (celery 62% of pages, rich 57%, werkzeug 47%, pydantic 37%, sqlalchemy 31%...) keep "what does this function do" in source-code docstrings. The page holds `.. autofunction:: secure_filename` and nothing else, so the tool honestly refuses (seen live on werkzeug), and my retrieval benchmark does not test these questions because its sampler skips directive-only paragraphs. **Catch:** onboarding prints the share of such pages; for those questions read the library's own docs.
+
+### FM9. A changelog quote and a version number
+For "when was X removed?" questions the tool also searches the library's root-level changelog (Flask's `CHANGES.rst`, Pydantic's `HISTORY.md`). The version a change belongs to is usually the section title, which the model is shown but which is not part of any quote, so a claim like "removed in 2.3.0" can carry a version its quote does not contain (the warnings flag this). A changelog that is not at the repository root, or is only a pointer to a file elsewhere, is not found. A docs-only repository pinned with `--ref` is a snapshot of a branch at one commit, not a release: version questions about it cannot be tied to a release, and the version gate says `UNPINNED_COMMIT`.
 
 ### FM7. Onboarding registers the wrong docs
 `pinned-docs add` finds the docs folder and tag by heuristics (and translates GitHub and Read the Docs links into a repo, a release and a folder; a link to a branch such as `main` or to Read the Docs `latest` is not a release, so the latest release tag is used, and it says so; a custom-domain website cannot be translated at all). Found by reading the first run on 17 unseen libraries: a stale tag from an old naming scheme (svelte `v3` vs `svelte@5`), translated copies counted as pages (axios), and a sub-folder chosen over its siblings. All fixed, but another layout can fool it. **Catch:** it prints the folder, file types, counts and tag it chose and why; check them. It refuses (registers nothing) when the docs are missing, too small, or in an unsupported format.

@@ -50,7 +50,8 @@ for name, d in runs:
     if d["meta"]["snapshot_sha256"] != L["manifest"]["content_sha256"]: p5.append(f"{name}: run hash != lock hash")
     if lib not in pages_cache:
         pages_cache[lib] = load_snapshot(ROOT / "data/snapshots" / lib, L["docs"], tuple(L.get("suffixes", [".md", ".mdx", ".rst"])))
-        chunks_cache[lib] = chunk_pages(pages_cache[lib])
+        from pinned_docs.snapshot import load_changelogs
+        chunks_cache[lib] = chunk_pages(pages_cache[lib]) + chunk_pages(load_changelogs(ROOT / 'data/snapshots' / lib), by_heading=True)
     by_key = {(c.source, c.index): c.text for c in chunks_cache[lib]}
     for r in d["rows"]:
         a = r["agent"]["result"]; st = a["status"]; ans = a.get("answer") or {}
