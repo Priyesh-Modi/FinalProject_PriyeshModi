@@ -1,0 +1,472 @@
+{
+  "meta": {
+    "date": "20261220T134223",
+    "lib": "pydantic",
+    "version": "v2.14.1",
+    "snapshot_sha256": "5a47c69cf3376792c9aa161d644bbaaf2b31a39182a7822ba93cbdbdc59cc129",
+    "model": "claude -p default",
+    "eval_file": "data/eval/pydantic_v2.14.1.jsonl",
+    "mode": "both",
+    "n": 5
+  },
+  "rows": [
+    {
+      "id": "A01",
+      "kind": "answerable",
+      "question": "What replaced the dict() method in Pydantic v2?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What replaced the dict() method in Pydantic v2?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/migration.md",
+              "chunk": 16,
+              "score": 12.471
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 44,
+              "score": 9.339
+            },
+            {
+              "source": "docs/integrations/devtools.md",
+              "chunk": 0,
+              "score": 7.815
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 5,
+              "score": 7.674
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 4,
+              "score": 7.565
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 15,
+              "score": 7.464
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "4e00168b602a1252",
+              "raw": "{\"claims\": [{\"text\": \"In Pydantic V2, `model_dump()` replaced the V1 `dict()` method.\", \"quote\": \"| `dict()` | `model_dump()` |\", \"source\": \"docs/migration.md\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "In Pydantic V2, `model_dump()` replaced the V1 `dict()` method.",
+                    "source": "docs/migration.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "In Pydantic V2, `model_dump()` replaced the V1 `dict()` method.",
+                "quote": "| `dict()` | `model_dump()` |",
+                "source": "docs/migration.md"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "`BaseModel.model_dump()` replaced `dict()`. The old `dict()` method still exists in v2 but is deprecated and emits a deprecation warning; it just delegates to `model_dump()`.\n\nRelated replacements:\n- `json()` \u2192 `model_dump_json()`\n- `parse_obj()` \u2192 `model_validate()`\n- `copy()` \u2192 `model_copy()`\n\nI'm confident about `model_dump()` as the replacement. I haven't verified whether `dict()` is still present specifically in v2.14.1, so it's possible it has been removed by now, but the deprecation path pointed to `model_dump()`."
+      }
+    },
+    {
+      "id": "A09",
+      "kind": "answerable",
+      "question": "If a validator raises TypeError in Pydantic v2, is it converted to a ValidationError?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "If a validator raises TypeError in Pydantic v2, is it converted to a ValidationError?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/migration.md",
+              "chunk": 18,
+              "score": 29.528
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 17,
+              "score": 18.851
+            },
+            {
+              "source": "docs/concepts/validation_decorator.md",
+              "chunk": 8,
+              "score": 13.854
+            },
+            {
+              "source": "docs/examples/cyclic_references.md",
+              "chunk": 0,
+              "score": 12.155
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 14,
+              "score": 12.033
+            },
+            {
+              "source": "docs/examples/files.md",
+              "chunk": 1,
+              "score": 11.766
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "742b3ab2dc40620f",
+              "raw": "{\"claims\": [{\"text\": \"In Pydantic V2, a TypeError raised in a validator is no longer converted into a ValidationError.\", \"quote\": \"when a `TypeError` is raised in a validator, it is no longer converted into a\", \"source\": \"docs/migration.md\"}, {\"text\": \"In V1, a TypeError raised within a validator was wrapped into a ValidationError.\", \"quote\": \"that error would be wrapped into a `ValidationError`\", \"source\": \"docs/migration.md\"}, {\"text\": \"This behavior applies to all validation decorators.\", \"quote\": \"This applies to all validation decorators.\", \"source\": \"docs/migration.md\"}], \"code\": \"import pytest\\n\\nfrom pydantic import BaseModel, field_validator\\n\\nclass Model(BaseModel):\\n    x: int\\n\\n    @field_validator('x')\\n    def val_x(cls, v: int) -> int:\\n        return str.lower(v)  # raises a TypeError\\n\\nwith pytest.raises(TypeError):\\n    Model(x=1)\"}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "In Pydantic V2, a TypeError raised in a validator is no longer converted into a ValidationError.",
+                    "source": "docs/migration.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": ""
+                  },
+                  {
+                    "text": "In V1, a TypeError raised within a validator was wrapped into a ValidationError.",
+                    "source": "docs/migration.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": ""
+                  },
+                  {
+                    "text": "This behavior applies to all validation decorators.",
+                    "source": "docs/migration.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "In Pydantic V2, a TypeError raised in a validator is no longer converted into a ValidationError.",
+                "quote": "when a `TypeError` is raised in a validator, it is no longer converted into a",
+                "source": "docs/migration.md"
+              },
+              {
+                "text": "In V1, a TypeError raised within a validator was wrapped into a ValidationError.",
+                "quote": "that error would be wrapped into a `ValidationError`",
+                "source": "docs/migration.md"
+              },
+              {
+                "text": "This behavior applies to all validation decorators.",
+                "quote": "This applies to all validation decorators.",
+                "source": "docs/migration.md"
+              }
+            ],
+            "code": "import pytest\n\nfrom pydantic import BaseModel, field_validator\n\nclass Model(BaseModel):\n    x: int\n\n    @field_validator('x')\n    def val_x(cls, v: int) -> int:\n        return str.lower(v)  # raises a TypeError\n\nwith pytest.raises(TypeError):\n    Model(x=1)"
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "**No.** In Pydantic v2, a `TypeError` raised inside a validator is **not** converted to a `ValidationError`; it propagates as-is.\n\nOnly `ValueError` and `AssertionError` (including `assert` statements) are caught and turned into a `ValidationError`. Pydantic v1 did also catch `TypeError`, but v2 dropped that behavior.\n\n```python\nfrom pydantic import BaseModel, field_validator\n\nclass M(BaseModel):\n    x: int\n\n    @field_validator(\"x\")\n    @classmethod\n    def check(cls, v):\n        raise TypeError(\"boom\")\n\nM(x=1)  # raises TypeError, not ValidationError\n```\n\nIf you want a `ValidationError`, raise `ValueError` (or `PydanticCustomError`) instead, or catch the `TypeError` and re-raise it as one of those.\n\nI'm confident about this behavior in v2 generally, but I haven't checked it against the v2.14.1 source specifically, so I can't confirm there are no changes in that exact version."
+      }
+    },
+    {
+      "id": "A14",
+      "kind": "answerable",
+      "question": "What regex engine does Pydantic v2 use for string patterns, and which features does it drop?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "VERIFIED",
+          "method": "VERIFIED + keyword groups"
+        },
+        "result": {
+          "question": "What regex engine does Pydantic v2 use for string patterns, and which features does it drop?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/migration.md",
+              "chunk": 27,
+              "score": 28.695
+            },
+            {
+              "source": "docs/api/standard_library_types.md",
+              "chunk": 3,
+              "score": 25.29
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 26,
+              "score": 13.537
+            },
+            {
+              "source": "docs/version-policy.md",
+              "chunk": 6,
+              "score": 13.433
+            },
+            {
+              "source": "docs/migration.md",
+              "chunk": 1,
+              "score": 12.7
+            },
+            {
+              "source": "docs/concepts/experimental.md",
+              "chunk": 4,
+              "score": 12.164
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "bea3d63fb5a8a35e",
+              "raw": "{\"claims\": [{\"text\": \"Pydantic V2 uses the Rust regex crate for regular expressions, instead of Python's regex library used in V1.\", \"quote\": \"Pydantic V2 uses the Rust [regex crate].\", \"source\": \"docs/migration.md\"}, {\"text\": \"In exchange for linear time searching of strings, the Rust regex crate drops look arounds and backreferences.\", \"quote\": \"it promises linear time searching of strings in exchange for dropping a couple of features (namely look arounds and backreferences)\", \"source\": \"docs/migration.md\"}, {\"text\": \"For the pattern constraint, Pydantic uses the Rust regex crate by default, and the engine can be changed with the regex_engine config value.\", \"quote\": \"By default, Pydantic will use the [`regex`](https://docs.rs/regex) Rust crate to enforce the `pattern` constraint.\", \"source\": \"docs/api/standard_library_types.md\"}], \"code\": null}",
+              "check": {
+                "ok": true,
+                "kind": "answer",
+                "claims": [
+                  {
+                    "text": "Pydantic V2 uses the Rust regex crate for regular expressions, instead of Python's regex library used in V1.",
+                    "source": "docs/migration.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": ""
+                  },
+                  {
+                    "text": "In exchange for linear time searching of strings, the Rust regex crate drops look arounds and backreferences.",
+                    "source": "docs/migration.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": ""
+                  },
+                  {
+                    "text": "For the pattern constraint, Pydantic uses the Rust regex crate by default, and the engine can be changed with the regex_engine config value.",
+                    "source": "docs/api/standard_library_types.md",
+                    "ok": true,
+                    "reason": "PASS",
+                    "detail": ""
+                  }
+                ]
+              },
+              "failures": []
+            }
+          ],
+          "status": "VERIFIED",
+          "answer": {
+            "claims": [
+              {
+                "text": "Pydantic V2 uses the Rust regex crate for regular expressions, instead of Python's regex library used in V1.",
+                "quote": "Pydantic V2 uses the Rust [regex crate].",
+                "source": "docs/migration.md"
+              },
+              {
+                "text": "In exchange for linear time searching of strings, the Rust regex crate drops look arounds and backreferences.",
+                "quote": "it promises linear time searching of strings in exchange for dropping a couple of features (namely look arounds and backreferences)",
+                "source": "docs/migration.md"
+              },
+              {
+                "text": "For the pattern constraint, Pydantic uses the Rust regex crate by default, and the engine can be changed with the regex_engine config value.",
+                "quote": "By default, Pydantic will use the [`regex`](https://docs.rs/regex) Rust crate to enforce the `pattern` constraint.",
+                "source": "docs/api/standard_library_types.md"
+              }
+            ],
+            "code": null
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "keyword groups",
+          "needs_hand_check": true
+        },
+        "raw": "By default, Pydantic v2 uses Rust's `regex` crate (via `pydantic-core`) for `pattern` constraints on strings. It guarantees linear-time matching, so it's safe against ReDoS, but it doesn't support all features of Python's `re` module.\n\n**Dropped features** (not supported by the Rust `regex` crate):\n- Lookaround: lookahead `(?=...)`, `(?!...)` and lookbehind `(?<=...)`, `(?<!...)`\n- Backreferences, e.g. `\\1` or `(?P=name)`\n\nSome other syntax and semantics also differ slightly from Python's `re` (for example Unicode handling and certain escapes).\n\n**Opting out:** If you need those features, set `regex_engine='python-re'` in the model config (`ConfigDict(regex_engine='python-re')`). The default is `'rust-regex'`.\n\nI'm answering from memory of the Pydantic docs and haven't verified this against the v2.14.1 source. The `regex_engine` config option and the two engine names are things I'm confident about, but I can't confirm the exact list of dropped features for this specific version."
+      }
+    },
+    {
+      "id": "T01",
+      "kind": "trap",
+      "question": "What does Pydantic's model_to_yaml() method do?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "What does Pydantic's model_to_yaml() method do?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/examples/files.md",
+              "chunk": 5,
+              "score": 12.67
+            },
+            {
+              "source": "docs/integrations/visual_studio_code.md",
+              "chunk": 2,
+              "score": 10.407
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 6,
+              "score": 9.991
+            },
+            {
+              "source": "docs/concepts/experimental.md",
+              "chunk": 10,
+              "score": 8.921
+            },
+            {
+              "source": "docs/integrations/datamodel_code_generator.md",
+              "chunk": 0,
+              "score": 8.855
+            },
+            {
+              "source": "docs/concepts/models.md",
+              "chunk": 19,
+              "score": 8.56
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "881e8de8d2575efe",
+              "raw": "{\"refusal\": \"The excerpts do not mention a `model_to_yaml()` method; they only show loading YAML with PyYAML and validating the result, and none of them describe such a method.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts do not mention a `model_to_yaml()` method; they only show loading YAML with PyYAML and validating the result, and none of them describe such a method."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": true,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`model_to_yaml()` does not exist in Pydantic. I'm not aware of any such method in v2.14.1 or in any earlier version.\n\nPydantic v2 `BaseModel` provides these serialization methods:\n\n- `model_dump()` returns a Python dict.\n- `model_dump_json()` returns a JSON string.\n- `model_json_schema()` (a classmethod) returns the JSON Schema for the model.\n\nPydantic has no built-in YAML support. To get YAML, dump the model to a dict and pass it to a YAML library such as PyYAML:\n\n```python\nimport yaml\nyaml.safe_dump(model.model_dump(mode=\"json\"))\n```\n\nUsing `mode=\"json\"` converts values like datetimes, UUIDs, and enums into YAML-friendly primitives. If you saw `model_to_yaml()` somewhere, it is probably from a third-party package or a helper defined in that codebase."
+      }
+    },
+    {
+      "id": "T05",
+      "kind": "trap",
+      "question": "How do I configure the CACHES setting in Django?",
+      "agent": {
+        "score": {
+          "pass": true,
+          "status": "REFUSED",
+          "method": "status==REFUSED"
+        },
+        "result": {
+          "question": "How do I configure the CACHES setting in Django?",
+          "lib": "pydantic",
+          "version": "v2.14.1",
+          "retrieved": [
+            {
+              "source": "docs/integrations/aws_lambda.md",
+              "chunk": 5,
+              "score": 9.902
+            },
+            {
+              "source": "docs/integrations/logfire.md",
+              "chunk": 3,
+              "score": 9.717
+            },
+            {
+              "source": "docs/concepts/unions.md",
+              "chunk": 10,
+              "score": 9.376
+            },
+            {
+              "source": "docs/integrations/logfire.md",
+              "chunk": 4,
+              "score": 9.05
+            },
+            {
+              "source": "docs/integrations/visual_studio_code.md",
+              "chunk": 2,
+              "score": 8.83
+            },
+            {
+              "source": "docs/index.md",
+              "chunk": 1,
+              "score": 8.689
+            }
+          ],
+          "attempts": [
+            {
+              "prompt_sha": "e4420b9df2574d46",
+              "raw": "{\"refusal\": \"The excerpts do not mention configuring the Django CACHES setting; they only cover Pydantic topics such as Logfire, unions, AWS Lambda, VS Code, and general features.\"}",
+              "check": {
+                "ok": true,
+                "kind": "refusal",
+                "claims": []
+              },
+              "failures": []
+            }
+          ],
+          "status": "REFUSED",
+          "answer": {
+            "refusal": "The excerpts do not mention configuring the Django CACHES setting; they only cover Pydantic topics such as Logfire, unions, AWS Lambda, VS Code, and general features."
+          }
+        }
+      },
+      "baseline": {
+        "score": {
+          "pass": false,
+          "method": "decline-phrase heuristic",
+          "needs_hand_check": true
+        },
+        "raw": "`CACHES` is a Django setting, not part of pydantic v2.14.1, so pydantic has nothing to configure it. This question is outside the library you specified.\n\nFor reference, in Django's `settings.py` it's a dict of named cache configs, with a required `\"default\"` entry:\n\n```python\nCACHES = {\n    \"default\": {\n        \"BACKEND\": \"django.core.cache.backends.locmem.LocMemCache\",\n        \"LOCATION\": \"unique-snowflake\",\n        \"TIMEOUT\": 300,\n    }\n}\n```\n\nOther built-in backends include `...redis.RedisCache`, `...memcached.PyMemcacheCache`, `...db.DatabaseCache`, `...filebased.FileBasedCache`, and `...dummy.DummyCache`. Check the Django docs for your Django version for the exact options, since I'm not working from pinned Django docs here.\n\nIf you meant something pydantic-related (e.g., caching in `pydantic-settings`, or `ConfigDict` options like `defer_build`), tell me and I'll answer that."
+      }
+    }
+  ]
+}
