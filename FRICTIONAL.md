@@ -508,3 +508,12 @@ What I did next: Scored with the plan fixed in advance; wrote docs/blind_check/R
 What Claude or another person contributed: Claude built the sheet, the controls, the key and the scoring; the author did the rating (the part only a human could do).
 What I understand now / still do not understand: My labelling is lenient in a systematic way (it lets a claim pass when an added parenthetical or "so ..." clause is not in its quote). I do not know how lenient it is across all 35 labelled answers; 16 is a small sample.
 Evidence, commit, and next step: scripts/blind_check.py; data/blind_check_plan.json; data/eval/blind_check_responses.txt; reports/blind_check.json; docs/blind_check/RESULT.md. Next: the submission items.
+
+
+Date (mark retrospective entries): 2026-12-20 (retrospective: original notes written at the time, these rows added later)
+What I tried and expected: Fold in the author's correction of two blind-check ratings (A03.1 Y->N, A08.3 N->Y), described as typos.
+What happened / what I found difficult or checked: The two corrected lines are exactly the two my first report drew attention to (the missed control and one disagreement), so the corrected sheet is not blind for them. Corrected scoring: 13 of 16, kappa 0.636, 4 of 4 controls.
+What I did next: Kept the first submission as the headline because it is what the pre-registered plan scored, scored the corrected ratings separately as a sensitivity check, and reported both everywhere; checked line by line that only those two lines differ.
+What Claude or another person contributed: the author supplied and corrected the ratings; Claude scored and decided how to report them.
+What I understand now / still do not understand: I cannot tell from here whether the first ratings or the corrections were the author's real reading; reporting both is the only honest option. Either way my labels were more generous than the author's, in every disagreement.
+Evidence, commit, and next step: data/eval/blind_check_responses.txt (first); data/eval/blind_check_responses_corrected.txt; reports/blind_check_corrected.json; docs/blind_check/RESULT.md. Next: the submission items.

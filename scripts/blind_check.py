@@ -61,9 +61,9 @@ def derive(ratings):
     return "SUPPORTED" if all(x == "Y" for x in r) else ("UNSUPPORTED" if "N" in r else "WEAK")
 
 
-def score():
+def score(resp=None, tag=""):
     key = json.load(open(KEY))["items"]; rat = {}
-    for line in open(RESP):
+    for line in open(resp or RESP):
         m = re.match(r"^(A\d\d)\.(\d+)\s+([YPNypn?-])\s*$", line.strip())
         if m: rat[(m.group(1), int(m.group(2)))] = m.group(3).upper()
     if not rat or all(v == "?" for v in rat.values()): print("no ratings yet"); sys.exit(1)
@@ -84,9 +84,10 @@ def score():
            "claim_ratings": claim_counts,
            "human_fully_supported": f"{sum(bi(r['human']) for r in real)}/{len(real)}", "mine_fully_supported": f"{sum(bi(r['mine']) for r in real)}/{len(real)}",
            "disagreements": [{"code": r["code"], "id": r["id"], "mine": r["mine"], "human": r["human"], "ratings": r["ratings"], "my_note": r["note"]} for r in real if bi(r["human"]) != bi(r["mine"])]}
-    json.dump(out, open(ROOT / "reports/blind_check.json", "w"), indent=1); print(json.dumps(out, indent=1))
+    json.dump(out, open(ROOT / f"reports/blind_check{tag}.json", "w"), indent=1); print(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["build", "score"]); a = ap.parse_args()
-    {"build": build, "score": score}[a.mode]()
+    ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=["build", "score"]); ap.add_argument("--responses", help="score another response file (the corrected ratings)"); ap.add_argument("--tag", default="")
+    a = ap.parse_args()
+    build() if a.mode == "build" else score(Path(a.responses) if a.responses else None, a.tag)

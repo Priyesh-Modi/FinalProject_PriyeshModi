@@ -1453,6 +1453,60 @@
      "text": "3/4"
     }
    ]
+  },
+  {
+   "id": "L58",
+   "statement": "Blind check, corrected ratings: agreement (16 answers)",
+   "expected": "13/16",
+   "kind": "script-output",
+   "source": "reports/blind_check_corrected.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check_corrected.json",
+    "path": "agreement_fully_supported_vs_not"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "agreement **13/16**"
+    }
+   ]
+  },
+  {
+   "id": "L59",
+   "statement": "Blind check, corrected ratings: kappa",
+   "expected": "0.636",
+   "kind": "script-output",
+   "source": "reports/blind_check_corrected.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check_corrected.json",
+    "path": "cohens_kappa"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "kappa **0.636**"
+    }
+   ]
+  },
+  {
+   "id": "L60",
+   "statement": "Blind check, corrected ratings: controls caught",
+   "expected": "4/4",
+   "kind": "script-output",
+   "source": "reports/blind_check_corrected.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check_corrected.json",
+    "path": "controls_caught_as_not_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "controls **4/4** caught"
+    }
+   ]
   }
  ]
 }

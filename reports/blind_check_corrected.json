@@ -1,0 +1,50 @@
+{
+ "rated_real": 16,
+ "rated_controls": 4,
+ "agreement_fully_supported_vs_not": "13/16",
+ "cohens_kappa": 0.636,
+ "controls_caught_as_not_fully_supported": "4/4",
+ "controls_caught_as_N_on_the_swapped_claim": "4/4",
+ "claim_ratings": {
+  "Y": 23,
+  "P": 18,
+  "N": 4
+ },
+ "human_fully_supported": "6/16",
+ "mine_fully_supported": "9/16",
+ "disagreements": [
+  {
+   "code": "A05",
+   "id": "mdbook-08",
+   "mine": "SUPPORTED",
+   "human": "WEAK",
+   "ratings": [
+    "P"
+   ],
+   "my_note": ""
+  },
+  {
+   "code": "A12",
+   "id": "fastify-09",
+   "mine": "SUPPORTED",
+   "human": "WEAK",
+   "ratings": [
+    "P",
+    "Y",
+    "Y"
+   ],
+   "my_note": ""
+  },
+  {
+   "code": "A17",
+   "id": "rails-08",
+   "mine": "SUPPORTED",
+   "human": "WEAK",
+   "ratings": [
+    "P",
+    "P"
+   ],
+   "my_note": ""
+  }
+ ]
+}
