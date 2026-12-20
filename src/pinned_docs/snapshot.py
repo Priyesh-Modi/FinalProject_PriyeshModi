@@ -115,3 +115,70 @@ def load_changelogs(root: str | Path, max_bytes: int = 5_000_000) -> dict:
         text = f.read_text(encoding="utf-8", errors="replace")
         if len(text.split()) >= MIN_CHANGELOG_WORDS: out[f.name] = text
     return out
+
+
+# ---- example files that the docs include from OUTSIDE the docs folder (FastAPI's docs_src/, Celery's examples/) ----
+EXAMPLE_SUFFIXES = (".py", ".js", ".ts", ".go", ".rs", ".rb", ".java", ".toml", ".yaml", ".yml", ".json", ".sh", ".txt")
+MAX_EXAMPLE_BYTES = 60_000
+_INCLUDES = [re.compile(p) for p in (r"\{\*\s*(\S+?\.\w+)", r"\.\.\s+literalinclude::\s*(\S+)", r'--8<--\s*"([^"]+)"', r"\{\{<\s*(?:code|include)[^>]*?\"([^\"]+)\"")]
+_VARIANT = re.compile(r"(_an)?(_py\d+)?$")
+
+
+def included_dirs(pages: dict) -> dict:
+    """{top-level repo folder: number of include directives pointing at it}, for includes that leave the docs folder.
+    A path is read with its leading ../ removed; only its first folder counts, and a bare file name (CHANGES.rst) does not."""
+    out: dict = {}
+    for text in pages.values():
+        for pat in _INCLUDES:
+            for m in pat.finditer(text):
+                p = re.sub(r"^(?:\.{1,2}/)+", "", m.group(1)).strip("/")
+                if "/" in p and not p.startswith(("http", "docs/", "doc/")):
+                    top = p.split("/")[0]
+                    if re.fullmatch(r"[\w.-]+", top): out[top] = out.get(top, 0) + 1
+    return dict(sorted(out.items(), key=lambda kv: -kv[1]))
+
+
+def _variant_rank(name: str) -> tuple:
+    stem = Path(name).stem
+    m = re.search(r"(_an)?(?:_py(\d+))?$", stem)
+    return (bool(m and m.group(1)), int(m.group(2) or 0) if m else 0)
+
+
+def load_examples(root: str | Path, dirs: list[str]) -> dict:
+    """{repo-relative path: text} of example files in `dirs`. Several versions of one example (tutorial001.py,
+    tutorial001_py39.py, tutorial001_an_py310.py) are collapsed to one: the one with Annotated and the newest Python."""
+    root = Path(root); best: dict = {}
+    for d in dirs:
+        base = root / d
+        if not base.is_dir(): continue
+        for f in sorted(base.rglob("*")):
+            if not f.is_file() or f.suffix.lower() not in EXAMPLE_SUFFIXES or f.stat().st_size > MAX_EXAMPLE_BYTES or f.name.startswith("."): continue
+            rel = f.relative_to(root).as_posix()
+            key = (f.parent.as_posix(), _VARIANT.sub("", f.stem), f.suffix)
+            if key not in best or _variant_rank(f.name) > _variant_rank(best[key].name): best[key] = f
+    return {f.relative_to(root).as_posix(): f.read_text(encoding="utf-8", errors="replace") for f in sorted(best.values())}
+
+
+def include_context(pages: dict, examples: dict, words_before: int = 60) -> dict:
+    """{example file: text of the docs around the directives that include it}: the section heading and the words just before
+    the directive. Used ONLY to index the file (so 'JWT login' finds tutorial004.py through the page that explains it);
+    the model is shown the file itself, verbatim."""
+    by_key = {}
+    for path in examples:
+        d, name = path.rsplit("/", 1); by_key.setdefault((d, _VARIANT.sub("", Path(name).stem), Path(name).suffix), path)
+    ctx: dict = {}
+    for text in pages.values():
+        lines = text.split("\n"); head = ""; buf: list[str] = []
+        for line in lines:
+            hm = re.match(r"^\s{0,3}#{1,6}\s+(.*\S)", line)
+            if hm: head = hm.group(1); buf = []; continue
+            hit = next((m.group(1) for pat in _INCLUDES for m in [pat.search(line)] if m), None)
+            if hit:
+                p = re.sub(r"^(?:\.{1,2}/)+", "", hit).strip("/")
+                dpart, _, name = p.rpartition("/")
+                target = p if p in examples else by_key.get((dpart, _VARIANT.sub("", Path(name).stem), Path(name).suffix))
+                if target: ctx.setdefault(target, []).append(head + " " + " ".join(buf)[-words_before * 7:])
+                continue
+            buf += line.split()
+            buf = buf[-words_before:]
+    return {k: " ".join(v) for k, v in ctx.items()}

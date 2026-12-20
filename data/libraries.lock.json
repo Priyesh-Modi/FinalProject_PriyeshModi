@@ -106,7 +106,10 @@
         "pages": 159,
         "words": 172199,
         "content_sha256": "0e03b7fe48ebc3808ff2cc1f72bb8f46e17535cc72a92aa44338ffd45ab879c1"
-      }
+      },
+      "examples": [
+        "docs_src"
+      ]
     },
     {
       "name": "typer",

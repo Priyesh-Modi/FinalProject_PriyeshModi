@@ -145,9 +145,11 @@ def _ask(a) -> int:
             return 1
     pages = load_snapshot(root / "data/snapshots" / a.lib, lib["docs"], tuple(lib.get("suffixes", [".md", ".mdx", ".rst"])))
     model = Replay(a.replay) if a.replay else ClaudeCLI(a.model)
-    from .snapshot import load_changelogs
+    from .snapshot import include_context, load_changelogs, load_examples
     history = load_changelogs(root / "data/snapshots" / a.lib) if a.history else {}
-    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history, coverage=a.coverage).ask(a.question)
+    examples = load_examples(root / "data/snapshots" / a.lib, lib["examples"]) if a.examples and lib.get("examples") else {}
+    if a.examples and not lib.get("examples"): print(f"note: --examples given but {a.lib} has no example folder registered; run `pinned-docs examples --lib {a.lib}` first", file=sys.stderr)
+    res = Agent(a.lib, lib["tag"], pages, model, k=a.k, refusal_retry_k=a.retry_k, history_pages=history, coverage=a.coverage, example_pages=examples, example_context=include_context(pages, examples) if examples else None).ask(a.question)
     res["history_files"] = sorted(history)
     res["version_check"] = vcheck or {"verdict": "NOT_CHECKED", "detail": "no --project given"}
     res["snapshot"] = lib["manifest"]; res["model"] = "replay" if a.replay else (a.model or "claude -p default")
@@ -163,6 +165,8 @@ def _ask(a) -> int:
         print(f"[{res['status']}] {a.lib} {lib['tag']}  (record: {f.relative_to(root)})")
         if res.get("history_passages"):
             print(f"(history-type question: {res['history_passages']} passage(s) from the changelog {', '.join(res.get('history_files', []))} were searched too; a version number in a claim may come from the section title shown to the model, which a quote does not contain)")
+        if res.get("example_passages"):
+            print(f"(code question: {res['example_passages']} example file(s) from {', '.join(lib['examples'])}/, which the docs include from outside the docs folder, were searched too; a quote from one is verified against that file)")
         if res.get("answered_on_second_pass"): print(f"(the first {res['first_pass']['k']} passages led to a refusal; this answer comes from a retry with {a.retry_k} passages: read the quotes closely)")
         if lib.get("pinned_to") == "commit":
             print(f"docs source: a SNAPSHOT of '{lib.get('ref')}' at commit {str(lib.get('commit'))[:7]} ({str(lib.get('commit_date'))[:10]}), NOT a release: it may differ from the version you use")
@@ -221,6 +225,8 @@ def main(argv: list[str] | None = None) -> int:
     ad.add_argument("--ref", help="for a docs-only repository with no release tags: pin the docs to this branch's CURRENT COMMIT (HEAD = default branch). A dated snapshot, not a release")
     vv = sub.add_parser("versions", help="show which version of each registered library a project uses, vs the pinned docs")
     vv.add_argument("project", help="a project folder with requirements.txt / pyproject.toml / package.json / go.mod / lockfiles")
+    ex = sub.add_parser("examples", help="fetch the folder of example files that a registered library's docs include from outside the docs folder")
+    ex.add_argument("--lib", required=True); ex.add_argument("--dir", help="the folder (default: the one the include directives point at most)")
     q = sub.add_parser("ask", help="answer a question from a pinned snapshot, with checked quotes")
     q.add_argument("question")
     q.add_argument("--lib", required=True, help="a registered name (data/libraries.lock.json), or owner/repo or a git URL to onboard it first")
@@ -235,6 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     q.add_argument("--k", type=int, default=6, help="how many passages the model is shown (default 6; more raises the chance the answer is among them, and the prompt size)")
     q.add_argument("--history", action="store_true", help="for history-type questions (removed? deprecated? since which version?) also search the library's root-level changelog. OFF by default: in the pre-registered test it answered more but 2 of 9 answers were wrong")
     q.add_argument("--coverage", action="store_true", help="ask the model to list the parts of a multi-part question the excerpts do not answer, and print them. OFF by default: in the pre-registered test (data/coverage_adoption_rule.json) it often listed gaps on questions the docs fully answer")
+    q.add_argument("--examples", action="store_true", help="for questions that ask for code, also search the example files the docs include from outside the docs folder (FastAPI's docs_src/). Needs `pinned-docs examples --lib NAME` once. OFF by default until its pre-registered test (data/examples_adoption_rule.json) is run")
     q.add_argument("--retry-k", type=int, default=20, help="if the model refuses, retry once showing it this many passages (default 20; 0 = off). Costs one extra model call per refusal")
     q.add_argument("--project", help="project folder to read your dependency versions from; stops (VERSION_MISMATCH) if the docs do not match")
     q.add_argument("--allow-version-mismatch", action="store_true", help="with --project: answer anyway, with a warning")
@@ -246,6 +253,12 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         if a.cmd == "add":
             return _add(a)
+        if a.cmd == "examples":
+            from .onboard import OnboardError, add_examples
+            try: r = add_examples(a.lib, a.dir)
+            except OnboardError as e: print(f"ERROR: {e}", file=sys.stderr); return 2
+            print(f"{r['name']}: example folder '{r['folder']}' ({r['references']} include directive(s) point at it): {r['files']} files, {r['words']} words. Use `ask --examples`.")
+            return 0
         if a.cmd == "versions":
             return _versions(a)
         if a.cmd == "ask":

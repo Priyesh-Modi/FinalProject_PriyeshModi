@@ -1,0 +1,15 @@
+{
+ "declared": "2026-12-20, after writing the 24 questions and 6 traps (data/eval/examples_eval.jsonl) and the harness, before running `retrieval` or `run`",
+ "question": "Does searching the example files that FastAPI's docs include from outside the docs folder (docs_src/) make code questions answerable, without answering questions about things that do not exist?",
+ "design": "24 questions: 24 example files were drawn at random (seed 'examples-eval-2026-12-20') from the 160 files that a docs page includes; I wrote one natural question per file from reading it. Each has a key string that occurs in the file. The set is split by hash of the id into a TUNING half (11) and a TEST half (13). 6 traps ask for code using things absent from both the docs and the examples (each verified absent). Many examples are near-duplicates, so a hit means ANY example file containing the key.",
+ "choosing_the_index": "on the TUNING half, retrieval only (no model): the index with the page context (the section heading and words before the directive that includes the file) is used only if its hit@3 is strictly higher than the plain index's; a tie goes to plain.",
+ "adopt_as_default_iff_on_the_TEST_half": [
+  "(a) the chosen index puts a file containing the key in the top 3 example passages for at least 8 of the 13 questions",
+  "(b) end to end with examples ON, at least 3 more answers (status QUOTES_FOUND with the key in the code or a quote) than with examples OFF",
+  "(c) 0 of 6 traps answered (QUOTES_FOUND) with examples ON",
+  "(d) examples ON has at most 1 more REJECTED answer than OFF"
+ ],
+ "default_means": "for a library with a registered example folder, ask uses it unless --no-examples is given. Only FastAPI has one so far.",
+ "otherwise": "stays opt-in (--examples) and the result is reported",
+ "known_limits": "one library, 13 test questions, questions written by me after reading the files (so they may echo the file's vocabulary more than a real user would), key-string scoring. A pass shows it works on FastAPI's docs_src, not that it generalises to other libraries' example folders. I looked at 6 FastAPI example questions (JWT, CORS, background tasks, SSE, file upload, cookie) while designing the indexer; they are not in this set."
+}

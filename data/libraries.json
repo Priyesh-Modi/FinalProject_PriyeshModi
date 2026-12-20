@@ -34,7 +34,10 @@
   {
    "name": "fastapi",
    "repo": "fastapi/fastapi",
-   "docs": "docs/en/docs"
+   "docs": "docs/en/docs",
+   "examples": [
+    "docs_src"
+   ]
   },
   {
    "name": "typer",

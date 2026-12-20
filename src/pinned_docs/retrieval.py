@@ -116,12 +116,12 @@ LOW_VALUE_PAGE = re.compile(r"(?i)(^|/)(blog|news|changelog|changes|history|rele
 class BM25:
     def __init__(self, chunks: list[Chunk], k1: float = 1.5, b: float = 0.75,
                  identifier_boost: float = DEFAULT_IDENTIFIER_BOOST, heading_weight: int = 0, page_prior: float = 1.0,
-                 stemming: bool = False, prefix_min: int = 0):
+                 stemming: bool = False, prefix_min: int = 0, source_extra: dict | None = None):
         self.chunks, self.k1, self.b, self.boost, self.stemming = chunks, k1, b, identifier_boost, stemming
         self.prefix_min = prefix_min                 # 0 = off; else a query word also (half-weight) matches document words it is a prefix of, or that are a prefix of it
         self.prior = [page_prior if (page_prior != 1.0 and LOW_VALUE_PAGE.search(c.source)) else 1.0 for c in chunks]
         # the page path is searchable too: 'migration' should favour docs/migration.md; heading_weight repeats the section heading
-        self.tf = [Counter(tokenize(c.source + " " + (c.heading + " ") * heading_weight + c.text, stemming)) for c in chunks]
+        self.tf = [Counter(tokenize(c.source + " " + (source_extra or {}).get(c.source, "") + " " + (c.heading + " ") * heading_weight + c.text, stemming)) for c in chunks]
         self.len = [sum(t.values()) for t in self.tf]
         self.avg = (sum(self.len) / len(self.len)) if chunks else 0.0
         df = Counter(w for t in self.tf for w in t)
@@ -178,3 +178,11 @@ _HISTORY = re.compile(r"\b(remov\w*|deprecat\w*|renam\w*|replac\w*|introduc\w*|a
 def history_intent(question: str) -> bool:
     """Does the question ask about change over time (removed, deprecated, since which version...)? Then the changelog is searched too."""
     return bool(_HISTORY.search(question))
+
+
+_CODE_INTENT = re.compile(r"(?i)\b(example|examples|sample|snippet|code|implement\w*|write|build|create|show me|how (?:do|can|should) i|how to|tutorial)\b")
+
+
+def code_intent(question: str) -> bool:
+    """Does the question ask for working code? Then example files (when the library has them) are searched too."""
+    return bool(_CODE_INTENT.search(question))

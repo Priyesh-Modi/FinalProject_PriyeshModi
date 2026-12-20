@@ -19,24 +19,26 @@ from .coverage import parse_not_covered, unaddressed_sentences
 from .contract import build_prompt, parse_answer, retry_prompt, sha
 from .models import ModelError
 from .quotes import check_answer
-from .retrieval import BM25, chunk_pages, history_intent, tokenize
+from .retrieval import BM25, chunk_pages, code_intent, history_intent, tokenize
 
 
 class Agent:
     def __init__(self, lib: str, version: str, pages: dict, model, k: int = 6, refusal_retry_k: int = 0,
-                 history_pages: dict | None = None, coverage: bool = False):
+                 history_pages: dict | None = None, coverage: bool = False, example_pages: dict | None = None, example_context: dict | None = None):
+        self.example_pages = example_pages or {}      # example files the docs include from outside the docs folder: a SEPARATE index, searched only for code questions
         self.coverage = coverage                     # ask the model to list question parts the excerpts do not answer
         self.lib, self.version, self.model, self.k = lib, version, model, k
         self.refusal_retry_k = refusal_retry_k       # 0 = off
         self.docs_pages = pages
         self.history_pages = history_pages or {}     # root-level changelogs: a SEPARATE index, searched only for history-type questions
-        self.pages = {**pages, **self.history_pages}  # what a quote may be verified against
+        self.pages = {**pages, **self.history_pages, **self.example_pages}  # what a quote may be verified against
         self.index = BM25(chunk_pages(pages))
+        self.example_index = BM25(chunk_pages(self.example_pages), source_extra=example_context) if self.example_pages else None
         self.history_index = BM25(chunk_pages(self.history_pages, by_heading=True)) if self.history_pages else None
 
     def ask(self, question: str) -> dict:
         first = self._ask_with(question, self.k)
-        if first["status"] != "REFUSED" or self.refusal_retry_k <= self.k or sum(1 for r in first["retrieved"] if not r.get("history")) < self.k:
+        if first["status"] != "REFUSED" or self.refusal_retry_k <= self.k or sum(1 for r in first["retrieved"] if not r.get("history") and not r.get("example")) < self.k:
             return first        # not refused, retry off, or retrieval already returned everything it had
         second = self.second_pass(question)
         if second["status"] == "QUOTES_FOUND":
@@ -59,11 +61,16 @@ class Agent:
         n_docs = len(hits)
         if self.history_index is not None and history_intent(question):
             hits = hits + self.history_index.search(question, max(3, k // 2))
+        n_hist = len(hits) - n_docs
+        if self.example_index is not None and code_intent(question):
+            ex = self.example_index.search(question, 3); hits = hits + ex; n_ex = len(ex)
+        else: n_ex = 0
         rec = {"question": question, "lib": self.lib, "version": self.version,
-               "retrieved": [{"source": c.source, "chunk": c.index, "score": round(s, 3), **({"history": True} if i >= n_docs else {})}
+               "retrieved": [{"source": c.source, "chunk": c.index, "score": round(s, 3), **({"history": True} if n_docs <= i < n_docs + n_hist else {}), **({"example": True} if i >= len(hits) - n_ex and n_ex else {})}
                              for i, (s, c) in enumerate(hits)],
                "attempts": []}
-        if len(hits) > n_docs: rec["history_passages"] = len(hits) - n_docs
+        if n_hist: rec["history_passages"] = n_hist
+        if n_ex: rec["example_passages"] = n_ex
         if not hits:
             return {**rec, "status": "NO_CONTEXT"}
         prompt = build_prompt(self.lib, self.version, question, hits, coverage=self.coverage)

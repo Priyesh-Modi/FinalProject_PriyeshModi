@@ -51,6 +51,9 @@ def repo_url(spec: str) -> str:
     return f"https://github.com/{m.group(1)}/{m.group(2)}.git"
 
 
+MIN_EXAMPLE_REFS = 5
+
+
 def _git(*args: str, cwd=None, timeout=900) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout)
 
@@ -382,3 +385,29 @@ def auto_onboard(spec: str, root: Path, project: str | Path | None = None, use_p
                             "link": ln, "link_notes": link_notes}
     r = onboard(spec, root, name=name, tag=tag if tag != latest else None, docs=docs_override, use_pypi=use_pypi)
     return {**r, "link": ln, "reused": False, "note": note, "link_notes": link_notes}      # onboard() saw a plain owner/repo, so restore the link info
+
+
+def add_examples(name: str, folder: str | None = None, root: Path | None = None) -> dict:
+    """Fetch the folder of example files that a registered library's docs include from outside the docs folder, and record it.
+    With no folder, the one most referenced by include directives is used, if at least MIN_EXAMPLE_REFS refer to it and it exists."""
+    from .snapshot import included_dirs, load_snapshot, load_examples
+    root = root or Path(__file__).resolve().parents[2]
+    reg_path, lock_path = root / "data/libraries.json", root / "data/libraries.lock.json"
+    registry, lock = json.load(open(reg_path)), json.load(open(lock_path))
+    entry = next((l for l in registry["libraries"] if l["name"] == name), None)
+    if entry is None: raise OnboardError(f"{name!r} is not registered")
+    dest = root / "data/snapshots" / name
+    cands = included_dirs(load_snapshot(dest, entry["docs"], tuple(entry.get("suffixes", DOC_SUFFIXES))))
+    if folder is None:
+        good = [(d, n) for d, n in cands.items() if n >= MIN_EXAMPLE_REFS]
+        if not good: raise OnboardError(f"no folder outside the docs is referenced at least {MIN_EXAMPLE_REFS} times by include directives (found: {cands or 'none'}); pass the folder explicitly")
+        folder = good[0][0]
+    r = _git("sparse-checkout", "add", folder, cwd=dest)
+    if r.returncode: raise OnboardError(f"sparse checkout of {folder!r} failed: {r.stderr.strip()[:160]}")
+    files = load_examples(dest, [folder])
+    if not files: raise OnboardError(f"{folder!r} holds no readable example files")
+    for reg in (registry, lock):
+        for l in reg["libraries"]:
+            if l["name"] == name: l["examples"] = [folder]
+    reg_path.write_text(json.dumps(registry, indent=1)); lock_path.write_text(json.dumps(lock, indent=2))
+    return {"name": name, "folder": folder, "references": cands.get(folder, 0), "files": len(files), "words": sum(len(t.split()) for t in files.values())}
