@@ -1,0 +1,4388 @@
+[
+ {
+  "item": {
+   "id": "E01",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/schema_extra_example/tutorial005.py",
+   "question": "Show me how to give a request body several named examples that appear in the interactive docs.",
+   "key": "openapi_examples"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show me how to give a request body several named examples that appear in the interactive docs.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 8,
+     "score": 17.594
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 3,
+     "score": 17.061
+    },
+    {
+     "source": "docs/en/docs/deployment/https.md",
+     "chunk": 15,
+     "score": 16.704
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 0,
+     "score": 16.089
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 10,
+     "score": 15.634
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 0,
+     "score": 14.659
+    },
+    {
+     "source": "docs_src/security/tutorial005.py",
+     "chunk": 3,
+     "score": 16.15,
+     "example": true
+    },
+    {
+     "source": "docs_src/custom_request_and_route/tutorial002.py",
+     "chunk": 0,
+     "score": 15.073,
+     "example": true
+    },
+    {
+     "source": "docs_src/security/tutorial005.py",
+     "chunk": 1,
+     "score": 13.841,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "e0e04105b1c1844d",
+     "raw": "{\"claims\": [{\"text\": \"FastAPI added the `openapi_examples` parameter (from version 0.103.0) for declaring multiple OpenAPI-specific examples, so that several examples can be shown in the docs.\", \"quote\": \"FastAPI `0.103.0` **added support** for declaring the same old **OpenAPI-specific** `examples` field with the new parameter `openapi_examples`\", \"source\": \"docs/en/docs/tutorial/schema-extra-example.md\"}, {\"text\": \"This parameter exists because Swagger UI did not support multiple JSON Schema examples, which left users with no way to show several examples in the docs.\", \"quote\": \"users didn't have a way to show multiple examples in the docs.\", \"source\": \"docs/en/docs/tutorial/schema-extra-example.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "FastAPI added the `openapi_examples` parameter (from version 0.103.0) for declaring multiple OpenAPI-specific examples, so that several examples can be shown in the docs.",
+        "source": "docs/en/docs/tutorial/schema-extra-example.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "This parameter exists because Swagger UI did not support multiple JSON Schema examples, which left users with no way to show several examples in the docs.",
+        "source": "docs/en/docs/tutorial/schema-extra-example.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "FastAPI added the `openapi_examples` parameter (from version 0.103.0) for declaring multiple OpenAPI-specific examples, so that several examples can be shown in the docs.",
+      "quote": "FastAPI `0.103.0` **added support** for declaring the same old **OpenAPI-specific** `examples` field with the new parameter `openapi_examples`",
+      "source": "docs/en/docs/tutorial/schema-extra-example.md"
+     },
+     {
+      "text": "This parameter exists because Swagger UI did not support multiple JSON Schema examples, which left users with no way to show several examples in the docs.",
+      "quote": "users didn't have a way to show multiple examples in the docs.",
+      "source": "docs/en/docs/tutorial/schema-extra-example.md"
+     }
+    ],
+    "code": null
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E02",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/schema_extra_example/tutorial003.py",
+   "question": "How do I add an example payload to a request body in FastAPI? Show code.",
+   "key": "examples=["
+  },
+  "variant": "context",
+  "result": {
+   "question": "How do I add an example payload to a request body in FastAPI? Show code.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/generate-clients.md",
+     "chunk": 1,
+     "score": 23.272
+    },
+    {
+     "source": "docs/en/docs/advanced/path-operation-advanced-configuration.md",
+     "chunk": 5,
+     "score": 22.361
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 3,
+     "score": 21.591
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-multiple-params.md",
+     "chunk": 0,
+     "score": 20.887
+    },
+    {
+     "source": "docs/en/docs/deployment/server-workers.md",
+     "chunk": 5,
+     "score": 20.85
+    },
+    {
+     "source": "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk": 1,
+     "score": 20.779
+    },
+    {
+     "source": "docs_src/custom_request_and_route/tutorial002.py",
+     "chunk": 0,
+     "score": 26.622,
+     "example": true
+    },
+    {
+     "source": "docs_src/path_operation_advanced_configuration/tutorial007.py",
+     "chunk": 0,
+     "score": 23.348,
+     "example": true
+    },
+    {
+     "source": "docs_src/path_operation_advanced_configuration/tutorial006.py",
+     "chunk": 0,
+     "score": 22.351,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "f7b62f04c2dd7ab6",
+     "raw": "{\"refusal\": \"The excerpts do not show how to declare example payloads for a request body (e.g., via Pydantic model config, Body(examples=...), or openapi_extra examples); they only cover multiple body parameters, custom OpenAPI request bodies, and unrelated topics.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts do not show how to declare example payloads for a request body (e.g., via Pydantic model config, Body(examples=...), or openapi_extra examples); they only cover multiple body parameters, custom OpenAPI request bodies, and unrelated topics."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E05",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/response_model/tutorial001.py",
+   "question": "Show how to declare that an endpoint returns a list of Item models using the response_model parameter.",
+   "key": "response_model=list[Item]"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show how to declare that an endpoint returns a list of Item models using the response_model parameter.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 3,
+     "score": 37.128
+    },
+    {
+     "source": "docs/en/docs/tutorial/extra-models.md",
+     "chunk": 5,
+     "score": 34.128
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 317,
+     "score": 32.262
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 6,
+     "score": 31.832
+    },
+    {
+     "source": "docs/en/docs/advanced/dataclasses.md",
+     "chunk": 2,
+     "score": 31.208
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 318,
+     "score": 30.989
+    },
+    {
+     "source": "docs_src/response_model/tutorial001.py",
+     "chunk": 0,
+     "score": 30.34,
+     "example": true
+    },
+    {
+     "source": "docs_src/extra_models/tutorial004.py",
+     "chunk": 0,
+     "score": 28.435,
+     "example": true
+    },
+    {
+     "source": "docs_src/response_model/tutorial006.py",
+     "chunk": 0,
+     "score": 26.925,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "878e61b03969c640",
+     "raw": "{\"claims\": [{\"text\": \"response_model receives the same type you would declare for a Pydantic model field, so it can be a list of Pydantic models, like List[Item].\", \"quote\": \"it can also be, e.g. a `list` of Pydantic models, like `List[Item]`.\", \"source\": \"docs/en/docs/tutorial/response-model.md\"}, {\"text\": \"The standard Python list is used to declare responses that are lists of objects.\", \"quote\": \"For that, use the standard Python `list`:\", \"source\": \"docs/en/docs/tutorial/extra-models.md\"}, {\"text\": \"FastAPI uses the response_model to document, validate, and convert/filter the output data to its type declaration.\", \"quote\": \"FastAPI will use this `response_model` to do all the data documentation, validation, etc. and also to **convert and filter the output data** to its type declaration.\", \"source\": \"docs/en/docs/tutorial/response-model.md\"}], \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\nclass Item(BaseModel):\\n    name: str\\n    description: str\\n\\nitems = [\\n    {\\\"name\\\": \\\"Foo\\\", \\\"description\\\": \\\"There comes my hero\\\"},\\n    {\\\"name\\\": \\\"Red\\\", \\\"description\\\": \\\"It's my aeroplane\\\"},\\n]\\n\\n@app.get(\\\"/items/\\\", response_model=list[Item])\\nasync def read_items():\\n    return items\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names response_model but its quote does not contain it"
+        ],
+        "text": "response_model receives the same type you would declare for a Pydantic model field, so it can be a list of Pydantic models, like List[Item].",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "The standard Python list is used to declare responses that are lists of objects.",
+        "source": "docs/en/docs/tutorial/extra-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "FastAPI uses the response_model to document, validate, and convert/filter the output data to its type declaration.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "response_model receives the same type you would declare for a Pydantic model field, so it can be a list of Pydantic models, like List[Item].",
+      "quote": "it can also be, e.g. a `list` of Pydantic models, like `List[Item]`.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     },
+     {
+      "text": "The standard Python list is used to declare responses that are lists of objects.",
+      "quote": "For that, use the standard Python `list`:",
+      "source": "docs/en/docs/tutorial/extra-models.md"
+     },
+     {
+      "text": "FastAPI uses the response_model to document, validate, and convert/filter the output data to its type declaration.",
+      "quote": "FastAPI will use this `response_model` to do all the data documentation, validation, etc. and also to **convert and filter the output data** to its type declaration.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    description: str\n\nitems = [\n    {\"name\": \"Foo\", \"description\": \"There comes my hero\"},\n    {\"name\": \"Red\", \"description\": \"It's my aeroplane\"},\n]\n\n@app.get(\"/items/\", response_model=list[Item])\nasync def read_items():\n    return items\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E07",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/dependencies/tutorial008d.py",
+   "question": "Show an example of what happens when I raise an error from a dependency that uses yield.",
+   "key": "except InternalError"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show an example of what happens when I raise an error from a dependency that uses yield.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 5,
+     "score": 29.168
+    },
+    {
+     "source": "docs/en/docs/reference/exceptions.md",
+     "chunk": 0,
+     "score": 23.085
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 6,
+     "score": 22.513
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 7,
+     "score": 21.717
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 335,
+     "score": 21.494
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 4,
+     "score": 21.188
+    },
+    {
+     "source": "docs_src/dependencies/tutorial010b.py",
+     "chunk": 0,
+     "score": 20.713,
+     "example": true
+    },
+    {
+     "source": "docs_src/dependencies/tutorial007.py",
+     "chunk": 0,
+     "score": 19.12,
+     "example": true
+    },
+    {
+     "source": "docs_src/sql_databases/tutorial001.py",
+     "chunk": 0,
+     "score": 17.99,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "3216187646e3654b",
+     "raw": "{\"claims\": [{\"text\": \"If a path operation function raises an exception, including an HTTPException, FastAPI passes it back to the dependencies with yield that it entered for that request.\", \"quote\": \"FastAPI passes it back to the dependencies with `yield` that it entered for that request.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}, {\"text\": \"If the dependency catches the exception with except and does not raise it again (or raise a new one), FastAPI cannot notice there was an exception.\", \"quote\": \"If you catch an exception using `except` in a dependency with `yield` and you don't raise it again (or raise a new exception), FastAPI won't be able to notice there was an exception\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}, {\"text\": \"In that swallowed case the client sees an HTTP 500 Internal Server Error, but the server has no logs or other indication of the error.\", \"quote\": \"the client will see an *HTTP 500 Internal Server Error* response as it should\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}, {\"text\": \"If you catch an exception in a dependency with yield, you should re-raise the original exception unless you raise another HTTPException or similar.\", \"quote\": \"unless you are raising another `HTTPException` or similar, **you should re-raise the original exception**\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}, {\"text\": \"When the dependency re-raises with raise, the client still gets the same HTTP 500 response, but the server now has the custom InternalError in its logs.\", \"quote\": \"Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "If a path operation function raises an exception, including an HTTPException, FastAPI passes it back to the dependencies with yield that it entered for that request.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "If the dependency catches the exception with except and does not raise it again (or raise a new one), FastAPI cannot notice there was an exception.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "In that swallowed case the client sees an HTTP 500 Internal Server Error, but the server has no logs or other indication of the error.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "If you catch an exception in a dependency with yield, you should re-raise the original exception unless you raise another HTTPException or similar.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "When the dependency re-raises with raise, the client still gets the same HTTP 500 response, but the server now has the custom InternalError in its logs.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "If a path operation function raises an exception, including an HTTPException, FastAPI passes it back to the dependencies with yield that it entered for that request.",
+      "quote": "FastAPI passes it back to the dependencies with `yield` that it entered for that request.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     },
+     {
+      "text": "If the dependency catches the exception with except and does not raise it again (or raise a new one), FastAPI cannot notice there was an exception.",
+      "quote": "If you catch an exception using `except` in a dependency with `yield` and you don't raise it again (or raise a new exception), FastAPI won't be able to notice there was an exception",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     },
+     {
+      "text": "In that swallowed case the client sees an HTTP 500 Internal Server Error, but the server has no logs or other indication of the error.",
+      "quote": "the client will see an *HTTP 500 Internal Server Error* response as it should",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     },
+     {
+      "text": "If you catch an exception in a dependency with yield, you should re-raise the original exception unless you raise another HTTPException or similar.",
+      "quote": "unless you are raising another `HTTPException` or similar, **you should re-raise the original exception**",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     },
+     {
+      "text": "When the dependency re-raises with raise, the client still gets the same HTTP 500 response, but the server now has the custom InternalError in its logs.",
+      "quote": "Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     }
+    ],
+    "code": null
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E09",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/request_files/tutorial001_03.py",
+   "question": "How do I add a description to a file upload parameter?",
+   "key": "File(description="
+  },
+  "variant": "context",
+  "result": {
+   "question": "How do I add a description to a file upload parameter?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/management.md",
+     "chunk": 0,
+     "score": 13.037
+    },
+    {
+     "source": "docs/en/docs/tutorial/testing.md",
+     "chunk": 3,
+     "score": 11.63
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-files.md",
+     "chunk": 5,
+     "score": 11.41
+    },
+    {
+     "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+     "chunk": 3,
+     "score": 11.133
+    },
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 1,
+     "score": 11.113
+    },
+    {
+     "source": "docs/en/docs/tutorial/metadata.md",
+     "chunk": 3,
+     "score": 11.104
+    },
+    {
+     "source": "docs_src/request_files/tutorial001_03.py",
+     "chunk": 0,
+     "score": 14.026,
+     "example": true
+    },
+    {
+     "source": "docs_src/request_files/tutorial001_03_non_an.py",
+     "chunk": 0,
+     "score": 14.013,
+     "example": true
+    },
+    {
+     "source": "docs_src/request_files/tutorial001_02.py",
+     "chunk": 0,
+     "score": 13.419,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "eaf6be7b60665aac",
+     "raw": "{\"claims\": [{\"text\": \"You can add a description to a file upload parameter by passing the `description` argument to `File(...)`, wrapped in `Annotated`, for both `bytes` and `UploadFile` parameters.\", \"quote\": \"file: Annotated[bytes, File(description=\\\"A file read as bytes\\\")]\", \"source\": \"docs_src/request_files/tutorial001_03.py\"}, {\"text\": \"The same `description` argument works with `UploadFile` as the annotated type.\", \"quote\": \"file: Annotated[UploadFile, File(description=\\\"A file read as UploadFile\\\")],\", \"source\": \"docs_src/request_files/tutorial001_03.py\"}], \"code\": \"from typing import Annotated\\n\\nfrom fastapi import FastAPI, File, UploadFile\\n\\napp = FastAPI()\\n\\n@app.post(\\\"/files/\\\")\\nasync def create_file(file: Annotated[bytes, File(description=\\\"A file read as bytes\\\")]):\\n    return {\\\"file_size\\\": len(file)}\\n\\n@app.post(\\\"/uploadfile/\\\")\\nasync def create_upload_file(\\n    file: Annotated[UploadFile, File(description=\\\"A file read as UploadFile\\\")],\\n):\\n    return {\\\"filename\\\": file.filename}\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names UploadFile but its quote does not contain it"
+        ],
+        "text": "You can add a description to a file upload parameter by passing the `description` argument to `File(...)`, wrapped in `Annotated`, for both `bytes` and `UploadFile` parameters.",
+        "source": "docs_src/request_files/tutorial001_03.py",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "The same `description` argument works with `UploadFile` as the annotated type.",
+        "source": "docs_src/request_files/tutorial001_03.py",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can add a description to a file upload parameter by passing the `description` argument to `File(...)`, wrapped in `Annotated`, for both `bytes` and `UploadFile` parameters.",
+      "quote": "file: Annotated[bytes, File(description=\"A file read as bytes\")]",
+      "source": "docs_src/request_files/tutorial001_03.py"
+     },
+     {
+      "text": "The same `description` argument works with `UploadFile` as the annotated type.",
+      "quote": "file: Annotated[UploadFile, File(description=\"A file read as UploadFile\")],",
+      "source": "docs_src/request_files/tutorial001_03.py"
+     }
+    ],
+    "code": "from typing import Annotated\n\nfrom fastapi import FastAPI, File, UploadFile\n\napp = FastAPI()\n\n@app.post(\"/files/\")\nasync def create_file(file: Annotated[bytes, File(description=\"A file read as bytes\")]):\n    return {\"file_size\": len(file)}\n\n@app.post(\"/uploadfile/\")\nasync def create_upload_file(\n    file: Annotated[UploadFile, File(description=\"A file read as UploadFile\")],\n):\n    return {\"filename\": file.filename}\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E11",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/request_form_models/tutorial007.py",
+   "question": "Show how to accept different form models depending on the value of a field.",
+   "key": "Literal[\"person\"]"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show how to accept different form models depending on the value of a field.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+     "chunk": 2,
+     "score": 20.337
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 2,
+     "score": 20.057
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-forms.md",
+     "chunk": 1,
+     "score": 19.254
+    },
+    {
+     "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+     "chunk": 0,
+     "score": 18.935
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-forms.md",
+     "chunk": 2,
+     "score": 18.077
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 3,
+     "score": 17.867
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 18,
+     "score": 16.034
+    },
+    {
+     "source": "docs/en/docs/advanced/request-body-limits.md",
+     "chunk": 3,
+     "score": 15.656
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 17,
+     "score": 15.64
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 0,
+     "score": 15.076
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 3,
+     "score": 14.861
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 4,
+     "score": 14.689
+    },
+    {
+     "source": "docs/en/docs/how-to/graphql.md",
+     "chunk": 1,
+     "score": 14.332
+    },
+    {
+     "source": "docs/en/docs/how-to/conditional-openapi.md",
+     "chunk": 0,
+     "score": 14.173
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 1,
+     "score": 14.089
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 20,
+     "score": 13.951
+    },
+    {
+     "source": "docs/en/docs/tutorial/sql-databases.md",
+     "chunk": 3,
+     "score": 13.552
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 179,
+     "score": 13.374
+    },
+    {
+     "source": "docs/en/docs/deployment/https.md",
+     "chunk": 15,
+     "score": 13.187
+    },
+    {
+     "source": "docs/en/docs/index.md",
+     "chunk": 16,
+     "score": 13.083
+    },
+    {
+     "source": "docs_src/graphql_/tutorial001.py",
+     "chunk": 0,
+     "score": 22.484,
+     "example": true
+    },
+    {
+     "source": "docs_src/websockets_/tutorial001.py",
+     "chunk": 0,
+     "score": 13.757,
+     "example": true
+    },
+    {
+     "source": "docs_src/sql_databases/tutorial001.py",
+     "chunk": 0,
+     "score": 13.481,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "7f35cd610959bfef",
+     "raw": "{\"claims\": [{\"text\": \"You can declare a union of Pydantic form models, and make it optional with None.\", \"quote\": \"You can also use an optional union of models.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"The client picks the model by sending a discriminator field, for example kind=person with name, or kind=company with company_name.\", \"quote\": \"Send `kind=person` with `name`, or `kind=company` with `company_name`.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"The discriminator value determines which model in the union is validated.\", \"quote\": \"The discriminator selects which model to validate.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"If no form fields are sent, the optional union parameter is None.\", \"quote\": \"If no form fields are sent, `contact` is `None`.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"Form model unions can be combined with other form models, Form parameters and File parameters, and each union is validated independently.\", \"quote\": \"You can combine unions with other form models, individual `Form` parameters, and `File` parameters. Each union is validated independently.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "You can declare a union of Pydantic form models, and make it optional with None.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The client picks the model by sending a discriminator field, for example kind=person with name, or kind=company with company_name.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The discriminator value determines which model in the union is validated.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "If no form fields are sent, the optional union parameter is None.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "Form model unions can be combined with other form models, Form parameters and File parameters, and each union is validated independently.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can declare a union of Pydantic form models, and make it optional with None.",
+      "quote": "You can also use an optional union of models.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "The client picks the model by sending a discriminator field, for example kind=person with name, or kind=company with company_name.",
+      "quote": "Send `kind=person` with `name`, or `kind=company` with `company_name`.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "The discriminator value determines which model in the union is validated.",
+      "quote": "The discriminator selects which model to validate.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "If no form fields are sent, the optional union parameter is None.",
+      "quote": "If no form fields are sent, `contact` is `None`.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "Form model unions can be combined with other form models, Form parameters and File parameters, and each union is validated independently.",
+      "quote": "You can combine unions with other form models, individual `Form` parameters, and `File` parameters. Each union is validated independently.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     }
+    ],
+    "code": null
+   },
+   "answered_on_second_pass": true,
+   "first_pass": {
+    "k": 6,
+    "status": "REFUSED",
+    "refusal": "The excerpts do not show how to select between different form models based on the value of a field (e.g., a discriminated union of form models); they only cover single form models, extra field handling, and optional form models.",
+    "retrieved": [
+     {
+      "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+      "chunk": 2,
+      "score": 20.337
+     },
+     {
+      "source": "docs/en/docs/tutorial/request-form-models.md",
+      "chunk": 2,
+      "score": 20.057
+     },
+     {
+      "source": "docs/en/docs/tutorial/request-forms.md",
+      "chunk": 1,
+      "score": 19.254
+     },
+     {
+      "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+      "chunk": 0,
+      "score": 18.935
+     },
+     {
+      "source": "docs/en/docs/tutorial/request-forms.md",
+      "chunk": 2,
+      "score": 18.077
+     },
+     {
+      "source": "docs/en/docs/tutorial/schema-extra-example.md",
+      "chunk": 3,
+      "score": 17.867
+     },
+     {
+      "source": "docs_src/graphql_/tutorial001.py",
+      "chunk": 0,
+      "score": 22.484,
+      "example": true
+     },
+     {
+      "source": "docs_src/websockets_/tutorial001.py",
+      "chunk": 0,
+      "score": 13.757,
+      "example": true
+     },
+     {
+      "source": "docs_src/sql_databases/tutorial001.py",
+      "chunk": 0,
+      "score": 13.481,
+      "example": true
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "e96b9602ae71d75b",
+      "raw": "{\"refusal\": \"The excerpts do not show how to select between different form models based on the value of a field (e.g., a discriminated union of form models); they only cover single form models, extra field handling, and optional form models.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E12",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/path_operation_configuration/tutorial003.py",
+   "question": "How do I set a summary and a description on a path operation decorator?",
+   "key": "summary=\"Create an item\""
+  },
+  "variant": "context",
+  "result": {
+   "question": "How do I set a summary and a description on a path operation decorator?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 1,
+     "score": 22.524
+    },
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 0,
+     "score": 20.623
+    },
+    {
+     "source": "docs/en/docs/tutorial/path-operation-configuration.md",
+     "chunk": 1,
+     "score": 19.833
+    },
+    {
+     "source": "docs/en/docs/tutorial/first-steps.md",
+     "chunk": 8,
+     "score": 19.21
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 2,
+     "score": 16.689
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 15,
+     "score": 16.287
+    },
+    {
+     "source": "docs_src/path_operation_configuration/tutorial003.py",
+     "chunk": 0,
+     "score": 21.97,
+     "example": true
+    },
+    {
+     "source": "docs_src/path_operation_configuration/tutorial004.py",
+     "chunk": 0,
+     "score": 16.578,
+     "example": true
+    },
+    {
+     "source": "docs_src/stream_data/tutorial001.py",
+     "chunk": 0,
+     "score": 16.271,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "79926bf84907fad3",
+     "raw": "{\"claims\": [{\"text\": \"You can add a `summary` and a `description` to a path operation by passing them as parameters to the path operation decorator.\", \"quote\": \"You can add a `summary` and `description`:\", \"source\": \"docs/en/docs/tutorial/path-operation-configuration.md\"}, {\"text\": \"The decorator example passes `summary=` and `description=` as keyword arguments to `@app.post(...)`.\", \"quote\": \"summary=\\\"Create an item\\\",\", \"source\": \"docs_src/path_operation_configuration/tutorial003.py\"}], \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\nclass Item(BaseModel):\\n    name: str\\n    description: str | None = None\\n    price: float\\n    tax: float | None = None\\n    tags: set[str] = set()\\n\\n@app.post(\\n    \\\"/items/\\\",\\n    summary=\\\"Create an item\\\",\\n    description=\\\"Create an item with all the information, name, description, price, tax and a set of unique tags\\\",\\n)\\nasync def create_item(item: Item) -> Item:\\n    return item\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "You can add a `summary` and a `description` to a path operation by passing them as parameters to the path operation decorator.",
+        "source": "docs/en/docs/tutorial/path-operation-configuration.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names description=, @app.post(...), app.post but its quote does not contain it",
+         "quote ends mid-sentence",
+         "claim shares few content words with its quote (overlap 0.12); the quote may not be about the claim"
+        ],
+        "text": "The decorator example passes `summary=` and `description=` as keyword arguments to `@app.post(...)`.",
+        "source": "docs_src/path_operation_configuration/tutorial003.py",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can add a `summary` and a `description` to a path operation by passing them as parameters to the path operation decorator.",
+      "quote": "You can add a `summary` and `description`:",
+      "source": "docs/en/docs/tutorial/path-operation-configuration.md"
+     },
+     {
+      "text": "The decorator example passes `summary=` and `description=` as keyword arguments to `@app.post(...)`.",
+      "quote": "summary=\"Create an item\",",
+      "source": "docs_src/path_operation_configuration/tutorial003.py"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    description: str | None = None\n    price: float\n    tax: float | None = None\n    tags: set[str] = set()\n\n@app.post(\n    \"/items/\",\n    summary=\"Create an item\",\n    description=\"Create an item with all the information, name, description, price, tax and a set of unique tags\",\n)\nasync def create_item(item: Item) -> Item:\n    return item\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E13",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/response_model/tutorial006.py",
+   "question": "Show how to return only some of a model's fields from an endpoint.",
+   "key": "response_model_include"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show how to return only some of a model's fields from an endpoint.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 8,
+     "score": 16.213
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 1,
+     "score": 15.945
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 433,
+     "score": 15.707
+    },
+    {
+     "source": "docs/en/docs/advanced/response-directly.md",
+     "chunk": 2,
+     "score": 15.544
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 179,
+     "score": 15.065
+    },
+    {
+     "source": "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk": 3,
+     "score": 15.058
+    },
+    {
+     "source": "docs_src/request_form_models/tutorial002.py",
+     "chunk": 0,
+     "score": 18.886,
+     "example": true
+    },
+    {
+     "source": "docs_src/sql_databases/tutorial002.py",
+     "chunk": 1,
+     "score": 15.872,
+     "example": true
+    },
+    {
+     "source": "docs_src/sql_databases/tutorial002.py",
+     "chunk": 0,
+     "score": 15.263,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "b537091de636fa84",
+     "raw": "```json\n{\n  \"claims\": [\n    {\n      \"text\": \"Declare `response_model` on the path operation with a model that has only the fields you want to expose (here `HeroPublic`). The returned object is filtered through it.\",\n      \"quote\": \"@app.get(\\\"/heroes/{hero_id}\\\", response_model=HeroPublic)\",\n      \"source\": \"docs_src/sql_databases/tutorial002.py\"\n    },\n    {\n      \"text\": \"The returned object, even one with extra fields, is converted into a new object of the response model, so only the declared fields are returned.\",\n      \"quote\": \"and will be filtered by the cloned `response_model`, containing only the declared fields as normally.\",\n      \"source\": \"docs/en/docs/release-notes.md\"\n    },\n    {\n      \"text\": \"The function can return a model with more fields than the response model declares, because a subclass is a valid instance of its base type.\",\n      \"quote\": \"We annotate the function return type as `BaseUser`, but we are actually returning a `UserIn` instance.\",\n      \"source\": \"docs/en/docs/tutorial/response-model.md\"\n    }\n  ],\n  \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\nclass HeroBase(BaseModel):\\n    name: str\\n    age: int | None = None\\n\\nclass Hero(HeroBase):\\n    id: int\\n    secret_name: str\\n\\nclass HeroPublic(HeroBase):\\n    id: int\\n\\n@app.get(\\\"/heroes/{hero_id}\\\", response_model=HeroPublic)\\ndef read_hero(hero_id: int):\\n    return Hero(id=hero_id, name=\\\"Deadpond\\\", age=30, secret_name=\\\"Dive Wilson\\\")\\n\"\n}\n```",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim shares few content words with its quote (overlap 0.14); the quote may not be about the claim"
+        ],
+        "text": "Declare `response_model` on the path operation with a model that has only the fields you want to expose (here `HeroPublic`). The returned object is filtered through it.",
+        "source": "docs_src/sql_databases/tutorial002.py",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The returned object, even one with extra fields, is converted into a new object of the response model, so only the declared fields are returned.",
+        "source": "docs/en/docs/release-notes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The function can return a model with more fields than the response model declares, because a subclass is a valid instance of its base type.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "Declare `response_model` on the path operation with a model that has only the fields you want to expose (here `HeroPublic`). The returned object is filtered through it.",
+      "quote": "@app.get(\"/heroes/{hero_id}\", response_model=HeroPublic)",
+      "source": "docs_src/sql_databases/tutorial002.py"
+     },
+     {
+      "text": "The returned object, even one with extra fields, is converted into a new object of the response model, so only the declared fields are returned.",
+      "quote": "and will be filtered by the cloned `response_model`, containing only the declared fields as normally.",
+      "source": "docs/en/docs/release-notes.md"
+     },
+     {
+      "text": "The function can return a model with more fields than the response model declares, because a subclass is a valid instance of its base type.",
+      "quote": "We annotate the function return type as `BaseUser`, but we are actually returning a `UserIn` instance.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass HeroBase(BaseModel):\n    name: str\n    age: int | None = None\n\nclass Hero(HeroBase):\n    id: int\n    secret_name: str\n\nclass HeroPublic(HeroBase):\n    id: int\n\n@app.get(\"/heroes/{hero_id}\", response_model=HeroPublic)\ndef read_hero(hero_id: int):\n    return Hero(id=hero_id, name=\"Deadpond\", age=30, secret_name=\"Dive Wilson\")\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E14",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/dependencies/tutorial006.py",
+   "question": "Show how to add dependencies to a path operation decorator when I do not need their return value.",
+   "key": "dependencies=[Depends("
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show how to add dependencies to a path operation decorator when I do not need their return value.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+     "chunk": 0,
+     "score": 32.527
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+     "chunk": 2,
+     "score": 23.16
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 13,
+     "score": 21.724
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 3,
+     "score": 20.32
+    },
+    {
+     "source": "docs/en/docs/tutorial/bigger-applications.md",
+     "chunk": 15,
+     "score": 20.302
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+     "chunk": 1,
+     "score": 20.051
+    },
+    {
+     "source": "docs_src/dependencies/tutorial006.py",
+     "chunk": 0,
+     "score": 23.086,
+     "example": true
+    },
+    {
+     "source": "docs_src/bigger_applications/app/routers/items.py",
+     "chunk": 0,
+     "score": 18.589,
+     "example": true
+    },
+    {
+     "source": "docs_src/bigger_applications/app/main.py",
+     "chunk": 0,
+     "score": 18.477,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "2a975674fc6d7398",
+     "raw": "{\"claims\": [{\"text\": \"The path operation decorator accepts an optional `dependencies` argument, which takes a list of `Depends()` objects.\", \"quote\": \"The *path operation decorator* receives an optional argument `dependencies`.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md\"}, {\"text\": \"These dependencies are executed/solved like normal dependencies, but their return values are not passed to the path operation function.\", \"quote\": \"These dependencies will be executed/solved the same way as normal dependencies. But their value (if they return any) won't be passed to your *path operation function*.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md\"}, {\"text\": \"Even a dependency that returns a value can be reused this way; it is still executed although its value is not used.\", \"quote\": \"So, you can reuse a normal dependency (that returns a value) you already use somewhere else, and even though the value won't be used, the dependency will be executed:\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md\"}], \"code\": \"from typing import Annotated\\n\\nfrom fastapi import Depends, FastAPI, Header, HTTPException\\n\\napp = FastAPI()\\n\\nasync def verify_token(x_token: Annotated[str, Header()]):\\n    if x_token != \\\"fake-super-secret-token\\\":\\n        raise HTTPException(status_code=400, detail=\\\"X-Token header invalid\\\")\\n\\nasync def verify_key(x_key: Annotated[str, Header()]):\\n    if x_key != \\\"fake-super-secret-key\\\":\\n        raise HTTPException(status_code=400, detail=\\\"X-Key header invalid\\\")\\n    return x_key\\n\\n@app.get(\\\"/items/\\\", dependencies=[Depends(verify_token), Depends(verify_key)])\\nasync def read_items():\\n    return [{\\\"item\\\": \\\"Foo\\\"}, {\\\"item\\\": \\\"Bar\\\"}]\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names Depends(), Depends but its quote does not contain it"
+        ],
+        "text": "The path operation decorator accepts an optional `dependencies` argument, which takes a list of `Depends()` objects.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "These dependencies are executed/solved like normal dependencies, but their return values are not passed to the path operation function.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "Even a dependency that returns a value can be reused this way; it is still executed although its value is not used.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "The path operation decorator accepts an optional `dependencies` argument, which takes a list of `Depends()` objects.",
+      "quote": "The *path operation decorator* receives an optional argument `dependencies`.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+     },
+     {
+      "text": "These dependencies are executed/solved like normal dependencies, but their return values are not passed to the path operation function.",
+      "quote": "These dependencies will be executed/solved the same way as normal dependencies. But their value (if they return any) won't be passed to your *path operation function*.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+     },
+     {
+      "text": "Even a dependency that returns a value can be reused this way; it is still executed although its value is not used.",
+      "quote": "So, you can reuse a normal dependency (that returns a value) you already use somewhere else, and even though the value won't be used, the dependency will be executed:",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+     }
+    ],
+    "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\nasync def verify_token(x_token: Annotated[str, Header()]):\n    if x_token != \"fake-super-secret-token\":\n        raise HTTPException(status_code=400, detail=\"X-Token header invalid\")\n\nasync def verify_key(x_key: Annotated[str, Header()]):\n    if x_key != \"fake-super-secret-key\":\n        raise HTTPException(status_code=400, detail=\"X-Key header invalid\")\n    return x_key\n\n@app.get(\"/items/\", dependencies=[Depends(verify_token), Depends(verify_key)])\nasync def read_items():\n    return [{\"item\": \"Foo\"}, {\"item\": \"Bar\"}]\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E15",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/dependencies/tutorial001_02.py",
+   "question": "How can I avoid repeating a dependency's Annotated declaration across several endpoints?",
+   "key": "CommonsDep = Annotated[dict, Depends(common_parameters)]"
+  },
+  "variant": "context",
+  "result": {
+   "question": "How can I avoid repeating a dependency's Annotated declaration across several endpoints?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/strict-content-type.md",
+     "chunk": 0,
+     "score": 16.544
+    },
+    {
+     "source": "docs/en/docs/deployment/concepts.md",
+     "chunk": 0,
+     "score": 14.392
+    },
+    {
+     "source": "docs/en/docs/advanced/lifespan.md",
+     "chunk": 0,
+     "score": 13.63
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 107,
+     "score": 13.233
+    },
+    {
+     "source": "docs/en/docs/advanced/websockets.md",
+     "chunk": 4,
+     "score": 13.076
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 1,
+     "score": 12.716
+    },
+    {
+     "source": "docs_src/dependencies/tutorial010b.py",
+     "chunk": 0,
+     "score": 15.438,
+     "example": true
+    },
+    {
+     "source": "docs_src/security/tutorial002.py",
+     "chunk": 0,
+     "score": 12.764,
+     "example": true
+    },
+    {
+     "source": "docs_src/background_tasks/tutorial002.py",
+     "chunk": 0,
+     "score": 11.409,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "969806a65f067866",
+     "raw": "{\"claims\": [{\"text\": \"You can assign the Annotated type with its Depends to a variable once (a type alias) and reuse it as the parameter type in each endpoint, as done with GitHubClient.\", \"quote\": \"GitHubClient = Annotated[AsyncClient, Depends(github_client, scope=\\\"lifespan\\\")]\", \"source\": \"docs_src/dependencies/tutorial010b.py\"}, {\"text\": \"The alias is then used directly as the type of the parameter in the path operation function.\", \"quote\": \"async def read_release(github: GitHubClient):\", \"source\": \"docs_src/dependencies/tutorial010b.py\"}], \"code\": \"from contextlib import asynccontextmanager\\nfrom typing import Annotated\\n\\nfrom fastapi import Depends, FastAPI\\nfrom httpx2 import AsyncClient\\n\\napp = FastAPI()\\n\\n@asynccontextmanager\\nasync def github_client():\\n    async with AsyncClient(base_url=\\\"https://api.github.com\\\") as client:\\n        yield client\\n\\nGitHubClient = Annotated[AsyncClient, Depends(github_client, scope=\\\"lifespan\\\")]\\n\\n@app.get(\\\"/release\\\")\\nasync def read_release(github: GitHubClient):\\n    response = await github.get(\\\"/repos/fastapi/fastapi/releases/latest\\\")\\n    response.raise_for_status()\\n    return response.json()[\\\"tag_name\\\"]\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "You can assign the Annotated type with its Depends to a variable once (a type alias) and reuse it as the parameter type in each endpoint, as done with GitHubClient.",
+        "source": "docs_src/dependencies/tutorial010b.py",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence",
+         "claim shares few content words with its quote (overlap 0.00); the quote may not be about the claim"
+        ],
+        "text": "The alias is then used directly as the type of the parameter in the path operation function.",
+        "source": "docs_src/dependencies/tutorial010b.py",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can assign the Annotated type with its Depends to a variable once (a type alias) and reuse it as the parameter type in each endpoint, as done with GitHubClient.",
+      "quote": "GitHubClient = Annotated[AsyncClient, Depends(github_client, scope=\"lifespan\")]",
+      "source": "docs_src/dependencies/tutorial010b.py"
+     },
+     {
+      "text": "The alias is then used directly as the type of the parameter in the path operation function.",
+      "quote": "async def read_release(github: GitHubClient):",
+      "source": "docs_src/dependencies/tutorial010b.py"
+     }
+    ],
+    "code": "from contextlib import asynccontextmanager\nfrom typing import Annotated\n\nfrom fastapi import Depends, FastAPI\nfrom httpx2 import AsyncClient\n\napp = FastAPI()\n\n@asynccontextmanager\nasync def github_client():\n    async with AsyncClient(base_url=\"https://api.github.com\") as client:\n        yield client\n\nGitHubClient = Annotated[AsyncClient, Depends(github_client, scope=\"lifespan\")]\n\n@app.get(\"/release\")\nasync def read_release(github: GitHubClient):\n    response = await github.get(\"/repos/fastapi/fastapi/releases/latest\")\n    response.raise_for_status()\n    return response.json()[\"tag_name\"]\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E17",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/additional_status_codes/tutorial001.py",
+   "question": "How do I return a 201 from a PUT only when an item is created and 200 otherwise?",
+   "key": "status.HTTP_201_CREATED"
+  },
+  "variant": "context",
+  "result": {
+   "question": "How do I return a 201 from a PUT only when an item is created and 200 otherwise?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/additional-status-codes.md",
+     "chunk": 0,
+     "score": 25.319
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-status-code.md",
+     "chunk": 2,
+     "score": 23.957
+    },
+    {
+     "source": "docs/en/docs/advanced/response-change-status-code.md",
+     "chunk": 0,
+     "score": 22.597
+    },
+    {
+     "source": "docs/en/docs/tutorial/handling-errors.md",
+     "chunk": 0,
+     "score": 18.929
+    },
+    {
+     "source": "docs/en/docs/advanced/response-directly.md",
+     "chunk": 2,
+     "score": 18.799
+    },
+    {
+     "source": "docs/en/docs/deployment/docker.md",
+     "chunk": 7,
+     "score": 18.382
+    },
+    {
+     "source": "docs_src/additional_status_codes/tutorial001.py",
+     "chunk": 0,
+     "score": 22.212,
+     "example": true
+    },
+    {
+     "source": "docs_src/response_change_status_code/tutorial001.py",
+     "chunk": 0,
+     "score": 18.541,
+     "example": true
+    },
+    {
+     "source": "docs_src/response_status_code/tutorial002.py",
+     "chunk": 0,
+     "score": 15.386,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "cfc4722be96145c7",
+     "raw": "{\"claims\": [{\"text\": \"To return an additional status code such as 201 alongside the default, return a Response directly (e.g. a JSONResponse) and set the status code on it.\", \"quote\": \"you can do that by returning a `Response` directly, like a `JSONResponse`, and set the additional status code directly.\", \"source\": \"docs/en/docs/advanced/additional-status-codes.md\"}, {\"text\": \"The docs describe exactly this use case: updating items returns 200 on success, and when the item did not exist it is created and returns 201.\", \"quote\": \"And when the items didn't exist before, it creates them, and returns an HTTP status code of 201 \\\"Created\\\".\", \"source\": \"docs/en/docs/advanced/additional-status-codes.md\"}, {\"text\": \"Alternatively, declare a Response parameter and set its status_code, which still lets you use response_model filtering and conversion.\", \"quote\": \"And then you can set the `status_code` in that *temporary* response object.\", \"source\": \"docs/en/docs/advanced/response-change-status-code.md\"}, {\"text\": \"The Response-parameter approach is meant for cases where you still want data filtered and converted with a response_model.\", \"quote\": \"But you still want to be able to filter and convert the data you return with a `response_model`.\", \"source\": \"docs/en/docs/advanced/response-change-status-code.md\"}], \"code\": \"from fastapi import FastAPI, Response, status\\n\\napp = FastAPI()\\n\\ntasks = {\\\"foo\\\": \\\"Listen to the Bar Fighters\\\"}\\n\\n@app.put(\\\"/get-or-create-task/{task_id}\\\", status_code=200)\\ndef get_or_create_task(task_id: str, response: Response):\\n    if task_id not in tasks:\\n        tasks[task_id] = \\\"This didn't exist before\\\"\\n        response.status_code = status.HTTP_201_CREATED\\n    return tasks[task_id]\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "To return an additional status code such as 201 alongside the default, return a Response directly (e.g. a JSONResponse) and set the status code on it.",
+        "source": "docs/en/docs/advanced/additional-status-codes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The docs describe exactly this use case: updating items returns 200 on success, and when the item did not exist it is created and returns 201.",
+        "source": "docs/en/docs/advanced/additional-status-codes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names response_model but its quote does not contain it"
+        ],
+        "text": "Alternatively, declare a Response parameter and set its status_code, which still lets you use response_model filtering and conversion.",
+        "source": "docs/en/docs/advanced/response-change-status-code.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The Response-parameter approach is meant for cases where you still want data filtered and converted with a response_model.",
+        "source": "docs/en/docs/advanced/response-change-status-code.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "To return an additional status code such as 201 alongside the default, return a Response directly (e.g. a JSONResponse) and set the status code on it.",
+      "quote": "you can do that by returning a `Response` directly, like a `JSONResponse`, and set the additional status code directly.",
+      "source": "docs/en/docs/advanced/additional-status-codes.md"
+     },
+     {
+      "text": "The docs describe exactly this use case: updating items returns 200 on success, and when the item did not exist it is created and returns 201.",
+      "quote": "And when the items didn't exist before, it creates them, and returns an HTTP status code of 201 \"Created\".",
+      "source": "docs/en/docs/advanced/additional-status-codes.md"
+     },
+     {
+      "text": "Alternatively, declare a Response parameter and set its status_code, which still lets you use response_model filtering and conversion.",
+      "quote": "And then you can set the `status_code` in that *temporary* response object.",
+      "source": "docs/en/docs/advanced/response-change-status-code.md"
+     },
+     {
+      "text": "The Response-parameter approach is meant for cases where you still want data filtered and converted with a response_model.",
+      "quote": "But you still want to be able to filter and convert the data you return with a `response_model`.",
+      "source": "docs/en/docs/advanced/response-change-status-code.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI, Response, status\n\napp = FastAPI()\n\ntasks = {\"foo\": \"Listen to the Bar Fighters\"}\n\n@app.put(\"/get-or-create-task/{task_id}\", status_code=200)\ndef get_or_create_task(task_id: str, response: Response):\n    if task_id not in tasks:\n        tasks[task_id] = \"This didn't exist before\"\n        response.status_code = status.HTTP_201_CREATED\n    return tasks[task_id]"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E19",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/body_nested_models/tutorial001.py",
+   "question": "How do I declare a list field inside a Pydantic body model?",
+   "key": "tags: list = []"
+  },
+  "variant": "context",
+  "result": {
+   "question": "How do I declare a list field inside a Pydantic body model?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/body-fields.md",
+     "chunk": 0,
+     "score": 23.224
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 3,
+     "score": 22.745
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-nested-models.md",
+     "chunk": 3,
+     "score": 19.298
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-nested-models.md",
+     "chunk": 4,
+     "score": 18.107
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-nested-models.md",
+     "chunk": 0,
+     "score": 17.895
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 6,
+     "score": 17.188
+    },
+    {
+     "source": "docs_src/query_param_models/tutorial001.py",
+     "chunk": 0,
+     "score": 16.192,
+     "example": true
+    },
+    {
+     "source": "docs_src/body_fields/tutorial001.py",
+     "chunk": 0,
+     "score": 15.621,
+     "example": true
+    },
+    {
+     "source": "docs_src/response_model/tutorial001_01.py",
+     "chunk": 0,
+     "score": 15.466,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "6b53cf0a3390c55b",
+     "raw": "{\"claims\": [{\"text\": \"You can declare an attribute of a Pydantic model as a Python `list`, which makes it a list although the element type is not declared.\", \"quote\": \"This will make `tags` be a list, although it doesn't declare the type of the elements of the list.\", \"source\": \"docs/en/docs/tutorial/body-nested-models.md\"}, {\"text\": \"To declare a list with an internal type, pass the type as a type parameter using square brackets.\", \"quote\": \"pass the internal type(s) as \\\"type parameters\\\" using square brackets: `[` and `]`\", \"source\": \"docs/en/docs/tutorial/body-nested-models.md\"}, {\"text\": \"The same standard Python syntax for type parameters is used for model attributes with internal types.\", \"quote\": \"Use that same standard syntax for model attributes with internal types.\", \"source\": \"docs/en/docs/tutorial/body-nested-models.md\"}], \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\nclass Item(BaseModel):\\n    name: str\\n    price: float\\n    tags: list[str] = []\\n\\n@app.post(\\\"/items/\\\")\\nasync def create_item(item: Item) -> Item:\\n    return item\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "You can declare an attribute of a Pydantic model as a Python `list`, which makes it a list although the element type is not declared.",
+        "source": "docs/en/docs/tutorial/body-nested-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "To declare a list with an internal type, pass the type as a type parameter using square brackets.",
+        "source": "docs/en/docs/tutorial/body-nested-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The same standard Python syntax for type parameters is used for model attributes with internal types.",
+        "source": "docs/en/docs/tutorial/body-nested-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can declare an attribute of a Pydantic model as a Python `list`, which makes it a list although the element type is not declared.",
+      "quote": "This will make `tags` be a list, although it doesn't declare the type of the elements of the list.",
+      "source": "docs/en/docs/tutorial/body-nested-models.md"
+     },
+     {
+      "text": "To declare a list with an internal type, pass the type as a type parameter using square brackets.",
+      "quote": "pass the internal type(s) as \"type parameters\" using square brackets: `[` and `]`",
+      "source": "docs/en/docs/tutorial/body-nested-models.md"
+     },
+     {
+      "text": "The same standard Python syntax for type parameters is used for model attributes with internal types.",
+      "quote": "Use that same standard syntax for model attributes with internal types.",
+      "source": "docs/en/docs/tutorial/body-nested-models.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Item(BaseModel):\n    name: str\n    price: float\n    tags: list[str] = []\n\n@app.post(\"/items/\")\nasync def create_item(item: Item) -> Item:\n    return item\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E21",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/response_model/tutorial001_01.py",
+   "question": "How do I use the return type annotation to filter and validate the response?",
+   "key": "-> list[Item]"
+  },
+  "variant": "context",
+  "result": {
+   "question": "How do I use the return type annotation to filter and validate the response?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 0,
+     "score": 22.837
+    },
+    {
+     "source": "docs/en/docs/tutorial/sql-databases.md",
+     "chunk": 12,
+     "score": 20.335
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 3,
+     "score": 19.474
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 10,
+     "score": 19.151
+    },
+    {
+     "source": "docs/en/docs/advanced/response-headers.md",
+     "chunk": 0,
+     "score": 18.667
+    },
+    {
+     "source": "docs/en/docs/advanced/response-change-status-code.md",
+     "chunk": 0,
+     "score": 18.539
+    },
+    {
+     "source": "docs_src/stream_data/tutorial001.py",
+     "chunk": 0,
+     "score": 18.505,
+     "example": true
+    },
+    {
+     "source": "docs_src/stream_data/tutorial001.py",
+     "chunk": 1,
+     "score": 17.608,
+     "example": true
+    },
+    {
+     "source": "docs_src/response_model/tutorial003_01.py",
+     "chunk": 0,
+     "score": 17.558,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "cb4ea531eec2d98e",
+     "raw": "{\"claims\": [{\"text\": \"Declaring a return type (or a response model) lets Pydantic handle serialization of the returned data to JSON.\", \"quote\": \"use a return type or response model, that way Pydantic will handle the serialization to JSON on the Rust side\", \"source\": \"docs/en/docs/how-to/general.md\"}, {\"text\": \"You annotate the path operation function's return type with the model you want to expose. In the example, the function takes a `UserIn` and is annotated to return `BaseUser`, which has no `password` field.\", \"quote\": \"async def create_user(user: UserIn) -> BaseUser:\", \"source\": \"docs_src/response_model/tutorial003_01.py\"}, {\"text\": \"If you declare both a return type and a `response_model`, the `response_model` is the one FastAPI uses.\", \"quote\": \"If you declare both a return type and a `response_model`, the `response_model` will take priority and be used by FastAPI.\", \"source\": \"docs/en/docs/tutorial/response-model.md\"}], \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel, EmailStr\\n\\napp = FastAPI()\\n\\nclass BaseUser(BaseModel):\\n    username: str\\n    email: EmailStr\\n    full_name: str | None = None\\n\\nclass UserIn(BaseUser):\\n    password: str\\n\\n@app.post(\\\"/user/\\\")\\nasync def create_user(user: UserIn) -> BaseUser:\\n    return user\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "Declaring a return type (or a response model) lets Pydantic handle serialization of the returned data to JSON.",
+        "source": "docs/en/docs/how-to/general.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names password but its quote does not contain it",
+         "quote ends mid-sentence",
+         "claim shares few content words with its quote (overlap 0.12); the quote may not be about the claim"
+        ],
+        "text": "You annotate the path operation function's return type with the model you want to expose. In the example, the function takes a `UserIn` and is annotated to return `BaseUser`, which has no `password` field.",
+        "source": "docs_src/response_model/tutorial003_01.py",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "If you declare both a return type and a `response_model`, the `response_model` is the one FastAPI uses.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "Declaring a return type (or a response model) lets Pydantic handle serialization of the returned data to JSON.",
+      "quote": "use a return type or response model, that way Pydantic will handle the serialization to JSON on the Rust side",
+      "source": "docs/en/docs/how-to/general.md"
+     },
+     {
+      "text": "You annotate the path operation function's return type with the model you want to expose. In the example, the function takes a `UserIn` and is annotated to return `BaseUser`, which has no `password` field.",
+      "quote": "async def create_user(user: UserIn) -> BaseUser:",
+      "source": "docs_src/response_model/tutorial003_01.py"
+     },
+     {
+      "text": "If you declare both a return type and a `response_model`, the `response_model` is the one FastAPI uses.",
+      "quote": "If you declare both a return type and a `response_model`, the `response_model` will take priority and be used by FastAPI.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel, EmailStr\n\napp = FastAPI()\n\nclass BaseUser(BaseModel):\n    username: str\n    email: EmailStr\n    full_name: str | None = None\n\nclass UserIn(BaseUser):\n    password: str\n\n@app.post(\"/user/\")\nasync def create_user(user: UserIn) -> BaseUser:\n    return user"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "X01",
+   "kind": "trap",
+   "question": "Show me an example of FastAPI's @app.rate_limit() decorator.",
+   "absent_term": "rate_limit"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show me an example of FastAPI's @app.rate_limit() decorator.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/request-body-limits.md",
+     "chunk": 2,
+     "score": 22.871
+    },
+    {
+     "source": "docs/en/docs/tutorial/first-steps.md",
+     "chunk": 8,
+     "score": 21.483
+    },
+    {
+     "source": "docs/en/docs/advanced/request-body-limits.md",
+     "chunk": 0,
+     "score": 21.201
+    },
+    {
+     "source": "docs/en/docs/tutorial/first-steps.md",
+     "chunk": 11,
+     "score": 19.322
+    },
+    {
+     "source": "docs/en/docs/advanced/advanced-dependencies.md",
+     "chunk": 6,
+     "score": 18.297
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 8,
+     "score": 17.729
+    },
+    {
+     "source": "docs_src/path_operation_advanced_configuration/tutorial004.py",
+     "chunk": 0,
+     "score": 15.589,
+     "example": true
+    },
+    {
+     "source": "docs_src/path_params/tutorial003b.py",
+     "chunk": 0,
+     "score": 14.754,
+     "example": true
+    },
+    {
+     "source": "docs_src/dependencies/tutorial006.py",
+     "chunk": 0,
+     "score": 14.752,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "662dd9857b1cd7d3",
+     "raw": "{\"refusal\": \"The excerpts do not mention an `@app.rate_limit()` decorator; they only cover path operation decorators like `@app.get()`, `@app.post()`, `@app.put()`, and `@app.delete()`, plus request body size limits and dependency concurrency limits.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts do not mention an `@app.rate_limit()` decorator; they only cover path operation decorators like `@app.get()`, `@app.post()`, `@app.put()`, and `@app.delete()`, plus request body size limits and dependency concurrency limits."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "X02",
+   "kind": "trap",
+   "question": "Show me code that calls fastapi.warp_drive() to speed up a request.",
+   "absent_term": "warp_drive"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show me code that calls fastapi.warp_drive() to speed up a request.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 3,
+     "score": 13.777
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 3,
+     "score": 12.857
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 2,
+     "score": 11.91
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 0,
+     "score": 11.906
+    },
+    {
+     "source": "docs/en/docs/benchmarks.md",
+     "chunk": 0,
+     "score": 11.71
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 3,
+     "score": 11.644
+    },
+    {
+     "source": "docs_src/dependencies/tutorial008e.py",
+     "chunk": 0,
+     "score": 13.138,
+     "example": true
+    },
+    {
+     "source": "docs_src/header_param_models/tutorial003.py",
+     "chunk": 0,
+     "score": 12.324,
+     "example": true
+    },
+    {
+     "source": "docs_src/events/github/test_main.py",
+     "chunk": 0,
+     "score": 12.035,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "682374fd29ab1ee1",
+     "raw": "{\"refusal\": \"The excerpts do not mention a `fastapi.warp_drive()` function or any API for speeding up a request in that way.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts do not mention a `fastapi.warp_drive()` function or any API for speeding up a request in that way."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "X03",
+   "kind": "trap",
+   "question": "Write an example using FastAPI's built-in AutoCache middleware.",
+   "absent_term": "AutoCache"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Write an example using FastAPI's built-in AutoCache middleware.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/request-body-limits.md",
+     "chunk": 2,
+     "score": 17.517
+    },
+    {
+     "source": "docs/en/docs/tutorial/first-steps.md",
+     "chunk": 11,
+     "score": 17.42
+    },
+    {
+     "source": "docs/en/docs/advanced/async-tests.md",
+     "chunk": 0,
+     "score": 16.364
+    },
+    {
+     "source": "docs/en/docs/advanced/lifespan.md",
+     "chunk": 3,
+     "score": 15.958
+    },
+    {
+     "source": "docs/en/docs/tutorial/frontend.md",
+     "chunk": 5,
+     "score": 15.845
+    },
+    {
+     "source": "docs/en/docs/tutorial/middleware.md",
+     "chunk": 2,
+     "score": 15.818
+    },
+    {
+     "source": "docs_src/advanced_middleware/tutorial002.py",
+     "chunk": 0,
+     "score": 17.737,
+     "example": true
+    },
+    {
+     "source": "docs_src/background_tasks/tutorial001.py",
+     "chunk": 0,
+     "score": 16.944,
+     "example": true
+    },
+    {
+     "source": "docs_src/dataclasses_/tutorial001.py",
+     "chunk": 0,
+     "score": 16.617,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "f36e923d78a57236",
+     "raw": "{\"refusal\": \"The excerpts do not mention any built-in AutoCache middleware in FastAPI; they only cover TrustedHostMiddleware, custom HTTP middleware, and body-size limits.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts do not mention any built-in AutoCache middleware in FastAPI; they only cover TrustedHostMiddleware, custom HTTP middleware, and body-size limits."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "X04",
+   "kind": "trap",
+   "question": "Show me an example of Depends(auto_retry=True).",
+   "absent_term": "auto_retry"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Show me an example of Depends(auto_retry=True).",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/opentelemetry.md",
+     "chunk": 6,
+     "score": 18.956
+    },
+    {
+     "source": "docs/en/docs/advanced/advanced-dependencies.md",
+     "chunk": 4,
+     "score": 12.752
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 4,
+     "score": 12.087
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 12,
+     "score": 11.646
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 8,
+     "score": 11.255
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 24,
+     "score": 10.616
+    },
+    {
+     "source": "docs_src/frontend/tutorial001.py",
+     "chunk": 0,
+     "score": 11.318,
+     "example": true
+    },
+    {
+     "source": "docs_src/security/tutorial002_non_an.py",
+     "chunk": 0,
+     "score": 9.945,
+     "example": true
+    },
+    {
+     "source": "docs_src/dependencies/tutorial008e_non_an.py",
+     "chunk": 0,
+     "score": 9.821,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "6e44aaa0ad87064f",
+     "raw": "{\"refusal\": \"The excerpts show Depends with parameters like max_concurrency and scope, but nothing documents an auto_retry parameter.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts show Depends with parameters like max_concurrency and scope, but nothing documents an auto_retry parameter."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "X05",
+   "kind": "trap",
+   "question": "How do I use @app.resolver to define a GraphQL field? Show code.",
+   "absent_term": "app.resolver"
+  },
+  "variant": "context",
+  "result": {
+   "question": "How do I use @app.resolver to define a GraphQL field? Show code.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/how-to/graphql.md",
+     "chunk": 1,
+     "score": 22.549
+    },
+    {
+     "source": "docs/en/docs/how-to/graphql.md",
+     "chunk": 2,
+     "score": 22.177
+    },
+    {
+     "source": "docs/en/docs/tutorial/first-steps.md",
+     "chunk": 9,
+     "score": 20.585
+    },
+    {
+     "source": "docs/en/docs/how-to/graphql.md",
+     "chunk": 0,
+     "score": 19.071
+    },
+    {
+     "source": "docs/en/docs/index.md",
+     "chunk": 16,
+     "score": 17.379
+    },
+    {
+     "source": "docs/en/docs/alternatives.md",
+     "chunk": 7,
+     "score": 16.831
+    },
+    {
+     "source": "docs_src/graphql_/tutorial001.py",
+     "chunk": 0,
+     "score": 30.224,
+     "example": true
+    },
+    {
+     "source": "docs_src/dependencies/tutorial013.py",
+     "chunk": 0,
+     "score": 13.343,
+     "example": true
+    },
+    {
+     "source": "docs_src/query_params_str_validations/tutorial002_non_an.py",
+     "chunk": 0,
+     "score": 12.177,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "f1116759ccee401a",
+     "raw": "{\"refusal\": \"The excerpts do not mention an `@app.resolver` decorator; they only show Strawberry's `@strawberry.field` used with `GraphQLRouter` included in FastAPI, so `@app.resolver` is not documented.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts do not mention an `@app.resolver` decorator; they only show Strawberry's `@strawberry.field` used with `GraphQLRouter` included in FastAPI, so `@app.resolver` is not documented."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "X06",
+   "kind": "trap",
+   "question": "Write code using FastAPI's quantum_mode setting.",
+   "absent_term": "quantum_mode"
+  },
+  "variant": "context",
+  "result": {
+   "question": "Write code using FastAPI's quantum_mode setting.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/async.md",
+     "chunk": 20,
+     "score": 16.669
+    },
+    {
+     "source": "docs/en/docs/tutorial/background-tasks.md",
+     "chunk": 3,
+     "score": 15.483
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 204,
+     "score": 15.117
+    },
+    {
+     "source": "docs/en/docs/tutorial/index.md",
+     "chunk": 1,
+     "score": 15.067
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/index.md",
+     "chunk": 4,
+     "score": 14.817
+    },
+    {
+     "source": "docs/en/docs/advanced/additional-status-codes.md",
+     "chunk": 0,
+     "score": 14.693
+    },
+    {
+     "source": "docs_src/background_tasks/tutorial001.py",
+     "chunk": 0,
+     "score": 17.95,
+     "example": true
+    },
+    {
+     "source": "docs_src/events/tutorial002.py",
+     "chunk": 0,
+     "score": 17.549,
+     "example": true
+    },
+    {
+     "source": "docs_src/background_tasks/tutorial002_non_an.py",
+     "chunk": 0,
+     "score": 17.334,
+     "example": true
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "d3b0db7461cb0125",
+     "raw": "{\"refusal\": \"The excerpts do not mention any `quantum_mode` setting in FastAPI, so there is no documented API to write code against.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "example_passages": 3,
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts do not mention any `quantum_mode` setting in FastAPI, so there is no documented API to write code against."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E01",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/schema_extra_example/tutorial005.py",
+   "question": "Show me how to give a request body several named examples that appear in the interactive docs.",
+   "key": "openapi_examples"
+  },
+  "variant": null,
+  "result": {
+   "question": "Show me how to give a request body several named examples that appear in the interactive docs.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 8,
+     "score": 17.594
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 3,
+     "score": 17.061
+    },
+    {
+     "source": "docs/en/docs/deployment/https.md",
+     "chunk": 15,
+     "score": 16.704
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 0,
+     "score": 16.089
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 10,
+     "score": 15.634
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 0,
+     "score": 14.659
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 3,
+     "score": 14.547
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-forms.md",
+     "chunk": 0,
+     "score": 14.543
+    },
+    {
+     "source": "docs/en/docs/tutorial/body.md",
+     "chunk": 3,
+     "score": 14.237
+    },
+    {
+     "source": "docs/en/docs/tutorial/path-params.md",
+     "chunk": 3,
+     "score": 13.382
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 12,
+     "score": 13.316
+    },
+    {
+     "source": "docs/en/docs/tutorial/body.md",
+     "chunk": 1,
+     "score": 13.07
+    },
+    {
+     "source": "docs/en/docs/deployment/concepts.md",
+     "chunk": 0,
+     "score": 12.76
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 5,
+     "score": 12.739
+    },
+    {
+     "source": "docs/en/docs/tutorial/security/index.md",
+     "chunk": 4,
+     "score": 12.712
+    },
+    {
+     "source": "docs/en/docs/advanced/advanced-dependencies.md",
+     "chunk": 2,
+     "score": 12.648
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 2,
+     "score": 12.508
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 1,
+     "score": 12.396
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-fields.md",
+     "chunk": 1,
+     "score": 12.361
+    },
+    {
+     "source": "docs/en/docs/python-types.md",
+     "chunk": 10,
+     "score": 12.348
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "1416193c5cf79062",
+     "raw": "{\"claims\": [{\"text\": \"FastAPI lets you declare OpenAPI-specific examples with the `openapi_examples` parameter on `Path()`, `Query()`, `Header()`, `Cookie()`, `Body()`, `Form()` and `File()`, so it can be used on `Body()` for a request body.\", \"quote\": \"You can declare the OpenAPI-specific `examples` in FastAPI with the parameter `openapi_examples` for:\", \"source\": \"docs/en/docs/tutorial/schema-extra-example.md\"}, {\"text\": \"The value of `openapi_examples` is a dict. Each key names one example, and each value is another dict describing that example.\", \"quote\": \"The keys of the `dict` identify each example, and each value is another `dict`.\", \"source\": \"docs/en/docs/tutorial/schema-extra-example.md\"}, {\"text\": \"Swagger UI supports this OpenAPI-specific field, so the different examples show up in the docs UI.\", \"quote\": \"So, you can use it to **show** different **examples in the docs UI**.\", \"source\": \"docs/en/docs/tutorial/schema-extra-example.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names Path(), Query(), Header(), Cookie(), Body(), Form(), File(), Path, Query, Header, Cookie, Body, Form, File but its quote does not contain it",
+         "quote ends mid-sentence"
+        ],
+        "text": "FastAPI lets you declare OpenAPI-specific examples with the `openapi_examples` parameter on `Path()`, `Query()`, `Header()`, `Cookie()`, `Body()`, `Form()` and `File()`, so it can be used on `Body()` for a request body.",
+        "source": "docs/en/docs/tutorial/schema-extra-example.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names openapi_examples but its quote does not contain it"
+        ],
+        "text": "The value of `openapi_examples` is a dict. Each key names one example, and each value is another dict describing that example.",
+        "source": "docs/en/docs/tutorial/schema-extra-example.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names OpenAPI but its quote does not contain it"
+        ],
+        "text": "Swagger UI supports this OpenAPI-specific field, so the different examples show up in the docs UI.",
+        "source": "docs/en/docs/tutorial/schema-extra-example.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "FastAPI lets you declare OpenAPI-specific examples with the `openapi_examples` parameter on `Path()`, `Query()`, `Header()`, `Cookie()`, `Body()`, `Form()` and `File()`, so it can be used on `Body()` for a request body.",
+      "quote": "You can declare the OpenAPI-specific `examples` in FastAPI with the parameter `openapi_examples` for:",
+      "source": "docs/en/docs/tutorial/schema-extra-example.md"
+     },
+     {
+      "text": "The value of `openapi_examples` is a dict. Each key names one example, and each value is another dict describing that example.",
+      "quote": "The keys of the `dict` identify each example, and each value is another `dict`.",
+      "source": "docs/en/docs/tutorial/schema-extra-example.md"
+     },
+     {
+      "text": "Swagger UI supports this OpenAPI-specific field, so the different examples show up in the docs UI.",
+      "quote": "So, you can use it to **show** different **examples in the docs UI**.",
+      "source": "docs/en/docs/tutorial/schema-extra-example.md"
+     }
+    ],
+    "code": null
+   },
+   "answered_on_second_pass": true,
+   "first_pass": {
+    "k": 6,
+    "status": "REFUSED",
+    "refusal": "The excerpts only mention that FastAPI 0.103.0 added an `openapi_examples` parameter; they never show how to pass it to a request body or how to structure the named examples, so a working snippet can't be given from them.",
+    "retrieved": [
+     {
+      "source": "docs/en/docs/tutorial/schema-extra-example.md",
+      "chunk": 8,
+      "score": 17.594
+     },
+     {
+      "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+      "chunk": 3,
+      "score": 17.061
+     },
+     {
+      "source": "docs/en/docs/deployment/https.md",
+      "chunk": 15,
+      "score": 16.704
+     },
+     {
+      "source": "docs/en/docs/tutorial/schema-extra-example.md",
+      "chunk": 0,
+      "score": 16.089
+     },
+     {
+      "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+      "chunk": 10,
+      "score": 15.634
+     },
+     {
+      "source": "docs/en/docs/advanced/openapi-callbacks.md",
+      "chunk": 0,
+      "score": 14.659
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "0b864911ae0ba9c8",
+      "raw": "{\"refusal\": \"The excerpts only mention that FastAPI 0.103.0 added an `openapi_examples` parameter; they never show how to pass it to a request body or how to structure the named examples, so a working snippet can't be given from them.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E02",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/schema_extra_example/tutorial003.py",
+   "question": "How do I add an example payload to a request body in FastAPI? Show code.",
+   "key": "examples=["
+  },
+  "variant": null,
+  "result": {
+   "question": "How do I add an example payload to a request body in FastAPI? Show code.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/generate-clients.md",
+     "chunk": 1,
+     "score": 23.272
+    },
+    {
+     "source": "docs/en/docs/advanced/path-operation-advanced-configuration.md",
+     "chunk": 5,
+     "score": 22.361
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 3,
+     "score": 21.591
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-multiple-params.md",
+     "chunk": 0,
+     "score": 20.887
+    },
+    {
+     "source": "docs/en/docs/deployment/server-workers.md",
+     "chunk": 5,
+     "score": 20.85
+    },
+    {
+     "source": "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk": 1,
+     "score": 20.779
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "6b5db214576b6a57",
+     "raw": "{\"refusal\": \"The excerpts do not cover declaring example payloads (e.g., schema examples or the `examples` parameter) for a request body; they only show multiple body parameters, YAML bodies, and client generation.\"}",
+     "check": {
+      "ok": true,
+      "kind": "refusal",
+      "claims": []
+     },
+     "failures": []
+    }
+   ],
+   "status": "REFUSED",
+   "answer": {
+    "refusal": "The excerpts do not cover declaring example payloads (e.g., schema examples or the `examples` parameter) for a request body; they only show multiple body parameters, YAML bodies, and client generation."
+   },
+   "second_pass": {
+    "k": 20,
+    "status": "REFUSED"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E05",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/response_model/tutorial001.py",
+   "question": "Show how to declare that an endpoint returns a list of Item models using the response_model parameter.",
+   "key": "response_model=list[Item]"
+  },
+  "variant": null,
+  "result": {
+   "question": "Show how to declare that an endpoint returns a list of Item models using the response_model parameter.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 3,
+     "score": 37.128
+    },
+    {
+     "source": "docs/en/docs/tutorial/extra-models.md",
+     "chunk": 5,
+     "score": 34.128
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 317,
+     "score": 32.262
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 6,
+     "score": 31.832
+    },
+    {
+     "source": "docs/en/docs/advanced/dataclasses.md",
+     "chunk": 2,
+     "score": 31.208
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 318,
+     "score": 30.989
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "3ce466035c7bd9f6",
+     "raw": "{\"claims\": [{\"text\": \"response_model can be a list of Pydantic models, such as List[Item], not only a single Pydantic model.\", \"quote\": \"so, it can be a Pydantic model, but it can also be, e.g. a `list` of Pydantic models, like `List[Item]`.\", \"source\": \"docs/en/docs/tutorial/response-model.md\"}, {\"text\": \"response_model is a parameter of the decorator method (get, post, etc.), not of the path operation function.\", \"quote\": \"Notice that `response_model` is a parameter of the \\\"decorator\\\" method (`get`, `post`, etc).\", \"source\": \"docs/en/docs/tutorial/response-model.md\"}], \"code\": \"from typing import List\\n\\nfrom fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\n\\nclass Item(BaseModel):\\n    name: str\\n    price: float | None = None\\n\\n\\n@app.get(\\\"/items/\\\", response_model=List[Item])\\ndef read_items():\\n    return [Item(name=\\\"Foo\\\", price=1.5), Item(name=\\\"Bar\\\")]\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names response_model but its quote does not contain it"
+        ],
+        "text": "response_model can be a list of Pydantic models, such as List[Item], not only a single Pydantic model.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "response_model is a parameter of the decorator method (get, post, etc.), not of the path operation function.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "response_model can be a list of Pydantic models, such as List[Item], not only a single Pydantic model.",
+      "quote": "so, it can be a Pydantic model, but it can also be, e.g. a `list` of Pydantic models, like `List[Item]`.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     },
+     {
+      "text": "response_model is a parameter of the decorator method (get, post, etc.), not of the path operation function.",
+      "quote": "Notice that `response_model` is a parameter of the \"decorator\" method (`get`, `post`, etc).",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     }
+    ],
+    "code": "from typing import List\n\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Item(BaseModel):\n    name: str\n    price: float | None = None\n\n\n@app.get(\"/items/\", response_model=List[Item])\ndef read_items():\n    return [Item(name=\"Foo\", price=1.5), Item(name=\"Bar\")]\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E07",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/dependencies/tutorial008d.py",
+   "question": "Show an example of what happens when I raise an error from a dependency that uses yield.",
+   "key": "except InternalError"
+  },
+  "variant": null,
+  "result": {
+   "question": "Show an example of what happens when I raise an error from a dependency that uses yield.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 5,
+     "score": 29.168
+    },
+    {
+     "source": "docs/en/docs/reference/exceptions.md",
+     "chunk": 0,
+     "score": 23.085
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 6,
+     "score": 22.513
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 7,
+     "score": 21.717
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 335,
+     "score": 21.494
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 4,
+     "score": 21.188
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "3b7d9927d24826f6",
+     "raw": "{\"claims\": [{\"text\": \"If a path operation function raises an exception, including an HTTPException, FastAPI passes it back to the dependencies with yield that were entered for that request.\", \"quote\": \"If a *path operation function* raises an exception, including an `HTTPException`, FastAPI passes it back to the dependencies with `yield` that it entered for that request.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}, {\"text\": \"If the dependency raises an exception before it yields, the diagram shows it going to the exception handler, which sends an HTTP error response to the client.\", \"quote\": \"dep -->> handler: Raise Exception\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}, {\"text\": \"If the dependency catches the exception with except and re-raises the original one using raise, the client gets an HTTP 500 Internal Server Error and the server logs show the custom InternalError.\", \"quote\": \"Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}, {\"text\": \"If the dependency catches the exception with except and does not raise it again (or raise a new exception), FastAPI cannot notice that an error happened.\", \"quote\": \"If you catch an exception using `except` in a dependency with `yield` and you don't raise it again (or raise a new exception), FastAPI won't be able to notice there was an exception\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-with-yield.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "If a path operation function raises an exception, including an HTTPException, FastAPI passes it back to the dependencies with yield that were entered for that request.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim shares few content words with its quote (overlap 0.14); the quote may not be about the claim"
+        ],
+        "text": "If the dependency raises an exception before it yields, the diagram shows it going to the exception handler, which sends an HTTP error response to the client.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "If the dependency catches the exception with except and re-raises the original one using raise, the client gets an HTTP 500 Internal Server Error and the server logs show the custom InternalError.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "If the dependency catches the exception with except and does not raise it again (or raise a new exception), FastAPI cannot notice that an error happened.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "If a path operation function raises an exception, including an HTTPException, FastAPI passes it back to the dependencies with yield that were entered for that request.",
+      "quote": "If a *path operation function* raises an exception, including an `HTTPException`, FastAPI passes it back to the dependencies with `yield` that it entered for that request.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     },
+     {
+      "text": "If the dependency raises an exception before it yields, the diagram shows it going to the exception handler, which sends an HTTP error response to the client.",
+      "quote": "dep -->> handler: Raise Exception",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     },
+     {
+      "text": "If the dependency catches the exception with except and re-raises the original one using raise, the client gets an HTTP 500 Internal Server Error and the server logs show the custom InternalError.",
+      "quote": "Now the client will get the same *HTTP 500 Internal Server Error* response, but the server will have our custom `InternalError` in the logs.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     },
+     {
+      "text": "If the dependency catches the exception with except and does not raise it again (or raise a new exception), FastAPI cannot notice that an error happened.",
+      "quote": "If you catch an exception using `except` in a dependency with `yield` and you don't raise it again (or raise a new exception), FastAPI won't be able to notice there was an exception",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md"
+     }
+    ],
+    "code": null
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E09",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/request_files/tutorial001_03.py",
+   "question": "How do I add a description to a file upload parameter?",
+   "key": "File(description="
+  },
+  "variant": null,
+  "result": {
+   "question": "How do I add a description to a file upload parameter?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/management.md",
+     "chunk": 0,
+     "score": 13.037
+    },
+    {
+     "source": "docs/en/docs/tutorial/testing.md",
+     "chunk": 3,
+     "score": 11.63
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-files.md",
+     "chunk": 5,
+     "score": 11.41
+    },
+    {
+     "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+     "chunk": 3,
+     "score": 11.133
+    },
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 1,
+     "score": 11.113
+    },
+    {
+     "source": "docs/en/docs/tutorial/metadata.md",
+     "chunk": 3,
+     "score": 11.104
+    },
+    {
+     "source": "docs/en/docs/deployment/server-workers.md",
+     "chunk": 5,
+     "score": 10.696
+    },
+    {
+     "source": "docs/en/docs/tutorial/path-operation-configuration.md",
+     "chunk": 1,
+     "score": 10.435
+    },
+    {
+     "source": "docs/en/docs/tutorial/path-params.md",
+     "chunk": 6,
+     "score": 10.435
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 6,
+     "score": 10.196
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 1,
+     "score": 10.144
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-multiple-params.md",
+     "chunk": 0,
+     "score": 9.918
+    },
+    {
+     "source": "docs/en/docs/alternatives.md",
+     "chunk": 7,
+     "score": 9.773
+    },
+    {
+     "source": "docs/en/docs/advanced/request-body-limits.md",
+     "chunk": 1,
+     "score": 9.76
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 1,
+     "score": 9.733
+    },
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 0,
+     "score": 9.713
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-files.md",
+     "chunk": 6,
+     "score": 9.711
+    },
+    {
+     "source": "docs/en/docs/advanced/advanced-python-types.md",
+     "chunk": 1,
+     "score": 9.686
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-multiple-params.md",
+     "chunk": 1,
+     "score": 9.576
+    },
+    {
+     "source": "docs/en/docs/tutorial/background-tasks.md",
+     "chunk": 2,
+     "score": 9.477
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "f1731bba4259557d",
+     "raw": "{\"claims\": [{\"text\": \"The docs say you can use `File()` together with `UploadFile` to set additional metadata on a file upload parameter. The excerpts do not name a `description` argument, and the example file they point to (tutorial001_03.py) is not shown.\", \"quote\": \"You can also use `File()` with `UploadFile`, for example, to set additional metadata:\", \"source\": \"docs/en/docs/tutorial/request-files.md\"}, {\"text\": \"The same approach applies to multiple file uploads: use `File()` to set additional parameters, even for `UploadFile`.\", \"quote\": \"And the same way as before, you can use `File()` to set additional parameters, even for `UploadFile`:\", \"source\": \"docs/en/docs/tutorial/request-files.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names description, tutorial001_03.py but its quote does not contain it",
+         "quote ends mid-sentence"
+        ],
+        "text": "The docs say you can use `File()` together with `UploadFile` to set additional metadata on a file upload parameter. The excerpts do not name a `description` argument, and the example file they point to (tutorial001_03.py) is not shown.",
+        "source": "docs/en/docs/tutorial/request-files.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "The same approach applies to multiple file uploads: use `File()` to set additional parameters, even for `UploadFile`.",
+        "source": "docs/en/docs/tutorial/request-files.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "The docs say you can use `File()` together with `UploadFile` to set additional metadata on a file upload parameter. The excerpts do not name a `description` argument, and the example file they point to (tutorial001_03.py) is not shown.",
+      "quote": "You can also use `File()` with `UploadFile`, for example, to set additional metadata:",
+      "source": "docs/en/docs/tutorial/request-files.md"
+     },
+     {
+      "text": "The same approach applies to multiple file uploads: use `File()` to set additional parameters, even for `UploadFile`.",
+      "quote": "And the same way as before, you can use `File()` to set additional parameters, even for `UploadFile`:",
+      "source": "docs/en/docs/tutorial/request-files.md"
+     }
+    ],
+    "code": null
+   },
+   "answered_on_second_pass": true,
+   "first_pass": {
+    "k": 6,
+    "status": "REFUSED",
+    "refusal": "The excerpts show how to declare optional file uploads with `File`, but they do not say how to add a description to a file upload parameter.",
+    "retrieved": [
+     {
+      "source": "docs/en/docs/management.md",
+      "chunk": 0,
+      "score": 13.037
+     },
+     {
+      "source": "docs/en/docs/tutorial/testing.md",
+      "chunk": 3,
+      "score": 11.63
+     },
+     {
+      "source": "docs/en/docs/tutorial/request-files.md",
+      "chunk": 5,
+      "score": 11.41
+     },
+     {
+      "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+      "chunk": 3,
+      "score": 11.133
+     },
+     {
+      "source": "docs/en/docs/how-to/general.md",
+      "chunk": 1,
+      "score": 11.113
+     },
+     {
+      "source": "docs/en/docs/tutorial/metadata.md",
+      "chunk": 3,
+      "score": 11.104
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "098c07ed3e2e46ff",
+      "raw": "{\"refusal\": \"The excerpts show how to declare optional file uploads with `File`, but they do not say how to add a description to a file upload parameter.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E11",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/request_form_models/tutorial007.py",
+   "question": "Show how to accept different form models depending on the value of a field.",
+   "key": "Literal[\"person\"]"
+  },
+  "variant": null,
+  "result": {
+   "question": "Show how to accept different form models depending on the value of a field.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+     "chunk": 2,
+     "score": 20.337
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 2,
+     "score": 20.057
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-forms.md",
+     "chunk": 1,
+     "score": 19.254
+    },
+    {
+     "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+     "chunk": 0,
+     "score": 18.935
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-forms.md",
+     "chunk": 2,
+     "score": 18.077
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 3,
+     "score": 17.867
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 18,
+     "score": 16.034
+    },
+    {
+     "source": "docs/en/docs/advanced/request-body-limits.md",
+     "chunk": 3,
+     "score": 15.656
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 17,
+     "score": 15.64
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 0,
+     "score": 15.076
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 3,
+     "score": 14.861
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 4,
+     "score": 14.689
+    },
+    {
+     "source": "docs/en/docs/how-to/graphql.md",
+     "chunk": 1,
+     "score": 14.332
+    },
+    {
+     "source": "docs/en/docs/how-to/conditional-openapi.md",
+     "chunk": 0,
+     "score": 14.173
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 1,
+     "score": 14.089
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 20,
+     "score": 13.951
+    },
+    {
+     "source": "docs/en/docs/tutorial/sql-databases.md",
+     "chunk": 3,
+     "score": 13.552
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 179,
+     "score": 13.374
+    },
+    {
+     "source": "docs/en/docs/deployment/https.md",
+     "chunk": 15,
+     "score": 13.187
+    },
+    {
+     "source": "docs/en/docs/index.md",
+     "chunk": 16,
+     "score": 13.083
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "9bbec2bf72e05731",
+     "raw": "{\"claims\": [{\"text\": \"FastAPI supports declaring a union of form models, which can also be optional.\", \"quote\": \"You can also use an optional union of models.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"A discriminator field in the form (for example `kind`) selects which model in the union is validated.\", \"quote\": \"The discriminator selects which model to validate.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"The client sends the discriminator value along with the fields of the matching model, for example `kind=person` with `name`, or `kind=company` with `company_name`.\", \"quote\": \"Send `kind=person` with `name`, or `kind=company` with `company_name`.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"With an optional union, if no form fields are sent the parameter is `None`.\", \"quote\": \"If no form fields are sent, `contact` is `None`.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}, {\"text\": \"Unions can be combined with other form models, individual `Form` parameters, and `File` parameters, and each union is validated independently.\", \"quote\": \"You can combine unions with other form models, individual `Form` parameters, and `File` parameters.\", \"source\": \"docs/en/docs/tutorial/request-form-models.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names FastAPI but its quote does not contain it"
+        ],
+        "text": "FastAPI supports declaring a union of form models, which can also be optional.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names kind but its quote does not contain it"
+        ],
+        "text": "A discriminator field in the form (for example `kind`) selects which model in the union is validated.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The client sends the discriminator value along with the fields of the matching model, for example `kind=person` with `name`, or `kind=company` with `company_name`.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "With an optional union, if no form fields are sent the parameter is `None`.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "Unions can be combined with other form models, individual `Form` parameters, and `File` parameters, and each union is validated independently.",
+        "source": "docs/en/docs/tutorial/request-form-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "FastAPI supports declaring a union of form models, which can also be optional.",
+      "quote": "You can also use an optional union of models.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "A discriminator field in the form (for example `kind`) selects which model in the union is validated.",
+      "quote": "The discriminator selects which model to validate.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "The client sends the discriminator value along with the fields of the matching model, for example `kind=person` with `name`, or `kind=company` with `company_name`.",
+      "quote": "Send `kind=person` with `name`, or `kind=company` with `company_name`.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "With an optional union, if no form fields are sent the parameter is `None`.",
+      "quote": "If no form fields are sent, `contact` is `None`.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     },
+     {
+      "text": "Unions can be combined with other form models, individual `Form` parameters, and `File` parameters, and each union is validated independently.",
+      "quote": "You can combine unions with other form models, individual `Form` parameters, and `File` parameters.",
+      "source": "docs/en/docs/tutorial/request-form-models.md"
+     }
+    ],
+    "code": null
+   },
+   "answered_on_second_pass": true,
+   "first_pass": {
+    "k": 6,
+    "status": "REFUSED",
+    "refusal": "The excerpts do not show how to accept different form models depending on the value of a field (e.g., a discriminated or conditional form model); they only cover independent form models, optional form models, and boolean form fields.",
+    "retrieved": [
+     {
+      "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+      "chunk": 2,
+      "score": 20.337
+     },
+     {
+      "source": "docs/en/docs/tutorial/request-form-models.md",
+      "chunk": 2,
+      "score": 20.057
+     },
+     {
+      "source": "docs/en/docs/tutorial/request-forms.md",
+      "chunk": 1,
+      "score": 19.254
+     },
+     {
+      "source": "docs/en/docs/how-to/separate-openapi-schemas.md",
+      "chunk": 0,
+      "score": 18.935
+     },
+     {
+      "source": "docs/en/docs/tutorial/request-forms.md",
+      "chunk": 2,
+      "score": 18.077
+     },
+     {
+      "source": "docs/en/docs/tutorial/schema-extra-example.md",
+      "chunk": 3,
+      "score": 17.867
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "3e3546704df80345",
+      "raw": "{\"refusal\": \"The excerpts do not show how to accept different form models depending on the value of a field (e.g., a discriminated or conditional form model); they only cover independent form models, optional form models, and boolean form fields.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E12",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/path_operation_configuration/tutorial003.py",
+   "question": "How do I set a summary and a description on a path operation decorator?",
+   "key": "summary=\"Create an item\""
+  },
+  "variant": null,
+  "result": {
+   "question": "How do I set a summary and a description on a path operation decorator?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 1,
+     "score": 22.524
+    },
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 0,
+     "score": 20.623
+    },
+    {
+     "source": "docs/en/docs/tutorial/path-operation-configuration.md",
+     "chunk": 1,
+     "score": 19.833
+    },
+    {
+     "source": "docs/en/docs/tutorial/first-steps.md",
+     "chunk": 8,
+     "score": 19.21
+    },
+    {
+     "source": "docs/en/docs/advanced/openapi-callbacks.md",
+     "chunk": 2,
+     "score": 16.689
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 15,
+     "score": 16.287
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "b2682c63abad3dea",
+     "raw": "{\"claims\": [{\"text\": \"You can add a `summary` and a `description` to a path operation; the docs show this with example code in the path operation configuration tutorial (tutorial003.py).\", \"quote\": \"You can add a `summary` and `description`:\", \"source\": \"docs/en/docs/tutorial/path-operation-configuration.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names tutorial003.py but its quote does not contain it",
+         "quote ends mid-sentence"
+        ],
+        "text": "You can add a `summary` and a `description` to a path operation; the docs show this with example code in the path operation configuration tutorial (tutorial003.py).",
+        "source": "docs/en/docs/tutorial/path-operation-configuration.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can add a `summary` and a `description` to a path operation; the docs show this with example code in the path operation configuration tutorial (tutorial003.py).",
+      "quote": "You can add a `summary` and `description`:",
+      "source": "docs/en/docs/tutorial/path-operation-configuration.md"
+     }
+    ],
+    "code": null
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E13",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/response_model/tutorial006.py",
+   "question": "Show how to return only some of a model's fields from an endpoint.",
+   "key": "response_model_include"
+  },
+  "variant": null,
+  "result": {
+   "question": "Show how to return only some of a model's fields from an endpoint.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 8,
+     "score": 16.213
+    },
+    {
+     "source": "docs/en/docs/tutorial/request-form-models.md",
+     "chunk": 1,
+     "score": 15.945
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 433,
+     "score": 15.707
+    },
+    {
+     "source": "docs/en/docs/advanced/response-directly.md",
+     "chunk": 2,
+     "score": 15.544
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 179,
+     "score": 15.065
+    },
+    {
+     "source": "docs/en/docs/how-to/migrate-from-pydantic-v1-to-pydantic-v2.md",
+     "chunk": 3,
+     "score": 15.058
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "d37cee095e8e9b22",
+     "raw": "{\"claims\": [{\"text\": \"You can annotate the endpoint's return type with a base model that has only the fields you want to expose, while actually returning a subclass instance that has more fields (e.g. a password).\", \"quote\": \"We annotate the function return type as `BaseUser`, but we are actually returning a `UserIn` instance.\", \"source\": \"docs/en/docs/tutorial/response-model.md\"}, {\"text\": \"Tools such as editors and mypy accept this, and FastAPI also filters the data.\", \"quote\": \"but we also get the data filtering from FastAPI.\", \"source\": \"docs/en/docs/tutorial/response-model.md\"}, {\"text\": \"The returned object is converted into a new object of the declared model, so only the declared fields are in the response.\", \"quote\": \"Instead, a new Pydantic model object will be created with the contents of the returned object.\", \"source\": \"docs/en/docs/release-notes.md\"}, {\"text\": \"That new object is filtered by the declared response model, so it contains only the declared fields.\", \"quote\": \"and will be filtered by the cloned `response_model`, containing only the declared fields as normally.\", \"source\": \"docs/en/docs/release-notes.md\"}], \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\n\\nclass BaseUser(BaseModel):\\n    username: str\\n\\n\\nclass UserIn(BaseUser):\\n    password: str\\n\\n\\n@app.post(\\\"/user/\\\")\\nasync def create_user(user: UserIn) -> BaseUser:\\n    # Returns a UserIn, but only the BaseUser fields (username) are in the response\\n    return user\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "You can annotate the endpoint's return type with a base model that has only the fields you want to expose, while actually returning a subclass instance that has more fields (e.g. a password).",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "Tools such as editors and mypy accept this, and FastAPI also filters the data.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The returned object is converted into a new object of the declared model, so only the declared fields are in the response.",
+        "source": "docs/en/docs/release-notes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "That new object is filtered by the declared response model, so it contains only the declared fields.",
+        "source": "docs/en/docs/release-notes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can annotate the endpoint's return type with a base model that has only the fields you want to expose, while actually returning a subclass instance that has more fields (e.g. a password).",
+      "quote": "We annotate the function return type as `BaseUser`, but we are actually returning a `UserIn` instance.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     },
+     {
+      "text": "Tools such as editors and mypy accept this, and FastAPI also filters the data.",
+      "quote": "but we also get the data filtering from FastAPI.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     },
+     {
+      "text": "The returned object is converted into a new object of the declared model, so only the declared fields are in the response.",
+      "quote": "Instead, a new Pydantic model object will be created with the contents of the returned object.",
+      "source": "docs/en/docs/release-notes.md"
+     },
+     {
+      "text": "That new object is filtered by the declared response model, so it contains only the declared fields.",
+      "quote": "and will be filtered by the cloned `response_model`, containing only the declared fields as normally.",
+      "source": "docs/en/docs/release-notes.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass BaseUser(BaseModel):\n    username: str\n\n\nclass UserIn(BaseUser):\n    password: str\n\n\n@app.post(\"/user/\")\nasync def create_user(user: UserIn) -> BaseUser:\n    # Returns a UserIn, but only the BaseUser fields (username) are in the response\n    return user"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E14",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/dependencies/tutorial006.py",
+   "question": "Show how to add dependencies to a path operation decorator when I do not need their return value.",
+   "key": "dependencies=[Depends("
+  },
+  "variant": null,
+  "result": {
+   "question": "Show how to add dependencies to a path operation decorator when I do not need their return value.",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+     "chunk": 0,
+     "score": 32.527
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+     "chunk": 2,
+     "score": 23.16
+    },
+    {
+     "source": "docs/en/docs/advanced/security/oauth2-scopes.md",
+     "chunk": 13,
+     "score": 21.724
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 3,
+     "score": 20.32
+    },
+    {
+     "source": "docs/en/docs/tutorial/bigger-applications.md",
+     "chunk": 15,
+     "score": 20.302
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+     "chunk": 1,
+     "score": 20.051
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "1fc850f6a9c22152",
+     "raw": "{\"claims\": [{\"text\": \"When you don't need a dependency's return value inside the path operation function, you can add a list of dependencies to the path operation decorator instead of declaring a function parameter with Depends.\", \"quote\": \"instead of declaring a *path operation function* parameter with `Depends`, you can add a `list` of `dependencies` to the *path operation decorator*.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md\"}, {\"text\": \"The decorator takes an optional `dependencies` argument, which is a list of `Depends()` objects.\", \"quote\": \"The *path operation decorator* receives an optional argument `dependencies`.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md\"}, {\"text\": \"These dependencies are executed/solved like normal dependencies, but their values (if any) are not passed to the path operation function.\", \"quote\": \"These dependencies will be executed/solved the same way as normal dependencies. But their value (if they return any) won't be passed to your *path operation function*.\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md\"}, {\"text\": \"Dependencies declared this way can raise exceptions and declare request requirements like headers, just like normal dependencies.\", \"quote\": \"These dependencies can `raise` exceptions, the same as normal dependencies:\", \"source\": \"docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md\"}], \"code\": \"from fastapi import Depends, FastAPI, Header, HTTPException\\n\\napp = FastAPI()\\n\\n\\nasync def verify_token(x_token: str = Header()):\\n    if x_token != \\\"fake-super-secret-token\\\":\\n        raise HTTPException(status_code=400, detail=\\\"X-Token header invalid\\\")\\n\\n\\nasync def verify_key(x_key: str = Header()):\\n    if x_key != \\\"fake-super-secret-key\\\":\\n        raise HTTPException(status_code=400, detail=\\\"X-Key header invalid\\\")\\n    return x_key\\n\\n\\n@app.get(\\\"/items/\\\", dependencies=[Depends(verify_token), Depends(verify_key)])\\nasync def read_items():\\n    return [{\\\"item\\\": \\\"Foo\\\"}, {\\\"item\\\": \\\"Bar\\\"}]\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "When you don't need a dependency's return value inside the path operation function, you can add a list of dependencies to the path operation decorator instead of declaring a function parameter with Depends.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names Depends(), Depends but its quote does not contain it"
+        ],
+        "text": "The decorator takes an optional `dependencies` argument, which is a list of `Depends()` objects.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "These dependencies are executed/solved like normal dependencies, but their values (if any) are not passed to the path operation function.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "Dependencies declared this way can raise exceptions and declare request requirements like headers, just like normal dependencies.",
+        "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "When you don't need a dependency's return value inside the path operation function, you can add a list of dependencies to the path operation decorator instead of declaring a function parameter with Depends.",
+      "quote": "instead of declaring a *path operation function* parameter with `Depends`, you can add a `list` of `dependencies` to the *path operation decorator*.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+     },
+     {
+      "text": "The decorator takes an optional `dependencies` argument, which is a list of `Depends()` objects.",
+      "quote": "The *path operation decorator* receives an optional argument `dependencies`.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+     },
+     {
+      "text": "These dependencies are executed/solved like normal dependencies, but their values (if any) are not passed to the path operation function.",
+      "quote": "These dependencies will be executed/solved the same way as normal dependencies. But their value (if they return any) won't be passed to your *path operation function*.",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+     },
+     {
+      "text": "Dependencies declared this way can raise exceptions and declare request requirements like headers, just like normal dependencies.",
+      "quote": "These dependencies can `raise` exceptions, the same as normal dependencies:",
+      "source": "docs/en/docs/tutorial/dependencies/dependencies-in-path-operation-decorators.md"
+     }
+    ],
+    "code": "from fastapi import Depends, FastAPI, Header, HTTPException\n\napp = FastAPI()\n\n\nasync def verify_token(x_token: str = Header()):\n    if x_token != \"fake-super-secret-token\":\n        raise HTTPException(status_code=400, detail=\"X-Token header invalid\")\n\n\nasync def verify_key(x_key: str = Header()):\n    if x_key != \"fake-super-secret-key\":\n        raise HTTPException(status_code=400, detail=\"X-Key header invalid\")\n    return x_key\n\n\n@app.get(\"/items/\", dependencies=[Depends(verify_token), Depends(verify_key)])\nasync def read_items():\n    return [{\"item\": \"Foo\"}, {\"item\": \"Bar\"}]\n"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E15",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/dependencies/tutorial001_02.py",
+   "question": "How can I avoid repeating a dependency's Annotated declaration across several endpoints?",
+   "key": "CommonsDep = Annotated[dict, Depends(common_parameters)]"
+  },
+  "variant": null,
+  "result": {
+   "question": "How can I avoid repeating a dependency's Annotated declaration across several endpoints?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/strict-content-type.md",
+     "chunk": 0,
+     "score": 16.544
+    },
+    {
+     "source": "docs/en/docs/deployment/concepts.md",
+     "chunk": 0,
+     "score": 14.392
+    },
+    {
+     "source": "docs/en/docs/advanced/lifespan.md",
+     "chunk": 0,
+     "score": 13.63
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 107,
+     "score": 13.233
+    },
+    {
+     "source": "docs/en/docs/advanced/websockets.md",
+     "chunk": 4,
+     "score": 13.076
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 1,
+     "score": 12.716
+    },
+    {
+     "source": "docs/en/docs/deployment/https.md",
+     "chunk": 15,
+     "score": 12.362
+    },
+    {
+     "source": "docs/en/docs/tutorial/bigger-applications.md",
+     "chunk": 4,
+     "score": 12.13
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 285,
+     "score": 12.009
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/index.md",
+     "chunk": 4,
+     "score": 11.597
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 12,
+     "score": 11.575
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/dependencies-with-yield.md",
+     "chunk": 1,
+     "score": 11.458
+    },
+    {
+     "source": "docs/en/docs/tutorial/dependencies/classes-as-dependencies.md",
+     "chunk": 3,
+     "score": 11.339
+    },
+    {
+     "source": "docs/en/docs/advanced/advanced-dependencies.md",
+     "chunk": 3,
+     "score": 11.286
+    },
+    {
+     "source": "docs/en/docs/advanced/advanced-dependencies.md",
+     "chunk": 5,
+     "score": 11.25
+    },
+    {
+     "source": "docs/en/docs/history-design-future.md",
+     "chunk": 3,
+     "score": 11.211
+    },
+    {
+     "source": "docs/en/docs/advanced/generate-clients.md",
+     "chunk": 4,
+     "score": 11.186
+    },
+    {
+     "source": "docs/en/docs/advanced/advanced-dependencies.md",
+     "chunk": 9,
+     "score": 11.184
+    },
+    {
+     "source": "docs/en/docs/alternatives.md",
+     "chunk": 7,
+     "score": 11.118
+    },
+    {
+     "source": "docs/en/docs/history-design-future.md",
+     "chunk": 0,
+     "score": 11.074
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "9fc416a107ffc28a",
+     "raw": "{\"claims\": [{\"text\": \"Because the dependency is declared with `Annotated`, you can store the `Annotated` value in a variable (a type alias) and reuse it in multiple places instead of repeating `Depends(...)` each time.\", \"quote\": \"But because we are using `Annotated`, we can store that `Annotated` value in a variable and use it in multiple places:\", \"source\": \"docs/en/docs/tutorial/dependencies/index.md\"}, {\"text\": \"You create the annotated dependency once, e.g. `CurrentUser = Annotated[User, Depends(get_current_user)]`.\", \"quote\": \"CurrentUser = Annotated[User, Depends(get_current_user)]\", \"source\": \"docs/en/docs/release-notes.md\"}, {\"text\": \"Then you reuse that alias in each path operation function's parameters, which reduces code duplication.\", \"quote\": \"this will allow you to **reduce** a lot of **code duplication** in your codebase\", \"source\": \"docs/en/docs/release-notes.md\"}, {\"text\": \"This is just a standard Python type alias, not something specific to FastAPI.\", \"quote\": \"This is just standard Python, it's called a \\\"type alias\\\", it's actually not specific to **FastAPI**.\", \"source\": \"docs/en/docs/tutorial/dependencies/index.md\"}], \"code\": \"from typing import Annotated\\n\\nfrom fastapi import Depends, FastAPI\\n\\napp = FastAPI()\\n\\n\\nclass User:\\n    pass\\n\\n\\ndef get_current_user(token: str):\\n    # authenticate user\\n    return User()\\n\\n\\nCurrentUser = Annotated[User, Depends(get_current_user)]\\n\\n\\n@app.get(\\\"/items/\\\")\\ndef read_items(user: CurrentUser):\\n    return {\\\"user\\\": type(user).__name__}\\n\\n\\n@app.get(\\\"/items/{item_id}\\\")\\ndef read_item(user: CurrentUser, item_id: int):\\n    return {\\\"item_id\\\": item_id}\\n\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names Depends(...) but its quote does not contain it",
+         "quote ends mid-sentence"
+        ],
+        "text": "Because the dependency is declared with `Annotated`, you can store the `Annotated` value in a variable (a type alias) and reuse it in multiple places instead of repeating `Depends(...)` each time.",
+        "source": "docs/en/docs/tutorial/dependencies/index.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "You create the annotated dependency once, e.g. `CurrentUser = Annotated[User, Depends(get_current_user)]`.",
+        "source": "docs/en/docs/release-notes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "Then you reuse that alias in each path operation function's parameters, which reduces code duplication.",
+        "source": "docs/en/docs/release-notes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "This is just a standard Python type alias, not something specific to FastAPI.",
+        "source": "docs/en/docs/tutorial/dependencies/index.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "Because the dependency is declared with `Annotated`, you can store the `Annotated` value in a variable (a type alias) and reuse it in multiple places instead of repeating `Depends(...)` each time.",
+      "quote": "But because we are using `Annotated`, we can store that `Annotated` value in a variable and use it in multiple places:",
+      "source": "docs/en/docs/tutorial/dependencies/index.md"
+     },
+     {
+      "text": "You create the annotated dependency once, e.g. `CurrentUser = Annotated[User, Depends(get_current_user)]`.",
+      "quote": "CurrentUser = Annotated[User, Depends(get_current_user)]",
+      "source": "docs/en/docs/release-notes.md"
+     },
+     {
+      "text": "Then you reuse that alias in each path operation function's parameters, which reduces code duplication.",
+      "quote": "this will allow you to **reduce** a lot of **code duplication** in your codebase",
+      "source": "docs/en/docs/release-notes.md"
+     },
+     {
+      "text": "This is just a standard Python type alias, not something specific to FastAPI.",
+      "quote": "This is just standard Python, it's called a \"type alias\", it's actually not specific to **FastAPI**.",
+      "source": "docs/en/docs/tutorial/dependencies/index.md"
+     }
+    ],
+    "code": "from typing import Annotated\n\nfrom fastapi import Depends, FastAPI\n\napp = FastAPI()\n\n\nclass User:\n    pass\n\n\ndef get_current_user(token: str):\n    # authenticate user\n    return User()\n\n\nCurrentUser = Annotated[User, Depends(get_current_user)]\n\n\n@app.get(\"/items/\")\ndef read_items(user: CurrentUser):\n    return {\"user\": type(user).__name__}\n\n\n@app.get(\"/items/{item_id}\")\ndef read_item(user: CurrentUser, item_id: int):\n    return {\"item_id\": item_id}\n"
+   },
+   "answered_on_second_pass": true,
+   "first_pass": {
+    "k": 6,
+    "status": "REFUSED",
+    "refusal": "The excerpts do not show how to reuse a dependency's Annotated declaration (for example, by assigning it to a type alias) across several endpoints; they only cover Annotated for query parameters, lifespan dependencies, and unrelated topics.",
+    "retrieved": [
+     {
+      "source": "docs/en/docs/advanced/strict-content-type.md",
+      "chunk": 0,
+      "score": 16.544
+     },
+     {
+      "source": "docs/en/docs/deployment/concepts.md",
+      "chunk": 0,
+      "score": 14.392
+     },
+     {
+      "source": "docs/en/docs/advanced/lifespan.md",
+      "chunk": 0,
+      "score": 13.63
+     },
+     {
+      "source": "docs/en/docs/release-notes.md",
+      "chunk": 107,
+      "score": 13.233
+     },
+     {
+      "source": "docs/en/docs/advanced/websockets.md",
+      "chunk": 4,
+      "score": 13.076
+     },
+     {
+      "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+      "chunk": 1,
+      "score": 12.716
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "5c749315689bc065",
+      "raw": "{\"refusal\": \"The excerpts do not show how to reuse a dependency's Annotated declaration (for example, by assigning it to a type alias) across several endpoints; they only cover Annotated for query parameters, lifespan dependencies, and unrelated topics.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E17",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/additional_status_codes/tutorial001.py",
+   "question": "How do I return a 201 from a PUT only when an item is created and 200 otherwise?",
+   "key": "status.HTTP_201_CREATED"
+  },
+  "variant": null,
+  "result": {
+   "question": "How do I return a 201 from a PUT only when an item is created and 200 otherwise?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/advanced/additional-status-codes.md",
+     "chunk": 0,
+     "score": 25.319
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-status-code.md",
+     "chunk": 2,
+     "score": 23.957
+    },
+    {
+     "source": "docs/en/docs/advanced/response-change-status-code.md",
+     "chunk": 0,
+     "score": 22.597
+    },
+    {
+     "source": "docs/en/docs/tutorial/handling-errors.md",
+     "chunk": 0,
+     "score": 18.929
+    },
+    {
+     "source": "docs/en/docs/advanced/response-directly.md",
+     "chunk": 2,
+     "score": 18.799
+    },
+    {
+     "source": "docs/en/docs/deployment/docker.md",
+     "chunk": 7,
+     "score": 18.382
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "820abd5b6c1d9f8b",
+     "raw": "{\"claims\": [{\"text\": \"To return an additional status code apart from the main one, return a Response such as JSONResponse directly and set the status_code you want on it.\", \"quote\": \"you can do that by returning a `Response` directly, like a `JSONResponse`, and set the additional status code directly.\", \"source\": \"docs/en/docs/advanced/additional-status-codes.md\"}, {\"text\": \"The documented use case matches yours: the path operation updates items and returns 200 on success, but when the item did not exist before, it creates it and returns 201.\", \"quote\": \"And when the items didn't exist before, it creates them, and returns an HTTP status code of 201 \\\"Created\\\".\", \"source\": \"docs/en/docs/advanced/additional-status-codes.md\"}, {\"text\": \"Alternatively, if you still want response_model filtering and conversion, declare a parameter of type Response in the path operation function and set status_code on that temporary response object.\", \"quote\": \"And then you can set the `status_code` in that *temporary* response object.\", \"source\": \"docs/en/docs/advanced/response-change-status-code.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names status_code but its quote does not contain it"
+        ],
+        "text": "To return an additional status code apart from the main one, return a Response such as JSONResponse directly and set the status_code you want on it.",
+        "source": "docs/en/docs/advanced/additional-status-codes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The documented use case matches yours: the path operation updates items and returns 200 on success, but when the item did not exist before, it creates it and returns 201.",
+        "source": "docs/en/docs/advanced/additional-status-codes.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names response_model but its quote does not contain it"
+        ],
+        "text": "Alternatively, if you still want response_model filtering and conversion, declare a parameter of type Response in the path operation function and set status_code on that temporary response object.",
+        "source": "docs/en/docs/advanced/response-change-status-code.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "To return an additional status code apart from the main one, return a Response such as JSONResponse directly and set the status_code you want on it.",
+      "quote": "you can do that by returning a `Response` directly, like a `JSONResponse`, and set the additional status code directly.",
+      "source": "docs/en/docs/advanced/additional-status-codes.md"
+     },
+     {
+      "text": "The documented use case matches yours: the path operation updates items and returns 200 on success, but when the item did not exist before, it creates it and returns 201.",
+      "quote": "And when the items didn't exist before, it creates them, and returns an HTTP status code of 201 \"Created\".",
+      "source": "docs/en/docs/advanced/additional-status-codes.md"
+     },
+     {
+      "text": "Alternatively, if you still want response_model filtering and conversion, declare a parameter of type Response in the path operation function and set status_code on that temporary response object.",
+      "quote": "And then you can set the `status_code` in that *temporary* response object.",
+      "source": "docs/en/docs/advanced/response-change-status-code.md"
+     }
+    ],
+    "code": null
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E19",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/body_nested_models/tutorial001.py",
+   "question": "How do I declare a list field inside a Pydantic body model?",
+   "key": "tags: list = []"
+  },
+  "variant": null,
+  "result": {
+   "question": "How do I declare a list field inside a Pydantic body model?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/tutorial/body-fields.md",
+     "chunk": 0,
+     "score": 23.224
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 3,
+     "score": 22.745
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-nested-models.md",
+     "chunk": 3,
+     "score": 19.298
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-nested-models.md",
+     "chunk": 4,
+     "score": 18.107
+    },
+    {
+     "source": "docs/en/docs/tutorial/body-nested-models.md",
+     "chunk": 0,
+     "score": 17.895
+    },
+    {
+     "source": "docs/en/docs/tutorial/schema-extra-example.md",
+     "chunk": 6,
+     "score": 17.188
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "71d5b0654f2fa9dc",
+     "raw": "{\"claims\": [{\"text\": \"You can declare an attribute as a plain Python `list`, which makes the attribute a list without declaring the type of its elements.\", \"quote\": \"This will make `tags` be a list, although it doesn't declare the type of the elements of the list.\", \"source\": \"docs/en/docs/tutorial/body-nested-models.md\"}, {\"text\": \"To declare a list with an internal type, pass the type as a type parameter using square brackets, e.g. `list[str]`.\", \"quote\": \"pass the internal type(s) as \\\"type parameters\\\" using square brackets: `[` and `]`\", \"source\": \"docs/en/docs/tutorial/body-nested-models.md\"}, {\"text\": \"Use that same standard Python syntax for model attributes with internal types.\", \"quote\": \"Use that same standard syntax for model attributes with internal types.\", \"source\": \"docs/en/docs/tutorial/body-nested-models.md\"}, {\"text\": \"You can also use Pydantic models as subtypes of `list`, `set`, etc.\", \"quote\": \"You can also use Pydantic models as subtypes of `list`, `set`, etc.:\", \"source\": \"docs/en/docs/tutorial/body-nested-models.md\"}], \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\n\\nclass Item(BaseModel):\\n    name: str\\n    tags: list[str] = []\\n\\n\\n@app.post(\\\"/items/\\\")\\nasync def create_item(item: Item):\\n    return item\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "You can declare an attribute as a plain Python `list`, which makes the attribute a list without declaring the type of its elements.",
+        "source": "docs/en/docs/tutorial/body-nested-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names list[str] but its quote does not contain it"
+        ],
+        "text": "To declare a list with an internal type, pass the type as a type parameter using square brackets, e.g. `list[str]`.",
+        "source": "docs/en/docs/tutorial/body-nested-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "Use that same standard Python syntax for model attributes with internal types.",
+        "source": "docs/en/docs/tutorial/body-nested-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "You can also use Pydantic models as subtypes of `list`, `set`, etc.",
+        "source": "docs/en/docs/tutorial/body-nested-models.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You can declare an attribute as a plain Python `list`, which makes the attribute a list without declaring the type of its elements.",
+      "quote": "This will make `tags` be a list, although it doesn't declare the type of the elements of the list.",
+      "source": "docs/en/docs/tutorial/body-nested-models.md"
+     },
+     {
+      "text": "To declare a list with an internal type, pass the type as a type parameter using square brackets, e.g. `list[str]`.",
+      "quote": "pass the internal type(s) as \"type parameters\" using square brackets: `[` and `]`",
+      "source": "docs/en/docs/tutorial/body-nested-models.md"
+     },
+     {
+      "text": "Use that same standard Python syntax for model attributes with internal types.",
+      "quote": "Use that same standard syntax for model attributes with internal types.",
+      "source": "docs/en/docs/tutorial/body-nested-models.md"
+     },
+     {
+      "text": "You can also use Pydantic models as subtypes of `list`, `set`, etc.",
+      "quote": "You can also use Pydantic models as subtypes of `list`, `set`, etc.:",
+      "source": "docs/en/docs/tutorial/body-nested-models.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass Item(BaseModel):\n    name: str\n    tags: list[str] = []\n\n\n@app.post(\"/items/\")\nasync def create_item(item: Item):\n    return item"
+   }
+  }
+ },
+ {
+  "item": {
+   "id": "E21",
+   "kind": "question",
+   "half": "test",
+   "gold_file": "docs_src/response_model/tutorial001_01.py",
+   "question": "How do I use the return type annotation to filter and validate the response?",
+   "key": "-> list[Item]"
+  },
+  "variant": null,
+  "result": {
+   "question": "How do I use the return type annotation to filter and validate the response?",
+   "lib": "fastapi",
+   "version": "0.168.3",
+   "retrieved": [
+    {
+     "source": "docs/en/docs/how-to/general.md",
+     "chunk": 0,
+     "score": 22.837
+    },
+    {
+     "source": "docs/en/docs/tutorial/sql-databases.md",
+     "chunk": 12,
+     "score": 20.335
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 3,
+     "score": 19.474
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 10,
+     "score": 19.151
+    },
+    {
+     "source": "docs/en/docs/advanced/response-headers.md",
+     "chunk": 0,
+     "score": 18.667
+    },
+    {
+     "source": "docs/en/docs/advanced/response-change-status-code.md",
+     "chunk": 0,
+     "score": 18.539
+    },
+    {
+     "source": "docs/en/docs/tutorial/stream-json-lines.md",
+     "chunk": 3,
+     "score": 18.282
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 2,
+     "score": 18.278
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 1,
+     "score": 17.795
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 7,
+     "score": 17.666
+    },
+    {
+     "source": "docs/en/docs/release-notes.md",
+     "chunk": 296,
+     "score": 16.658
+    },
+    {
+     "source": "docs/en/docs/advanced/response-cookies.md",
+     "chunk": 0,
+     "score": 16.164
+    },
+    {
+     "source": "docs/en/docs/tutorial/extra-models.md",
+     "chunk": 4,
+     "score": 15.296
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 11,
+     "score": 15.258
+    },
+    {
+     "source": "docs/en/docs/tutorial/query-params-str-validations.md",
+     "chunk": 1,
+     "score": 14.873
+    },
+    {
+     "source": "docs/en/docs/tutorial/server-sent-events.md",
+     "chunk": 1,
+     "score": 14.729
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 4,
+     "score": 14.663
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 12,
+     "score": 14.329
+    },
+    {
+     "source": "docs/en/docs/advanced/stream-data.md",
+     "chunk": 1,
+     "score": 14.222
+    },
+    {
+     "source": "docs/en/docs/tutorial/response-model.md",
+     "chunk": 6,
+     "score": 14.103
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "17141e83bcb317af",
+     "raw": "```json\n{\n  \"claims\": [\n    {\n      \"text\": \"Declaring a return type makes FastAPI limit and filter the output data to what the return type defines.\",\n      \"quote\": \"It will **limit and filter** the output data to what is defined in the return type.\",\n      \"source\": \"docs/en/docs/tutorial/response-model.md\"\n    },\n    {\n      \"text\": \"The returned data is also validated against the return type. If it is invalid, the app returns a server error instead of incorrect data.\",\n      \"quote\": \"If the data is invalid (e.g. you are missing a field), it means that *your* app code is broken, not returning what it should\",\n      \"source\": \"docs/en/docs/tutorial/response-model.md\"\n    },\n    {\n      \"text\": \"To annotate the function with a return type and still return a different object that has more data, use classes and inheritance. You keep editor and tool support and still get FastAPI's data filtering.\",\n      \"quote\": \"we can use classes and inheritance to take advantage of function **type annotations** to get better support in the editor and tools, and still get the FastAPI **data filtering**.\",\n      \"source\": \"docs/en/docs/tutorial/response-model.md\"\n    },\n    {\n      \"text\": \"If you declare both a return type and a `response_model`, the `response_model` takes priority.\",\n      \"quote\": \"If you declare both a return type and a `response_model`, the `response_model` will take priority and be used by FastAPI.\",\n      \"source\": \"docs/en/docs/tutorial/response-model.md\"\n    }\n  ],\n  \"code\": \"from fastapi import FastAPI\\nfrom pydantic import BaseModel\\n\\napp = FastAPI()\\n\\n\\nclass BaseUser(BaseModel):\\n    username: str\\n    full_name: str | None = None\\n\\n\\nclass UserIn(BaseUser):\\n    password: str\\n\\n\\n@app.post(\\\"/user/\\\")\\nasync def create_user(user: UserIn) -> BaseUser:\\n    # UserIn is a subclass of BaseUser, so the annotation is valid.\\n    # FastAPI filters the output down to BaseUser's fields, so password is not returned.\\n    return user\\n\"\n}\n```",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names FastAPI but its quote does not contain it"
+        ],
+        "text": "Declaring a return type makes FastAPI limit and filter the output data to what the return type defines.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The returned data is also validated against the return type. If it is invalid, the app returns a server error instead of incorrect data.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "To annotate the function with a return type and still return a different object that has more data, use classes and inheritance. You keep editor and tool support and still get FastAPI's data filtering.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "If you declare both a return type and a `response_model`, the `response_model` takes priority.",
+        "source": "docs/en/docs/tutorial/response-model.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "Declaring a return type makes FastAPI limit and filter the output data to what the return type defines.",
+      "quote": "It will **limit and filter** the output data to what is defined in the return type.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     },
+     {
+      "text": "The returned data is also validated against the return type. If it is invalid, the app returns a server error instead of incorrect data.",
+      "quote": "If the data is invalid (e.g. you are missing a field), it means that *your* app code is broken, not returning what it should",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     },
+     {
+      "text": "To annotate the function with a return type and still return a different object that has more data, use classes and inheritance. You keep editor and tool support and still get FastAPI's data filtering.",
+      "quote": "we can use classes and inheritance to take advantage of function **type annotations** to get better support in the editor and tools, and still get the FastAPI **data filtering**.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     },
+     {
+      "text": "If you declare both a return type and a `response_model`, the `response_model` takes priority.",
+      "quote": "If you declare both a return type and a `response_model`, the `response_model` will take priority and be used by FastAPI.",
+      "source": "docs/en/docs/tutorial/response-model.md"
+     }
+    ],
+    "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass BaseUser(BaseModel):\n    username: str\n    full_name: str | None = None\n\n\nclass UserIn(BaseUser):\n    password: str\n\n\n@app.post(\"/user/\")\nasync def create_user(user: UserIn) -> BaseUser:\n    # UserIn is a subclass of BaseUser, so the annotation is valid.\n    # FastAPI filters the output down to BaseUser's fields, so password is not returned.\n    return user\n"
+   },
+   "answered_on_second_pass": true,
+   "first_pass": {
+    "k": 6,
+    "status": "REFUSED",
+    "refusal": "The excerpts only say that a return type or response_model is used for filtering and serialization, and that response_model takes priority over a return type. They never show how to declare a return type annotation (for example `-> Item`) so that FastAPI filters and validates the response.",
+    "retrieved": [
+     {
+      "source": "docs/en/docs/how-to/general.md",
+      "chunk": 0,
+      "score": 22.837
+     },
+     {
+      "source": "docs/en/docs/tutorial/sql-databases.md",
+      "chunk": 12,
+      "score": 20.335
+     },
+     {
+      "source": "docs/en/docs/tutorial/response-model.md",
+      "chunk": 3,
+      "score": 19.474
+     },
+     {
+      "source": "docs/en/docs/tutorial/response-model.md",
+      "chunk": 10,
+      "score": 19.151
+     },
+     {
+      "source": "docs/en/docs/advanced/response-headers.md",
+      "chunk": 0,
+      "score": 18.667
+     },
+     {
+      "source": "docs/en/docs/advanced/response-change-status-code.md",
+      "chunk": 0,
+      "score": 18.539
+     }
+    ],
+    "attempts": [
+     {
+      "prompt_sha": "2cc281671280bfa2",
+      "raw": "{\"refusal\": \"The excerpts only say that a return type or response_model is used for filtering and serialization, and that response_model takes priority over a return type. They never show how to declare a return type annotation (for example `-> Item`) so that FastAPI filters and validates the response.\"}",
+      "check": {
+       "ok": true,
+       "kind": "refusal",
+       "claims": []
+      },
+      "failures": []
+     }
+    ]
+   }
+  }
+ }
+]

@@ -292,7 +292,7 @@
   {
    "id": "N19",
    "statement": "Test suite size",
-   "expected": "204 tests collected",
+   "expected": "208 tests collected",
    "kind": "script-output",
    "source": "pytest --collect-only",
    "extract": {
@@ -302,7 +302,7 @@
    "mentioned_in": [
     {
      "file": "README.md",
-     "text": "204 tests"
+     "text": "208 tests"
     }
    ]
   },
@@ -1056,6 +1056,96 @@
     {
      "file": "docs/LIBRARY_AGNOSTIC.md",
      "text": "not adopted"
+    }
+   ]
+  },
+  {
+   "id": "L36",
+   "statement": "Examples test (FastAPI docs_src), test half: questions with a key-containing file in the top 3 (of 13; rule needed 8)",
+   "expected": "5",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "a_test_hit@3"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 of 13"
+    }
+   ]
+  },
+  {
+   "id": "L37",
+   "statement": "Examples test: answers carrying the key with examples ON (of 13)",
+   "expected": "6",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "b_on_answers_with_key"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 with examples"
+    }
+   ]
+  },
+  {
+   "id": "L38",
+   "statement": "Examples test: answers carrying the key with examples OFF (of 13)",
+   "expected": "2",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "b_off_answers_with_key"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "2 without"
+    }
+   ]
+  },
+  {
+   "id": "L39",
+   "statement": "Examples test: traps answered with examples ON (of 6)",
+   "expected": "0",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "c_traps_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0 of 6"
+    }
+   ]
+  },
+  {
+   "id": "L40",
+   "statement": "Examples adopted as default by the pre-registered rule",
+   "expected": "False",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "adopted"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "stays opt-in"
     }
    ]
   }

@@ -463,3 +463,12 @@ What I did next: Left `prefix_min` in the code, off and not exposed on the CLI; 
 What Claude or another person contributed: Claude wrote the code, the rule and the perturbation set; you chose to attempt the fix.
 What I understand now / still do not understand: A tuning-set gain that vanishes on held-out libraries happened twice (stemming, prefixes); I should expect that of any search tweak tuned on the same libraries. Not understood: how to bridge real synonyms without a model.
 Evidence, commit, and next step: src/pinned_docs/retrieval.py (prefix_min); scripts/retrieval_benchmark.py --perturb; data/prefix_adoption_rule.json; reports/prefix_verdict.json. Next: #2 (code files outside the docs folder).
+
+
+Date (mark retrospective entries): 2026-12-20 (retrospective: original notes written at the time, these rows added later)
+What I tried and expected: Make FastAPI-style code examples (included from `docs_src/`, outside the docs folder) searchable so answers include code. I expected a clear gain.
+What happened / what I found difficult or checked: The first live test (JWT login) refused: generic words in the question pulled the wrong example files and the JWT file ranked 32nd. Indexing each file with its including page's heading and nearby text lifted tuning retrieval from 3 to 6 of 11, but on the pre-registered test half only 5 of 13 questions had a right file in the top 3 (rule: 8). End to end it still helped: 6 answers carrying the key against 2 without, 0 of 6 traps answered, no rejections. A trap term I picked (`teleport`) was in FastAPI's docs; the build check caught it.
+What I did next: Kept `--examples` opt-in per my rule; documented in recipe, card, README, attestation, section 20; ledger L36-L40; `examples` registered for FastAPI.
+What Claude or another person contributed: Claude wrote the code, questions, rule and the reading of the misses; you asked for it.
+What I understand now / still do not understand: Retrieval, not the model, is the bottleneck: when the right file is in the passages the model uses it. Not understood: why the JWT question still ranks its file 8th; a long question full of generic words ("build", "working code") dilutes a word-matching search.
+Evidence, commit, and next step: src/pinned_docs/snapshot.py (included_dirs, load_examples, include_context); scripts/examples_eval.py; data/examples_adoption_rule.json; reports/examples_scores.json. Next: #4 (per-part retrieval), which also targets long, multi-part questions.
