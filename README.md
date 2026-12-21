@@ -74,6 +74,38 @@ python3 scripts/fetch_snapshots.py --only pydantic                       # inter
 .venv/bin/pinned-docs ask --lib pydantic --run-code "..."                # also run the snippet (sandboxed on macOS)
 .venv/bin/pinned-docs ask --lib pydantic --replay recorded.json "..."    # offline, with recorded model replies
 ```
+**Example input and output** (real runs from `reports/user_questions_run_3.txt`, shortened with `...`; quotes are verbatim)
+
+*Input:* one library and one plain-English question.
+```bash
+.venv/bin/pinned-docs ask --lib requests "How do I implement automatic retries with exponential backoff, request timeouts, and exception handling using the Python Requests library? Provide a working code example."
+```
+*Output:* a status line, then claims, each with its own quote and source page, then any code. A `WARNING` line means the claim names something its quote does not contain, or the quote is cut off.
+```
+[QUOTES_FOUND] requests v2.34.2  (record: output/runs/2026-12-20T192950-requests.json)
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Requests does not retry failed connections by default, so retries must be configured explicitly.
+    > By default, Requests does not retry failed connections.
+    (docs/user/advanced.rst)
+- Automatic retries with backoff are implemented within a Session using urllib3's Retry class. The excerpts name backoff and a backoff_factor parameter but do not describe the delay as exponential.
+    > to implement automatic retries with a powerful array of features, including
+    (docs/user/advanced.rst)
+    WARNING: claim names backoff_factor but its quote does not contain it
+...
+code (NOT run-checked; use --run-code):
+import requests
+from urllib3.util import Retry
+...
+```
+When the docs are silent the tool refuses instead of guessing (`ask --lib fastapi "Does FastAPI provide a built-in @app.rate_limit() decorator ...?"`):
+```
+[REFUSED] fastapi 0.168.3  (record: output/runs/2026-12-20T193002-fastapi.json)
+The excerpts do not mention any built-in @app.rate_limit() decorator, the version that introduced one, or how to configure rate limiting in FastAPI.
+(a retry with 20 passages also refused)
+```
+**Statuses.** `QUOTES_FOUND`: every quote was found word for word on its cited page (this does **not** mean the claim is supported by its quote; you read the quote and judge that). `REFUSED`: the model says the docs are silent (its statement, not checked). `REJECTED`: the quotes failed the check twice, so nothing is shown as an answer. `NO_CONTEXT`, `ERROR`, `VERSION_MISMATCH`: no usable passages, the model call failed, or your project's version differs from the pinned docs. Every run also writes a JSON record (question, retrieved passages, raw model reply, each quote check, status) to `output/runs/`, and `--json` prints it instead of the formatted answer.
+
 **Reproduce the validation**
 ```bash
 .venv/bin/python scripts/retrieval_benchmark.py --variant baseline                       # offline: retrieval across 39 libraries (questions are in data/eval/auto/)
