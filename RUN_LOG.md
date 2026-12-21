@@ -181,3 +181,4 @@
 | 2026-12-20T19:30:02 | `ask --lib fastapi` 'Does FastAPI provide a built-in @app.rate_limit() decorator ' (claude -p default) | REFUSED; record `output/runs/2026-12-20T193002-fastapi.json` |
 | 2026-12-20T19:30:23 | `ask --lib fastapi` 'How do I implement JWT authentication in FastAPI, including ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T193023-fastapi.json` |
 | 2026-12-20T20:29:03 | `scripts/ask_many.py --lib flask (2 questions)` | statuses {'REFUSED': 2} (STUB model that always refuses: a test of the script itself, not an answer from any model); record `output/runs/2026-12-20T202903-flask-batch.json` |
+| 2026-12-20T21:09:08 | `scripts/ethics_gate.py` | 0 FAIL, 2 WARN of 209 checks |
