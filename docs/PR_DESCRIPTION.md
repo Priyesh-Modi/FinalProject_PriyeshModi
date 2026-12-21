@@ -16,10 +16,10 @@ Chapter numbers are taken from the assignment text itself, not from my reading o
 ## The one limitation it cannot verify
 **Whether a claim follows from its quote.** A quote can exist on the cited page and still not back what is claimed. In the author's blind check of 16 answers that Claude had labelled, the author and the labels agreed on 12 (Cohen's kappa 0.522), and every disagreement went one way: the "supported" labels were too generous (the author rated 5 of 16 answers fully supported where Claude had rated 9). The author later corrected two lines as typos, after seeing the first report; both versions are reported (13 of 16 agreed after the correction). The tool's warnings catch some of these cases and miss others. See `docs/blind_check/RESULT.md`.
 
-## What was checked before this PR (at commit `e38e2f0`)
+## What was checked before this PR (at commit `2d79aef`)
 - `pytest`: 217 passed, 4 skipped (no model, no network, no API key needed)
 - `scripts/check_pair.py`: 27 checks, 0 failing
-- `scripts/ethics_gate.py`: 209 checks, 0 failing, 2 warnings (the author's name and email are in every commit; the attestation is unsigned until the author signs it)
+- `scripts/ethics_gate.py`: 209 checks, 0 failing, 1 warning (the author's name and email are in every commit). The attestation was signed by the author on GitHub in commit `2d79aef`, and the gate's "signed by a human" check passes; it only checks that the signature line is filled in
 - `scripts/plausibility_audit.py`: 16 checks, 0 failing
 - The instructor's `frictional audit` on a fresh clone: "No next steps follow from what this audit could check." The audit's `--run` container mode was not run (no Docker on the machine used).
 Counts change as commits are added; rerun the scripts for the current figures.

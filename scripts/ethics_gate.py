@@ -346,8 +346,9 @@ def honesty():
         t = att.read_text()
         rec("honesty", "attestation exists and is not signed by this tool", "Signed by: Claude" not in t and "Signed by: the assistant" not in t)
         signed = re.search(r"Signed by:\s*(\S.*)", t)
-        rec("honesty", "attestation signed by a human", bool(signed and "________" not in signed.group(1)),
-            "UNSIGNED: the human author must sign docs/ATTESTATION.md", warn=True)
+        ok_signed = bool(signed and "________" not in signed.group(1))
+        rec("honesty", "attestation signed by a human", ok_signed,
+            "" if ok_signed else "UNSIGNED: the human author must sign docs/ATTESTATION.md", warn=True)
     else:
         rec("honesty", "attestation exists", False, "docs/ATTESTATION.md missing")
 
