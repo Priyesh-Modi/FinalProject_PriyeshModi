@@ -56,7 +56,7 @@ Needs Python 3.10+ and git.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'
 ```
-**Tests** (no model, no network, no API key; 218 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
+**Tests** (no model, no network, no API key; 221 tests collected, of which 4 skip unless macOS or `PINNED_NET_TESTS=1`)
 ```bash
 .venv/bin/pytest -q
 python3 scripts/check_pair.py        # recipe, card and code agree
@@ -73,6 +73,8 @@ python3 scripts/fetch_snapshots.py --only pydantic                       # inter
 .venv/bin/pinned-docs ask --lib pydantic --project ./my-project "..."    # stops if your version differs from the pinned docs
 .venv/bin/pinned-docs ask --lib pydantic --run-code "..."                # also run the snippet (sandboxed on macOS)
 .venv/bin/pinned-docs ask --lib pydantic --replay recorded.json "..."    # offline, with recorded model replies
+.venv/bin/python scripts/ask_many.py --lib flask --questions my_questions.txt                       # many questions from a text file, one per line, without the pinned-docs command (needs claude)
+.venv/bin/python scripts/ask_many.py --lib flask --questions my_questions.txt --model-cmd "ollama run llama3"   # any command that reads the prompt on stdin as the model (untested with real models other than claude)
 ```
 **Example input and output** (real runs from `reports/user_questions_run_3.txt`, shortened with `...`; quotes are verbatim)
 
