@@ -174,3 +174,9 @@
 | 2026-12-20T18:16:27 | `ask --lib requests` 'How do I set a timeout on a GET request? Show a runnable exa' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T181627-requests.json` |
 | 2026-12-20T18:17:11 | `ask --lib requests` 'How do I set a timeout on a GET request? Show a runnable exa' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T181711-requests.json` |
 | 2026-12-20T18:17:29 | `ask --lib sqlalchemy` 'How do I create an in-memory SQLite engine and run SELECT 1?' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T181729-sqlalchemy.json` |
+| 2026-12-20T19:29:26 | `ask --lib fastapi` 'How do I implement JWT authentication in FastAPI, including ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T192926-fastapi.json` |
+| 2026-12-20T19:29:40 | `ask --lib redux` 'Is createStore() still supported in the latest version of Re' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T192940-redux.json` |
+| 2026-12-20T19:29:50 | `ask --lib requests` 'How do I implement automatic retries with exponential backof' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T192950-requests.json` |
+| 2026-12-20T19:29:59 | `ask --lib zod` 'Does Zod 4 still support z.string().email()? How has email v' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T192959-zod.json` |
+| 2026-12-20T19:30:02 | `ask --lib fastapi` 'Does FastAPI provide a built-in @app.rate_limit() decorator ' (claude -p default) | REFUSED; record `output/runs/2026-12-20T193002-fastapi.json` |
+| 2026-12-20T19:30:23 | `ask --lib fastapi` 'How do I implement JWT authentication in FastAPI, including ' (claude -p default) | QUOTES_FOUND; record `output/runs/2026-12-20T193023-fastapi.json` |

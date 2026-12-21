@@ -1,0 +1,146 @@
+# The author's third set of 5 questions, run exactly as written with default settings on 2026-12-20 (Redux and Zod onboarded for the run, then removed). Q1 was then repeated once with --examples (see FRICTIONAL.md).
+
+################ Q1: --lib fastapi
+[QUOTES_FOUND] fastapi 0.168.3  (record: output/runs/2026-12-20T192926-fastapi.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+3 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- JWT is a standard for encoding a JSON object as a long, dense string with no spaces.
+    > It's a standard to codify a JSON object in a long dense string without spaces.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- A JWT is signed, so you can verify that you issued a token you receive.
+    > But it's signed. So, when you receive a token that you issued, you can verify that it was you who issued it.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- For password hashing, the docs recommend the Argon2 algorithm.
+    > The recommended algorithm is "Argon2".
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- Install pwdlib with the Argon2 extra to hash passwords.
+    > Add `pwdlib` with Argon2 to your project:
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+    WARNING: quote ends mid-sentence
+- A PasswordHash instance with recommended settings is used for both hashing and verifying passwords.
+    > Create a PasswordHash instance with recommended settings - it will be used for hashing and verifying passwords.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- The token endpoint sets the expiration by creating a timedelta, then creates and returns a real JWT access token.
+    > Create a `timedelta` with the expiration time of the token.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+- The user's identification goes in the optional JWT `sub` key.
+    > It's optional to use it, but that's where you would put the user's identification, so we are using it here.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+    WARNING: claim names sub but its quote does not contain it
+- Protected endpoints rely on get_current_user, which decodes and verifies the token and returns the current user. An invalid token returns an HTTP error right away.
+    > Decode the received token, verify it, and return the current user.
+    (docs/en/docs/tutorial/security/oauth2-jwt.md)
+    WARNING: claim names get_current_user but its quote does not contain it
+- The flow uses the OAuth2PasswordBearer class, with the OAuth2 Password flow and a Bearer token.
+    > In this example we are going to use **OAuth2**, with the **Password** flow, using a **Bearer** token.
+    (docs/en/docs/tutorial/security/first-steps.md)
+- Clients authenticate by sending the token in the Authorization header with the Bearer prefix.
+    > So, to authenticate with our API, it sends a header `Authorization` with a value of `Bearer ` plus the token.
+    (docs/en/docs/tutorial/security/first-steps.md)
+
+################ Q2: --lib reduxjs/redux
+reduxjs/redux is not registered: onboarding it first (downloads only its docs folder)...
+registered redux at v5.0.1 (tag chosen: strict)
+  docs folder : docs  (84 files; file types ['.md'])
+  considered  : [('docs', 84)]
+  snapshot    : 79 pages, 164475 words, sha256 b881a245b32d...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] redux v5.0.1  (record: output/runs/2026-12-20T192940-redux.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- createStore is deprecated, but it is not removed; it will continue to work indefinitely.
+    > `createStore` will continue to work indefinitely, but we discourage direct use of `createStore` or the original `redux` package.
+    (docs/api/createStore.md)
+- The deprecation is only a visual indicator (a strikethrough), with no runtime errors or warnings.
+    > The deprecation results in a **visual strikethrough** when imported and used, like **~~`createStore`~~**, but with **_no_ runtime errors or warnings**.
+    (docs/usage/migrations/migrating-rtk-2.md)
+- The recommended migration is to switch to Redux Toolkit's configureStore, which wraps createStore, and to use createSlice for reducer logic.
+    > Instead, you should use [the `configureStore` method](https://redux-toolkit.js.org/api/configureStore) from our official [Redux Toolkit](https://redux-toolkit.js.org) package, which wraps `createStore` to provide a better default setup and configuration approach.
+    (docs/api/createStore.md)
+- Alternatively, you can do nothing, or import legacy_createStore, which is the same function without the @deprecated tag.
+    > Switch to using the `legacy_createStore` API that is now exported, which is the exact same function but with no `@deprecated` tag.
+    (docs/api/createStore.md)
+- The docs point to the Migrating to Modern Redux page for details on updating a legacy codebase.
+    > See the [**Migrating to Modern Redux** page](../usage/migrating-to-modern-redux.mdx) for details on how to update your existing legacy Redux codebase to use Redux Toolkit.
+    (docs/api/createStore.md)
+
+################ Q3: --lib requests
+[QUOTES_FOUND] requests v2.34.2  (record: output/runs/2026-12-20T192950-requests.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Requests does not retry failed connections by default, so retries must be configured explicitly.
+    > By default, Requests does not retry failed connections.
+    (docs/user/advanced.rst)
+- Automatic retries with backoff are implemented within a Session using urllib3's Retry class. The excerpts name backoff and a backoff_factor parameter but do not describe the delay as exponential.
+    > to implement automatic retries with a powerful array of features, including
+    (docs/user/advanced.rst)
+    WARNING: claim names backoff_factor but its quote does not contain it
+    WARNING: claim shares few content words with its quote (overlap 0.12); the quote may not be about the claim
+- The Retry object is attached to a Session by mounting an HTTPAdapter with max_retries on a URL prefix.
+    > s.mount('https://', HTTPAdapter(max_retries=retries))
+    (docs/user/advanced.rst)
+- Request timeouts are set with the timeout parameter, which you can pass to a request.
+    > You can tell Requests to stop waiting for a response after a given number of
+    (docs/user/quickstart.rst)
+    WARNING: quote ends mid-sentence
+    WARNING: claim shares few content words with its quote (overlap 0.00); the quote may not be about the claim
+- When the timeout is exceeded, requests raises requests.exceptions.Timeout, which you can catch.
+    > requests.exceptions.Timeout: HTTPConnectionPool(host='github.com', port=80): Request timed out. (timeout=0.001)
+    (docs/user/quickstart.rst)
+
+code (NOT run-checked; use --run-code):
+import requests
+from urllib3.util import Retry
+from requests import Session
+from requests.adapters import HTTPAdapter
+
+s = Session()
+retries = Retry(
+    total=3,
+    backoff_factor=0.1,
+    status_forcelist=[502, 503, 504],
+)
+s.mount('https://', HTTPAdapter(max_retries=retries))
+
+try:
+    r = s.get('https://github.com/', timeout=5)
+    print(r.status_code)
+except requests.exceptions.Timeout as e:
+    print('Request timed out:', e)
+
+################ Q4: --lib colinhacks/zod
+colinhacks/zod is not registered: onboarding it first (downloads only its docs folder)...
+registered zod at v4.6.7 (tag chosen: strict)
+  docs folder : packages/docs  (18 files; file types ['.mdx'])
+  considered  : [('packages/docs', 18), ('packages/docs/content', 16)]
+  snapshot    : 24 pages, 47569 words, sha256 66f333b1c802...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] zod v4.6.7  (record: output/runs/2026-12-20T192959-zod.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Zod 4 still supports z.string().email(), but it is deprecated and will be removed in the next major version.
+    > The method equivalents (`z.string().email()`, etc.) are still available but have been deprecated.
+    (packages/docs/content/v4/index.mdx)
+- Compared with Zod 3, string formats such as email are now top-level functions on the z module, which is more concise and more tree-shakable.
+    > All "string formats" (email, etc.) have been promoted to top-level functions on the `z` module.
+    (packages/docs/content/v4/index.mdx)
+- The recommended approach is the top-level z.email(), which can now take a custom regular expression.
+    > The `z.email()` API now supports a custom regular expression.
+    (packages/docs/content/v4/index.mdx)
+- In 4.6, the z.email() pattern dropped its lookaheads. The docs say it accepts and rejects exactly what it did before.
+    > so `z.email()` accepts and rejects exactly what it did before
+    (packages/docs/content/blog/zod-4-6.mdx)
+    WARNING: claim names 4.6 but its quote does not contain it
+- z.email() can be used either as a type or as a check on a string schema.
+    > z.string().check(z.email()).parse("user@example.com")
+    (packages/docs/content/packages/core.mdx)
+
+################ Q5: --lib fastapi
+[REFUSED] fastapi 0.168.3  (record: output/runs/2026-12-20T193002-fastapi.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts do not mention any built-in @app.rate_limit() decorator, the version that introduced one, or how to configure rate limiting in FastAPI.
+(a retry with 20 passages also refused)
+
