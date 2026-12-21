@@ -39,10 +39,12 @@ Whether a claim really follows from its quote. A quote can exist on the page and
 ## Demo
 ```bash
 git clone <this repository> && cd pinned-docs
-.venv/bin/pinned-docs ask --lib requests "How do I set a timeout on a GET request?"
+python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'      # Python 3.10+ and git
+python3 scripts/fetch_snapshots.py --only requests               # downloads the pinned docs (internet)
+.venv/bin/pinned-docs ask --lib requests "How do I set a timeout on a GET request?"   # needs a logged-in `claude`
 .venv/bin/pinned-docs ask --lib fastapi "Does FastAPI provide a built-in @app.rate_limit() decorator?"   # refuses, correctly
 ```
-The README shows the real output of both, and the pull request holds the full diff and the checks that were run.
+The README shows the real output of both, and the pull request holds the full diff and the checks that were run. The second command needs its docs fetched the same way (`--only fastapi`).
 
 ## What I would do next
 Measure claim support with a second human rater, and test a model-based check that a claim follows from its quote against my 16 blind-rated answers before trusting it.
