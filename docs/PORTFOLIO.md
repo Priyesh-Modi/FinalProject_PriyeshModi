@@ -54,6 +54,3 @@ python3 scripts/fetch_snapshots.py --only fastapi                # downloads the
 .venv/bin/pytest -q                                              # 217 tests, no model or network needed
 ```
 The README shows real output for a second question, and the pull request holds the full diff and the checks that were run.
-
-## What I would do next
-Measure claim support with a second human rater, and test a model-based check that a claim follows from its quote against my 16 blind-rated answers before trusting it.
