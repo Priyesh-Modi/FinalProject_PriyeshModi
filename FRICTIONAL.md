@@ -525,3 +525,12 @@ What I did next: Saved the output; reverted the two test registrations (registry
 What Claude or another person contributed: the author wrote the questions; Claude ran them and read the answers against what it knows of these libraries, not every cited page.
 What I understand now / still do not understand: Retrieval of the example file worked here (it had ranked 8th before); the missing step is the model turning an included file into a code field, and I have not tried to fix it. The question's long "provide a working code example" wording may also matter; I did not test that.
 Evidence, commit, and next step: reports/user_questions_run_3.txt; output/runs. Next: the submission items.
+
+
+Date (mark retrospective entries): 2026-12-20 (retrospective: original notes written at the time, these rows added later)
+What I tried and expected: Compute a precision and recall for the tool's advisory warning against the author's blind ratings (the only human ground truth I have), with the definitions fixed first. I expected recall near the 50% I had reported from my own labels.
+What happened / what I found difficult or checked: On 37 claims, precision 7/10 and recall 7/17 with the first ratings (7/16 with the corrected ones): the warning is usually right when it fires but misses more than half of the not-fully-backed claims, a little worse than my own-label figure.
+What I did next: Added scripts/warning_pr.py, reports/warning_pr.json, ledger L61-L63, a section in docs/blind_check/RESULT.md and a sentence in the README; did not change the warning rules.
+What Claude or another person contributed: the author supplied the ratings that make this possible; Claude wrote the script and the reading.
+What I understand now / still do not understand: A small, non-random sample from one rater gives a rough figure only. Whether a better warning is possible (for example one that checks every named identifier and number against its quote) is untested.
+Evidence, commit, and next step: scripts/warning_pr.py; reports/warning_pr.json. Next: the submission items.

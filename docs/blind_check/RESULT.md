@@ -23,3 +23,14 @@
 **What this changes.** My SUPPORTED labels were too generous: in this sample 4 of my 9 would be downgraded. Applied to the figures that rest on my labels (the README's "18 fully supported, 11 with a claim beyond its quote" in the 4-library spot check, and the retry test's labels), the supported counts are **upper bounds**, and the true share is probably lower. I have not re-labelled the other answers, and 16 answers is a small sample, so I do not extrapolate a corrected figure. The numbers I had printed are left as they were, with this note beside them.
 
 **Limits.** 16 answers (plus 4 controls) from one library family of earlier labels; the author read quotes only, as a user would; one rater, who missed one blunt control; I know my own labels and the author did not; kappa on 16 items is a rough figure.
+
+## Precision and recall of the tool's warning (computed from your ratings)
+**Definitions, fixed before the numbers were computed** (`scripts/warning_pr.py`): the unit is a claim in the 16 real answers (37 claims; the 4 controls are excluded); a claim is a *true positive label* when the author rated it P or N (not fully backed by its quote); the tool *predicts positive* when the saved run put at least one WARNING on that claim.
+
+| Your ratings | Precision (warned claims that you found not fully backed) | Recall (not-fully-backed claims the tool warned about) | Specificity (fully backed claims left unwarned) |
+|---|---|---|---|
+| first submission | **7/10** | **7/17** | 17/20 |
+| corrected | **7/10** | **7/16** | 18/21 |
+
+So when the tool warns, it is usually right (7 of 10), but it **misses more than half** of the claims you found not fully backed (recall 7/17 to 7/16). This is lower than the "roughly half" I had reported from my own labels (4 of 8 in the Flask test). Treat the absence of a warning as no evidence that a claim is supported.
+**Limits:** 37 claims from 16 answers; one rater who read the quote only; the corrected ratings are not blind for two lines; the answers come from the spot check and the retry test, not a random sample of all answers; precision and recall move by several points if one rating changes.

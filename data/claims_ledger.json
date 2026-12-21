@@ -1507,6 +1507,60 @@
      "text": "controls **4/4** caught"
     }
    ]
+  },
+  {
+   "id": "L61",
+   "statement": "Warning as a detector of claims not fully backed (author's blind ratings, first submission): precision",
+   "expected": "7/10",
+   "kind": "script-output",
+   "source": "reports/warning_pr.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/warning_pr.json",
+    "path": "first_submission.precision"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "**7/10**"
+    }
+   ]
+  },
+  {
+   "id": "L62",
+   "statement": "Same: recall",
+   "expected": "7/17",
+   "kind": "script-output",
+   "source": "reports/warning_pr.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/warning_pr.json",
+    "path": "first_submission.recall"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "**7/17**"
+    }
+   ]
+  },
+  {
+   "id": "L63",
+   "statement": "Same with the corrected ratings: recall",
+   "expected": "7/16",
+   "kind": "script-output",
+   "source": "reports/warning_pr.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/warning_pr.json",
+    "path": "corrected.recall"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "**7/16**"
+    }
+   ]
   }
  ]
 }

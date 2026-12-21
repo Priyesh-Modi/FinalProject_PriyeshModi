@@ -1,0 +1,22 @@
+{
+ "first_submission": {
+  "claims": 37,
+  "tp": 7,
+  "fp": 3,
+  "fn": 10,
+  "tn": 17,
+  "precision": "7/10",
+  "recall": "7/17",
+  "specificity": "17/20"
+ },
+ "corrected": {
+  "claims": 37,
+  "tp": 7,
+  "fp": 3,
+  "fn": 9,
+  "tn": 18,
+  "precision": "7/10",
+  "recall": "7/16",
+  "specificity": "18/21"
+ }
+}
