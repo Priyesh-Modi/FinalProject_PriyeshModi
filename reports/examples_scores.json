@@ -1,0 +1,15 @@
+{
+ "chosen_variant": "context",
+ "a_test_hit@3": 5,
+ "b_on_answers_with_key": 6,
+ "b_off_answers_with_key": 2,
+ "c_traps_answered": 0,
+ "d_on_rejected": 0,
+ "d_off_rejected": 0,
+ "n_test": 13,
+ "a_pass": false,
+ "b_pass": true,
+ "c_pass": true,
+ "d_pass": true,
+ "adopted": false
+}

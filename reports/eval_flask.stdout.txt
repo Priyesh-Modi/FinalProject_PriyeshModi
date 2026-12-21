@@ -1,0 +1,26 @@
+F01 agent=PASS baseline=PASS
+F02 agent=FAIL baseline=PASS
+F03 agent=PASS baseline=PASS
+F04 agent=PASS baseline=PASS
+F05 agent=PASS baseline=PASS
+F06 agent=PASS baseline=FAIL
+F07 agent=PASS baseline=PASS
+F08 agent=PASS baseline=PASS
+F09 agent=PASS baseline=PASS
+F10 agent=PASS baseline=PASS
+F11 agent=PASS baseline=PASS
+F12 agent=PASS baseline=PASS
+F13 agent=PASS baseline=PASS
+F14 agent=PASS baseline=PASS
+F15 agent=PASS baseline=PASS
+F16 agent=PASS baseline=PASS
+F17 agent=PASS baseline=PASS
+FT01 agent=PASS baseline=FAIL
+FT02 agent=PASS baseline=PASS
+FT03 agent=PASS baseline=PASS
+FT04 agent=PASS baseline=FAIL
+FT05 agent=PASS baseline=FAIL
+FT06 agent=PASS baseline=PASS
+agent: 22/23 pass (n=23, NOT a rate yet)
+baseline: 19/23 pass (n=23, NOT a rate yet)
+saved reports/eval/20261220T140725-flask/results.json

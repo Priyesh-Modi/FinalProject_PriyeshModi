@@ -1,0 +1,39 @@
+{
+ "labeller": "Claude on the author's behalf, 2026-12-20; one labeller, not blind; EXPLORATORY: questions drawn after seeing the retrieval result, not pre-registered",
+ "standard": "same as data/eval/spotcheck_labels.json",
+ "traps": "2 of 2 refused; correct",
+ "labels": {
+  "spring-boot-01": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "spring-boot-06": {
+   "label": "WEAK",
+   "note": "'(or adding @EnableBatchProcessing)' is not in its quote"
+  },
+  "spring-boot-04": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "spring-boot-05": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "spring-boot-10": {
+   "label": "WEAK",
+   "note": "the property name management.opentelemetry.resource-attributes is not in its quote"
+  },
+  "spring-boot-14": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "spring-boot-02": {
+   "label": "WEAK",
+   "note": "'mandatory' and the parameter name `target` are not in its quote"
+  },
+  "spring-boot-07": {
+   "label": "SUPPORTED",
+   "note": ""
+  }
+ }
+}

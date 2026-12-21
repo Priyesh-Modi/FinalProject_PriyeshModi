@@ -1,0 +1,62 @@
+{
+  "snapshot": {
+    "root": "celery",
+    "git_commit": "6fcdbf904d410749ad7676d8ff6b1b25d6e19675",
+    "git_tags_at_commit": [
+      "v5.7.0"
+    ],
+    "pages": 234,
+    "words": 200984,
+    "content_sha256": "98af4c5e6e51567428a0f3b99d303e63d99ca5a9b8e0957366bdd55f90740e33"
+  },
+  "seed": 99,
+  "controls": 300,
+  "controls_passed": 300,
+  "false_reject_rate": 0.0,
+  "mutators": {
+    "word_swap": {
+      "valid_mutants": 193,
+      "caught": 193,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 107
+    },
+    "number_change": {
+      "valid_mutants": 57,
+      "caught": 57,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 243
+    },
+    "negation": {
+      "valid_mutants": 167,
+      "caught": 167,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 133
+    },
+    "word_insert": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "word_drop": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "case_change": {
+      "valid_mutants": 291,
+      "caught": 291,
+      "excluded_still_verbatim": 9,
+      "not_applicable": 0
+    }
+  },
+  "wrong_source": {
+    "valid_mutants": 300,
+    "caught": 300
+  },
+  "misses": [],
+  "total_valid_mutants": 1608,
+  "total_caught": 1608,
+  "catch_rate": 1.0
+}

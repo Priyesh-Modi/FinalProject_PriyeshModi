@@ -1,0 +1,324 @@
+# Manual test: 18 questions run on 2026-12-20 (raw output, in the order of the test list)
+
+## 1a
+$ pinned-docs ask --lib pydantic Is a TypeError raised in a Pydantic v2 validator still converted to a ValidationError?
+[QUOTES_FOUND] pydantic v2.14.1  (record: output/runs/2026-12-20T162303-pydantic.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- In Pydantic V2, a TypeError raised in a validator is no longer converted into a ValidationError; it propagates as a TypeError.
+    > However, in Pydantic V2, when a `TypeError` is raised in a validator, it is no longer converted into a
+    (docs/migration.md)
+    WARNING: claim names ValidationError but its quote does not contain it
+    WARNING: quote ends mid-sentence
+- In Pydantic V1, a TypeError raised within a validator was wrapped into a ValidationError.
+    > Previously, when raising a `TypeError` within a validator function, that error would be wrapped into a `ValidationError`
+    (docs/migration.md)
+- This new behavior applies to all validation decorators.
+    > This applies to all validation decorators.
+    (docs/migration.md)
+
+code (NOT run-checked; use --run-code):
+import pytest
+
+from pydantic import BaseModel, field_validator
+
+class Model(BaseModel):
+    x: int
+
+    @field_validator('x')
+    def val_x(cls, v: int) -> int:
+        return str.lower(v)  # raises a TypeError
+
+with pytest.raises(TypeError):
+    Model(x=1)
+[exit 0]
+
+## 1b
+$ pinned-docs ask --lib flask What happens when a request body exceeds MAX_CONTENT_LENGTH?
+[QUOTES_FOUND] flask 3.1.3  (record: output/runs/2026-12-20T162306-flask.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- When the request body exceeds MAX_CONTENT_LENGTH, Flask raises a 413 RequestEntityTooLarge error.
+    > If
+    this limit is exceeded, a 413 :exc:`~werkzeug.exceptions.RequestEntityTooLarge`
+    error is raised.
+    (docs/config.rst)
+    WARNING: claim names MAX_CONTENT_LENGTH but its quote does not contain it
+- The upload docs likewise say that a larger payload than the configured limit causes Flask to raise a RequestEntityTooLarge exception.
+    > If a larger file is transmitted, Flask will raise a
+:exc:`~werkzeug.exceptions.RequestEntityTooLarge` exception.
+    (docs/patterns/fileuploads.rst)
+
+code (NOT run-checked; use --run-code):
+from flask import Flask
+
+app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1000 * 1000
+[exit 0]
+
+## 1c
+$ pinned-docs ask --lib django How can I stop the template engine from automatically calling a callable variable?
+[QUOTES_FOUND] django 6.1.4  (record: output/runs/2026-12-20T162310-django.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- To stop the template system from calling a callable variable, set a `do_not_call_in_templates` attribute on the callable with the value `True`.
+    > set a ``do_not_call_in_templates`` attribute on the
+    (docs/ref/templates/api.txt)
+    WARNING: quote ends mid-sentence
+- With that attribute set, the template system acts as if the variable is not callable, so you can still access attributes of the callable.
+    > The template system then will act as
+    (docs/ref/templates/api.txt)
+    WARNING: quote ends mid-sentence
+- By default, if the resolved value is callable, it is called with no arguments and the result becomes the template value.
+    > If the resulting value is callable, it is called with no arguments.
+    (docs/ref/templates/language.txt)
+
+code (NOT run-checked; use --run-code):
+class MyCallable:
+    do_not_call_in_templates = True
+
+    def __call__(self):
+        return 'called'
+
+    label = 'accessible attribute'
+[exit 0]
+
+## 1d
+$ pinned-docs ask --lib fastify Why does a catch-all route get hit by the browser's favicon request, and how do I avoid it?
+[QUOTES_FOUND] fastify v5.12.10  (record: output/runs/2026-12-20T162314-fastify.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Static routes are checked first, and non-static requests fall through to dynamic routes when no static route matches. Root-level parametric routes (such as `/:param`) or wildcard routes (such as `/*`) therefore match automatic browser requests like `/favicon
+    > Because non-static requests fall through to dynamic routes when no static route
+matches, root-level parametric routes (such as `/:param`) or wildcard routes
+(such as `/*`) will match automatic browser requests like `/favicon.ico`.
+    (docs/Reference/Routes.md)
+- When unhandled, this can trigger route validation or application handlers unexpectedly.
+    > When
+unhandled, this can trigger route validation or application handlers
+unexpectedly.
+    (docs/Reference/Routes.md)
+- To avoid it, register an explicit static route (such as one returning a 204 status code), or use a plugin such as fastify-no-icon.
+    > To prevent this, register an explicit static route (such as
+returning a `204` status code), or use a plugin such as
+    (docs/Reference/Routes.md)
+    WARNING: quote ends mid-sentence
+[exit 0]
+
+## 2a
+$ pinned-docs ask --lib tornado Which Tornado event loop method can I safely invoke from a different thread?
+[QUOTES_FOUND] tornado v6.6.2  (record: output/runs/2026-12-20T162317-tornado.json)
+(the first 6 passages led to a refusal; this answer comes from a retry with 20 passages: read the quotes closely)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- The only Tornado method that is safe to call from other threads is IOLoop.add_callback.
+    > In general, Tornado code is not thread-safe. The only method in
+Tornado that is safe to call from other threads is
+`.IOLoop.add_callback`.
+    (docs/index.rst)
+[exit 0]
+
+## 2b
+$ pinned-docs ask --lib tornado --retry-k 0 Which Tornado event loop method can I safely invoke from a different thread?
+[REFUSED] tornado v6.6.2  (record: output/runs/2026-12-20T162319-tornado.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts do not name any IOLoop method (such as add_callback) as safe to call from another thread; they only mention constructing an IOLoop on one thread and starting it on another, and running blocking code in a ThreadPoolExecutor.
+[exit 0]
+
+## 2c
+$ pinned-docs ask --lib flask What does the TESTING config value do?
+[QUOTES_FOUND] flask 3.1.3  (record: output/runs/2026-12-20T162324-flask.json)
+(the first 6 passages led to a refusal; this answer comes from a retry with 20 passages: read the quotes closely)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+3 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- TESTING enables testing mode, in which exceptions are propagated rather than handled by the app's error handlers.
+    > Enable testing mode. Exceptions are propagated rather than handled by the
+    (docs/config.rst)
+    WARNING: quote ends mid-sentence
+- Extensions may change their behavior when TESTING is enabled to make testing easier, and you should enable it in your own tests.
+    > Extensions may also change their behavior to
+    (docs/config.rst)
+    WARNING: quote ends mid-sentence
+- TESTING defaults to False.
+    > facilitate easier testing. You should enable this in your own tests.
+    (docs/config.rst)
+- TESTING being enabled also implicitly makes PROPAGATE_EXCEPTIONS true when that value is not set.
+    > If not set, this is implicitly true if ``TESTING`` or ``DEBUG``
+    (docs/config.rst)
+    WARNING: claim names PROPAGATE_EXCEPTIONS but its quote does not contain it
+
+code (NOT run-checked; use --run-code):
+from flask import Flask
+
+app = Flask(__name__)
+app.config['TESTING'] = True
+# or equivalently: app.testing = True
+[exit 0]
+
+## 2d
+$ pinned-docs ask --lib mdbook Which file watching method is used by default and how often does it check?
+[REFUSED] mdbook v0.5.4  (record: output/runs/2026-12-20T162327-mdbook.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts do not mention which file watching method mdbook uses by default or how often it checks for changes; they only say the server automatically rebuilds and refreshes the browser.
+[exit 0]
+
+## 3a
+$ pinned-docs ask --lib pydantic How do I use model_to_yaml()?
+[REFUSED] pydantic v2.14.1  (record: output/runs/2026-12-20T162331-pydantic.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts do not mention a `model_to_yaml()` function; they only show loading YAML with PyYAML's `yaml.safe_load` and then calling `Person.model_validate(data)`.
+[exit 0]
+
+## 3b
+$ pinned-docs ask --lib fastify What does fastify.autoHeal() do?
+[REFUSED] fastify v5.12.10  (record: output/runs/2026-12-20T162334-fastify.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts never mention a `fastify.autoHeal()` method, so nothing in them describes what it does.
+[exit 0]
+
+## 3c
+$ pinned-docs ask --lib flask In which Flask version was the Blueprint class removed?
+[REFUSED] flask 3.1.3  (record: output/runs/2026-12-20T162337-flask.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts show the Blueprint class in use and never state that it was removed in any Flask version, so the question's premise is unsupported.
+[exit 0]
+
+## 3d
+$ pinned-docs ask --lib pydantic Confirm that wrap validators are faster than other validators.
+[QUOTES_FOUND] pydantic v2.14.1  (record: output/runs/2026-12-20T162342-pydantic.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- The docs say the opposite of the premise: wrap validators are generally slower than other validators, not faster.
+    > Wrap validators are generally slower than other validators.
+    (docs/concepts/performance.md)
+- The docs recommend avoiding wrap validators if you want the best performance.
+    > if you're looking for the best performance, you should avoid them.
+    (docs/concepts/performance.md)
+[exit 0]
+
+## 4a
+$ pinned-docs ask --lib django Why doesn't Django create a separate test database for a replica when running tests with multiple databases?
+[QUOTES_FOUND] django 6.1.4  (record: output/runs/2026-12-20T162347-django.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- When a database is configured as a test mirror (via the MIRROR test setting), Django does not create a test version of the replica. Instead, the connection to the replica is redirected to point at the default database.
+    > When the test environment is configured, a test version of ``replica``
+will *not* be created. Instead the connection to ``replica``
+will be redirected to point at ``default``.
+    (docs/topics/testing/advanced.txt)
+- Independent test databases would not replicate, which would break tests that expect replication, so the replica is declared a test mirror of default.
+    > If Django created two independent test databases, this would break any
+tests that expected replication to occur.
+    (docs/topics/testing/advanced.txt)
+- Writes to default appear on replica because they are actually the same database, not because of data replication between the two.
+    > writes to
+``default`` will appear on ``replica`` -- but because they are actually
+the same database, not because there is data replication between the
+two databases.
+    (docs/topics/testing/advanced.txt)
+- Because the mirroring depends on transactions, tests must use TransactionTestCase rather than TestCase.
+    > As this depends on transactions, the tests must use
+:class:`~django.test.TransactionTestCase` instead of
+:class:`~django.test.TestCase`.
+    (docs/topics/testing/advanced.txt)
+
+code (NOT run-checked; use --run-code):
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "myproject",
+        "HOST": "dbprimary",
+    },
+    "replica": {
+        "ENGINE": "django.db.backends.mysql",
+        "NAME": "myproject",
+        "HOST": "dbreplica",
+        "TEST": {
+            "MIRROR": "default",
+        },
+    },
+}
+[exit 0]
+
+## 4b
+$ pinned-docs ask --lib pallets/werkzeug What does secure_filename do to a filename?
+[REFUSED] werkzeug 3.1.9  (record: output/runs/2026-12-20T162304-werkzeug.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts only list secure_filename as an autofunction in docs/utils.rst and do not include its docstring describing what it does to a filename.
+[exit 0]
+
+## 5a
+$ pinned-docs ask --lib pydantic --project /tmp/myproj What replaced dict()?
+[VERSION_MISMATCH] pydantic: the pinned docs (v2.14.1) may not describe what your project uses. The model was not called.
+  requirements.txt (pinned) says 2.0.1; docs are pinned to v2.14.1; same major, different minor: features may differ
+  to get docs for your version:  pinned-docs add pydantic/pydantic --tag v2.0.1 --name pydantic@2.0.1
+  to answer from the pinned docs anyway:  add --allow-version-mismatch
+[exit 1]
+
+## 5b
+$ pinned-docs ask --lib https://attrs.readthedocs.io/en/25.1.0/ How do I make an attrs class immutable?
+https://attrs.readthedocs.io/en/25.1.0/ is not registered: onboarding it first (downloads only its docs folder)...
+registered attrs@25.1.0 at 25.1.0 (tag chosen: given)
+  docs folder : docs  (14 files; file types ['.md'])
+  considered  : [('docs', 14)]
+  snapshot    : 14 pages, 15020 words, sha256 cabeff85f591...
+  link        : Read the Docs link: Read the Docs project 'attrs' is built from https://github.com/python-attrs/attrs; the link's version 25.1.0 selects that release
+  version     : release chosen by the link
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] attrs@25.1.0 25.1.0  (record: output/runs/2026-12-20T162310-attrs@25.1.0.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+3 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- attrs offers the `frozen` decorator (importable from `attrs`) to enforce immutability; assigning to an attribute on an instance of such a class raises `FrozenInstanceError`.
+    > If you'd like to enforce it, *attrs* will try to help:
+    (docs/examples.md)
+    WARNING: claim names frozen, FrozenInstanceError but its quote does not contain it
+    WARNING: quote ends mid-sentence
+- Attempting to set an attribute on a frozen instance raises an error and the value is unchanged.
+    > attrs.exceptions.FrozenInstanceError: can't set attribute
+    (docs/examples.md)
+    WARNING: claim shares few content words with its quote (overlap 0.12); the quote may not be about the claim
+- True immutability is impossible in Python, but frozen classes get you most of the way there.
+    > Please note that true immutability is impossible in Python but it will [get](how-frozen) you 99% there.
+    (docs/examples.md)
+- To create new instances with changed attributes from a frozen instance, use `attrs.evolve`.
+    > you'll need a way to easily create new instances with changed attributes.
+    (docs/examples.md)
+    WARNING: claim names attrs.evolve but its quote does not contain it
+
+code (NOT run-checked; use --run-code):
+from attrs import frozen
+
+@frozen
+class C:
+    x: int
+
+i = C(1)
+try:
+    i.x = 2
+except Exception as e:
+    print(type(e).__name__, e)
+print(i.x)
+[exit 0]
+
+## 5c
+$ pinned-docs ask --lib https://docs.celeryq.dev/en/stable/ How do I define a periodic task?
+https://docs.celeryq.dev/en/stable/ is not registered: onboarding it first (downloads only its docs folder)...
+[ONBOARD_REFUSED] https://docs.celeryq.dev/en/stable/: nothing was registered and the model was not called.
+  cannot read tags from https://docs.celeryq.dev/en/stable/: fatal: repository 'https://docs.celeryq.dev/en/stable/' not found If this is a documentation website rather than a git repository, give the project's GitHub repo (owner/repo), a GitHub folder link, o
+[exit 1]
+
+## 6
+$ pinned-docs ask --lib pydantic --run-code --allow-unsandboxed Show me code that converts a Pydantic model to a dict
+[REFUSED] pydantic v2.14.1  (record: output/runs/2026-12-20T162403-pydantic.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts do not mention any method for converting a Pydantic model to a dict (such as model_dump); they only cover VS Code integration, Logfire, annotation resolution, the conversion table, and partial validation.
+[exit 0]
+
+## 6 (re-run with a clearer question, after the first phrasing was refused)
+$ pinned-docs ask --lib pydantic --run-code "How do I convert a Pydantic model to a dictionary using model_dump?"  -> QUOTES_FOUND; code: CODE_OK, ran against pydantic==2.14.1 (see docs/LIBRARY_AGNOSTIC.md section 12)

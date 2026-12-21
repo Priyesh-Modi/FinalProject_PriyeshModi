@@ -1,0 +1,248 @@
+[
+ {
+  "lib": "celery",
+  "pages_with_autodoc": 145,
+  "pages": 234,
+  "share": 0.62
+ },
+ {
+  "lib": "rich",
+  "pages_with_autodoc": 36,
+  "pages": 63,
+  "share": 0.571
+ },
+ {
+  "lib": "werkzeug",
+  "pages_with_autodoc": 18,
+  "pages": 38,
+  "share": 0.474
+ },
+ {
+  "lib": "pydantic",
+  "pages_with_autodoc": 34,
+  "pages": 91,
+  "share": 0.374
+ },
+ {
+  "lib": "sqlalchemy",
+  "pages_with_autodoc": 58,
+  "pages": 188,
+  "share": 0.309
+ },
+ {
+  "lib": "jinja",
+  "pages_with_autodoc": 4,
+  "pages": 13,
+  "share": 0.308
+ },
+ {
+  "lib": "matplotlib",
+  "pages_with_autodoc": 89,
+  "pages": 357,
+  "share": 0.249
+ },
+ {
+  "lib": "tornado",
+  "pages_with_autodoc": 28,
+  "pages": 118,
+  "share": 0.237
+ },
+ {
+  "lib": "numpy",
+  "pages_with_autodoc": 60,
+  "pages": 349,
+  "share": 0.172
+ },
+ {
+  "lib": "sphinx",
+  "pages_with_autodoc": 23,
+  "pages": 155,
+  "share": 0.148
+ },
+ {
+  "lib": "fastapi",
+  "pages_with_autodoc": 22,
+  "pages": 159,
+  "share": 0.138
+ },
+ {
+  "lib": "starlette",
+  "pages_with_autodoc": 3,
+  "pages": 24,
+  "share": 0.125
+ },
+ {
+  "lib": "attrs",
+  "pages_with_autodoc": 2,
+  "pages": 16,
+  "share": 0.125
+ },
+ {
+  "lib": "scipy",
+  "pages_with_autodoc": 47,
+  "pages": 432,
+  "share": 0.109
+ },
+ {
+  "lib": "httpx",
+  "pages_with_autodoc": 2,
+  "pages": 23,
+  "share": 0.087
+ },
+ {
+  "lib": "pandas",
+  "pages_with_autodoc": 17,
+  "pages": 218,
+  "share": 0.078
+ },
+ {
+  "lib": "requests",
+  "pages_with_autodoc": 1,
+  "pages": 15,
+  "share": 0.067
+ },
+ {
+  "lib": "typer",
+  "pages_with_autodoc": 5,
+  "pages": 76,
+  "share": 0.066
+ },
+ {
+  "lib": "scikit-learn",
+  "pages_with_autodoc": 8,
+  "pages": 135,
+  "share": 0.059
+ },
+ {
+  "lib": "click",
+  "pages_with_autodoc": 1,
+  "pages": 38,
+  "share": 0.026
+ },
+ {
+  "lib": "pytest",
+  "pages_with_autodoc": 4,
+  "pages": 260,
+  "share": 0.015
+ },
+ {
+  "lib": "flask",
+  "pages_with_autodoc": 1,
+  "pages": 76,
+  "share": 0.013
+ },
+ {
+  "lib": "django",
+  "pages_with_autodoc": 0,
+  "pages": 682,
+  "share": 0.0
+ },
+ {
+  "lib": "uvicorn",
+  "pages_with_autodoc": 0,
+  "pages": 14,
+  "share": 0.0
+ },
+ {
+  "lib": "black",
+  "pages_with_autodoc": 0,
+  "pages": 28,
+  "share": 0.0
+ },
+ {
+  "lib": "aiohttp",
+  "pages_with_autodoc": 0,
+  "pages": 39,
+  "share": 0.0
+ },
+ {
+  "lib": "transformers",
+  "pages_with_autodoc": 0,
+  "pages": 810,
+  "share": 0.0
+ },
+ {
+  "lib": "poetry",
+  "pages_with_autodoc": 0,
+  "pages": 16,
+  "share": 0.0
+ },
+ {
+  "lib": "pip",
+  "pages_with_autodoc": 0,
+  "pages": 91,
+  "share": 0.0
+ },
+ {
+  "lib": "django-rest-framework",
+  "pages_with_autodoc": 0,
+  "pages": 69,
+  "share": 0.0
+ },
+ {
+  "lib": "fastify",
+  "pages_with_autodoc": 0,
+  "pages": 42,
+  "share": 0.0
+ },
+ {
+  "lib": "vite",
+  "pages_with_autodoc": 0,
+  "pages": 58,
+  "share": 0.0
+ },
+ {
+  "lib": "traefik",
+  "pages_with_autodoc": 0,
+  "pages": 175,
+  "share": 0.0
+ },
+ {
+  "lib": "prometheus",
+  "pages_with_autodoc": 0,
+  "pages": 30,
+  "share": 0.0
+ },
+ {
+  "lib": "cobra",
+  "pages_with_autodoc": 0,
+  "pages": 13,
+  "share": 0.0
+ },
+ {
+  "lib": "mdbook",
+  "pages_with_autodoc": 0,
+  "pages": 35,
+  "share": 0.0
+ },
+ {
+  "lib": "rails",
+  "pages_with_autodoc": 0,
+  "pages": 75,
+  "share": 0.0
+ },
+ {
+  "lib": "svelte",
+  "pages_with_autodoc": 0,
+  "pages": 108,
+  "share": 0.0
+ },
+ {
+  "lib": "axum",
+  "pages_with_autodoc": 0,
+  "pages": 21,
+  "share": 0.0
+ },
+ {
+  "lib": "axios",
+  "pages_with_autodoc": 0,
+  "pages": 34,
+  "share": 0.0
+ },
+ {
+  "lib": "spring-boot",
+  "pages_with_autodoc": 0,
+  "pages": 191,
+  "share": 0.0
+ }
+]

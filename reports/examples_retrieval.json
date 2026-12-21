@@ -1,0 +1,9 @@
+{
+ "plain_tune_hit@3": 3,
+ "tune_n": 11,
+ "plain_test_hit@3": 4,
+ "test_n": 13,
+ "context_tune_hit@3": 6,
+ "context_test_hit@3": 5,
+ "chosen_variant": "context"
+}

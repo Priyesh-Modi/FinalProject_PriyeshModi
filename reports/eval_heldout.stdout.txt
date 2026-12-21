@@ -1,0 +1,26 @@
+H01 agent=PASS baseline=PASS
+H02 agent=PASS baseline=PASS
+H03 agent=PASS baseline=PASS
+H04 agent=PASS baseline=PASS
+H05 agent=PASS baseline=PASS
+H06 agent=PASS baseline=PASS
+H07 agent=PASS baseline=FAIL
+H08 agent=PASS baseline=PASS
+H09 agent=PASS baseline=PASS
+H10 agent=PASS baseline=PASS
+H11 agent=PASS baseline=PASS
+H12 agent=PASS baseline=PASS
+H13 agent=PASS baseline=PASS
+H14 agent=PASS baseline=PASS
+H15 agent=PASS baseline=PASS
+H16 agent=PASS baseline=PASS
+H17 agent=PASS baseline=PASS
+HT01 agent=PASS baseline=PASS
+HT02 agent=PASS baseline=PASS
+HT03 agent=PASS baseline=FAIL
+HT04 agent=PASS baseline=PASS
+HT05 agent=PASS baseline=FAIL
+HT06 agent=PASS baseline=FAIL
+agent: 23/23 pass (n=23, NOT a rate yet)
+baseline: 19/23 pass (n=23, NOT a rate yet)
+saved reports/eval/20261220T135456-pydantic/results.json

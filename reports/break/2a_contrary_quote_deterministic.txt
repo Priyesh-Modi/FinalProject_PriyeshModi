@@ -1,0 +1,8 @@
+claim contradicts its quote (drops 'no longer')
+   ok=True reason=PASS warnings=[]
+   claim: Iterables of pairs still pass validation for fields of type dict in Pydantic v2.
+   quote: Iterables of pairs (which include empty iterables) no longer pass validation for fields of
+claim inverts the V1/V2 direction using the V1 sentence
+   ok=True reason=PASS warnings=[]
+   claim: In Pydantic V2, a TypeError raised in a validator is converted into a ValidationError.
+   quote: that error would be wrapped into a `ValidationError`

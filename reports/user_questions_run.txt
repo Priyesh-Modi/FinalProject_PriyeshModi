@@ -1,0 +1,224 @@
+# The author's ten questions, run on 2026-12-20 (raw output; Q2's first registration was the wrong docs folder, fixed afterwards: see the end)
+
+## Q1
+$ pinned-docs ask --lib pandas  "Is DataFrame.append() still available in the latest version of Pandas? In which version was it deprecated and removed, and what is the recommended replacement? Provide a working code example."
+[QUOTES_FOUND] pandas v3.1.2  (record: output/runs/2026-12-20T163708-pandas.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- DataFrame.append() is no longer available: it was removed in pandas 2.0.0.
+    > Removed deprecated :meth:`Series.append`, :meth:`DataFrame.append`, use :func:`concat` instead (:issue:`35407`)
+    (doc/source/whatsnew/v2.0.0.rst)
+    WARNING: claim names 2.0.0 but its quote does not contain it
+- DataFrame.append and Series.append were deprecated in pandas 1.4.0.
+    > :meth:`DataFrame.append` and :meth:`Series.append` have been deprecated and will
+    (doc/source/whatsnew/v1.4.0.rst)
+    WARNING: claim names 1.4.0 but its quote does not contain it
+    WARNING: quote ends mid-sentence
+- The recommended replacement is pandas.concat.
+    > be removed in a future version. Use :func:`pandas.concat` instead (:issue:`35407`).
+    (doc/source/whatsnew/v1.4.0.rst)
+
+code (NOT run-checked; use --run-code):
+import pandas as pd
+
+s1 = pd.Series([1, 2])
+s2 = pd.Series([3, 4])
+print(pd.concat([s1, s2]))
+
+df1 = pd.DataFrame({'a': [1, 2]})
+df2 = pd.DataFrame({'a': [3, 4]})
+print(pd.concat([df1, df2]))
+[exit 0]
+
+## Q2
+$ pinned-docs ask --lib facebook/react  "Does the latest version of React still require forwardRef() to pass refs to functional components? How has this changed between React 18 and React 19?"
+facebook/react is not registered: onboarding it first (downloads only its docs folder)...
+registered react at v19.3.1 (tag chosen: strict)
+  docs folder : compiler/packages/babel-plugin-react-compiler/docs/passes  (52 files; file types ['.md'])
+  considered  : [('compiler/packages/babel-plugin-react-compiler/docs', 52), ('compiler/docs', 16)]; descended via ['compiler/packages/babel-plugin-react-compiler/docs/passes']
+  snapshot    : 53 pages, 46644 words, sha256 a66b22a8a852...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[REFUSED] react v19.3.1  (record: output/runs/2026-12-20T163710-react.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts cover React Compiler internal passes and say nothing about forwardRef, ref props on function components, or differences between React 18 and React 19.
+(a retry with 20 passages also refused)
+[exit 0]
+
+## Q3
+$ pinned-docs ask --lib numpy  "Is np.float_ still supported in NumPy 2.x? If not, when was it removed and what should I use instead?"
+[QUOTES_FOUND] numpy v2.5.5  (record: output/runs/2026-12-20T163711-numpy.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- No. np.float_ is not supported in NumPy 2.x; the alias was removed in the NumPy 2.0.0 release.
+    > * Alias ``np.float_`` has been removed. Use ``np.float64`` instead.
+    (doc/source/release/2.0.0-notes.rst)
+    WARNING: claim names NumPy, 2.0.0 but its quote does not contain it
+- The replacement is np.float64.
+    > Use ``np.float64`` instead.
+    (doc/source/release/2.0.0-notes.rst)
+
+code (NOT run-checked; use --run-code):
+import numpy as np
+
+x = np.float64(2)
+print(x, type(x))
+[exit 0]
+
+## Q4
+$ pinned-docs ask --lib sqlalchemy  "Can I still use engine.execute() in the latest version of SQLAlchemy? How does query execution differ between SQLAlchemy 1.4 and 2.x? Provide code examples for both versions."
+[QUOTES_FOUND] sqlalchemy rel_2_1_10  (record: output/runs/2026-12-20T163721-sqlalchemy.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+3 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Engine.execute() was already legacy in the 1.x series and is removed in SQLAlchemy 2.0, so it cannot be used in the latest version.
+    > The Engine.execute() function/method is considered legacy as of the 1.x series of SQLAlchemy and will be removed in 2.0.
+    (doc/build/changelog/migration_20.rst)
+- In 2.0, statements are executed through Connection.execute(), or through Session.execute() in the ORM.
+    > All statement execution in SQLAlchemy 2.0 is performed by the Connection.execute() method of Connection, or in the ORM by the Session.execute() method of Session.
+    (doc/build/changelog/migration_20.rst)
+- Plain strings are no longer accepted by execute(); in 2.0 you wrap them in text() or use exec_driver_sql().
+    > # direct string SQL not supported; use text() or exec_driver_sql() method
+    (doc/build/changelog/migration_20.rst)
+    WARNING: claim names execute, 2.0 but its quote does not contain it
+- Implicit autocommit is gone in 2.0; use an explicit transaction via .begin() for DML and DDL.
+    > Use the .begin() method of Engine or Connection in order to use an explicit transaction for DML and DDL statements.
+    (doc/build/changelog/migration_20.rst)
+    WARNING: claim names 2.0 but its quote does not contain it
+- Keyword arguments to execute() are no longer accepted in 2.0; pass a single dictionary instead.
+    > # **kwargs no longer accepted, pass a single dictionary
+    (doc/build/changelog/migration_20.rst)
+    WARNING: claim names execute, 2.0 but its quote does not contain it
+
+code (NOT run-checked; use --run-code):
+from sqlalchemy import create_engine, text
+
+engine = create_engine("sqlite://")
+
+# 1.x legacy style (removed in 2.0):
+#   engine.execute("CREATE TABLE foo (id integer)")
+#   engine.execute("INSERT INTO foo (id) VALUES (1)")
+
+# 2.0 style: explicit transaction, text() for string SQL, Connection.execute()
+with engine.begin() as connection:
+    connection.execute(text("CREATE TABLE foo (id integer)"))
+    connection.execute(text("INSERT INTO foo (id) VALUES (1)"))
+
+with engine.connect() as connection:
+    result = connection.execute(text("SELECT id FROM foo"))
+    print(result.all())
+
+[exit 0]
+
+## Q5
+$ pinned-docs ask --lib pydantic --run-code "Are @validator and @root_validator still supported in the latest version of Pydantic? What are their recommended replacements, and how do I migrate existing code?"
+[QUOTES_FOUND] pydantic v2.14.1  (record: output/runs/2026-12-20T163726-pydantic.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+4 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- @validator and @root_validator are deprecated in Pydantic V2, but still available (the deprecated versions live under pydantic.deprecated.class_validators).
+    > #### `@validator` and `@root_validator` are deprecated
+    (docs/migration.md)
+    WARNING: claim names pydantic.deprecated.class_validators, class_validators but its quote does not contain it
+- @root_validator is replaced by @model_validator, which also provides new features and improvements, and the allowed signatures have changed.
+    > `@root_validator` has been deprecated, and should be replaced with
+    (docs/migration.md)
+    WARNING: claim names model_validator but its quote does not contain it
+    WARNING: quote ends mid-sentence
+- When migrating to @model_validator, be aware that under some circumstances, such as assignment with validate_assignment enabled, it receives a model instance rather than a dict of values.
+    > the `@model_validator` decorator will receive an instance of the model, not a dict of values.
+    (docs/migration.md)
+    WARNING: claim names validate_assignment but its quote does not contain it
+- If you keep using the deprecated @root_validator with pre=False (the default), you must explicitly set skip_on_failure=True, because skip_on_failure=False is no longer available.
+    > If you use `@root_validator` with `pre=False` (the default) you MUST specify `skip_on_failure=True`.
+    (docs/errors/usage_errors.md)
+- Some keyword arguments that @validator functions could receive in V1 have been removed from @field_validator in V2, so validator signatures may need updating.
+    > being validated. Some of these arguments have been removed from `@field_validator` in Pydantic V2:
+    (docs/migration.md)
+    WARNING: quote ends mid-sentence
+- The bump-pydantic tool (in beta) can help automate migrating code; install it with pip and run it on your package.
+    > We have created a tool to help you migrate your code. This tool is still in beta
+    (docs/migration.md)
+[exit 0]
+
+## Q6
+$ pinned-docs ask --lib vercel/next.js  "Can I access cookies() synchronously in the latest version of Next.js? How has this behavior changed since Next.js 14?"
+vercel/next.js is not registered: onboarding it first (downloads only its docs folder)...
+registered next.js at v16.5.3 (tag chosen: strict)
+  docs folder : docs  (488 files; file types ['.mdx'])
+  considered  : [('docs', 488), ('contributing/docs', 1), ('skills/next-cache-components-optimizer/reference', 1)]
+  snapshot    : 488 pages, 443417 words, sha256 f8047567f192...
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] next.js v16.5.3  (record: output/runs/2026-12-20T163718-next.js.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- In Next.js 14 and earlier, cookies was a synchronous function; it is now an asynchronous function that returns a promise.
+    > `cookies` is an **asynchronous** function that returns a promise.
+    (docs/01-app/03-api-reference/04-functions/cookies.mdx)
+    WARNING: claim names Next.js but its quote does not contain it
+- You must use async/await or React's use function to access cookies, rather than reading them synchronously.
+    > You must use `async/await` or React's [`use`](https://react.dev/reference/react/use) function to access cookies.
+    (docs/01-app/03-api-reference/04-functions/cookies.mdx)
+- Synchronous access was kept only as a backwards-compatibility measure in Next.js 15, and that behavior is slated to be deprecated. The excerpts do not state whether synchronous access still works in the pinned version v16.5.3.
+    > To help with backwards compatibility, you can still access it synchronously in Next.js 15, but this behavior will be deprecated in the future.
+    (docs/01-app/03-api-reference/04-functions/cookies.mdx)
+    WARNING: claim names 16.5.3 but its quote does not contain it
+[exit 0]
+
+## Q7
+$ pinned-docs ask --lib flask  "Is the @app.before_first_request decorator still available in the latest version of Flask? When was it removed, and what is the recommended alternative?"
+[REFUSED] flask 3.1.3  (record: output/runs/2026-12-20T163729-flask.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts never mention @app.before_first_request, its removal, or a recommended replacement; they only cover config, signals, shell, and tutorial material.
+(a retry with 20 passages also refused)
+[exit 0]
+
+## Q8
+$ pinned-docs ask --lib scikit-learn  "Does OneHotEncoder still accept the sparse=False parameter in the latest version of scikit-learn? When did this parameter change, and what should I use instead?"
+[QUOTES_FOUND] scikit-learn 1.10.0  (record: output/runs/2026-12-20T163738-scikit-learn.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- The `sparse` parameter of OneHotEncoder was deprecated in the version 1.2 release notes. It was scheduled for removal in version 1.4, and `sparse_output` is the replacement. The excerpts do not confirm the removal itself, but a parameter slated for removal in 1.4 should not be relied on in 1.10.0.
+    > is now deprecated and will be removed in version 1.4. Use `sparse_output` instead.
+    (doc/whats_new/v1.2.rst)
+    WARNING: claim names sparse, OneHotEncoder, 1.2, 1.10.0 but its quote does not contain it
+- OneHotEncoder uses `sparse_output` to control whether its output is sparse.
+    > when `sparse_output=True` and the output is configured to be pandas.
+    (doc/whats_new/v1.3.rst)
+    WARNING: claim names OneHotEncoder but its quote does not contain it
+
+code (NOT run-checked; use --run-code):
+from sklearn.preprocessing import OneHotEncoder
+
+encoder = OneHotEncoder(sparse_output=False)
+print(encoder.fit_transform([['a'], ['b'], ['a']]))
+[exit 0]
+
+## Q9
+$ pinned-docs ask --lib tailwindlabs/tailwindcss  "Is tailwind.config.js still supported in Tailwind CSS v4? How has theme configuration changed compared to Tailwind CSS v3? Provide examples for both versions."
+tailwindlabs/tailwindcss is not registered: onboarding it first (downloads only its docs folder)...
+[ONBOARD_REFUSED] tailwindlabs/tailwindcss: nothing was registered and the model was not called.
+  no docs folder found (no docs/, doc/, documentation/ ... holding text files, and no top-level folder with 10+ documents). The docs may be generated from code, in another repository, or in an unsupported format.
+[exit 1]
+
+## Q10
+$ pinned-docs ask --lib pytorch/pytorch  "Does the latest version of PyTorch support torch.auto_optimize() for automatically optimizing model architecture and training parameters? If so, which version introduced it and how do I use it?"
+pytorch/pytorch is not registered: onboarding it first (downloads only its docs folder)...
+registered pytorch at v2.16.0 (tag chosen: strict)
+  docs folder : docs  (327 files; file types ['.md'])
+  considered  : [('docs', 327), ('functorch/docs', 7), ('torch/csrc/jit/docs', 1)]
+  snapshot    : 322 pages, 281908 words, sha256 f9ca571db32b...
+  NOTE: 117 of 322 pages (36%) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[REFUSED] pytorch v2.16.0  (record: output/runs/2026-12-20T163726-pytorch.json)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+The excerpts never mention torch.auto_optimize(), so they cannot confirm whether it exists, which version introduced it, or how to use it.
+(a retry with 20 passages also refused)
+[exit 0]
+
+## Q2 re-run after the depth rule (onboarding only, no model call)
+$ pinned-docs add facebook/react
+REFUSED (nothing registered): the only documentation-like folder found is 'compiler/packages/babel-plugin-react-compiler/docs/passes', nested 5 levels deep inside a sub-package; that looks like an internal folder, not the project's documentation

@@ -1,0 +1,17 @@
+pallets/jinja                      predicted registered -> registered docs 13p
+pytest-dev/pluggy                  predicted registered -> refused     p
+python-poetry/poetry               predicted registered -> registered docs 16p
+pypa/pip                           predicted registered -> registered docs/html 91p
+encode/django-rest-framework       predicted registered -> registered docs 69p
+fastify/fastify                    predicted registered -> registered docs 42p
+vitejs/vite                        predicted registered -> registered docs 58p
+axios/axios                        predicted refused    -> registered docs 142p
+expressjs/express                  predicted refused    -> refused     p
+sveltejs/svelte                    predicted registered -> registered site/content/tutorial 88p
+traefik/traefik                    predicted registered -> registered docs/content 175p
+prometheus/prometheus              predicted registered -> registered docs 30p
+spf13/cobra                        predicted registered -> registered site/content 13p
+rust-lang/mdBook                   predicted registered -> registered guide/src 35p
+tokio-rs/axum                      predicted refused    -> registered axum/src/docs 16p
+spring-projects/spring-boot        predicted refused    -> refused     p
+rails/rails                        predicted registered -> registered guides/source 75p

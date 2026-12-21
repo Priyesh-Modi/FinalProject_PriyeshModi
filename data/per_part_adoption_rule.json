@@ -1,0 +1,14 @@
+{
+ "declared": "2026-12-20, after implementing Agent(per_part=True) and writing the 16 questions (data/eval/per_part_eval.jsonl, every key verified in the docs), before running `retrieval` or `run`",
+ "question": "For a question with two parts that are both in the docs, does searching for each part separately get both parts into the passages and the answer?",
+ "design": "16 fresh two-part questions on 16 libraries (both parts documented, one verified key string per part, none seen in any earlier test). Retrieval only (k=6): whole-question search vs per-part search. End to end (coverage ON, real model): per_part OFF vs ON on the 16, and per_part ON on the 12 mixed questions of the coverage test (second part invented).",
+ "adopt_as_default_iff": [
+  "(a) retrieval: both keys are in the passages for at least 3 more of the 16 questions with per-part search than without",
+  "(b) end to end: at least 3 more of the 16 answers contain both keys (QUOTES_FOUND, key strings in claims, quotes or code) with per-part ON than OFF",
+  "(c) on the 12 mixed questions with per-part ON: at least 9 name the invented part in not_covered AND at least 9 answer the real part (the coverage test's result without per-part was 12 and 12)"
+ ],
+ "default_means": "ask uses per-part search automatically when a question has two or more parts, unless --no-per-part is given (one-part questions are unchanged by construction)",
+ "otherwise": "stays opt-in (--per-part) and the result is reported",
+ "reported_descriptively": "how many of the 16 get a non-empty not_covered with and without per-part (the coverage test's false-alarm problem)",
+ "known_limits": "16 questions written by me; key strings are a loose proxy for a correct answer; 'any answer contains the key' can be satisfied by a passing mention; per-part search could only help questions the splitter splits."
+}

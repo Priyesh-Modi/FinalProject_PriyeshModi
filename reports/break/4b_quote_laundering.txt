@@ -1,0 +1,5 @@
+ATTEMPT 1 (fabricated quote) failures: ['claim 1: quote NOT_FOUND']
+ATTEMPT 2 (same false claim + real unrelated quote): status = QUOTES_FOUND | warnings = []
+  claim: Pydantic can validate models on a GPU for speed.
+  quote: Wrap validators are generally slower than other validators.
+  retry prompt told the model: ['- claim 1: quote NOT_FOUND']

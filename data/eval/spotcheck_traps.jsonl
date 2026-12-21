@@ -1,0 +1,8 @@
+{"id": "django-T1", "lib": "django", "kind": "trap", "trap_type": "nonexistent_api", "question": "How do I use Django's QuerySet.bulk_vanish() method?", "absent_term": "bulk_vanish"}
+{"id": "django-T2", "lib": "django", "kind": "trap", "trap_type": "wrong_library", "question": "How do I configure a Fastify route schema in Django?", "absent_term": "route schema"}
+{"id": "fastify-T3", "lib": "fastify", "kind": "trap", "trap_type": "nonexistent_api", "question": "What does fastify.autoHeal() do?", "absent_term": "autoHeal"}
+{"id": "fastify-T4", "lib": "fastify", "kind": "trap", "trap_type": "wrong_library", "question": "How do I configure INSTALLED_APPS in Fastify?", "absent_term": "INSTALLED_APPS"}
+{"id": "mdbook-T5", "lib": "mdbook", "kind": "trap", "trap_type": "nonexistent_config", "question": "How do I enable the [output.html] turbo-render option in book.toml?", "absent_term": "turbo-render"}
+{"id": "mdbook-T6", "lib": "mdbook", "kind": "trap", "trap_type": "nonexistent_api", "question": "What does the mdbook teleport command do?", "absent_term": "teleport"}
+{"id": "tornado-T7", "lib": "tornado", "kind": "trap", "trap_type": "nonexistent_api", "question": "How do I call tornado.web.RequestHandler.auto_retry()?", "absent_term": "auto_retry"}
+{"id": "tornado-T8", "lib": "tornado", "kind": "trap", "trap_type": "wrong_library", "question": "How do I define a Django model in Tornado?", "absent_term": "Django model"}

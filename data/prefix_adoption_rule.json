@@ -1,0 +1,16 @@
+{
+ "declared": "2026-12-20, after implementing BM25(prefix_min) and the --perturb benchmark mode, before running either on any library",
+ "question": "Does letting a query word also match document words it is a prefix of (or that are a prefix of it: async/asynchronous, auth/authentication) improve retrieval without hurting ordinary questions?",
+ "variants": {"prefix3": "shorter word >= 3 letters", "prefix4": "shorter word >= 4 letters"},
+ "both_at_half_weight": "related words count 0.5, at most 8 related words per query word, shorter word at least 25% of the longer",
+ "choosing_the_variant": "on the 26 TUNING libraries only: among variants whose standard macro hit@6 is not below baseline by more than 0.005, take the one with the higher perturbed hit@6; a tie goes to prefix4. If neither qualifies, stop: the verdict is 'not adopted'.",
+ "perturbed_set": "every benchmark question (data/eval/auto, 509 questions, 39 libraries) containing a long word people usually type short (authentication->auth, configuration->config, environment->env ... 18 pairs in scripts/retrieval_benchmark.py ABBREV) is rewritten that way, or the reverse when it contains the abbreviation. Gold chunks are unchanged. Automatic: no one picks the questions.",
+ "adopt_as_default_iff_on_the_13_HELD_OUT_libraries": [
+  "(a) standard macro hit@6 is not below the baseline (0.855) by more than 0.005",
+  "(b) standard hit@6 on low-overlap questions is not below the baseline",
+  "(c) perturbed hit@6 is higher than baseline AND by at least 2 questions",
+  "(d) mean query time is at most 3x the baseline's"
+ ],
+ "otherwise": "the option stays in the code (prefix_min) but off; reported as not adopted",
+ "known_limits": "this tests abbreviations and prefixes only. It cannot fix real synonyms (dict vs model_dump, 'settings' vs 'configuration'), which is the other half of the vocabulary gap. The perturbed set is synthetic; the question text is machine-edited, the answer chunks are real. The earlier stemming variant failed held-out, so a pass here is not assumed."
+}

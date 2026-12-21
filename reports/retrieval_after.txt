@@ -1,0 +1,2 @@
+  MISS A19: gold chunk rank=7 (gold chunks found: 1)
+gold chunk in top 6: 20/21  boost=default

@@ -1,0 +1,9 @@
+{
+ "declared": "2026-12-20, before running scripts/onboard_batch.py on data/onboarding_candidates_2.json (16 libraries, none registered, none in the first batch)",
+ "question": "How often does auto-onboarding do the right thing on libraries it has not seen: register the right docs folder, or refuse when there is nothing usable?",
+ "scoring": "a candidate is CORRECT if the outcome (registered / refused) equals my prediction AND, for a registration, the docs folder equals my predicted folder, or it is a different folder that I judge, by looking at the repository tree, to be the real documentation (that judgement is made after the run and is not blind). Everything else is a MISS, listed with the reason.",
+ "reported": "correct out of 16, each miss with its cause, whether I predicted it (confidence), registrations that hold something other than documentation (the dangerous kind), and how long onboarding took",
+ "first_batch_for_comparison": "14 of 17 (reports/onboarding_results.md)",
+ "what_happens_after": "onboarding defects found here are fixed and logged as post-hoc (they cannot count toward this score); the test registrations are removed afterwards unless a library is worth keeping",
+ "known_limits": "16 libraries I chose and predicted; one reader judges the alternative folders; a registered folder is checked by manifest numbers and my reading, not by asking questions of it"
+}

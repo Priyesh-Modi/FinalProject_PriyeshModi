@@ -1,0 +1,44 @@
+$ pinned-docs add https://github.com/python-attrs/cattrs/tree/main/docs --force
+registered cattrs at v26.2.1 (tag chosen: strict)
+  docs folder : docs  (n/a files; file types ['.md', '.mdx', '.rst', '.adoc', '.asciidoc'])
+  snapshot    : 21 pages, 13495 words, sha256 596076bde9b6...
+  link        : GitHub link: the link points at branch 'main', which is not a release; the latest release tag is used instead; docs folder taken from the link: docs
+  code check  : pip package cattrs
+  NOTE: 4 of 21 pages (19%) use autodoc directives: their descriptions are pulled from source-code docstrings at build time and are NOT in the text this tool reads, so API-reference questions may be refused.
+  try         : .venv/bin/pinned-docs ask --lib cattrs "your question"
+
+$ pinned-docs add https://attrs.readthedocs.io/en/25.1.0/ --force
+registered attrs at 25.1.0 (tag chosen: from link)
+  docs folder : docs  (14 files; file types ['.md'])
+  considered  : [('docs', 14)]
+  snapshot    : 14 pages, 15020 words, sha256 cabeff85f591...
+  link        : Read the Docs link: Read the Docs project 'attrs' is built from https://github.com/python-attrs/attrs; the link's version 25.1.0 selects that release
+  code check  : pip package attrs
+  NOTE: tag scheme is 'from link' (a monorepo-style tag); check it is the right package, or pass --tag
+  try         : .venv/bin/pinned-docs ask --lib attrs "your question"
+
+$ pinned-docs add https://black.readthedocs.io/en/stable/ --force
+registered black at 26.12.0 (tag chosen: strict)
+  docs folder : docs  (26 files; file types ['.md'])
+  considered  : [('docs', 26), ('docs/guides', 4)]
+  snapshot    : 28 pages, 24224 words, sha256 ab7ba8570d08...
+  link        : Read the Docs link: Read the Docs project 'black' is built from https://github.com/psf/black; 'stable' on Read the Docs is not a fixed release; the latest release tag is used
+  code check  : pip package black
+  try         : .venv/bin/pinned-docs ask --lib black "your question"
+
+$ pinned-docs add https://attrs.readthedocs.io/en/25.1.x/ --force
+registered attrs at 25.1.0 (tag chosen: from link)
+  docs folder : docs  (14 files; file types ['.md'])
+  considered  : [('docs', 14)]
+  snapshot    : 14 pages, 15020 words, sha256 cabeff85f591...
+  link        : Read the Docs link: Read the Docs project 'attrs' is built from https://github.com/python-attrs/attrs; the link's version 25.1.x selects the newest release in that series
+  code check  : pip package attrs
+  NOTE: tag scheme is 'from link' (a monorepo-style tag); check it is the right package, or pass --tag
+  try         : .venv/bin/pinned-docs ask --lib attrs "your question"
+
+$ pinned-docs add https://docs.celeryq.dev/en/stable/ --force
+REFUSED (nothing registered): cannot read tags from https://docs.celeryq.dev/en/stable/: fatal: repository 'https://docs.celeryq.dev/en/stable/' not found If this is a documentation website rather than a git repository, give the project's GitHub repo (owner/re
+
+$ pinned-docs add https://nopeproj-xyz-123.readthedocs.io/en/latest/ --force
+REFUSED (nothing registered): Read the Docs has no project named 'nopeproj-xyz-123'. (Sites on a custom domain, such as docs.example.org, cannot be resolved this way: give the project's GitHub repo.)
+

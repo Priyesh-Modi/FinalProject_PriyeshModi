@@ -1,0 +1,32 @@
+{
+ "declared": "2026-12-20, after comparing variants on the 26 TUNING libraries only (fair scoring: unresolved keys count as misses); held-out libraries not evaluated for any variant but baseline",
+ "candidates_tried": [
+  "baseline",
+  "prior_only",
+  "heading_chunks_only",
+  "headings",
+  "headings_prior",
+  "stem",
+  "headings_stem",
+  "headings_prior_stem"
+ ],
+ "selection_rule": "highest macro hit@6 on tuning libraries",
+ "chosen": "headings_prior_stem",
+ "tuning_result": {
+  "baseline_macro_hit@6": 0.848,
+  "chosen_macro_hit@6": 0.865,
+  "baseline_low_overlap": 0.663,
+  "chosen_low_overlap": 0.745,
+  "paired_questions": {
+   "newly_found": 20,
+   "newly_lost": 13,
+   "unchanged": 305,
+   "sign_test_p": 0.296
+  }
+ },
+ "baseline_held_out_already_measured": {
+  "macro_hit@6": 0.855,
+  "low_overlap_hit@6": 0.66
+ },
+ "adoption_rule": "adopt as the default only if on the 13 held-out libraries macro hit@6 >= baseline (0.855) AND low-overlap hit@6 >= baseline (0.66). Otherwise keep baseline and report the variant as not shown to help. The chosen variant is evaluated on the held-out libraries once."
+}

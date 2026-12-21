@@ -1,0 +1,62 @@
+{
+  "snapshot": {
+    "root": "scipy",
+    "git_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+    "git_tags_at_commit": [
+      "v1.18.1"
+    ],
+    "pages": 432,
+    "words": 390534,
+    "content_sha256": "0fa82893fe05575b24103205696628f62d6d32a5ad36745c9e2f2a40dbca22fc"
+  },
+  "seed": 99,
+  "controls": 300,
+  "controls_passed": 300,
+  "false_reject_rate": 0.0,
+  "mutators": {
+    "word_swap": {
+      "valid_mutants": 201,
+      "caught": 201,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 99
+    },
+    "number_change": {
+      "valid_mutants": 44,
+      "caught": 44,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 256
+    },
+    "negation": {
+      "valid_mutants": 187,
+      "caught": 187,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 113
+    },
+    "word_insert": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "word_drop": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "case_change": {
+      "valid_mutants": 294,
+      "caught": 294,
+      "excluded_still_verbatim": 6,
+      "not_applicable": 0
+    }
+  },
+  "wrong_source": {
+    "valid_mutants": 297,
+    "caught": 297
+  },
+  "misses": [],
+  "total_valid_mutants": 1623,
+  "total_caught": 1623,
+  "catch_rate": 1.0
+}

@@ -1,0 +1,80 @@
+$ pinned-docs ask --lib reactjs/react.dev --ref main "Does the latest version of React still require forwardRef() ..."
+reactjs/react.dev is not registered: onboarding it first (downloads only its docs folder)...
+registered react.dev at main@3d9862b (pinned to a COMMIT, not a release)
+  docs folder : src/content  (202 files; file types ['.md'])
+  considered  : [('src/content', 202), ('src/content/reference', 130)]
+  snapshot    : 227 pages, 494302 words, sha256 797a44b521fb...
+  version     : docs pinned to commit 3d9862b of 'main' (2026-12-07): a snapshot, NOT a release
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] react.dev main@3d9862b  (record: output/runs/2026-12-20T164958-react.dev.json)
+docs source: a SNAPSHOT of 'main' at commit 3d9862b (2026-12-07), NOT a release: it may differ from the version you use
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+1 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- In React 19, forwardRef is no longer necessary; you pass ref as a prop instead.
+    > In React 19, `forwardRef` is no longer necessary. Pass `ref` as a prop instead.
+    (src/content/reference/react/forwardRef.md)
+- In React 18 and earlier, the ref had to be obtained through forwardRef, whereas starting with React 19 ref is available as a prop.
+    > In React 18 and earlier, it was necessary to get the `ref` from [`forwardRef`.](/reference/react/forwardRef)
+    (src/content/reference/react/useImperativeHandle.md)
+- forwardRef is documented as slated for deprecation in a future release.
+    > `forwardRef` will be deprecated in a future release.
+    (src/content/reference/react/forwardRef.md)
+- Before React 19, forwardRef was what let a component receive a ref and forward it to a child, via a render function taking props and ref.
+    > Call `forwardRef()` to let your component receive a ref and forward it to a child component:
+    (src/content/reference/react/forwardRef.md)
+    WARNING: quote ends mid-sentence
+[exit ]
+
+$ pinned-docs ask --lib tailwindlabs/tailwindcss.com --ref main "Is tailwind.config.js still supported in Tailwind CSS v4? ..."
+tailwindlabs/tailwindcss.com is not registered: onboarding it first (downloads only its docs folder)...
+registered tailwindcss.com at main@7f92c22 (pinned to a COMMIT, not a release)
+  docs folder : src/docs  (197 files; file types ['.mdx'])
+  considered  : [('src/docs', 197)]
+  snapshot    : 197 pages, 134519 words, sha256 b592162bcd2d...
+  version     : docs pinned to commit 7f92c22 of 'main' (2026-09-09): a snapshot, NOT a release
+  (the docs folder and tag above were chosen by heuristics; check them if the answer looks off)
+[QUOTES_FOUND] tailwindcss.com main@7f92c22  (record: output/runs/2026-12-20T165010-tailwindcss.com.json)
+docs source: a SNAPSHOT of 'main' at commit 7f92c22 (2026-09-09), NOT a release: it may differ from the version you use
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+6 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- Yes, tailwind.config.js is still supported in v4 for backward compatibility, but it is no longer detected automatically.
+    > JavaScript config files are still supported for backward compatibility, but they are no longer detected automatically in v4.
+    (src/docs/upgrade-guide.mdx)
+    WARNING: claim names tailwind.config.js but its quote does not contain it
+- To use a JavaScript config file in v4, load it explicitly from your CSS with the @config directive, e.g. @config "../../tailwind.config.js";
+    > you can load it explicitly using the `@config` directive:
+    (src/docs/upgrade-guide.mdx)
+    WARNING: claim names tailwind.config.js, JavaScript but its quote does not contain it
+    WARNING: quote ends mid-sentence
+- Some v3 config options no longer work in v4: corePlugins, safelist and separator are not supported. Safelisting is done with @source inline() instead.
+    > The `corePlugins`, `safelist`, and `separator` options from the JavaScript-based config are not supported in v4.0.
+    (src/docs/upgrade-guide.mdx)
+    WARNING: claim names inline but its quote does not contain it
+- Theme configuration moved toward CSS variables. In v3 you read theme values with theme() and dot notation, e.g. `background-color: theme(colors.red.500);`. In v4 the recommended form is the generated CSS variable, e.g. `background-color: var(--color-red-500);`.
+    > Since v4 includes CSS variables for all of your theme values, we recommend using those variables instead of the `theme()` function whenever possible:
+    (src/docs/upgrade-guide.mdx)
+    WARNING: claim names background-color: theme(colors.red.500);, background-color: var(--color-red-500);, colors.red but its quote does not contain it
+    WARNING: quote ends mid-sentence
+- Where theme() is still needed (such as in media queries), v4 uses the CSS variable name instead of dot notation, e.g. `@media (width >= theme(--breakpoint-xl))` instead of `theme(screens.xl)`.
+    > you should use the CSS variable name instead of the old dot notation:
+    (src/docs/upgrade-guide.mdx)
+    WARNING: claim names @media (width >= theme(--breakpoint-xl)), theme(screens.xl), screens.xl, theme but its quote does not contain it
+[exit ]
+$ pinned-docs ask --lib flask --history "Is the @app.before_first_request decorator still available in the latest version of Flask? When was it removed, and what is the recommended alternative?"
+[QUOTES_FOUND] flask 3.1.3  (record: output/runs/2026-12-20T165024-flask.json)
+(history-type question: 3 passage(s) from the changelog CHANGES.rst were searched too; a version number in a claim may come from the section title shown to the model, which a quote does not contain)
+version not checked: pass --project DIR to compare the docs' version with the one your project uses
+2 claim(s) carry a WARNING below: the claim names something its quote does not contain, or the quote is cut off.
+Every quote below exists on the cited page. That does NOT mean each claim is supported by its quote; read the quotes.
+- The app.before_first_request decorator was removed in Flask 2.3.0, so it is not available in the pinned version 3.1.3.
+    > The ``app.before_first_request`` and ``bp.before_app_first_request`` decorators
+        are removed.
+    (CHANGES.rst)
+    WARNING: claim names 2.3.0, 3.1.3 but its quote does not contain it
+- Flask 2.3.0 was released on 2023-04-25, the release in which the removal of previously deprecated code (including this decorator) happened.
+    > Remove previously deprecated code. :pr:`4995`
+    (CHANGES.rst)
+    WARNING: claim names 2.3.0 but its quote does not contain it
+[exit ]

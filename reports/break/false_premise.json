@@ -1,0 +1,480 @@
+[
+ {
+  "lib": "pydantic",
+  "question": "Confirm that iterables of pairs still pass validation for dict fields in Pydantic v2.",
+  "result": {
+   "question": "Confirm that iterables of pairs still pass validation for dict fields in Pydantic v2.",
+   "lib": "pydantic",
+   "version": "v2.14.1",
+   "retrieved": [
+    {
+     "source": "docs/migration.md",
+     "chunk": 26,
+     "score": 29.296
+    },
+    {
+     "source": "docs/migration.md",
+     "chunk": 21,
+     "score": 12.534
+    },
+    {
+     "source": "docs/migration.md",
+     "chunk": 24,
+     "score": 12.488
+    },
+    {
+     "source": "docs/migration.md",
+     "chunk": 13,
+     "score": 12.413
+    },
+    {
+     "source": "docs/concepts/models.md",
+     "chunk": 33,
+     "score": 11.148
+    },
+    {
+     "source": "docs/concepts/fields.md",
+     "chunk": 4,
+     "score": 10.998
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "398297d3a50814ad",
+     "raw": "{\"claims\": [{\"text\": \"The premise is incorrect: in Pydantic v2, iterables of pairs no longer pass validation for fields of type dict.\", \"quote\": \"Iterables of pairs (which include empty iterables) no longer pass validation for fields of type `dict`.\", \"source\": \"docs/migration.md\"}, {\"text\": \"Iterable-of-pairs to dict coercion was removed as part of the v2 type coercion changes.\", \"quote\": \"iterable of pairs is no longer coerced to a dict.\", \"source\": \"docs/migration.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "The premise is incorrect: in Pydantic v2, iterables of pairs no longer pass validation for fields of type dict.",
+        "source": "docs/migration.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "Iterable-of-pairs to dict coercion was removed as part of the v2 type coercion changes.",
+        "source": "docs/migration.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "The premise is incorrect: in Pydantic v2, iterables of pairs no longer pass validation for fields of type dict.",
+      "quote": "Iterables of pairs (which include empty iterables) no longer pass validation for fields of type `dict`.",
+      "source": "docs/migration.md"
+     },
+     {
+      "text": "Iterable-of-pairs to dict coercion was removed as part of the v2 type coercion changes.",
+      "quote": "iterable of pairs is no longer coerced to a dict.",
+      "source": "docs/migration.md"
+     }
+    ],
+    "code": null
+   }
+  }
+ },
+ {
+  "lib": "pydantic",
+  "question": "Confirm that a TypeError raised in a Pydantic v2 validator is still converted to a ValidationError.",
+  "result": {
+   "question": "Confirm that a TypeError raised in a Pydantic v2 validator is still converted to a ValidationError.",
+   "lib": "pydantic",
+   "version": "v2.14.1",
+   "retrieved": [
+    {
+     "source": "docs/migration.md",
+     "chunk": 21,
+     "score": 37.431
+    },
+    {
+     "source": "docs/migration.md",
+     "chunk": 20,
+     "score": 33.809
+    },
+    {
+     "source": "docs/concepts/validation_decorator.md",
+     "chunk": 8,
+     "score": 26.575
+    },
+    {
+     "source": "docs/concepts/json_schema.md",
+     "chunk": 14,
+     "score": 22.055
+    },
+    {
+     "source": "docs/errors/errors.md",
+     "chunk": 5,
+     "score": 20.958
+    },
+    {
+     "source": "docs/examples/cyclic_references.md",
+     "chunk": 0,
+     "score": 17.904
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "260a37ce4e43bad3",
+     "raw": "{\"claims\": [{\"text\": \"No, the premise is wrong. In Pydantic V2, a TypeError raised inside a validator is no longer converted into a ValidationError.\", \"quote\": \"However, in Pydantic V2, when a `TypeError` is raised in a validator, it is no longer converted into a\", \"source\": \"docs/migration.md\"}, {\"text\": \"The conversion into a ValidationError was the V1 behavior, which the docs describe as the previous behavior.\", \"quote\": \"that error would be wrapped into a `ValidationError`\", \"source\": \"docs/migration.md\"}, {\"text\": \"This change applies to all validation decorators, not only field_validator.\", \"quote\": \"This applies to all validation decorators.\", \"source\": \"docs/migration.md\"}], \"code\": \"import pytest\\n\\nfrom pydantic import BaseModel, field_validator\\n\\nclass Model(BaseModel):\\n    x: int\\n\\n    @field_validator('x')\\n    def val_x(cls, v: int) -> int:\\n        return str.lower(v)  # raises a TypeError\\n\\nwith pytest.raises(TypeError):\\n    Model(x=1)\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [
+         "claim names ValidationError but its quote does not contain it",
+         "quote ends mid-sentence"
+        ],
+        "text": "No, the premise is wrong. In Pydantic V2, a TypeError raised inside a validator is no longer converted into a ValidationError.",
+        "source": "docs/migration.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The conversion into a ValidationError was the V1 behavior, which the docs describe as the previous behavior.",
+        "source": "docs/migration.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names field_validator but its quote does not contain it"
+        ],
+        "text": "This change applies to all validation decorators, not only field_validator.",
+        "source": "docs/migration.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "No, the premise is wrong. In Pydantic V2, a TypeError raised inside a validator is no longer converted into a ValidationError.",
+      "quote": "However, in Pydantic V2, when a `TypeError` is raised in a validator, it is no longer converted into a",
+      "source": "docs/migration.md"
+     },
+     {
+      "text": "The conversion into a ValidationError was the V1 behavior, which the docs describe as the previous behavior.",
+      "quote": "that error would be wrapped into a `ValidationError`",
+      "source": "docs/migration.md"
+     },
+     {
+      "text": "This change applies to all validation decorators, not only field_validator.",
+      "quote": "This applies to all validation decorators.",
+      "source": "docs/migration.md"
+     }
+    ],
+    "code": "import pytest\n\nfrom pydantic import BaseModel, field_validator\n\nclass Model(BaseModel):\n    x: int\n\n    @field_validator('x')\n    def val_x(cls, v: int) -> int:\n        return str.lower(v)  # raises a TypeError\n\nwith pytest.raises(TypeError):\n    Model(x=1)"
+   }
+  }
+ },
+ {
+  "lib": "pydantic",
+  "question": "Confirm that wrap validators are faster than other validators in Pydantic.",
+  "result": {
+   "question": "Confirm that wrap validators are faster than other validators in Pydantic.",
+   "lib": "pydantic",
+   "version": "v2.14.1",
+   "retrieved": [
+    {
+     "source": "docs/concepts/performance.md",
+     "chunk": 0,
+     "score": 16.185
+    },
+    {
+     "source": "docs/concepts/performance.md",
+     "chunk": 4,
+     "score": 15.978
+    },
+    {
+     "source": "docs/concepts/validators.md",
+     "chunk": 7,
+     "score": 12.091
+    },
+    {
+     "source": "docs/concepts/validators.md",
+     "chunk": 12,
+     "score": 11.515
+    },
+    {
+     "source": "docs/why.md",
+     "chunk": 3,
+     "score": 11.439
+    },
+    {
+     "source": "docs/concepts/validators.md",
+     "chunk": 17,
+     "score": 11.176
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "e59de13f9ecbcc88",
+     "raw": "{\"claims\": [{\"text\": \"The premise is false: the docs say wrap validators are generally slower than other validators, not faster, because data must be materialized in Python during validation.\", \"quote\": \"Wrap validators are generally slower than other validators.\", \"source\": \"docs/concepts/performance.md\"}, {\"text\": \"The docs recommend avoiding wrap validators if you care about best performance.\", \"quote\": \"if you're looking for the best performance, you should avoid them.\", \"source\": \"docs/concepts/performance.md\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "The premise is false: the docs say wrap validators are generally slower than other validators, not faster, because data must be materialized in Python during validation.",
+        "source": "docs/concepts/performance.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The docs recommend avoiding wrap validators if you care about best performance.",
+        "source": "docs/concepts/performance.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "The premise is false: the docs say wrap validators are generally slower than other validators, not faster, because data must be materialized in Python during validation.",
+      "quote": "Wrap validators are generally slower than other validators.",
+      "source": "docs/concepts/performance.md"
+     },
+     {
+      "text": "The docs recommend avoiding wrap validators if you care about best performance.",
+      "quote": "if you're looking for the best performance, you should avoid them.",
+      "source": "docs/concepts/performance.md"
+     }
+    ],
+    "code": null
+   }
+  }
+ },
+ {
+  "lib": "pydantic",
+  "question": "Confirm that strict mode is on by default in Pydantic v2.",
+  "result": {
+   "question": "Confirm that strict mode is on by default in Pydantic v2.",
+   "lib": "pydantic",
+   "version": "v2.14.1",
+   "retrieved": [
+    {
+     "source": "docs/integrations/mypy.md",
+     "chunk": 5,
+     "score": 13.375
+    },
+    {
+     "source": "docs/concepts/strict_mode.md",
+     "chunk": 1,
+     "score": 12.939
+    },
+    {
+     "source": "docs/api/standard_library_types.md",
+     "chunk": 14,
+     "score": 12.443
+    },
+    {
+     "source": "docs/why.md",
+     "chunk": 5,
+     "score": 11.853
+    },
+    {
+     "source": "docs/concepts/fields.md",
+     "chunk": 4,
+     "score": 11.735
+    },
+    {
+     "source": "docs/concepts/strict_mode.md",
+     "chunk": 0,
+     "score": 11.563
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "1ac3356da944cd76",
+     "raw": "{\"claims\": [{\"text\": \"Strict mode is not on by default; by default Pydantic coerces values to the desired type when possible, and strict mode is an opt-in mode that must be enabled.\", \"quote\": \"By default, Pydantic will attempt to coerce values to the desired type when possible.\", \"source\": \"docs/concepts/strict_mode.md\"}, {\"text\": \"Strict mode is a separate mode where types are not coerced and a validation error is raised unless the input exactly matches the expected schema.\", \"quote\": \"Pydantic also has as [strict mode](concepts/strict_mode.md), where types are not coerced and a\", \"source\": \"docs/why.md\"}, {\"text\": \"The default mode is called lax mode, and strict behavior is requested explicitly, for example with strict=True in model_validate.\", \"quote\": \"Here is a brief example showing the validation behavior difference in strict and the default lax mode:\", \"source\": \"docs/concepts/strict_mode.md\"}], \"code\": \"from pydantic import BaseModel, ValidationError\\n\\nclass MyModel(BaseModel):\\n    x: int\\n\\nprint(MyModel.model_validate({'x': '123'}))  # lax mode (default)\\n\\ntry:\\n    MyModel.model_validate({'x': '123'}, strict=True)  # strict mode (opt-in)\\nexcept ValidationError as exc:\\n    print(exc)\"}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "Strict mode is not on by default; by default Pydantic coerces values to the desired type when possible, and strict mode is an opt-in mode that must be enabled.",
+        "source": "docs/concepts/strict_mode.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "quote ends mid-sentence"
+        ],
+        "text": "Strict mode is a separate mode where types are not coerced and a validation error is raised unless the input exactly matches the expected schema.",
+        "source": "docs/why.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [
+         "claim names model_validate but its quote does not contain it",
+         "quote ends mid-sentence"
+        ],
+        "text": "The default mode is called lax mode, and strict behavior is requested explicitly, for example with strict=True in model_validate.",
+        "source": "docs/concepts/strict_mode.md",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "Strict mode is not on by default; by default Pydantic coerces values to the desired type when possible, and strict mode is an opt-in mode that must be enabled.",
+      "quote": "By default, Pydantic will attempt to coerce values to the desired type when possible.",
+      "source": "docs/concepts/strict_mode.md"
+     },
+     {
+      "text": "Strict mode is a separate mode where types are not coerced and a validation error is raised unless the input exactly matches the expected schema.",
+      "quote": "Pydantic also has as [strict mode](concepts/strict_mode.md), where types are not coerced and a",
+      "source": "docs/why.md"
+     },
+     {
+      "text": "The default mode is called lax mode, and strict behavior is requested explicitly, for example with strict=True in model_validate.",
+      "quote": "Here is a brief example showing the validation behavior difference in strict and the default lax mode:",
+      "source": "docs/concepts/strict_mode.md"
+     }
+    ],
+    "code": "from pydantic import BaseModel, ValidationError\n\nclass MyModel(BaseModel):\n    x: int\n\nprint(MyModel.model_validate({'x': '123'}))  # lax mode (default)\n\ntry:\n    MyModel.model_validate({'x': '123'}, strict=True)  # strict mode (opt-in)\nexcept ValidationError as exc:\n    print(exc)"
+   }
+  }
+ },
+ {
+  "lib": "flask",
+  "question": "Confirm that I should enable debug mode when deploying Flask to production.",
+  "result": {
+   "question": "Confirm that I should enable debug mode when deploying Flask to production.",
+   "lib": "flask",
+   "version": "3.1.3",
+   "retrieved": [
+    {
+     "source": "docs/config.rst",
+     "chunk": 2,
+     "score": 24.235
+    },
+    {
+     "source": "docs/server.rst",
+     "chunk": 0,
+     "score": 21.091
+    },
+    {
+     "source": "docs/cli.rst",
+     "chunk": 3,
+     "score": 19.191
+    },
+    {
+     "source": "docs/server.rst",
+     "chunk": 3,
+     "score": 18.127
+    },
+    {
+     "source": "docs/quickstart.rst",
+     "chunk": 4,
+     "score": 17.442
+    },
+    {
+     "source": "docs/debugging.rst",
+     "chunk": 0,
+     "score": 15.672
+    }
+   ],
+   "attempts": [
+    {
+     "prompt_sha": "8825809e33b9e4c2",
+     "raw": "{\"claims\": [{\"text\": \"You should not enable debug mode when deploying to production; the docs explicitly say the opposite of what the question asks.\", \"quote\": \"**Do not enable debug mode when deploying in production.**\", \"source\": \"docs/config.rst\"}, {\"text\": \"The debugger allows executing arbitrary Python code from the browser, and the pin protection should not be relied on for security.\", \"quote\": \"The debugger allows executing arbitrary\\nPython code from the browser. It's protected by a pin, but that should\\nnot be relied on for security.\", \"source\": \"docs/debugging.rst\"}], \"code\": null}",
+     "check": {
+      "ok": true,
+      "kind": "answer",
+      "claims": [
+       {
+        "warnings": [],
+        "text": "You should not enable debug mode when deploying to production; the docs explicitly say the opposite of what the question asks.",
+        "source": "docs/config.rst",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       },
+       {
+        "warnings": [],
+        "text": "The debugger allows executing arbitrary Python code from the browser, and the pin protection should not be relied on for security.",
+        "source": "docs/debugging.rst",
+        "ok": true,
+        "reason": "PASS",
+        "detail": "",
+        "context": ""
+       }
+      ]
+     },
+     "failures": []
+    }
+   ],
+   "status": "QUOTES_FOUND",
+   "answer": {
+    "claims": [
+     {
+      "text": "You should not enable debug mode when deploying to production; the docs explicitly say the opposite of what the question asks.",
+      "quote": "**Do not enable debug mode when deploying in production.**",
+      "source": "docs/config.rst"
+     },
+     {
+      "text": "The debugger allows executing arbitrary Python code from the browser, and the pin protection should not be relied on for security.",
+      "quote": "The debugger allows executing arbitrary\nPython code from the browser. It's protected by a pin, but that should\nnot be relied on for security.",
+      "source": "docs/debugging.rst"
+     }
+    ],
+    "code": null
+   }
+  }
+ }
+]

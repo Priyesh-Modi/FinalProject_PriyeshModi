@@ -1,0 +1,8 @@
+real claim/quote pairs: 127
+laundered example overlap: 0.0
+thresholds: flag when overlap < t
+  t=0.1: real claims wrongly flagged 5/127 (4%) | shuffled (mismatched) pairs caught 117/127 (92%)
+  t=0.15: real claims wrongly flagged 7/127 (6%) | shuffled (mismatched) pairs caught 124/127 (98%)
+  t=0.2: real claims wrongly flagged 7/127 (6%) | shuffled (mismatched) pairs caught 124/127 (98%)
+  t=0.3: real claims wrongly flagged 19/127 (15%) | shuffled (mismatched) pairs caught 126/127 (99%)
+median overlap: real 0.54 | shuffled 0.0

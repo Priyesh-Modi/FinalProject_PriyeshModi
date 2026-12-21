@@ -1,0 +1,72 @@
+{
+ "labeler": "human (me, by reading), 2026-12-20; not independent of the check's design",
+ "categories": {
+  "UNSUPPORTED": "claim adds content the quote does not contain",
+  "TRUNCATED": "quote is cut off before the key noun",
+  "SUBJECT_ELIDED": "quote does not name its subject, but is about it in context; claim is substantively fine",
+  "FALSE_FLAG": "flag is an artifact or the missing term is trivially implied"
+ },
+ "labels": {
+  "UNSUPPORTED": [
+   "A14 c3",
+   "A07 c3",
+   "A15 c2",
+   "H05 c2",
+   "H11 c2",
+   "H01 c1",
+   "A04 c1",
+   "H12 c2"
+  ],
+  "TRUNCATED": [
+   "A09 c1",
+   "A20 c3",
+   "H07 c3",
+   "H10 c1",
+   "H11 c3",
+   "H12 c3",
+   "A11 c1"
+  ],
+  "SUBJECT_ELIDED": [
+   "A02 c2",
+   "A02 c3",
+   "A13 c1",
+   "A13 c2",
+   "A15 c3",
+   "H01 c3",
+   "H02 c1",
+   "H02 c2",
+   "H05 c1",
+   "H14 c1"
+  ],
+  "FALSE_FLAG": [
+   "A07 c2",
+   "A08 c2",
+   "H14 c2",
+   "H04 c1"
+  ]
+ },
+ "known_bad_before_check": {
+  "claims": [
+   "A14 c3",
+   "H05 c2",
+   "H11 c2",
+   "H14 c1",
+   "H15 c2"
+  ],
+  "note": "identified by reading before the check existed"
+ },
+ "truncation_check_extra_labels": {
+  "matters": [
+   "A20 c2",
+   "H06 c2",
+   "H06 c3",
+   "H13 c1"
+  ],
+  "harmless": [
+   "A03 c2",
+   "H13 c2",
+   "H15 c1"
+  ],
+  "note": "read after the truncation check flagged them; 'matters' = quote cut before the object the claim states"
+ }
+}

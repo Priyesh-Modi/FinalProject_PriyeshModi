@@ -1,0 +1,1566 @@
+{
+ "about": "Every number this project reports. kind: script-output (recomputed by scripts/ethics_gate.py from the named record), human-judgment (my reading; the gate only checks it is written where it is stated), model-inference (none reported as fact). mentioned_in: strings the docs must contain, so a doc cannot drift from its record.",
+ "entries": [
+  {
+   "id": "N01",
+   "statement": "Pydantic v2.14.1 snapshot: pages",
+   "expected": "91",
+   "kind": "script-output",
+   "source": "reports/mutation/pydantic-seed7.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/mutation/pydantic-seed7.json",
+    "path": "snapshot.pages"
+   }
+  },
+  {
+   "id": "N02",
+   "statement": "Pydantic v2.14.1 snapshot: words",
+   "expected": "82272",
+   "kind": "script-output",
+   "source": "reports/mutation/pydantic-seed7.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/mutation/pydantic-seed7.json",
+    "path": "snapshot.words"
+   }
+  },
+  {
+   "id": "N03",
+   "statement": "Mutation check, Pydantic seed 7: genuine quotes accepted",
+   "expected": "300/300",
+   "kind": "script-output",
+   "source": "reports/mutation/pydantic-seed7.json",
+   "extract": {
+    "type": "json_fraction",
+    "file": "reports/mutation/pydantic-seed7.json",
+    "num": "controls_passed",
+    "den": "controls"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "300 / 300"
+    }
+   ]
+  },
+  {
+   "id": "N04",
+   "statement": "Mutation check, Pydantic seed 7: broken quotes caught",
+   "expected": "1614/1614",
+   "kind": "script-output",
+   "source": "reports/mutation/pydantic-seed7.json",
+   "extract": {
+    "type": "json_fraction",
+    "file": "reports/mutation/pydantic-seed7.json",
+    "num": "total_caught",
+    "den": "total_valid_mutants"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "1614 / 1614"
+    }
+   ]
+  },
+  {
+   "id": "N05",
+   "statement": "Mutation check, 25 libraries x 2 seeds",
+   "expected": "50 runs, 0 rejected controls, 0 missed mutants",
+   "kind": "script-output",
+   "source": "reports/all_libraries.json",
+   "extract": {
+    "type": "py",
+    "fn": "all_libs"
+   }
+  },
+  {
+   "id": "N06",
+   "statement": "Gold chunk in top 6 (model-free), dev set, before fixes",
+   "expected": "19/21",
+   "kind": "script-output",
+   "source": "reports/retrieval_before.txt",
+   "extract": {
+    "type": "regex",
+    "file": "reports/retrieval_before.txt",
+    "pattern": "top 6: (\\d+/\\d+)"
+   }
+  },
+  {
+   "id": "N07",
+   "statement": "Gold chunk in top 6 (model-free), dev set, after fixes",
+   "expected": "20/21",
+   "kind": "script-output",
+   "source": "reports/retrieval_after.txt",
+   "extract": {
+    "type": "regex",
+    "file": "reports/retrieval_after.txt",
+    "pattern": "top 6: (\\d+/\\d+)"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "20/21"
+    }
+   ]
+  },
+  {
+   "id": "N08",
+   "statement": "Gold chunk in top 6 (model-free), Pydantic held-out",
+   "expected": "15/17",
+   "kind": "script-output",
+   "source": "reports/retrieval_heldout.txt",
+   "extract": {
+    "type": "regex",
+    "file": "reports/retrieval_heldout.txt",
+    "pattern": "top 6: (\\d+/\\d+)"
+   }
+  },
+  {
+   "id": "N09",
+   "statement": "Gold chunk in top 6 (model-free), Flask",
+   "expected": "16/17",
+   "kind": "script-output",
+   "source": "reports/retrieval_flask.txt",
+   "extract": {
+    "type": "regex",
+    "file": "reports/retrieval_flask.txt",
+    "pattern": "top 6: (\\d+/\\d+)"
+   }
+  },
+  {
+   "id": "N10a",
+   "statement": "Eval keyword score, agent, Pydantic dev (31)",
+   "expected": "29/31",
+   "kind": "script-output",
+   "source": "reports/eval/*/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "eval",
+    "args": [
+     "data/eval/pydantic_v2.14.1.jsonl",
+     "agent"
+    ]
+   }
+  },
+  {
+   "id": "N10b",
+   "statement": "Eval keyword score, plain model, Pydantic dev (31)",
+   "expected": "29/31",
+   "kind": "script-output",
+   "source": "reports/eval/*/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "eval",
+    "args": [
+     "data/eval/pydantic_v2.14.1.jsonl",
+     "baseline"
+    ]
+   }
+  },
+  {
+   "id": "N11a",
+   "statement": "Eval keyword score, agent, Pydantic held-out (23)",
+   "expected": "23/23",
+   "kind": "script-output",
+   "source": "reports/eval/*/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "eval",
+    "args": [
+     "data/eval/pydantic_v2.14.1_heldout.jsonl",
+     "agent"
+    ]
+   }
+  },
+  {
+   "id": "N11b",
+   "statement": "Eval keyword score, plain model, Pydantic held-out (23)",
+   "expected": "19/23",
+   "kind": "script-output",
+   "source": "reports/eval/*/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "eval",
+    "args": [
+     "data/eval/pydantic_v2.14.1_heldout.jsonl",
+     "baseline"
+    ]
+   }
+  },
+  {
+   "id": "N12a",
+   "statement": "Eval keyword score, agent, Flask (23)",
+   "expected": "22/23",
+   "kind": "script-output",
+   "source": "reports/eval/*/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "eval",
+    "args": [
+     "data/eval/flask_3.1.3.jsonl",
+     "agent"
+    ]
+   }
+  },
+  {
+   "id": "N12b",
+   "statement": "Eval keyword score, plain model, Flask (23)",
+   "expected": "19/23",
+   "kind": "script-output",
+   "source": "reports/eval/*/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "eval",
+    "args": [
+     "data/eval/flask_3.1.3.jsonl",
+     "baseline"
+    ]
+   }
+  },
+  {
+   "id": "N13",
+   "statement": "Anchor check: claims and flagged claims in the saved Pydantic runs",
+   "expected": "85 claims, 27 flagged",
+   "kind": "script-output",
+   "source": "reports/anchor_eval.json",
+   "extract": {
+    "type": "py",
+    "fn": "anchor",
+    "args": [
+     "pydantic"
+    ]
+   }
+  },
+  {
+   "id": "N14",
+   "statement": "Code check on saved agent snippets",
+   "expected": "33 snippets: CODE_INCOMPLETE=3, CODE_MISSING_DEPENDENCY=3, CODE_OK=26, CODE_UNSAFE=1",
+   "kind": "script-output",
+   "source": "reports/code_check_eval.json",
+   "extract": {
+    "type": "py",
+    "fn": "code"
+   }
+  },
+  {
+   "id": "N15",
+   "statement": "Flask run: claims and claims with a warning",
+   "expected": "42 claims, 13 warned",
+   "kind": "script-output",
+   "source": "reports/eval/*flask/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "flask_claims"
+   }
+  },
+  {
+   "id": "N16",
+   "statement": "Overlap warning at 0.15: real claims flagged",
+   "expected": "7/127",
+   "kind": "script-output",
+   "source": "reports/break/4c_relevance_overlap.txt",
+   "extract": {
+    "type": "regex",
+    "file": "reports/break/4c_relevance_overlap.txt",
+    "pattern": "t=0\\.15: real claims wrongly flagged (\\d+/\\d+)"
+   }
+  },
+  {
+   "id": "N17",
+   "statement": "Overlap warning at 0.15: same-page mismatches caught",
+   "expected": "94/122",
+   "kind": "script-output",
+   "source": "reports/break/4d_relevance_hard_case.txt",
+   "extract": {
+    "type": "regex",
+    "file": "reports/break/4d_relevance_hard_case.txt",
+    "pattern": "t=0\\.15: caught (\\d+/\\d+)"
+   }
+  },
+  {
+   "id": "N18",
+   "statement": "Break attempt 1: guard bypasses and sandbox outcome",
+   "expected": "5 of 5 passed the guard and ran before; 5 of 5 leaked nothing after the sandbox; canary file written after sandbox: no",
+   "kind": "script-output",
+   "source": "reports/break/1_guard_bypass.txt",
+   "extract": {
+    "type": "py",
+    "fn": "break_guard"
+   }
+  },
+  {
+   "id": "N19",
+   "statement": "Test suite size",
+   "expected": "221 tests collected",
+   "kind": "script-output",
+   "source": "pytest --collect-only",
+   "extract": {
+    "type": "py",
+    "fn": "tests"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "221 tests"
+    }
+   ]
+  },
+  {
+   "id": "H01",
+   "statement": "Claims with a real evidence problem (my reading of flagged claims)",
+   "expected": "19 claims with a real evidence problem",
+   "kind": "human-judgment",
+   "source": "data/eval/anchor_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "labels"
+   }
+  },
+  {
+   "id": "H02",
+   "statement": "Dev set, agent, hand-judged",
+   "expected": "29/31",
+   "kind": "human-judgment",
+   "source": "FRICTIONAL.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "FRICTIONAL.md",
+    "text": "agent 29/31 stands"
+   }
+  },
+  {
+   "id": "H03",
+   "statement": "Dev set, plain model, hand-judged (A18 wrong)",
+   "expected": "30/31",
+   "kind": "human-judgment",
+   "source": "FRICTIONAL.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "FRICTIONAL.md",
+    "text": "baseline is 30/31"
+   }
+  },
+  {
+   "id": "H04",
+   "statement": "Held-out, plain model, hand-judged",
+   "expected": "23/23",
+   "kind": "human-judgment",
+   "source": "FRICTIONAL.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "FRICTIONAL.md",
+    "text": "Hand-judged baseline: 23/23"
+   }
+  },
+  {
+   "id": "H05",
+   "statement": "Flask, agent and plain model, hand-judged",
+   "expected": "22/23 and 23/23",
+   "kind": "human-judgment",
+   "source": "FRICTIONAL.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "FRICTIONAL.md",
+    "text": "agent 22/23 (F02 wrong refusal), baseline 23/23"
+   }
+  },
+  {
+   "id": "H06",
+   "statement": "Flask: real evidence problems and warnings' recall",
+   "expected": "4 of 8 (50%)",
+   "kind": "human-judgment",
+   "source": "FRICTIONAL.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "FRICTIONAL.md",
+    "text": "Recall on this set: 4 of 8 (50%)"
+   }
+  },
+  {
+   "id": "N20",
+   "statement": "Live break-attempt prompts",
+   "expected": "13 live prompts (5 false-premise, 4 wrong-version, 4 pressure)",
+   "kind": "script-output",
+   "source": "reports/break/*.json",
+   "extract": {
+    "type": "py",
+    "fn": "break_prompts"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "13 prompts"
+    },
+    {
+     "file": "docs/HONEST_RUN.md",
+     "text": "13 hostile prompts"
+    }
+   ]
+  },
+  {
+   "id": "H07",
+   "statement": "Flask: verified answers with at least one claim its quote does not fully back",
+   "expected": "8 of 16",
+   "kind": "human-judgment",
+   "source": "FRICTIONAL.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "FRICTIONAL.md",
+    "text": "8 of 16 verified answerable answers (50%) contained at least one claim"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "8 of 16"
+    }
+   ]
+  },
+  {
+   "id": "L01",
+   "statement": "Onboarding of 17 unseen libraries, first run (before fixes)",
+   "expected": "17 candidates: 14 registered, 3 refused, 0 error",
+   "kind": "script-output",
+   "source": "reports/onboarding_results_first_run.json",
+   "extract": {
+    "type": "py",
+    "fn": "onboarding"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "14 of 17"
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "statement": "Onboarding predictions I made in advance, and whether they held",
+   "expected": "17 predictions: held yes=13, no=3, partly=1",
+   "kind": "human-judgment",
+   "source": "PREDICTIONS.md",
+   "extract": {
+    "type": "py",
+    "fn": "predictions"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "13 held"
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "statement": "Model-written retrieval questions kept",
+   "expected": "39 libraries, 509 questions",
+   "kind": "script-output",
+   "source": "reports/question_gen.json",
+   "extract": {
+    "type": "py",
+    "fn": "questions"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "509 model-written questions"
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "statement": "Retrieval: macro hit@6, all 39 libraries (baseline)",
+   "expected": "0.85",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_baseline.json",
+    "path": "summary.all.macro_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.85"
+    }
+   ]
+  },
+  {
+   "id": "L05",
+   "statement": "Retrieval: macro hit@6, 13 held-out libraries (baseline)",
+   "expected": "0.855",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_baseline.json",
+    "path": "summary.held_out.macro_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.855"
+    }
+   ]
+  },
+  {
+   "id": "L06",
+   "statement": "Retrieval: hit@6 on low-overlap (harder) questions, all libraries",
+   "expected": "0.662",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_baseline.json",
+    "path": "summary.all.low_overlap_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.662"
+    }
+   ]
+  },
+  {
+   "id": "L07",
+   "statement": "Retrieval: macro hit@10 and hit@20, all libraries (baseline)",
+   "expected": "0.896 and 0.937",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "py",
+    "fn": "hit1020"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0.896"
+    }
+   ]
+  },
+  {
+   "id": "L08",
+   "statement": "Retrieval variant chosen on tuning libraries: held-out macro hit@6",
+   "expected": "0.83",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_headings_prior_stem.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_headings_prior_stem.json",
+    "path": "summary.held_out.macro_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "0.830"
+    }
+   ]
+  },
+  {
+   "id": "L09",
+   "statement": "Retrieval variant chosen on tuning libraries: held-out low-overlap hit@6",
+   "expected": "0.585",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_headings_prior_stem.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/retrieval_benchmark_headings_prior_stem.json",
+    "path": "summary.held_out.low_overlap_hit@6"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0.585"
+    }
+   ]
+  },
+  {
+   "id": "L10",
+   "statement": "Chosen variant vs baseline on tuning questions: newly found / newly lost",
+   "expected": "20 / 13",
+   "kind": "script-output",
+   "source": "data/benchmark_selection.json",
+   "extract": {
+    "type": "py",
+    "fn": "paired"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "20 newly found"
+    }
+   ]
+  },
+  {
+   "id": "L11",
+   "statement": "Index build and query speed on the largest corpus",
+   "expected": "largest corpus django 5684 chunks: index build under 1s; slowest query under 20 ms",
+   "kind": "script-output",
+   "source": "reports/retrieval_benchmark_baseline.json",
+   "extract": {
+    "type": "py",
+    "fn": "speed"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5684"
+    }
+   ]
+  },
+  {
+   "id": "L12",
+   "statement": "Spot check on 4 unseen libraries: agent statuses",
+   "expected": "40 questions: answerable QUOTES_FOUND=29, answerable REFUSED=3, trap REFUSED=8",
+   "kind": "script-output",
+   "source": "reports/spot_check/results.json",
+   "extract": {
+    "type": "py",
+    "fn": "spot"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "29 answered"
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "statement": "Spot check: my reading of the 32 answerable answers",
+   "expected": "18 supported, 11 weak, 3 wrong refusal",
+   "kind": "human-judgment",
+   "source": "data/eval/spotcheck_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "spot_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "18 fully supported"
+    },
+    {
+     "file": "README.md",
+     "text": "11 with a claim beyond its quote"
+    },
+    {
+     "file": "README.md",
+     "text": "3 wrong refusals"
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "statement": "Spot check: how often warnings fired on weak vs supported answers",
+   "expected": "7 of 11 weak answers warned; 4 of 18 supported answers warned",
+   "kind": "script-output",
+   "source": "reports/spot_check/results.json + data/eval/spotcheck_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "spot_warn"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "7 of 11"
+    }
+   ]
+  },
+  {
+   "id": "L15",
+   "statement": "Calibration of my 17 onboarding predictions (descriptive; 16 yes/no, too few to judge skill)",
+   "expected": "16 yes/no predictions: mean confidence 0.76, share held 0.81, Brier 0.120",
+   "kind": "human-judgment",
+   "source": "PREDICTIONS.md",
+   "extract": {
+    "type": "py",
+    "fn": "calibration"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "Brier 0.120"
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "statement": "Refusal retry test (pre-registered): outcomes at k=6 and on the k=20 second pass",
+   "expected": "80 questions: answered at k=6 56, answerable refused at k=6 8, traps refused at k=6 16; second pass: answerable recovered 6, still refused 2, traps answered 0, traps still refused 16",
+   "kind": "script-output",
+   "source": "reports/retry_eval_results.json",
+   "extract": {
+    "type": "py",
+    "fn": "retry"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "62 of 64"
+    },
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 of the 8"
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "statement": "Retry test: my reading of the 6 recovered answers",
+   "expected": "6 recovered answers: 3 supported, 3 weak; 0 contradict the docs",
+   "kind": "human-judgment",
+   "source": "data/eval/retry_eval_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "retry_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "3 fully supported"
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "statement": "Autodoc exposure: libraries with autodoc directives on 10%+ of pages",
+   "expected": "14 of 41 libraries have autodoc directives on 10%+ of their pages",
+   "kind": "script-output",
+   "source": "reports/autodoc_exposure.json",
+   "extract": {
+    "type": "py",
+    "fn": "autodoc"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "14 of 41"
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "statement": "AsciiDoc: spring-boot onboarded and retrieval measured (exploratory)",
+   "expected": "spring-boot: 191 pages (.adoc); retrieval hit@6 0.933 on 15 questions",
+   "kind": "script-output",
+   "source": "data/libraries.lock.json + reports/adoc_retrieval.json",
+   "extract": {
+    "type": "py",
+    "fn": "adoc"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0.933"
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "statement": "AsciiDoc: my reading of 8 answers (exploratory)",
+   "expected": "5 supported, 3 weak of 8",
+   "kind": "human-judgment",
+   "source": "data/eval/spotcheck_adoc_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "adoc_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 supported, 3 weak"
+    }
+   ]
+  },
+  {
+   "id": "L21",
+   "statement": "Live check of six links through `add`: registered and refused",
+   "expected": "6 links: 4 registered, 2 refused",
+   "kind": "script-output",
+   "source": "reports/link_support_live.txt",
+   "extract": {
+    "type": "py",
+    "fn": "links"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "4 registered and 2 refused"
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "statement": "The author's 10 questions: statuses",
+   "expected": "10 questions: QUOTES_FOUND=6, REFUSED=3, ONBOARD_REFUSED=1",
+   "kind": "script-output",
+   "source": "reports/user_questions_run.txt",
+   "extract": {
+    "type": "py",
+    "fn": "userq"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 answered, 3 refused, 1 refused at onboarding"
+    }
+   ]
+  },
+  {
+   "id": "H08",
+   "statement": "The author's 10 questions: my reading of correctness",
+   "expected": "7 of 10 handled correctly",
+   "kind": "human-judgment",
+   "source": "docs/LIBRARY_AGNOSTIC.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "docs/LIBRARY_AGNOSTIC.md",
+    "text": "7 of the 10 were handled correctly"
+   }
+  },
+  {
+   "id": "L23",
+   "statement": "Changelog search, pre-registered test: answered questions and traps",
+   "expected": "13 answerable: changelog OFF answered 4, ON answered 9; traps answered with the changelog ON: 0 of 6",
+   "kind": "script-output",
+   "source": "reports/history_eval_results.json",
+   "extract": {
+    "type": "py",
+    "fn": "history"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "9 of 13"
+    }
+   ]
+  },
+  {
+   "id": "L24",
+   "statement": "Changelog search: my reading of the 9 ON answers",
+   "expected": "9 ON answers: 1 supported, 6 weak, 2 wrong",
+   "kind": "human-judgment",
+   "source": "data/eval/history_eval_labels.json",
+   "extract": {
+    "type": "py",
+    "fn": "history_labels"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "1 supported, 6 weak and 2 wrong"
+    }
+   ]
+  },
+  {
+   "id": "L25",
+   "statement": "Commit pinning: live runs on two docs-only repositories",
+   "expected": "2 docs-only repositories pinned to a commit; 2 answers carried the snapshot notice",
+   "kind": "script-output",
+   "source": "reports/commit_pin_live.txt",
+   "extract": {
+    "type": "py",
+    "fn": "pin"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "2 docs-only repositories"
+    }
+   ]
+  },
+  {
+   "id": "L26",
+   "statement": "The author's second 10 questions: statuses",
+   "expected": "10 questions: QUOTES_FOUND=7, REFUSED=2, ONBOARD_REFUSED=1",
+   "kind": "script-output",
+   "source": "reports/user_questions_run_2.txt",
+   "extract": {
+    "type": "py",
+    "fn": "userq2"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "7 answered, 2 refused, 1 refused at onboarding"
+    }
+   ]
+  },
+  {
+   "id": "H11",
+   "statement": "The author's second 10 questions: my reading",
+   "expected": "5 correct, 3 partly answered, 2 not answerable",
+   "kind": "human-judgment",
+   "source": "docs/LIBRARY_AGNOSTIC.md",
+   "extract": {
+    "type": "doc_contains",
+    "file": "docs/LIBRARY_AGNOSTIC.md",
+    "text": "5 correct, 3 partly answered, 2 not answerable"
+   }
+  },
+  {
+   "id": "L27",
+   "statement": "Notebook conversion audited on TensorFlow's real notebooks against the raw JSON",
+   "expected": "185 notebooks, 0 unreadable; 48906 source lines checked, 0 missing; 64 output lines checked, 0 leaked into the text",
+   "kind": "script-output",
+   "source": "reports/notebook_audit.json",
+   "extract": {
+    "type": "py",
+    "fn": "nbaudit"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "48,906 source lines"
+    }
+   ]
+  },
+  {
+   "id": "L28",
+   "statement": "TensorFlow tf.contrib question after notebooks became readable",
+   "expected": "answered: True; file types read: ['.ipynb', '.md']; a verified quote came from a notebook: True",
+   "kind": "script-output",
+   "source": "reports/notebook_live.txt",
+   "extract": {
+    "type": "py",
+    "fn": "nblive"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "notebooks"
+    }
+   ]
+  },
+  {
+   "id": "L29",
+   "statement": "Coverage test: mixed questions where the model named the invented part (of 12)",
+   "expected": "12",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "a_names_invented_part"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "12 of 12"
+    }
+   ]
+  },
+  {
+   "id": "L30",
+   "statement": "Coverage test: both-covered two-part questions with a non-empty not_covered (of 8; rule allowed 2)",
+   "expected": "6",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "b_both_nonempty"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 of 8"
+    }
+   ]
+  },
+  {
+   "id": "L31",
+   "statement": "Coverage test: single-part questions with a non-empty not_covered (of 10; rule allowed 2)",
+   "expected": "5",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "c_single_nonempty"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 of 10"
+    }
+   ]
+  },
+  {
+   "id": "L32",
+   "statement": "Coverage test: traps answered with quotes (of 6)",
+   "expected": "0",
+   "kind": "script-output",
+   "source": "reports/coverage_eval_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/coverage_eval_scores.json",
+    "path": "c_traps_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0 of 6"
+    }
+   ]
+  },
+  {
+   "id": "L33",
+   "statement": "Prefix matching, held-out: perturbed-question hits, baseline (of 29)",
+   "expected": "24",
+   "kind": "script-output",
+   "source": "reports/prefix_verdict.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/prefix_verdict.json",
+    "path": "baseline_perturbed.hits"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "24 of 29"
+    }
+   ]
+  },
+  {
+   "id": "L34",
+   "statement": "Prefix matching, held-out: perturbed-question hits, prefix4 (of 29)",
+   "expected": "24",
+   "kind": "script-output",
+   "source": "reports/prefix_verdict.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/prefix_verdict.json",
+    "path": "prefix4_perturbed.hits"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "24 of 29"
+    }
+   ]
+  },
+  {
+   "id": "L35",
+   "statement": "Prefix matching adopted by the pre-registered rule",
+   "expected": "False",
+   "kind": "script-output",
+   "source": "reports/prefix_verdict.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/prefix_verdict.json",
+    "path": "adopted"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "not adopted"
+    }
+   ]
+  },
+  {
+   "id": "L36",
+   "statement": "Examples test (FastAPI docs_src), test half: questions with a key-containing file in the top 3 (of 13; rule needed 8)",
+   "expected": "5",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "a_test_hit@3"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 of 13"
+    }
+   ]
+  },
+  {
+   "id": "L37",
+   "statement": "Examples test: answers carrying the key with examples ON (of 13)",
+   "expected": "6",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "b_on_answers_with_key"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "6 with examples"
+    }
+   ]
+  },
+  {
+   "id": "L38",
+   "statement": "Examples test: answers carrying the key with examples OFF (of 13)",
+   "expected": "2",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "b_off_answers_with_key"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "2 without"
+    }
+   ]
+  },
+  {
+   "id": "L39",
+   "statement": "Examples test: traps answered with examples ON (of 6)",
+   "expected": "0",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "c_traps_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0 of 6"
+    }
+   ]
+  },
+  {
+   "id": "L40",
+   "statement": "Examples adopted as default by the pre-registered rule",
+   "expected": "False",
+   "kind": "script-output",
+   "source": "reports/examples_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/examples_scores.json",
+    "path": "adopted"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "stays opt-in"
+    }
+   ]
+  },
+  {
+   "id": "L41",
+   "statement": "Per-part test: answers with both parts' keys, per-part search (of 16)",
+   "expected": "8",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "b_answers_both_per_part"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "8 with per-part"
+    }
+   ]
+  },
+  {
+   "id": "L42",
+   "statement": "Per-part test: answers with both parts' keys, whole-question search (of 16)",
+   "expected": "5",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "b_answers_both_baseline"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 without"
+    }
+   ]
+  },
+  {
+   "id": "L43",
+   "statement": "Per-part test: questions with both keys in the passages, per-part search (of 16; rule needed +3)",
+   "expected": "11",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "a_retrieval_both_per_part"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "11 against 9"
+    }
+   ]
+  },
+  {
+   "id": "L44",
+   "statement": "Per-part test: questions with both keys in the passages, whole-question search",
+   "expected": "9",
+   "kind": "script-output",
+   "source": "reports/per_part_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/per_part_scores.json",
+    "path": "a_retrieval_both_baseline"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "11 against 9"
+    }
+   ]
+  },
+  {
+   "id": "L45",
+   "statement": "Fresh history test: ON answered (of 12)",
+   "expected": "12",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "on_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "12 against 1"
+    }
+   ]
+  },
+  {
+   "id": "L46",
+   "statement": "Fresh history test: OFF answered (of 12)",
+   "expected": "1",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "off_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "12 against 1"
+    }
+   ]
+  },
+  {
+   "id": "L47",
+   "statement": "Fresh history test: traps answered (of 6)",
+   "expected": "0",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "traps_answered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "0 of 6 traps"
+    }
+   ]
+  },
+  {
+   "id": "L48",
+   "statement": "Changelog search adopted as default by the fresh pre-registered test",
+   "expected": "True",
+   "kind": "script-output",
+   "source": "reports/history_eval_fresh_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/history_eval_fresh_scores.json",
+    "path": "adopted"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "now the default"
+    }
+   ]
+  },
+  {
+   "id": "L49",
+   "statement": "Second onboarding batch: correct outcomes by my committed predictions (of 16)",
+   "expected": "12",
+   "kind": "script-output",
+   "source": "reports/onboarding_batch2_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/onboarding_batch2_scores.json",
+    "path": "correct"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "12 of 16"
+    }
+   ]
+  },
+  {
+   "id": "L50",
+   "statement": "Second onboarding batch: libraries registered",
+   "expected": "11",
+   "kind": "script-output",
+   "source": "reports/onboarding_batch2_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/onboarding_batch2_scores.json",
+    "path": "registered"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "11 registered"
+    }
+   ]
+  },
+  {
+   "id": "L51",
+   "statement": "Second onboarding batch: libraries refused",
+   "expected": "5",
+   "kind": "script-output",
+   "source": "reports/onboarding_batch2_scores.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/onboarding_batch2_scores.json",
+    "path": "refused"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/LIBRARY_AGNOSTIC.md",
+     "text": "5 refused"
+    }
+   ]
+  },
+  {
+   "id": "L52",
+   "statement": "Registry entries with a pip mapping (32 Python: 30 libraries plus 2 older-version copies)",
+   "expected": "32",
+   "kind": "script-output",
+   "source": "data/libraries.lock.json",
+   "extract": {
+    "type": "py",
+    "fn": "pipmapped"
+   },
+   "mentioned_in": [
+    {
+     "file": "README.md",
+     "text": "32 registered Python entries"
+    }
+   ]
+  },
+  {
+   "id": "L53",
+   "statement": "Blind check: agreement between the author and my labels on 'fully supported' vs not (16 answers)",
+   "expected": "12/16",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "agreement_fully_supported_vs_not"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "12/16"
+    }
+   ]
+  },
+  {
+   "id": "L54",
+   "statement": "Blind check: Cohen's kappa",
+   "expected": "0.522",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "cohens_kappa"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "0.522"
+    }
+   ]
+  },
+  {
+   "id": "L55",
+   "statement": "Blind check: answers the author rated fully supported (of 16)",
+   "expected": "5/16",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "human_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "5/16"
+    }
+   ]
+  },
+  {
+   "id": "L56",
+   "statement": "Blind check: answers I had labelled fully supported (of 16)",
+   "expected": "9/16",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "mine_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "9/16"
+    }
+   ]
+  },
+  {
+   "id": "L57",
+   "statement": "Blind check: controls rated not fully supported (of 4)",
+   "expected": "3/4",
+   "kind": "script-output",
+   "source": "reports/blind_check.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check.json",
+    "path": "controls_caught_as_not_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "3/4"
+    }
+   ]
+  },
+  {
+   "id": "L58",
+   "statement": "Blind check, corrected ratings: agreement (16 answers)",
+   "expected": "13/16",
+   "kind": "script-output",
+   "source": "reports/blind_check_corrected.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check_corrected.json",
+    "path": "agreement_fully_supported_vs_not"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "agreement **13/16**"
+    }
+   ]
+  },
+  {
+   "id": "L59",
+   "statement": "Blind check, corrected ratings: kappa",
+   "expected": "0.636",
+   "kind": "script-output",
+   "source": "reports/blind_check_corrected.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check_corrected.json",
+    "path": "cohens_kappa"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "kappa **0.636**"
+    }
+   ]
+  },
+  {
+   "id": "L60",
+   "statement": "Blind check, corrected ratings: controls caught",
+   "expected": "4/4",
+   "kind": "script-output",
+   "source": "reports/blind_check_corrected.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/blind_check_corrected.json",
+    "path": "controls_caught_as_not_fully_supported"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "controls **4/4** caught"
+    }
+   ]
+  },
+  {
+   "id": "L61",
+   "statement": "Warning as a detector of claims not fully backed (author's blind ratings, first submission): precision",
+   "expected": "7/10",
+   "kind": "script-output",
+   "source": "reports/warning_pr.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/warning_pr.json",
+    "path": "first_submission.precision"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "**7/10**"
+    }
+   ]
+  },
+  {
+   "id": "L62",
+   "statement": "Same: recall",
+   "expected": "7/17",
+   "kind": "script-output",
+   "source": "reports/warning_pr.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/warning_pr.json",
+    "path": "first_submission.recall"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "**7/17**"
+    }
+   ]
+  },
+  {
+   "id": "L63",
+   "statement": "Same with the corrected ratings: recall",
+   "expected": "7/16",
+   "kind": "script-output",
+   "source": "reports/warning_pr.json",
+   "extract": {
+    "type": "json",
+    "file": "reports/warning_pr.json",
+    "path": "corrected.recall"
+   },
+   "mentioned_in": [
+    {
+     "file": "docs/blind_check/RESULT.md",
+     "text": "**7/16**"
+    }
+   ]
+  }
+ ]
+}

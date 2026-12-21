@@ -1,0 +1,104 @@
+[
+ {
+  "spec": "pallets/jinja",
+  "expect": "registered",
+  "confidence": 0.9,
+  "why": "reStructuredText docs under docs/, tags like 3.1.6"
+ },
+ {
+  "spec": "pytest-dev/pluggy",
+  "expect": "registered",
+  "confidence": 0.5,
+  "why": "docs/ is small; may fall under the 5000-word floor"
+ },
+ {
+  "spec": "python-poetry/poetry",
+  "expect": "registered",
+  "confidence": 0.85,
+  "why": "markdown docs under docs/"
+ },
+ {
+  "spec": "pypa/pip",
+  "expect": "registered",
+  "confidence": 0.8,
+  "why": "rst docs under docs/html"
+ },
+ {
+  "spec": "encode/django-rest-framework",
+  "expect": "registered",
+  "confidence": 0.85,
+  "why": "markdown docs under docs/, tags like 3.16.0"
+ },
+ {
+  "spec": "fastify/fastify",
+  "expect": "registered",
+  "confidence": 0.9,
+  "why": "markdown docs under docs/ (JavaScript library)"
+ },
+ {
+  "spec": "vitejs/vite",
+  "expect": "registered",
+  "confidence": 0.8,
+  "why": "markdown docs under docs/ (TypeScript)"
+ },
+ {
+  "spec": "axios/axios",
+  "expect": "refused",
+  "confidence": 0.6,
+  "why": "I believe the docs live in a separate site, not a folder in this repo"
+ },
+ {
+  "spec": "expressjs/express",
+  "expect": "refused",
+  "confidence": 0.85,
+  "why": "docs are in a different repository"
+ },
+ {
+  "spec": "sveltejs/svelte",
+  "expect": "registered",
+  "confidence": 0.6,
+  "why": "monorepo tags like svelte@5.1.2 should trigger the loose-tag fallback; docs in documentation/docs"
+ },
+ {
+  "spec": "traefik/traefik",
+  "expect": "registered",
+  "confidence": 0.8,
+  "why": "markdown under docs/content (Go)"
+ },
+ {
+  "spec": "prometheus/prometheus",
+  "expect": "registered",
+  "confidence": 0.7,
+  "why": "markdown under docs/ (Go)"
+ },
+ {
+  "spec": "spf13/cobra",
+  "expect": "registered",
+  "confidence": 0.55,
+  "why": "markdown docs exist but may be thin or spread out"
+ },
+ {
+  "spec": "rust-lang/mdBook",
+  "expect": "registered",
+  "confidence": 0.7,
+  "why": "guide/src markdown (Rust tool)"
+ },
+ {
+  "spec": "tokio-rs/axum",
+  "expect": "refused",
+  "confidence": 0.8,
+  "why": "API docs are rustdoc, not text files"
+ },
+ {
+  "spec": "spring-projects/spring-boot",
+  "expect": "refused",
+  "confidence": 0.85,
+  "why": "docs are AsciiDoc (.adoc), which is unsupported"
+ },
+ {
+  "spec": "rails/rails",
+  "expect": "registered",
+  "confidence": 0.75,
+  "why": "guides/source markdown (Ruby)"
+ }
+]

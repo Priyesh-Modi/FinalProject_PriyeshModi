@@ -1,0 +1,57 @@
+{
+ "labeller": "Claude on the author's behalf, 2026-12-20; one labeller, not blind; the author has not re-read these",
+ "standard": "SUPPORTED = every claim's content is in its own quote. WEAK = correct in substance, but a claim states something its quote lacks (here mostly a version number that is in the changelog's section title, shown to the model but not part of any quote). WRONG = states something the changelog contradicts.",
+ "on_arm_answers": {
+  "click-2": {
+   "label": "WEAK",
+   "note": "'8.5.0' and 'pytest-xdist' not in their quotes"
+  },
+  "flask-1": {
+   "label": "WEAK",
+   "note": "'2.3.0' is the section title"
+  },
+  "flask-2": {
+   "label": "WEAK",
+   "note": "'2.2.0' and '2.3.0' are section titles"
+  },
+  "flask-3": {
+   "label": "WEAK",
+   "note": "versions are section titles; one quote is cut off"
+  },
+  "jinja-1": {
+   "label": "WEAK",
+   "note": "3.0.0, 2.9, 3.0.1 are section titles"
+  },
+  "jinja-2": {
+   "label": "WRONG",
+   "note": "says the changelog's ONLY mention of required blocks is 3.1.3; the 3.0.0 entry that introduced them is the key"
+  },
+  "pydantic-1": {
+   "label": "SUPPORTED",
+   "note": ""
+  },
+  "pydantic-2": {
+   "label": "WRONG",
+   "note": "no changelog passage was shown (detector missed it); the docs-based answer conflicts with the changelog entry removing the warning"
+  },
+  "requests-1": {
+   "label": "WEAK",
+   "note": "'2.32.2' is the section title"
+  }
+ },
+ "refused_on_arm": [
+  "click-1",
+  "flask-4",
+  "httpx-1",
+  "httpx-2"
+ ],
+ "refused_with_zero_history_passages": [
+  "click-1",
+  "flask-4",
+  "httpx-1",
+  "httpx-2",
+  "pydantic-2(answered from docs)"
+ ],
+ "traps": "6 of 6 refused with the changelog ON; correct",
+ "rule_verdict": "(a) passed: 9 answered vs 4 and at least 8; (b) passed: 0 of 6 traps answered; (c) FAILED: 2 of 9 answers wrong. Per the rule committed first: opt-in, not default."
+}

@@ -1,0 +1,12 @@
+{
+ "n_answerable": 12,
+ "on_answered": 12,
+ "off_answered": 1,
+ "traps_answered": 0,
+ "n_traps": 6,
+ "on_answers_wrong_by_reading": 0,
+ "a_pass": true,
+ "b_pass": true,
+ "c_pass": true,
+ "adopted": true
+}

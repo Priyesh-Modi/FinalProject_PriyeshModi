@@ -1,0 +1,63 @@
+{
+  "snapshot": {
+    "root": "pydantic",
+    "git_commit": "b2212c787fb5c73386dc770681ec49cd09da8e73",
+    "git_tags_at_commit": [
+      "core-v2.50.1",
+      "v2.14.1"
+    ],
+    "pages": 91,
+    "words": 82272,
+    "content_sha256": "5a47c69cf3376792c9aa161d644bbaaf2b31a39182a7822ba93cbdbdc59cc129"
+  },
+  "seed": 7,
+  "controls": 300,
+  "controls_passed": 300,
+  "false_reject_rate": 0.0,
+  "mutators": {
+    "word_swap": {
+      "valid_mutants": 203,
+      "caught": 203,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 97
+    },
+    "number_change": {
+      "valid_mutants": 26,
+      "caught": 26,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 274
+    },
+    "negation": {
+      "valid_mutants": 185,
+      "caught": 185,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 115
+    },
+    "word_insert": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "word_drop": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    },
+    "case_change": {
+      "valid_mutants": 300,
+      "caught": 300,
+      "excluded_still_verbatim": 0,
+      "not_applicable": 0
+    }
+  },
+  "wrong_source": {
+    "valid_mutants": 300,
+    "caught": 300
+  },
+  "misses": [],
+  "total_valid_mutants": 1614,
+  "total_caught": 1614,
+  "catch_rate": 1.0
+}

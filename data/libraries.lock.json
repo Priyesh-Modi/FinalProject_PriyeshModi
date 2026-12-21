@@ -1,0 +1,832 @@
+{
+  "libraries": [
+    {
+      "name": "pydantic",
+      "repo": "pydantic/pydantic",
+      "docs": "docs",
+      "tag": "v2.14.1",
+      "status": "ok",
+      "manifest": {
+        "root": "pydantic",
+        "git_commit": "b2212c787fb5c73386dc770681ec49cd09da8e73",
+        "git_tags_at_commit": [
+          "core-v2.50.1",
+          "v2.14.1"
+        ],
+        "pages": 91,
+        "words": 82272,
+        "content_sha256": "5a47c69cf3376792c9aa161d644bbaaf2b31a39182a7822ba93cbdbdc59cc129"
+      },
+      "pip": "pydantic"
+    },
+    {
+      "name": "requests",
+      "repo": "psf/requests",
+      "docs": "docs",
+      "tag": "v2.34.2",
+      "status": "ok",
+      "manifest": {
+        "root": "requests",
+        "git_commit": "6e83187b8feb273ed4c6cdab5efd8d54901dfab3",
+        "git_tags_at_commit": [
+          "v2.34.2"
+        ],
+        "pages": 15,
+        "words": 11957,
+        "content_sha256": "321bba0d668f7c6c46dc26b71f3b883d97ea30d8eef95807f049b2baa02bd449"
+      },
+      "pip": "requests"
+    },
+    {
+      "name": "flask",
+      "repo": "pallets/flask",
+      "docs": "docs",
+      "tag": "3.1.3",
+      "status": "ok",
+      "manifest": {
+        "root": "flask",
+        "git_commit": "22d924701a6ae2e4cd01e9a15bbaf3946094af65",
+        "git_tags_at_commit": [
+          "3.1.3"
+        ],
+        "pages": 76,
+        "words": 59754,
+        "content_sha256": "a5e69a55f98bafee4829c55c2fb1a1f5e4a6710f23c7223ea3c80f5cea642490"
+      },
+      "pip": "flask"
+    },
+    {
+      "name": "click",
+      "repo": "pallets/click",
+      "docs": "docs",
+      "tag": "8.5.1",
+      "status": "ok",
+      "manifest": {
+        "root": "click",
+        "git_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "git_tags_at_commit": [
+          "8.5.1"
+        ],
+        "pages": 38,
+        "words": 29597,
+        "content_sha256": "2b212f519b659c6ab0674903b2a699a13b757626ef50d8a7119f80e242c52179"
+      },
+      "pip": "click"
+    },
+    {
+      "name": "django",
+      "repo": "django/django",
+      "docs": "docs",
+      "suffixes": [
+        ".txt"
+      ],
+      "tag": "6.1.4",
+      "status": "ok",
+      "manifest": {
+        "root": "django",
+        "git_commit": "839abf0081a919cce3b73c11830df1a3482f2443",
+        "git_tags_at_commit": [
+          "6.1.4"
+        ],
+        "pages": 682,
+        "words": 773805,
+        "content_sha256": "1f96d2fad9f0936b226b02dd3c8129010133227ee6f81b961012d96665cc1428"
+      },
+      "pip": "django"
+    },
+    {
+      "name": "fastapi",
+      "repo": "fastapi/fastapi",
+      "docs": "docs/en/docs",
+      "tag": "0.168.3",
+      "status": "ok",
+      "manifest": {
+        "root": "fastapi",
+        "git_commit": "be154114d8e42cb8700f6da5e674581ee45acca0",
+        "git_tags_at_commit": [
+          "0.168.3"
+        ],
+        "pages": 159,
+        "words": 172199,
+        "content_sha256": "0e03b7fe48ebc3808ff2cc1f72bb8f46e17535cc72a92aa44338ffd45ab879c1"
+      },
+      "examples": [
+        "docs_src"
+      ],
+      "pip": "fastapi"
+    },
+    {
+      "name": "typer",
+      "repo": "fastapi/typer",
+      "docs": "docs",
+      "tag": "0.29.5",
+      "status": "ok",
+      "manifest": {
+        "root": "typer",
+        "git_commit": "301cc98fec57a3a35b22eab93ae15d52b976791b",
+        "git_tags_at_commit": [
+          "0.29.5"
+        ],
+        "pages": 76,
+        "words": 54996,
+        "content_sha256": "9bb1af0dd5767f5adb70700f988ac2565b36b08c95263427ba06884d9e3108c7"
+      },
+      "pip": "typer"
+    },
+    {
+      "name": "pandas",
+      "repo": "pandas-dev/pandas",
+      "docs": "doc/source",
+      "tag": "v3.1.2",
+      "status": "ok",
+      "manifest": {
+        "root": "pandas",
+        "git_commit": "c00460c6f8607524c07f0b506fb232256e1dded2",
+        "git_tags_at_commit": [
+          "v3.1.2"
+        ],
+        "pages": 218,
+        "words": 459223,
+        "content_sha256": "8643c43881de699e79e2a902cda5e5c848e0680138e0668e338e192f2451ca8d"
+      },
+      "pip": "pandas"
+    },
+    {
+      "name": "numpy",
+      "repo": "numpy/numpy",
+      "docs": "doc/source",
+      "tag": "v2.5.5",
+      "status": "ok",
+      "manifest": {
+        "root": "numpy",
+        "git_commit": "afcbc6d21a88a7b59c5bfe115198e24ed51b3dae",
+        "git_tags_at_commit": [
+          "v2.5.5"
+        ],
+        "pages": 349,
+        "words": 354795,
+        "content_sha256": "f31580e45262b42c5bdb2fe6cf7d3c2d7cb22e44f52e5d7afd462bdf9c220a8c"
+      },
+      "pip": "numpy"
+    },
+    {
+      "name": "scipy",
+      "repo": "scipy/scipy",
+      "docs": "doc/source",
+      "tag": "v1.18.1",
+      "status": "ok",
+      "manifest": {
+        "root": "scipy",
+        "git_commit": "e4e854eaa8f18d807cd3496028e257e36caa93cc",
+        "git_tags_at_commit": [
+          "v1.18.1"
+        ],
+        "pages": 432,
+        "words": 390534,
+        "content_sha256": "0fa82893fe05575b24103205696628f62d6d32a5ad36745c9e2f2a40dbca22fc"
+      },
+      "pip": "scipy"
+    },
+    {
+      "name": "scikit-learn",
+      "repo": "scikit-learn/scikit-learn",
+      "docs": "doc",
+      "tag": "1.10.0",
+      "status": "ok",
+      "manifest": {
+        "root": "scikit-learn",
+        "git_commit": "6bc0bbcca5e0d30fec68ec4be8363e5a1a787516",
+        "git_tags_at_commit": [
+          "1.10.0"
+        ],
+        "pages": 135,
+        "words": 330127,
+        "content_sha256": "c9de38145a42f5814990bf714e74813f4f776bac6b18bdd06da1b6479a2a5b63"
+      },
+      "pip": "scikit-learn"
+    },
+    {
+      "name": "matplotlib",
+      "repo": "matplotlib/matplotlib",
+      "docs": "doc",
+      "tag": "v3.11.2",
+      "status": "ok",
+      "manifest": {
+        "root": "matplotlib",
+        "git_commit": "d3ca9172e392048ec242b90e8423e88d1a3000b2",
+        "git_tags_at_commit": [
+          "v3.11.2"
+        ],
+        "pages": 357,
+        "words": 371208,
+        "content_sha256": "aba5c9f655a28c79eb34da205f1e28398bdcc9ae3863cf8a95eb995f63fb20b6"
+      },
+      "pip": "matplotlib"
+    },
+    {
+      "name": "sqlalchemy",
+      "repo": "sqlalchemy/sqlalchemy",
+      "docs": "doc/build",
+      "tag": "rel_2_1_10",
+      "status": "ok",
+      "manifest": {
+        "root": "sqlalchemy",
+        "git_commit": "9de1418ad98e401c64806a0c206d08846b8a2a88",
+        "git_tags_at_commit": [
+          "rel_2_1_10"
+        ],
+        "pages": 188,
+        "words": 675812,
+        "content_sha256": "4b60394c3772fdc0b8ab97afd6680c1aee4f618b7622fe794f4b59b7af1d1e8c"
+      },
+      "pip": "sqlalchemy"
+    },
+    {
+      "name": "pytest",
+      "repo": "pytest-dev/pytest",
+      "docs": "doc/en",
+      "tag": "9.2.0",
+      "status": "ok",
+      "manifest": {
+        "root": "pytest",
+        "git_commit": "ae1d0ff57b8bd4252da9ade7353523ac0ac73281",
+        "git_tags_at_commit": [
+          "9.2.0"
+        ],
+        "pages": 260,
+        "words": 259377,
+        "content_sha256": "d5ddfc43fb47983a86c5964ca66dc92cdb24cdc1bd8c169ea313af9ad56e0759"
+      },
+      "pip": "pytest"
+    },
+    {
+      "name": "httpx",
+      "repo": "encode/httpx",
+      "docs": "docs",
+      "tag": "0.29.0",
+      "status": "ok",
+      "manifest": {
+        "root": "httpx",
+        "git_commit": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+        "git_tags_at_commit": [
+          "0.29.0"
+        ],
+        "pages": 23,
+        "words": 15886,
+        "content_sha256": "63eb3448d7e7b0f4df18aacd39d558c19130d37ecbaef02c0144aa2a29dc3170"
+      },
+      "pip": "httpx"
+    },
+    {
+      "name": "starlette",
+      "repo": "encode/starlette",
+      "docs": "docs",
+      "tag": "1.11.2",
+      "status": "ok",
+      "manifest": {
+        "root": "starlette",
+        "git_commit": "2d1424657ace407f5cba93d9678584a42936ea5b",
+        "git_tags_at_commit": [
+          "1.11.2"
+        ],
+        "pages": 24,
+        "words": 18079,
+        "content_sha256": "a80be840fb3b0f528be33ab2458fdadfde9c63354f928682eb515500c65d9b08"
+      },
+      "pip": "starlette"
+    },
+    {
+      "name": "uvicorn",
+      "repo": "encode/uvicorn",
+      "docs": "docs",
+      "tag": "0.58.0",
+      "status": "ok",
+      "manifest": {
+        "root": "uvicorn",
+        "git_commit": "31f156ad105d6116cd53573632af8b511ab1cf5f",
+        "git_tags_at_commit": [
+          "0.58.0"
+        ],
+        "pages": 14,
+        "words": 12720,
+        "content_sha256": "4b4273b86ce8b8134d688f2790281bce238b08cd0e1158a975a01894d1678d80"
+      },
+      "pip": "uvicorn"
+    },
+    {
+      "name": "celery",
+      "repo": "celery/celery",
+      "docs": "docs",
+      "tag": "v5.7.0",
+      "status": "ok",
+      "manifest": {
+        "root": "celery",
+        "git_commit": "6fcdbf904d410749ad7676d8ff6b1b25d6e19675",
+        "git_tags_at_commit": [
+          "v5.7.0"
+        ],
+        "pages": 234,
+        "words": 200984,
+        "content_sha256": "98af4c5e6e51567428a0f3b99d303e63d99ca5a9b8e0957366bdd55f90740e33"
+      },
+      "pip": "celery"
+    },
+    {
+      "name": "black",
+      "repo": "psf/black",
+      "docs": "docs",
+      "tag": "26.12.0",
+      "status": "ok",
+      "manifest": {
+        "root": "black",
+        "git_commit": "d90b523343f036139c25bec90a5f3cc13945b33f",
+        "git_tags_at_commit": [
+          "26.12.0"
+        ],
+        "pages": 28,
+        "words": 24224,
+        "content_sha256": "ab7ba8570d0899d5464d10ddcdb2497332e368d544fdd79297d40d7eaa2f07ef"
+      },
+      "pip": "black"
+    },
+    {
+      "name": "attrs",
+      "repo": "python-attrs/attrs",
+      "docs": "docs",
+      "tag": "26.1.0",
+      "status": "ok",
+      "manifest": {
+        "root": "attrs",
+        "git_commit": "7bfc49e9b22d5ba25b6e429524c3d49fee27cb36",
+        "git_tags_at_commit": [
+          "26.1.0"
+        ],
+        "pages": 16,
+        "words": 18341,
+        "content_sha256": "4a5432891ad8389f1e9251bf695fd19016a89ec8c6b9553c4927732c706180fa"
+      },
+      "pip": "attrs"
+    },
+    {
+      "name": "aiohttp",
+      "repo": "aio-libs/aiohttp",
+      "docs": "docs",
+      "tag": "v3.14.5",
+      "status": "ok",
+      "manifest": {
+        "root": "aiohttp",
+        "git_commit": "f17c631bddcfd4ec712342db28f1d3381a3fec71",
+        "git_tags_at_commit": [
+          "v3.14.5"
+        ],
+        "pages": 39,
+        "words": 58869,
+        "content_sha256": "fbcb4a50d11f9a4126418e57fa5adef083468056f8a4f24a8ac5ee6a61a05796"
+      },
+      "pip": "aiohttp"
+    },
+    {
+      "name": "sphinx",
+      "repo": "sphinx-doc/sphinx",
+      "docs": "doc",
+      "tag": "v9.2.0",
+      "status": "ok",
+      "manifest": {
+        "root": "sphinx",
+        "git_commit": "7b2c103eaa4cabf0ac47224c444cf0cbc7c745e5",
+        "git_tags_at_commit": [
+          "v9.2.0"
+        ],
+        "pages": 155,
+        "words": 171460,
+        "content_sha256": "9246790a7a26b3b5a41c3f191c207a12482b1ba73f789933366d56bdcd75d267"
+      },
+      "pip": "sphinx"
+    },
+    {
+      "name": "rich",
+      "repo": "Textualize/rich",
+      "docs": "docs/source",
+      "tag": "v15.0.0",
+      "status": "ok",
+      "manifest": {
+        "root": "rich",
+        "git_commit": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+        "git_tags_at_commit": [
+          "v15.0.0"
+        ],
+        "pages": 63,
+        "words": 20276,
+        "content_sha256": "eb4248cff878ee4fd747f96edb2035c84600d427a0d9bae03ca5d1d3684c5ea2"
+      },
+      "pip": "rich"
+    },
+    {
+      "name": "transformers",
+      "repo": "huggingface/transformers",
+      "docs": "docs/source/en",
+      "tag": "v5.27.1",
+      "status": "ok",
+      "manifest": {
+        "root": "transformers",
+        "git_commit": "7c10499824af65dad91c0f7e0122ab6282d5994c",
+        "git_tags_at_commit": [
+          "v5.27.1"
+        ],
+        "pages": 810,
+        "words": 647816,
+        "content_sha256": "a2a6cc3f7f33b0ef302289a83a1624be3562b40d507a9bc94491538dbfd19763"
+      },
+      "pip": "transformers"
+    },
+    {
+      "name": "tornado",
+      "repo": "tornadoweb/tornado",
+      "docs": "docs",
+      "tag": "v6.6.2",
+      "status": "ok",
+      "manifest": {
+        "root": "tornado",
+        "git_commit": "c8cac7e553d5851192b08eb0f83ed3c2134a4aca",
+        "git_tags_at_commit": [
+          "v6.6.2"
+        ],
+        "pages": 118,
+        "words": 41841,
+        "content_sha256": "cf5eee16a10c6c3290aa722a6d3b460fc1365344685d0ade7982e5ca1ba53b60"
+      },
+      "pip": "tornado"
+    },
+    {
+      "name": "jinja",
+      "repo": "pallets/jinja",
+      "docs": "docs",
+      "tag": "3.1.6",
+      "suffixes": [
+        ".rst"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "jinja",
+        "git_commit": "15206881c006c79667fe5154fe80c01c65410679",
+        "git_tags_at_commit": [
+          "3.1.6"
+        ],
+        "pages": 13,
+        "words": 17621,
+        "content_sha256": "cb61b332e910d6dde568af641b8f0fff6f2db443e3f19f83e47e845df1192909"
+      },
+      "pip": "jinja2"
+    },
+    {
+      "name": "poetry",
+      "repo": "python-poetry/poetry",
+      "docs": "docs",
+      "tag": "2.5.3",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "poetry",
+        "git_commit": "07025d0628a2d7b3af9650cefef645bac5bbd290",
+        "git_tags_at_commit": [
+          "2.5.3"
+        ],
+        "pages": 16,
+        "words": 33376,
+        "content_sha256": "f7a57087032f5f11c00babed64844c670de16350a68479b7b15d39507073eb74"
+      },
+      "pip": "poetry"
+    },
+    {
+      "name": "pip",
+      "repo": "pypa/pip",
+      "docs": "docs/html",
+      "tag": "26.3.1",
+      "suffixes": [
+        ".md",
+        ".rst"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "pip",
+        "git_commit": "b95c41a579e8dd1cbe06fd2ecd290599acd77d08",
+        "git_tags_at_commit": [
+          "26.3.1"
+        ],
+        "pages": 91,
+        "words": 62917,
+        "content_sha256": "b989f2976761b24b2c7766b6d4b9c0967c82a928ba9657d1bf506cf493c3a38d"
+      },
+      "pip": "pip"
+    },
+    {
+      "name": "django-rest-framework",
+      "repo": "encode/django-rest-framework",
+      "docs": "docs",
+      "tag": "3.18.3",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "django-rest-framework",
+        "git_commit": "1af5b55758ac514c492ed3a5fc1a6fb244cdb257",
+        "git_tags_at_commit": [
+          "3.18.3"
+        ],
+        "pages": 69,
+        "words": 108906,
+        "content_sha256": "8cc2b4d2042811b249293713cb53300c939599ad200096c749c65186e8c38f66"
+      },
+      "pip": "djangorestframework"
+    },
+    {
+      "name": "fastify",
+      "repo": "fastify/fastify",
+      "docs": "docs",
+      "tag": "v5.12.10",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "fastify",
+        "git_commit": "b6effe0d948fc048c6e24fb98e9c3be5655e73e8",
+        "git_tags_at_commit": [
+          "v5.12.10"
+        ],
+        "pages": 42,
+        "words": 79572,
+        "content_sha256": "3c51eaa167f1a69bf88007fb607d7897fbcbeda412c7c52ce78d6e82117148ba"
+      }
+    },
+    {
+      "name": "vite",
+      "repo": "vitejs/vite",
+      "docs": "docs",
+      "tag": "v8.4.4",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "vite",
+        "git_commit": "c88b7c42d606c79af71a43bb9275f72fdd1145ab",
+        "git_tags_at_commit": [
+          "v8.4.4"
+        ],
+        "pages": 58,
+        "words": 71944,
+        "content_sha256": "22ce2f5d75c25851a5da747aa7fb1a46cc53795a52a6460958065a4c2c340e69"
+      }
+    },
+    {
+      "name": "traefik",
+      "repo": "traefik/traefik",
+      "docs": "docs/content",
+      "tag": "v3.8.3",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "traefik",
+        "git_commit": "c2f95b0c01003af5c1807f2fe7d1ab75948b8de0",
+        "git_tags_at_commit": [
+          "v3.8.3"
+        ],
+        "pages": 175,
+        "words": 200431,
+        "content_sha256": "58caaad21db5eba434b097c489d6f31e51d15062978bc68eaab1db3703dc6d91"
+      }
+    },
+    {
+      "name": "prometheus",
+      "repo": "prometheus/prometheus",
+      "docs": "docs",
+      "tag": "v3.17.0",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "prometheus",
+        "git_commit": "09044a3c117f4690a75518ae0ef591a9c7181939",
+        "git_tags_at_commit": [
+          "v0.317.0",
+          "v3.17.0"
+        ],
+        "pages": 30,
+        "words": 80520,
+        "content_sha256": "581b85661746a9a8b9cab4f3324c59bf462a7fd5219651f370d00a5379a79342"
+      }
+    },
+    {
+      "name": "cobra",
+      "repo": "spf13/cobra",
+      "docs": "site/content",
+      "tag": "v1.10.2",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "cobra",
+        "git_commit": "88b30ab89da2d0d0abb153818746c5a2d30eccec",
+        "git_tags_at_commit": [
+          "v1.10.2"
+        ],
+        "pages": 13,
+        "words": 11013,
+        "content_sha256": "18eeea72ef9cec56489605a118fcaedfe6eef40aba5debc7c3adf437fdf96d5a"
+      }
+    },
+    {
+      "name": "mdbook",
+      "repo": "rust-lang/mdBook",
+      "docs": "guide/src",
+      "tag": "v0.5.4",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "mdbook",
+        "git_commit": "2ea30c00f00647d2b3f4c0f79b3e0e1eabc0b66d",
+        "git_tags_at_commit": [
+          "v0.5.4"
+        ],
+        "pages": 35,
+        "words": 15964,
+        "content_sha256": "a3473ac1c01cbc43089721bb739d19e8c18a72d573fb00f79b3538de1352de35"
+      }
+    },
+    {
+      "name": "rails",
+      "repo": "rails/rails",
+      "docs": "guides/source",
+      "tag": "v8.1.4.1",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "rails",
+        "git_commit": "3f290b759c8e2ffe7c257951b1255740751355e4",
+        "git_tags_at_commit": [
+          "v8.1.4.1"
+        ],
+        "pages": 75,
+        "words": 383142,
+        "content_sha256": "bc0e06cf2cc303a99ab63c894bb5d8e120e17e1e31b2e6e7be21ab60b1ff664b"
+      }
+    },
+    {
+      "name": "svelte",
+      "repo": "sveltejs/svelte",
+      "docs": "documentation/docs",
+      "tag": "svelte@5.63.0",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "svelte",
+        "git_commit": "cd687687b668404ffce62be97e1887e1e3521ed1",
+        "git_tags_at_commit": [
+          "svelte@5.63.0"
+        ],
+        "pages": 108,
+        "words": 59518,
+        "content_sha256": "e8359b8d1f7024010a52f732b5868df23b2d3ca3576c5e04b00e764897840197"
+      }
+    },
+    {
+      "name": "axum",
+      "repo": "tokio-rs/axum",
+      "docs": "axum/src/docs",
+      "tag": "axum-v0.8.9",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "axum",
+        "git_commit": "c59208c86fded335cd85e388030ad59347b0e5ae",
+        "git_tags_at_commit": [
+          "axum-extra-v0.12.6",
+          "axum-macros-v0.5.1",
+          "axum-v0.8.9"
+        ],
+        "pages": 21,
+        "words": 10556,
+        "content_sha256": "4a9ca037cf6462b1f5ac10b785a47cdb9b4d43ecc55d051f5c884ff66c084fa7"
+      }
+    },
+    {
+      "name": "axios",
+      "repo": "axios/axios",
+      "docs": "docs/pages",
+      "tag": "v1.22.0",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "axios",
+        "git_commit": "c3ce6ee3de8fe82bed2141f14846e2722021865a",
+        "git_tags_at_commit": [
+          "v1.22.0"
+        ],
+        "pages": 34,
+        "words": 27683,
+        "content_sha256": "4d3b044124ac10c82908e61124006b468aee440d1d15bf0cd11ad6c0c3b8868d"
+      }
+    },
+    {
+      "name": "pydantic@2.0.1",
+      "repo": "pydantic/pydantic",
+      "docs": "docs",
+      "tag": "v2.0.1",
+      "suffixes": [
+        ".md"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "pydantic@2.0.1",
+        "git_commit": "53b13626e1dbb3b0d408715a70a89373afbe42c2",
+        "git_tags_at_commit": [
+          "v2.0.1"
+        ],
+        "pages": 86,
+        "words": 59899,
+        "content_sha256": "12a67c8f6af64464c235f5936c2f14349911efe901064d1a4a88a306dd7c2851"
+      },
+      "pip": "pydantic"
+    },
+    {
+      "name": "spring-boot",
+      "repo": "spring-projects/spring-boot",
+      "docs": "documentation",
+      "tag": "v4.2.1",
+      "suffixes": [
+        ".adoc"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "spring-boot",
+        "git_commit": "7d86639408f0a37eeb3fddb484b2dc393626a5c9",
+        "git_tags_at_commit": [
+          "v4.2.1"
+        ],
+        "pages": 191,
+        "words": 144828,
+        "content_sha256": "919f867fd52c2b28ed6c7ab13054a5c725f7dacbd8fce79c8b9f2d1c155c20c6"
+      }
+    },
+    {
+      "name": "werkzeug",
+      "repo": "pallets/werkzeug",
+      "docs": "docs",
+      "tag": "3.1.9",
+      "suffixes": [
+        ".rst"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "werkzeug",
+        "git_commit": "6604c3b8784ecc7cf5ac0b7412d916989b4c7d45",
+        "git_tags_at_commit": [
+          "3.1.9"
+        ],
+        "pages": 38,
+        "words": 16261,
+        "content_sha256": "44911854eb4fdd3c633ff7b23792deb74b8192c1409190c8d32f17122a8f603b"
+      },
+      "pip": "werkzeug"
+    },
+    {
+      "name": "werkzeug@2.3.8",
+      "repo": "pallets/werkzeug",
+      "docs": "docs",
+      "tag": "2.3.8",
+      "suffixes": [
+        ".rst"
+      ],
+      "status": "ok",
+      "manifest": {
+        "root": "werkzeug@2.3.8",
+        "git_commit": "dc909431a6b399f341364233382aad73fb0ea56a",
+        "git_tags_at_commit": [
+          "2.3.8"
+        ],
+        "pages": 38,
+        "words": 15779,
+        "content_sha256": "d6d51567d6428a9c4f0e4a38d3c4de25a5811d69ceb582127b9691815393346d"
+      },
+      "pip": "werkzeug"
+    }
+  ]
+}

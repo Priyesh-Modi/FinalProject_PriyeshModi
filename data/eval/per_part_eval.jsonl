@@ -1,0 +1,16 @@
+{"id": "P01", "lib": "flask", "question": "How do I register a custom error handler for 404 errors, and how do I change the folder static files are served from?", "keys": ["errorhandler", "static_folder"]}
+{"id": "P02", "lib": "pytest", "question": "How do I skip a test conditionally, and how do I capture log output inside a test?", "keys": ["skipif", "caplog"]}
+{"id": "P03", "lib": "numpy", "question": "How do I reshape an array, and how do I compute a matrix product?", "keys": ["reshape", "matmul"]}
+{"id": "P04", "lib": "typer", "question": "How do I show a progress bar, and how do I prompt the user for a hidden password?", "keys": ["progressbar", "hide_input"]}
+{"id": "P05", "lib": "pydantic", "question": "How do I define a computed field on a model, and how do I turn on strict mode for a model?", "keys": ["computed_field", "strict=True"]}
+{"id": "P06", "lib": "poetry", "question": "How do I publish a package to PyPI, and how do I bump the package version?", "keys": ["poetry publish", "poetry version"]}
+{"id": "P07", "lib": "sphinx", "question": "How do I add a custom CSS file to the HTML output, and how do I cross-reference a Python function?", "keys": ["html_css_files", ":func:"]}
+{"id": "P08", "lib": "rails", "question": "How do I add a validation to a model, and how do I declare a has_many association?", "keys": ["validates", "has_many"]}
+{"id": "P09", "lib": "click", "question": "How do I add a confirmation prompt to an option, and how do I create a command group?", "keys": ["confirmation_prompt", "click.group"]}
+{"id": "P10", "lib": "django", "question": "How do I write a custom management command, and how do I use select_related to avoid extra queries?", "keys": ["BaseCommand", "select_related"]}
+{"id": "P11", "lib": "requests", "question": "How do I upload a file as multipart form data, and how do I stream a large download?", "keys": ["files=", "stream=True"]}
+{"id": "P12", "lib": "jinja", "question": "How do I write a custom filter, and how do I turn on automatic HTML escaping?", "keys": ["filters", "autoescape"]}
+{"id": "P13", "lib": "httpx", "question": "How do I set a default timeout on a client, and how do I make requests with an async client?", "keys": ["Timeout", "AsyncClient"]}
+{"id": "P14", "lib": "celery", "question": "How do I retry a failed task, and how do I schedule a periodic task?", "keys": ["self.retry(", "beat_schedule"]}
+{"id": "P15", "lib": "fastapi", "question": "How do I add CORS middleware, and how do I run background tasks after returning a response?", "keys": ["CORSMiddleware", "BackgroundTasks"]}
+{"id": "P16", "lib": "scikit-learn", "question": "How do I run cross-validation, and how do I scale features with StandardScaler?", "keys": ["cross_val_score", "StandardScaler"]}

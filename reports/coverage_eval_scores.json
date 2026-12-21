@@ -1,0 +1,16 @@
+{
+ "a_names_invented_part": 12,
+ "d_A_answered": 12,
+ "b_both_nonempty": 6,
+ "c_single_quotes_found": 10,
+ "c_single_nonempty": 5,
+ "c_traps_answered": 0,
+ "off_arm_mixed_quotes_found": 11,
+ "heuristic_flags_mixed": 1,
+ "heuristic_flags_both": 0,
+ "n": {
+  "mixed": 12,
+  "both": 8,
+  "single": 10
+ }
+}

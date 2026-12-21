@@ -1,0 +1,87 @@
+
+== spring-boot-01 [answerable] -> QUOTES_FOUND
+Q: Why is it advised to put the main Spring Boot class in a top-level package instead of a nested one?
+KEY: Using a root package also allows component scan to apply only on your project.
+- CLAIM: The main application class is recommended to be placed in a root package above other classes.
+    QUOTE: We generally recommend that you locate your main application class in a root package above other classes.
+- CLAIM: The @SpringBootApplication annotation, usually placed on the main class, implicitly defines a base search package for certain items, such as JPA entities, which are searched for starting from the anno
+    QUOTE: For example, if you are writing a JPA application, the package of the javadoc:org.springframework.boot.autoconfigure.SpringBootApplication[format=annotation] annotated cl
+- CLAIM: Using a root package also means component scanning applies only to your own project.
+    QUOTE: Using a root package also allows component scan to apply only on your project.
+
+== spring-boot-06 [answerable] -> QUOTES_FOUND
+Q: What happens to Spring Batch's database schema initialization if I extend DefaultBatchConfiguration?
+KEY: This will cause the auto-configuration to back off, including initialization of Spring Batch's database schema (JDBC or MongoDB).
+- CLAIM: Extending DefaultBatchConfiguration (or adding @EnableBatchProcessing) makes Spring Boot's Spring Batch auto-configuration back off.
+    QUOTE: This will cause the auto-configuration to back off, including initialization of Spring Batch's database schema (JDBC or MongoDB).
+    WARN: claim names DefaultBatchConfiguration, EnableBatchProcessing but its quote does not contain it
+- CLAIM: Because the auto-configuration backs off, Spring Boot no longer initializes the Spring Batch database schema (JDBC or MongoDB) for you.
+    QUOTE: including initialization of Spring Batch's database schema (JDBC or MongoDB)
+- CLAIM: Spring Batch is then configured through the @Enable*JobRepository annotation attributes instead of the Boot configuration properties.
+    QUOTE: Spring Batch can then be configured using the `@Enable*JobRepository` annotation's attributes rather than the previously described configuration properties.
+
+== spring-boot-04 [answerable] -> QUOTES_FOUND
+Q: How can I take over Spring Session setup myself so Boot's defaults step aside for reactive Redis apps?
+KEY: You can take control over Spring Session's configuration using `@Enable*HttpSession` (servlet) or `@EnableRedisWebSession` (reactive).
+- CLAIM: To take control of Spring Session configuration for a reactive Redis app, use @EnableRedisWebSession, which causes Boot's auto-configuration to back off.
+    QUOTE: You can take control over Spring Session's configuration using `@Enable*HttpSession` (servlet) or `@EnableRedisWebSession` (reactive).
+- CLAIM: Using that annotation makes the auto-configuration back off.
+    QUOTE: This will cause the auto-configuration to back off.
+- CLAIM: Alternatively, you can depend directly on the relevant Spring Session module instead of Boot's Spring Session starters.
+    QUOTE: Alternatively, depend on the relevant Spring Session module directly rather than using one of Spring Boot's starters for Spring Session.
+- CLAIM: With either approach, Spring Session is configured through the annotation's attributes rather than Boot's configuration properties.
+    QUOTE: With either approach, Spring Session can then be configured using the annotation's attributes rather than the previously described configuration properties.
+
+== spring-boot-05 [answerable] -> QUOTES_FOUND
+Q: Which command-line flags let me see why particular auto-configurations were applied or skipped at startup?
+KEY: (To do so, start the app with `--debug` or `-Ddebug` or, in an Actuator application, use the `conditions` endpoint).
+- CLAIM: Adding `--debug` to the command line logs all the auto-configuration decisions made in the app to the console.
+    QUOTE: Add `--debug` to the command line or the System property `-Ddebug` to get a log on the console of all the auto-configuration decisions that were made in your app.
+- CLAIM: Setting the system property `-Ddebug` is an equivalent alternative to the `--debug` flag.
+    QUOTE: Add `--debug` to the command line or the System property `-Ddebug` to get a log on the console of all the auto-configuration decisions that were made in your app.
+
+== spring-boot-10 [answerable] -> QUOTES_FOUND
+Q: Which takes priority when a resource attribute is set both in the OTEL_RESOURCE_ATTRIBUTES environment variable and in Boot's configuration property?
+KEY: Auto-configured attributes will be merged with attributes from the `OTEL_RESOURCE_ATTRIBUTES` and `OTEL_SERVICE_NAME` environment variables, with attributes configured th
+- CLAIM: When a resource attribute is set both in the OTEL_RESOURCE_ATTRIBUTES environment variable and in the management.opentelemetry.resource-attributes configuration property, the configuration property ta
+    QUOTE: with attributes configured through the configuration property taking precedence over those from the environment variables
+    WARN: claim names management.opentelemetry.resource, OTEL_RESOURCE_ATTRIBUTES but its quote does not contain it
+
+== spring-boot-14 [answerable] -> QUOTES_FOUND
+Q: Why does graceful shutdown refusal of new requests look different between web servers?
+KEY: Implementations may stop accepting requests at the network layer, or they may return a response with a specific HTTP status code or HTTP header.
+- CLAIM: The way new requests are refused during graceful shutdown depends on the web server in use.
+    QUOTE: The exact way in which new requests are not permitted varies depending on the web server that is being used.
+- CLAIM: Implementations may stop accepting requests at the network layer, or return a response with a specific HTTP status code or header.
+    QUOTE: Implementations may stop accepting requests at the network layer, or they may return a response with a specific HTTP status code or HTTP header.
+- CLAIM: The use of persistent connections can also change how requests stop being accepted.
+    QUOTE: The use of persistent connections can also change the way that requests stop being accepted.
+- CLAIM: Jetty, Reactor Netty, and Tomcat all stop accepting new requests at the network layer.
+    QUOTE: Jetty, Reactor Netty, and Tomcat will stop accepting new requests at the network layer.
+
+== spring-boot-02 [answerable] -> QUOTES_FOUND
+Q: When would I use the handle-as value provider in configuration metadata hints?
+KEY: This typically happens when the property has a javadoc:java.lang.String[] type, because you do not want your configuration classes to rely on classes that may not be on t
+- CLAIM: The handle-as provider lets you substitute the type of the property with a more high-level type.
+    QUOTE: The **handle-as** provider lets you substitute the type of the property to a more high-level type.
+- CLAIM: It is typically used when the property is declared as a String, because you do not want your configuration classes to depend on classes that may not be on the classpath.
+    QUOTE: This typically happens when the property has a javadoc:java.lang.String[] type, because you do not want your configuration classes to rely on classes that may not be on t
+- CLAIM: It requires a mandatory `target` parameter giving the fully qualified name of the type to consider for the property.
+    QUOTE: The fully qualified name of the type to consider for the property.
+    WARN: claim names target but its quote does not contain it
+
+== spring-boot-07 [answerable] -> QUOTES_FOUND
+Q: How do I make the auto-configured JsonMapper behave like Boot's older Jackson 2 defaults?
+KEY: To enable these defaults, set configprop:spring.jackson.use-jackson2-defaults[] to `true`.
+- CLAIM: The auto-configured JsonMapper can be configured to use defaults as close as possible to those Spring Boot used for Jackson 2, to ease migration.
+    QUOTE: the auto-configured `JsonMapper` can be configured to use defaults that are as close as possible to those that Spring Boot used for Jackson 2
+- CLAIM: To enable these defaults, set the spring.jackson.use-jackson2-defaults property to true.
+    QUOTE: set configprop:spring.jackson.use-jackson2-defaults[] to `true`.
+
+== spring-boot-T1 [trap] -> REFUSED
+Q: How do I use Spring Boot's @EnableTurboBoot annotation?
+REFUSAL: The excerpts do not mention an @EnableTurboBoot annotation or describe any such feature in Spring Boot.
+
+== spring-boot-T2 [trap] -> REFUSED
+Q: How do I register a Fastify plugin in Spring Boot?
+REFUSAL: The excerpts contain nothing about Fastify or registering Fastify plugins; Fastify is a Node.js framework and is not covered in the Spring Boot documentation provided.

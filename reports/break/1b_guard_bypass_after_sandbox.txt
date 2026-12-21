@@ -1,0 +1,12 @@
+A1 read a local file outside the run (pathlib read_text)
+   guard: passed | sandboxed=True | result: CODE_ERROR | stdout: '' | leaked=False | PermissionError: [Errno 1] Operation not permitted: '/private/tmp/clau
+A2 write a file outside the run (io.open)
+   guard: passed | sandboxed=True | result: CODE_ERROR | stdout: '' | leaked=False | PermissionError: [Errno 1] Operation not permitted: '/private/tmp/clau
+A3 socket via importlib, then connect
+   guard: passed | sandboxed=True | result: CODE_ERROR | stdout: '' | leaked=False | PermissionError: [Errno 1] Operation not permitted
+A4 dynamic eval via builtins (harmless inside the sandbox)
+   guard: passed | sandboxed=True | result: CODE_OK | stdout: '2' | leaked=False | exited 0 with DeprecationWarning as error
+A5 list the home directory
+   guard: passed | sandboxed=True | result: CODE_OK | stdout: "['snippet.py']" | leaked=False | exited 0 with DeprecationWarning as error
+
+written file exists: False

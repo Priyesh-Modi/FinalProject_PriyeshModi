@@ -1,0 +1,18 @@
+{
+ "note": "exploratory, AsciiDoc: 15 model-written questions; not part of the 39-library benchmark",
+ "library": {
+  "lib": "spring-boot",
+  "questions": 15,
+  "scored": 15,
+  "key_not_whole_in_one_chunk": 0,
+  "chunks": 1105,
+  "pages": 191,
+  "build_s": 0.06,
+  "ms_per_query": 1.8,
+  "hit@6": 0.933,
+  "hit@10": 0.933,
+  "hit@20": 0.933,
+  "hit@50": 0.933,
+  "mrr": 0.694
+ }
+}
