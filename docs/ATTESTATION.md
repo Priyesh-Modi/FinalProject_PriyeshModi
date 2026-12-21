@@ -82,7 +82,7 @@ Figures not in the ledger are not reported as results. If a figure appears in th
 
 ## 3. Ethics gate
 (a) **Privacy** and (b) **honesty** are run by `python3 scripts/ethics_gate.py --log`. Output of the last run is in `reports/ethics_gate.txt`. What it checks, in short: no secret-shaped strings, home paths, credential files, snapshots, venvs or generated output tracked or about to be committed; `.gitignore` covers them; code never reads an API key; every ledger figure matches its record; the docs still state those figures; no current doc calls an answer "verified"; the recipe/card pair matches the code; this file is not signed by a tool. **If any check fails, the run does not happen.**
-Open items the gate reports as warnings, which are human decisions: the commit author identity is recorded in every commit and would be public; the attestation is unsigned.
+Open items the gate reports as warnings, which are human decisions: the commit author identity is recorded in every commit and would be public; the attestation is signed.
 
 ## 4. Not covered
 Claims about the real world (are the docs themselves right?), whether any answer is correct, answer quality beyond Pydantic, Flask and the four spot-checked libraries (django, fastify, mdbook, tornado); the quote checker was run on 25 libraries and retrieval measured on 39, model behaviour on other days, and the honesty of the author, which is what the signature is for.
@@ -92,4 +92,4 @@ I have read the figures above, checked the labels, and take responsibility for w
 
 Signed by: Priyesh Modi Date: 12/20/2026
 
-*(Unsigned. The tool that generated this file may not sign it.)*
+
